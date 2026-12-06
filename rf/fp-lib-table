@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "RocketX")(type "KiCad")(uri "${KIPRJMOD}/../lib/RocketX.pretty")(options "")(descr "RocketX custom footprints"))
+)

@@ -13,3 +13,9 @@ core/*-backups/
 core/*.kicad_prl
 core/fp-info-cache
 core/_autosave-*
+rf/output/erc.json
+rf/output/verify.net
+rf/*-backups/
+rf/*.kicad_prl
+rf/fp-info-cache
+rf/_autosave-*
