@@ -3,16 +3,17 @@ import os
 import subprocess
 import sys
 from collections import defaultdict
-import build
+import importlib
 from sexpr import parse, findall, find
 
 KCLI = r"C:\Users\liesb\AppData\Local\Programs\KiCad\9.0\bin\kicad-cli.exe"
 
 
-def main():
+def main(mod="build"):
+    build = importlib.import_module(mod)
     children, root = build.main()
     out = os.path.join(build.OUT, "output", "verify.net")
-    subprocess.run([KCLI, "sch", "export", "netlist", "-o", out, os.path.join(build.OUT, "power_io.kicad_sch")],
+    subprocess.run([KCLI, "sch", "export", "netlist", "-o", out, os.path.join(build.OUT, build.PROJECT + ".kicad_sch")],
                    check=True, capture_output=True)
     intent = defaultdict(set)
     nc = set()
@@ -51,4 +52,4 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(0 if main() else 1)
+    sys.exit(0 if main(*(sys.argv[1:2] or ["build"])) else 1)

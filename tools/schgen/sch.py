@@ -24,7 +24,10 @@ _all_refs = {}
 
 
 def uid(*key):
-    return Q(str(_uuid.uuid5(NS, "/".join(str(k) for k in key))))
+    k = "/".join(str(k) for k in key)
+    if PROJECT != "power_io":
+        k = PROJECT + "//" + k
+    return Q(str(_uuid.uuid5(NS, k)))
 
 
 def snap(v):
