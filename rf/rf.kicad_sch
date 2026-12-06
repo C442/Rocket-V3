@@ -1,0 +1,1546 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "76de94bb-6fcc-55ca-b3d1-158a89c8ee60")
+	(paper "A3")
+	(title_block
+		(title "RocketX Avionics – RF board, rev A")
+		(date "2026-12-06")
+		(rev "A")
+		(company "RocketX")
+		(comment 1 "Root sheet")
+		(comment 2 "3-board stack (RF / Core / Power-IO), Ø70 mm, 3-inch airframe")
+	)
+	(lib_symbols
+		(symbol "Mechanical:MountingHole"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(property "Reference" "H"
+				(at 0 5.08 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole"
+				(at 0 3.175 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "~"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Mounting Hole without connection"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_keywords" "mounting hole"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "MountingHole*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "MountingHole_0_1"
+				(circle
+					(center 0 0)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(wire
+		(pts
+			(xy 44.45 33.02)
+			(xy 39.37 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0496bdb9-b5a5-58bc-9bd2-99a21575df31")
+	)
+	(label "GNSS_PPS"
+		(at 39.37 33.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6c8d3429-9211-57ec-b376-ea728a6a31ee")
+	)
+	(wire
+		(pts
+			(xy 44.45 35.56)
+			(xy 39.37 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d553deca-297c-55db-b9d8-2772c65aa9fc")
+	)
+	(label "GNSS_RX"
+		(at 39.37 35.56 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ffc8694f-7644-5be8-8714-89155678f9c9")
+	)
+	(wire
+		(pts
+			(xy 44.45 38.1)
+			(xy 39.37 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "89352411-e9a0-584f-844b-9e84f439e02a")
+	)
+	(label "GNSS_TX"
+		(at 39.37 38.1 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "10d1e1bb-fb7b-5f59-9278-929b362fcad3")
+	)
+	(sheet
+		(at 44.45 30.48)
+		(size 49.53 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "68c820fa-4600-567d-bdc7-54d5adfe113b")
+		(property "Sheetname" "gnss"
+			(at 44.45 29.78 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "gnss.kicad_sch"
+			(at 44.45 41.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "GNSS_PPS" passive
+			(at 44.45 33.02 180)
+			(uuid "a13d3604-e02f-5464-bef5-2a4a0b861ad2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GNSS_RX" passive
+			(at 44.45 35.56 180)
+			(uuid "e8c10210-18b1-5f25-b420-042949046bb8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GNSS_TX" passive
+			(at 44.45 38.1 180)
+			(uuid "9cfccda4-e0ed-5ca9-9517-27d2b04a5780")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60"
+					(page "2")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 165.1 33.02)
+			(xy 160.02 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e70fc162-f3a0-5565-b695-c048e895375a")
+	)
+	(label "RADIO_BUSY"
+		(at 160.02 33.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "51508208-0cbd-59ee-8e85-14f3f8c1e9c0")
+	)
+	(wire
+		(pts
+			(xy 165.1 35.56)
+			(xy 160.02 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f86fd4d-aa12-56d4-8674-c3026ff0b1aa")
+	)
+	(label "RADIO_IRQ"
+		(at 160.02 35.56 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4fa8cee6-9b32-52a3-84da-5b39dec4f615")
+	)
+	(wire
+		(pts
+			(xy 165.1 38.1)
+			(xy 160.02 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9033286a-db70-5efa-8844-e1734358f624")
+	)
+	(label "RADIO_MISO"
+		(at 160.02 38.1 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b1b043b7-174b-5bd5-b21e-d8f764bbf31d")
+	)
+	(wire
+		(pts
+			(xy 165.1 40.64)
+			(xy 160.02 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02c6fd4d-0543-57c2-a326-b180d6fb956a")
+	)
+	(label "RADIO_MOSI"
+		(at 160.02 40.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5f0d72bb-7e09-5e42-8edb-7a548f7b627a")
+	)
+	(wire
+		(pts
+			(xy 165.1 43.18)
+			(xy 160.02 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9ed17f6c-f030-5180-b4ba-908e9f779792")
+	)
+	(label "RADIO_NSS"
+		(at 160.02 43.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2d91f801-c9b0-5e10-893e-03b2a7bb5d1f")
+	)
+	(wire
+		(pts
+			(xy 165.1 45.72)
+			(xy 160.02 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad89e6d6-cb15-5395-9236-0e9f8cf29e17")
+	)
+	(label "RADIO_RFOFF"
+		(at 160.02 45.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "566e862b-29e9-5a3a-b0fb-b8389432d6a8")
+	)
+	(wire
+		(pts
+			(xy 165.1 48.26)
+			(xy 160.02 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e21f078-1eb2-5d04-a73e-d8f91804792f")
+	)
+	(label "RADIO_RST"
+		(at 160.02 48.26 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3678c58b-7cbb-5985-9e9c-51fc53f62961")
+	)
+	(wire
+		(pts
+			(xy 165.1 50.8)
+			(xy 160.02 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ab754d3-69df-5c40-be16-ad98a2cf059e")
+	)
+	(label "RADIO_SCK"
+		(at 160.02 50.8 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cd1de1a9-dae4-5638-9cc5-1768a8b6e8f0")
+	)
+	(wire
+		(pts
+			(xy 165.1 53.34)
+			(xy 160.02 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d6f32461-c4bb-5b5f-8c7e-e51e51825dc7")
+	)
+	(label "RADIO_TXEN"
+		(at 160.02 53.34 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ec96bea8-e114-5964-b462-efe3513a206a")
+	)
+	(sheet
+		(at 165.1 30.48)
+		(size 49.53 25.4)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "947d7f6b-1309-535f-a684-0c18a35ee373")
+		(property "Sheetname" "radio"
+			(at 165.1 29.78 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "radio.kicad_sch"
+			(at 165.1 56.48 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "RADIO_BUSY" passive
+			(at 165.1 33.02 180)
+			(uuid "52e6dc3d-c55f-5334-bd18-db3f716f1b6a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_IRQ" passive
+			(at 165.1 35.56 180)
+			(uuid "62cba0aa-aaec-5da7-a03a-c7bfd091f28f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_MISO" passive
+			(at 165.1 38.1 180)
+			(uuid "1d9ea15b-1697-5edb-ac95-060c6cc94b1e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_MOSI" passive
+			(at 165.1 40.64 180)
+			(uuid "cc42cedb-b5bd-5f26-9442-87b4e5d50ad2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_NSS" passive
+			(at 165.1 43.18 180)
+			(uuid "fba31e99-1997-5287-ac2e-e222f7fa6fdb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_RFOFF" passive
+			(at 165.1 45.72 180)
+			(uuid "8cb43c3a-2fe7-52c5-93a6-3662d2d8b2c2")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_RST" passive
+			(at 165.1 48.26 180)
+			(uuid "7f014c94-9310-5317-a0bc-5f13b5be2097")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_SCK" passive
+			(at 165.1 50.8 180)
+			(uuid "8f5ceb91-8b8a-56fe-8d93-eb3cf5e6df78")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_TXEN" passive
+			(at 165.1 53.34 180)
+			(uuid "0306c52d-469e-59b5-9810-226f14e1b65c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60"
+					(page "3")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 165.1 102.87)
+			(xy 160.02 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18d43475-c152-5b41-a5c0-0d1b12e2bf10")
+	)
+	(label "I2C_SCL"
+		(at 160.02 102.87 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bbf7700d-6491-50e4-aeb1-a4f96a119584")
+	)
+	(wire
+		(pts
+			(xy 165.1 105.41)
+			(xy 160.02 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1a8e10c8-e614-5710-b642-64de56c876ad")
+	)
+	(label "I2C_SDA"
+		(at 160.02 105.41 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2b7c2ca3-21e2-5b19-929d-97a717658f45")
+	)
+	(sheet
+		(at 165.1 100.33)
+		(size 49.53 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "d47f0ff3-c369-55a5-bfe4-9cdc060be3a9")
+		(property "Sheetname" "magnetometer"
+			(at 165.1 99.63 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "magnetometer.kicad_sch"
+			(at 165.1 111.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "I2C_SCL" passive
+			(at 165.1 102.87 180)
+			(uuid "192e635e-cc81-5b57-aec7-5fb3c8dc4778")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C_SDA" passive
+			(at 165.1 105.41 180)
+			(uuid "5171769e-3334-5d56-a9f4-39c9399eea1d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60"
+					(page "4")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 289.56 33.02)
+			(xy 284.48 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3efd8769-8065-52fe-8f0a-7d568704b062")
+	)
+	(label "GNSS_PPS"
+		(at 284.48 33.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e7b31db5-29fa-5709-800e-54ae9d678ea8")
+	)
+	(wire
+		(pts
+			(xy 289.56 35.56)
+			(xy 284.48 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f7350cce-8c4d-55f6-91f3-8d755bad4061")
+	)
+	(label "GNSS_RX"
+		(at 284.48 35.56 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "696889df-d252-5a25-84e3-95933c431b87")
+	)
+	(wire
+		(pts
+			(xy 289.56 38.1)
+			(xy 284.48 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "09a1be69-5438-59a2-b685-0cd0bc4886ca")
+	)
+	(label "GNSS_TX"
+		(at 284.48 38.1 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e57cc950-139e-5515-ab1a-4ef292a9b2db")
+	)
+	(wire
+		(pts
+			(xy 289.56 40.64)
+			(xy 284.48 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e0190f0-5c6a-5f88-9fc6-d4c176f5ed1c")
+	)
+	(label "I2C_SCL"
+		(at 284.48 40.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "beb8a77a-bf47-5668-87cc-c624b2c969cd")
+	)
+	(wire
+		(pts
+			(xy 289.56 43.18)
+			(xy 284.48 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5ae20ba1-2efc-581f-8c6b-e53c3a7c4195")
+	)
+	(label "I2C_SDA"
+		(at 284.48 43.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bf91cec2-2147-56e1-8984-411d0c7fbaf3")
+	)
+	(wire
+		(pts
+			(xy 289.56 45.72)
+			(xy 284.48 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a849bb38-d72c-57b9-9464-7e6879df265d")
+	)
+	(label "RADIO_BUSY"
+		(at 284.48 45.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6dfae9dc-ecac-54e1-b89f-7bd204672696")
+	)
+	(wire
+		(pts
+			(xy 289.56 48.26)
+			(xy 284.48 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "97a6920e-b49a-5d67-b6a4-29d96a9a2aa6")
+	)
+	(label "RADIO_IRQ"
+		(at 284.48 48.26 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "751767a3-36e2-5e6a-bee5-b169d0b86af0")
+	)
+	(wire
+		(pts
+			(xy 289.56 50.8)
+			(xy 284.48 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4728150b-51f0-5ee5-9687-0bf6fc69cd0a")
+	)
+	(label "RADIO_MISO"
+		(at 284.48 50.8 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e5b4ecdf-db19-5b6d-ab53-fc2496e09072")
+	)
+	(wire
+		(pts
+			(xy 289.56 53.34)
+			(xy 284.48 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27db554c-ded5-5faa-b0eb-a1ef8246c336")
+	)
+	(label "RADIO_MOSI"
+		(at 284.48 53.34 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "200f1406-dc8a-506c-9a31-1ab0db68524c")
+	)
+	(wire
+		(pts
+			(xy 289.56 55.88)
+			(xy 284.48 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e73f0e46-7b09-5707-be00-8aa9d36a035c")
+	)
+	(label "RADIO_NSS"
+		(at 284.48 55.88 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6bde4b22-6537-51b0-baca-b6c0b5aa0879")
+	)
+	(wire
+		(pts
+			(xy 289.56 58.42)
+			(xy 284.48 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d435b1c-8103-5d4a-841a-47edf3f96ca7")
+	)
+	(label "RADIO_RFOFF"
+		(at 284.48 58.42 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4e3a8875-a773-5644-a232-0e258b2dc90f")
+	)
+	(wire
+		(pts
+			(xy 289.56 60.96)
+			(xy 284.48 60.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d862c6e0-3684-52e7-b770-c1adb9289da0")
+	)
+	(label "RADIO_RST"
+		(at 284.48 60.96 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6e5b95a8-7255-53e6-91bb-705e8f866aa8")
+	)
+	(wire
+		(pts
+			(xy 289.56 63.5)
+			(xy 284.48 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "070245c3-5bb6-5951-9a16-2fb70322ae71")
+	)
+	(label "RADIO_SCK"
+		(at 284.48 63.5 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cc3a232a-e8bb-5339-b82d-ae7e832e046f")
+	)
+	(wire
+		(pts
+			(xy 289.56 66.04)
+			(xy 284.48 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae519c86-0731-52bb-b624-7fe1d42244cb")
+	)
+	(label "RADIO_TXEN"
+		(at 284.48 66.04 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8ccd345b-6e31-5ce2-bbf1-408dba72e57a")
+	)
+	(sheet
+		(at 289.56 30.48)
+		(size 49.53 38.1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "e1304d2a-9c6f-5602-bab0-73008df3ea31")
+		(property "Sheetname" "stack_interface"
+			(at 289.56 29.78 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "stack_interface.kicad_sch"
+			(at 289.56 69.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "GNSS_PPS" passive
+			(at 289.56 33.02 180)
+			(uuid "ab86c610-af42-5ae8-9f3d-db94ffd0f01d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GNSS_RX" passive
+			(at 289.56 35.56 180)
+			(uuid "4a28db67-95c0-5b31-9a3b-4e3e2dd4f19a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GNSS_TX" passive
+			(at 289.56 38.1 180)
+			(uuid "713ea3a7-aca7-5e00-abec-74fd614a0eac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C_SCL" passive
+			(at 289.56 40.64 180)
+			(uuid "bdcfeedc-82ed-5738-aa35-074370a61f41")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "I2C_SDA" passive
+			(at 289.56 43.18 180)
+			(uuid "956756a8-fb75-5990-9020-f3edd41b1175")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_BUSY" passive
+			(at 289.56 45.72 180)
+			(uuid "1f8e1f13-cf6a-5f77-8475-c4b96943c155")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_IRQ" passive
+			(at 289.56 48.26 180)
+			(uuid "6fa2ce33-9f1c-5fe2-a8d3-03da38e5edbd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_MISO" passive
+			(at 289.56 50.8 180)
+			(uuid "da6d5289-3ec5-5576-9a19-0a96867e7ea7")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_MOSI" passive
+			(at 289.56 53.34 180)
+			(uuid "9b9a381e-7c65-5ed9-a1b1-9ad0cc0268b8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_NSS" passive
+			(at 289.56 55.88 180)
+			(uuid "4c9b5cb2-c7d8-587c-bc48-fb2106651460")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_RFOFF" passive
+			(at 289.56 58.42 180)
+			(uuid "2f9db788-304d-5f04-8e42-4c8950bb2767")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_RST" passive
+			(at 289.56 60.96 180)
+			(uuid "27d8a430-7ca1-5f08-bf35-77bddabffd32")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_SCK" passive
+			(at 289.56 63.5 180)
+			(uuid "49f00110-a813-5b1b-9e9a-fef4f4da4d4a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_TXEN" passive
+			(at 289.56 66.04 180)
+			(uuid "1c17d0d9-9ca4-5bfa-9aca-093fd0cb50c0")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60"
+					(page "5")
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 250.19 232.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "02bdc1a0-b568-592a-ace7-bbe110c9db6e")
+		(property "Reference" "H1"
+			(at 250.19 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 250.19 229.235 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 250.19 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 250.19 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)"
+			(at 250.19 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "N/A (PCB feature)"
+			(at 250.19 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "N/A"
+			(at 250.19 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 250.19 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 265.43 232.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "21018d02-6ad7-5659-86a3-912b30b5b9eb")
+		(property "Reference" "H2"
+			(at 265.43 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 265.43 229.235 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 265.43 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 265.43 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)"
+			(at 265.43 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "N/A (PCB feature)"
+			(at 265.43 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "N/A"
+			(at 265.43 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 265.43 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 279.4 232.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "870c5f5e-0892-53a8-9bc4-73c4d7e38667")
+		(property "Reference" "H3"
+			(at 279.4 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 279.4 229.235 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 279.4 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 279.4 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)"
+			(at 279.4 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "N/A (PCB feature)"
+			(at 279.4 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "N/A"
+			(at 279.4 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 279.4 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 294.64 232.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "078e0157-6cbd-5f18-9ddb-907437be5a63")
+		(property "Reference" "H4"
+			(at 294.64 227.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 294.64 229.235 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 294.64 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 294.64 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)"
+			(at 294.64 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "N/A (PCB feature)"
+			(at 294.64 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "N/A"
+			(at 294.64 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 294.64 232.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text_box "BOARD NOTES - RocketX Avionics – RF board, rev A, 2026-12-06\n- Outline: round, Ø70 mm, 1.0 mm thick, 4 layers: L1 RF + parts, L2 solid GND (RF reference), L3 power/signals, L4 GND + radio\n- Mounting: 4x M2.5 holes (H1-H4, NPTH 2.7 mm) on Ø60 mm bolt circle, 90° spacing (same as Core / Power-IO)\n- RF feeds: 50 Ohm grounded coplanar waveguide on L1 referenced to L2; compute width/gap with the fab's\n  impedance calculator for the ordered 1.0 mm 4-layer stack-up, keep feeds short, stitch GND vias along both sides\n- GNSS patch (Taoglas CGGBP.18.4.A.02) on TOP, centred, facing the nose; solid GND under it\n- Radio module (E28-2G4M20S) on BOTTOM; flex antenna on the bay wall via the module IPEX lead\n- Magnetometer: keep away from the radio module, its antenna lead and any inductors / high-current traces\n\nRAILS (from core board): +3V3_RF 3.3 V (radio, 140 mA TX)   +3V3_SENS 3.3 V (GNSS, magnetometer)\nSheet pins on this page connect by label name; global rails use power symbols."
+		(exclude_from_sim no)
+		(at 20 210 0)
+		(size 215 75)
+		(margins 1.5 1.5 1.5 1.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "435e7a9c-cb73-560d-9cb1-fe75cf701745")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
