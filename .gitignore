@@ -1,0 +1,9 @@
+power_io/output/erc.json
+power_io/output/verify.net
+power_io/output/net.net
+power_io/*-backups/
+power_io/*.kicad_prl
+power_io/fp-info-cache
+power_io/_autosave-*
+__pycache__/
+*.lck
