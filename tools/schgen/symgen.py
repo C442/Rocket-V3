@@ -93,10 +93,14 @@ def box_symbol(name, ref, props, left=(), right=(), top=(), bottom=(), width=15.
     return s
 
 
+POWER_NETS = ("VBAT_PROT", "+5V_LOGIC", "+3V3_EXP", "SERVO_A", "SERVO_B",          # power_io
+              "TEENSY_VIN", "VUSB", "+3V3_MCU", "+3V3_SENS", "+3V3_RF")          # core
+
+
 def build(custom):
     doc = ["kicad_symbol_lib", ["version", 20241209], ["generator", Q("kicad_symbol_editor")],
            ["generator_version", Q("9.0")]]
-    for net in ("VBAT_PROT", "+5V_LOGIC", "+3V3_EXP", "SERVO_A", "SERVO_B"):
+    for net in POWER_NETS:
         doc.append(power_symbol(net))
     doc += custom
     with open(lib.ROCKETX_SYM, "w", encoding="utf-8", newline="\n") as f:

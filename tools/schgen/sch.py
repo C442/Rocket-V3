@@ -103,14 +103,14 @@ class Sheet:
                            ["uuid", uid(self.name, "r", x, y)]])
 
     # ---------- symbols ----------
-    def _symbol(self, lib_id, ref, x, y, rot, unit, props, dnp=False, in_bom=True, mirror=None, hide_ref=False):
+    def _symbol(self, lib_id, ref, x, y, rot, unit, props, dnp=False, in_bom=True, mirror=None, hide_ref=False, on_board=True):
         self.libids.add(lib_id)
         emb = lib.embedded(lib_id)
         s = ["symbol", ["lib_id", Q(lib_id)], ["at", x, y, rot]]
         if mirror:
             s.append(["mirror", mirror])
         s += [["unit", unit], ["exclude_from_sim", "no"], ["in_bom", "yes" if in_bom else "no"],
-              ["on_board", "yes"], ["dnp", "yes" if dnp else "no"], ["fields_autoplaced", "yes"],
+              ["on_board", "yes" if on_board else "no"], ["dnp", "yes" if dnp else "no"], ["fields_autoplaced", "yes"],
               ["uuid", uid(self.name, "sym", ref, unit)]]
         libprops = {str(p[1]): p for p in findall(emb, "property")}
         order = ["Reference", "Value", "Footprint", "Datasheet", "Description"]
@@ -152,7 +152,7 @@ class Sheet:
         ref = "#PWR%03d" % _counters["#PWR"]
         self._symbol(lib_id, ref, x, y, rot, 1, {"Reference": ref, "Value": net}, in_bom=False, hide_ref=True)
 
-    def pwr_flag(self, net, x, y):
+    def pwr_flag(self, net, x, y, gap=5.08):
         """PWR_FLAG on a global power net, drawn at (x,y)."""
         x, y = snap(x), snap(y)
         if net in POWER:
@@ -160,10 +160,10 @@ class Sheet:
         else:
             self.label(net, x, y, 180)
             self.local_nets[net] = self.local_nets.get(net, 0) + 1
-        self.wire(x, y, x + 5.08, y)
+        self.wire(x, y, x + gap, y)
         _counters["#FLG"] += 1
         ref = "#FLG%03d" % _counters["#FLG"]
-        self._symbol("power:PWR_FLAG", ref, x + 5.08, y, 0, 1, {"Reference": ref, "Value": "PWR_FLAG"}, in_bom=False, hide_ref=True)
+        self._symbol("power:PWR_FLAG", ref, x + gap, y, 0, 1, {"Reference": ref, "Value": "PWR_FLAG"}, in_bom=False, hide_ref=True)
         self.intent.append(("#FLG", ref, self.netkey(net)))
 
     def place(self, ref, part, x, y, conns, unit=1, dnp=False, stub=2.54, value=None, rot=0, extra=None):
@@ -178,7 +178,8 @@ class Sheet:
         key = (ref, unit)
         assert key not in _all_refs, "duplicate ref %s" % (key,)
         _all_refs[key] = self.name
-        self._symbol(lib_id, ref, x, y, rot, unit, props, dnp=dnp, in_bom=part.get("in_bom", True))
+        self._symbol(lib_id, ref, x, y, rot, unit, props, dnp=dnp, in_bom=part.get("in_bom", True),
+                     on_board=part.get("on_board", True))
         if unit == min(lib.units(lib_id)) or unit == 1:
             self.parts.append((ref, part, dnp, value or part["value"]))
         pins = lib.pins(lib_id, unit)

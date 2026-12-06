@@ -1,0 +1,156 @@
+(footprint "TE_MS5607-02BA03_5x3mm_P1.25mm"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "TE MS5607-02BA03 5.0x3.0 mm SMD, recommended pad layout per datasheet")
+	(tags "MS5607 barometer")
+	(property "Reference" "REF**"
+		(at 0 -3.7 0)
+		(layer "F.SilkS")
+		(uuid "51d61389-ee53-5dc8-91b9-cc0413290771")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TE_MS5607-02BA03_5x3mm_P1.25mm"
+		(at 0 3.7 0)
+		(layer "F.Fab")
+		(uuid "89ac196f-772c-5855-8561-e981df92812c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.te.com/en/product-MS560702BA03-50.html"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "79970ea9-1f93-5da7-9f30-25e7549849d3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "TE MS5607-02BA03 5.0x3.0 mm SMD, recommended pad layout per datasheet"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f06d1d28-0817-5e55-aaa7-e6ca44673a49")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "1" smd roundrect
+		(at -1.1 -1.875)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "19a871da-aac7-5c4a-9674-e9e563c22310")
+	)
+	(pad "2" smd roundrect
+		(at -1.1 -0.625)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "d29dae9c-1a72-501e-99af-8ac6bd6ec722")
+	)
+	(pad "3" smd roundrect
+		(at -1.1 0.625)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "f7ace25e-3eaf-559e-90c9-98fb850879f6")
+	)
+	(pad "4" smd roundrect
+		(at -1.1 1.875)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "62c6fbd6-e8d4-5fd1-a941-9d761d6df45c")
+	)
+	(pad "5" smd roundrect
+		(at 1.1 1.875)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "21c0b612-5f08-5efd-ae88-44959bfb751d")
+	)
+	(pad "6" smd roundrect
+		(at 1.1 0.625)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "f2f7f6ff-dc3f-5ada-9336-114516c0e0d2")
+	)
+	(pad "7" smd roundrect
+		(at 1.1 -0.625)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "66dd644c-5ee4-5cd8-a916-cfab75f92f58")
+	)
+	(pad "8" smd roundrect
+		(at 1.1 -1.875)
+		(size 1.1 0.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "8b4eb691-8e7b-540d-a23b-4675ac2097ea")
+	)
+	(fp_rect
+		(start -1.5 -2.5)
+		(end 1.5 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "99af69f1-ff15-50da-8316-630d3ef776b2")
+	)
+	(fp_rect
+		(start -1.9 -2.75)
+		(end 1.9 2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "9433ae51-4272-5977-a909-6112ee8a21b0")
+	)
+	(fp_circle
+		(center -1.85 -2.85)
+		(end -1.75 -2.85)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.SilkS")
+		(uuid "83428e05-e123-53a0-8c94-b080d4c399b3")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "cb9f9320-0543-5614-9633-3db5b6dee1f7")
+		(effects
+			(font
+				(size 0.4 0.4)
+				(thickness 0.06)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

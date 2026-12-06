@@ -53,6 +53,8 @@ def _flatten(lib, name):
             for i, x in enumerate(out):
                 if isinstance(x, list) and x and x[0] == flag:
                     out[i] = cf
+    cnames = {str(p[1]) for p in props}
+    props = props + [p for p in findall(parent, "property") if str(p[1]) not in cnames]
     out[insert_at:insert_at] = props
     for x in out:
         if isinstance(x, list) and x and x[0] == "symbol" and isinstance(x[1], str) and x[1].startswith(pname + "_"):

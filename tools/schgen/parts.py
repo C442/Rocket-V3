@@ -60,6 +60,23 @@ LCSC = {
     "XFL4020-222MEC": "C122469",
     "XAL4020-222MEC": "C3151182",
     "XT30PW-M": "C431092",
+    # core board (power/UI agent + lookups 2026-12-06)
+    "TPS2116DRLR": "C3235557",
+    "TPS7A2033PDBVR": "C2862740",
+    "AO3400A": "C20917",
+    "1N4148W-7-F": "C83528",
+    "150060RS75000": "C3030991",
+    "MF-PSMF020X-2": "C89657",
+    "MLT-8530": "C94599",
+    "W25N01GVZEIG": "C907680",
+    "TCA9535PWR": "C130204",
+    "BM08B-GHS-TBT": "C133062",
+    "RC0402FR-0730KL": "C138008",
+    "RC0402FR-0722RL": "C114765",
+    "RC1206FR-0710RL": "C108080",
+    "ADXL375BCCZ": "C579466",
+    "315-43-124-41-001000": "C5498048",
+    "350-10-124-00-006000": "C5893001",
 }
 
 
@@ -96,8 +113,9 @@ def _yageo_code(val):
 def R(val, size="0402", note=""):
     code = _yageo_code(val)
     mpn = "RC%sFR-07%s" % (size, code)
-    fp = {"0402": "Resistor_SMD:R_0402_1005Metric", "0603": "Resistor_SMD:R_0603_1608Metric"}[size]
-    pw = {"0402": "1/16 W", "0603": "1/10 W"}[size]
+    fp = {"0402": "Resistor_SMD:R_0402_1005Metric", "0603": "Resistor_SMD:R_0603_1608Metric",
+          "1206": "Resistor_SMD:R_1206_3216Metric"}[size]
+    pw = {"0402": "1/16 W", "0603": "1/10 W", "1206": "1/4 W"}[size]
     return _fin(P("Device:R", val, fp, YAGEO_DS,
                   "Resistor %s 1%% %s %s thick film%s" % (val, pw, size, (", " + note) if note else ""), "Yageo", mpn))
 
@@ -162,10 +180,16 @@ def TVS(mpn):
                   "TVS diode unidirectional 200 W SOD-123FL, %s, IEC 61000-4-2 30 kV contact" % _TVSD[mpn], "Littelfuse", mpn))
 
 
-def LED():
-    return _fin(P("Device:LED", "green", "LED_SMD:LED_0603_1608Metric",
-                  "https://www.we-online.com/components/products/datasheet/150060VS75000.pdf",
-                  "LED green 0603", "Wurth Elektronik", "150060VS75000"))
+_LEDS = {"green": ("150060VS75000", "LED green 0603"),
+         "red": ("150060RS75000", "LED red 0603 (WL-SMCW)"),
+         "blue": ("150060BS75000", "LED blue 0603 (WL-SMCW)"),
+         "yellow": ("150060YS75000", "LED yellow 0603 (WL-SMCW)")}
+
+
+def LED(color="green"):
+    mpn, d = _LEDS[color]
+    return _fin(P("Device:LED", color, "LED_SMD:LED_0603_1608Metric",
+                  "https://www.we-online.com/components/products/datasheet/%s.pdf" % mpn, d, "Wurth Elektronik", mpn))
 
 
 def TP():
@@ -248,3 +272,128 @@ def TPD4E05U06():
 def TPD1E10B06():
     return _fin(P("RocketX:TPD1E10B06DPY", "TPD1E10B06DPYR", "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm", TI % "tpd1e10b06",
                   "1-ch bidirectional ESD protection 5.5 V, IEC 61000-4-2 +-30 kV contact, 0402", "Texas Instruments", "TPD1E10B06DPYR"))
+
+
+# ---------------- core board ----------------
+def TP_PAD():
+    return _fin(P("Connector:TestPoint", "TP", "TestPoint:TestPoint_Pad_D1.0mm", "",
+                  "Test pad 1.0 mm (PCB copper, no part)", "N/A (PCB copper)", "N/A"), in_bom=False)
+
+
+def SOLDER_PAD():
+    return _fin(P("Connector:TestPoint", "PAD", "TestPoint:TestPoint_Pad_D2.0mm", "",
+                  "Solder pad 2.0 mm for a wire (PCB copper, no part)", "N/A (PCB copper)", "N/A"), in_bom=False)
+
+
+def STRAP_HOLE():
+    return _fin(P("Mechanical:MountingHole", "STRAP", "MountingHole:MountingHole_3.2mm_M3", "",
+                  "Hole 3.2 mm for the Teensy clamp strap / cable tie (PCB feature, no part)", "N/A (PCB feature)", "N/A"),
+                in_bom=False)
+
+
+def PTC0805():
+    return _fin(P("Device:Polyfuse", "MF-PSMF020X", "Fuse:Fuse_0805_2012Metric", "https://www.bourns.com/docs/Product-Datasheets/mf-psmf.pdf",
+                  "PTC resettable fuse 0.2 A hold / 0.4 A trip, 9 V, 0805", "Bourns", "MF-PSMF020X-2"))
+
+
+def TPS2116():
+    return _fin(P("Power_Management:TPS2116DRL", "TPS2116DRLR", "Package_TO_SOT_SMD:SOT-583-8", TI % "tps2116",
+                  "Power mux 1.6-5.5 V, 2.5 A, priority / manual switchover, SOT-583-8", "Texas Instruments", "TPS2116DRLR"))
+
+
+def TPS7A2033():
+    return _fin(P("RocketX:TPS7A2033PDBV", "TPS7A2033PDBVR", "Package_TO_SOT_SMD:SOT-23-5", TI % "tps7a20",
+                  "LDO 3.3 V 300 mA, ultra-low noise 7 uVrms, SOT-23-5", "Texas Instruments", "TPS7A2033PDBVR"))
+
+
+def TCA9535():
+    return _fin(P("Interface_Expansion:TCA9535PWR", "TCA9535PWR", "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm", TI % "tca9535",
+                  "16-bit I2C GPIO expander with interrupt, 1.65-5.5 V, TSSOP-24", "Texas Instruments", "TCA9535PWR"))
+
+
+def AO3400A():
+    return _fin(P("Transistor_FET:AO3400A", "AO3400A", "Package_TO_SOT_SMD:SOT-23", "https://www.aosmd.com/res/datasheets/AO3400A.pdf",
+                  "N-MOSFET 30 V 5.7 A, Rds(on) < 48 mOhm @ Vgs 2.5 V, SOT-23", "Alpha & Omega Semiconductor", "AO3400A"))
+
+
+def D1N4148W():
+    return _fin(P("Diode:1N4148W", "1N4148W", "Diode_SMD:D_SOD-123", "https://www.diodes.com/assets/Datasheets/ds30086.pdf",
+                  "Switching diode 100 V 300 mA, SOD-123", "Diodes Incorporated", "1N4148W-7-F"))
+
+
+def BUZZER():
+    return _fin(P("Device:Buzzer", "MLT-8530", "RocketX:Buzzer_Huawha_MLT-8530_8.5x8.5mm",
+                  "https://www.ickey.cn/static-pf/datasheet/d7/71/ec7a/d7/bbdf37929c805ce80b6f8f3895f74d07.pdf",
+                  "Magnetic buzzer (transducer) 3.6 V, 16 Ohm coil, 2.7 kHz drive, 85 mA, 8.5x8.5x3 mm SMD",
+                  "Jiangsu Huawha (Huaneng)", "MLT-8530"))
+
+
+def TEENSY41():
+    return _fin(P("RocketX:Teensy41", "Teensy 4.1", "RocketX:Teensy41_Socket_2x24_P2.54mm_W15.24mm",
+                  "https://www.pjrc.com/store/teensy41.html",
+                  "PJRC Teensy 4.1 (i.MX RT1062 600 MHz), no headers; fit 2x Mill-Max 350-10-124-00-006000 round-pin headers",
+                  "SparkFun Electronics / PJRC", "DEV-16771"))
+
+
+def MM_SOCKET():
+    p = _fin(P("RocketX:BOM_ITEM", "315-43-124-41-001000", "",
+               "https://www.mill-max.com/products/interconnect/machined-pin-socket/315/41-001000/315-43-124-41-001000",
+               "Socket strip 1x24 2.54 mm, low-profile machined pin, solder tail, accepts 0.38-0.64 mm round leads "
+               "(holes are part of the Teensy footprint)", "Mill-Max", "315-43-124-41-001000"))
+    p["on_board"] = False
+    return p
+
+
+def MM_HEADER():
+    p = _fin(P("RocketX:BOM_ITEM", "350-10-124-00-006000", "",
+               "https://www.mill-max.com/products/interconnect/machined-pin-header/350/00-006000/350-10-124-00-006000",
+               "Pin header 1x24 2.54 mm, machined round 0.46 mm pin head, mates with 315 socket; solder to the Teensy",
+               "Mill-Max", "350-10-124-00-006000"))
+    p["on_board"] = False
+    return p
+
+
+def W25N01():
+    p = _fin(P("RocketX:BOM_ITEM", "W25N01GVZEIG", "", "https://www.pjrc.com/tmp/winbond_w25n01gv.pdf",
+               "1 Gbit SPI/QSPI SLC NAND flash, WSON-8 8x6 mm; soldered to the Teensy 4.1 bottom large QSPI pads (not on this PCB)",
+               "Winbond", "W25N01GVZEIG"))
+    p["on_board"] = False
+    return p
+
+
+# ---------------- core sensors (datasheet facts checked 2026-12-06) ----------------
+ICM_DS = ("https://d17t6iyxenbwp1.cloudfront.net/s3fs-public/2026-04/ds-000577-icm-45686-datasheet.pdf"
+          "?VersionId=SUabQ6qpCrJXmv12C9zjU5NEUkJD28Tv")
+MS5607_DS = ("https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=MS5607-02BA03"
+             "&DocType=Data%20Sheet&DocLang=English&DocFormat=pdf&PartCntxt=MS560702BA03-50")
+LCSC.update({"ICM-45686": "C22459454", "BMI088": "C194919", "BMP581": "C5362283", "MS560702BA03-50": "C97627"})
+
+
+def ICM45686():
+    return _fin(P("RocketX:ICM-45686", "ICM-45686", "RocketX:TDK_LGA-14_3x2.5mm_P0.5mm_ICM-45686", ICM_DS,
+                  "6-axis IMU, accel +-32 g, gyro +-4000 dps, SPI 24 MHz, LGA-14 3x2.5 mm", "TDK InvenSense", "ICM-45686"))
+
+
+def BMI088():
+    return _fin(P("RocketX:BMI088", "BMI088", "RocketX:Bosch_LGA-16_3x4.5mm_P0.5mm_BMI088",
+                  "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmi088-ds001.pdf",
+                  "6-axis IMU, accel +-24 g, gyro +-2000 dps, separate accel/gyro SPI, LGA-16 3x4.5 mm",
+                  "Bosch Sensortec", "BMI088"))
+
+
+def ADXL375():
+    return _fin(P("RocketX:ADXL375", "ADXL375BCCZ", "RocketX:ADI_LGA-14_3x5mm_P0.8mm_ADXL375",
+                  "https://www.analog.com/media/en/technical-documentation/data-sheets/ADXL375.pdf",
+                  "3-axis accelerometer +-200 g, SPI 5 MHz, LGA-14 3x5 mm", "Analog Devices", "ADXL375BCCZ"))
+
+
+def BMP581():
+    return _fin(P("RocketX:BMP581", "BMP581", "RocketX:Bosch_LGA-10_2x2mm_P0.5mm_BMP581",
+                  "https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmp581-ds004.pdf",
+                  "Barometric pressure sensor 30-125 kPa, +-0.4 Pa noise, SPI 12 MHz, LGA-10 2x2 mm", "Bosch Sensortec", "BMP581"))
+
+
+def MS5607():
+    return _fin(P("Sensor_Pressure:MS5607-02BA", "MS560702BA03-50", "RocketX:TE_MS5607-02BA03_5x3mm_P1.25mm", MS5607_DS,
+                  "Barometric pressure sensor 1-120 kPa, 24-bit ADC, SPI 20 MHz, 5x3 mm SMD with steel cap",
+                  "TE Connectivity", "MS560702BA03-50"))

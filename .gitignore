@@ -7,3 +7,9 @@ power_io/fp-info-cache
 power_io/_autosave-*
 __pycache__/
 *.lck
+core/output/erc.json
+core/output/verify.net
+core/*-backups/
+core/*.kicad_prl
+core/fp-info-cache
+core/_autosave-*
