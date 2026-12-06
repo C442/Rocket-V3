@@ -2951,7 +2951,7 @@
 		)
 		(uuid "cbdd150a-7ab9-58d7-a513-13ebaa5a356c")
 	)
-	(hierarchical_label "BMI_GYR_INT"
+	(hierarchical_label "RADIO_TXEN"
 		(shape passive)
 		(at 36.83 95.25 180)
 		(fields_autoplaced yes)
@@ -2961,7 +2961,7 @@
 			)
 			(justify right)
 		)
-		(uuid "28c01917-7ce3-50a9-9a23-8bda2f3887e7")
+		(uuid "de07b16f-d883-50c1-8a4d-28c802e7461a")
 	)
 	(wire
 		(pts
@@ -4141,7 +4141,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "W25N01GVZEIG"
+		(property "Value" "W25N02KVZEIR"
 			(at 158.75 139.7 0)
 			(effects
 				(font
@@ -4159,7 +4159,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.pjrc.com/tmp/winbond_w25n01gv.pdf"
+		(property "Datasheet" "https://www.winbond.com/hq/support/documentation/downloadV2022.jsp?__locale=en&xmlPath=/support/resources/.content/item/DA00-W25N02KV.html&level=1"
 			(at 165.1 143.51 0)
 			(effects
 				(font
@@ -4168,7 +4168,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "1 Gbit SPI/QSPI SLC NAND flash, WSON-8 8x6 mm; soldered to the Teensy 4.1 bottom large QSPI pads (not on this PCB)"
+		(property "Description" "2 Gbit SPI/QSPI SLC NAND flash, 8-bit ECC, WSON-8 8x6 mm; soldered to the Teensy 4.1 bottom large QSPI pads (not on this PCB), LittleFS_QPINAND"
 			(at 165.1 143.51 0)
 			(effects
 				(font
@@ -4186,7 +4186,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "W25N01GVZEIG"
+		(property "MPN" "W25N02KVZEIR"
 			(at 165.1 143.51 0)
 			(effects
 				(font
@@ -4195,7 +4195,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C907680"
+		(property "LCSC" "C17626844"
 			(at 165.1 143.51 0)
 			(effects
 				(font
@@ -5271,13 +5271,51 @@
 		)
 		(uuid "e4727145-4ddc-5248-940b-07aaca5dec65")
 	)
-	(no_connect
-		(at 71.12 204.47)
-		(uuid "264aa511-a0e7-5634-890c-adb4f570a8df")
+	(wire
+		(pts
+			(xy 71.12 204.47)
+			(xy 73.66 204.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9062f305-4375-5ae4-a781-f9bef4e3b273")
 	)
-	(no_connect
-		(at 71.12 207.01)
-		(uuid "60c4e45e-4f47-5257-8f8f-4c6faba8a578")
+	(hierarchical_label "BMI_GYR_INT"
+		(shape passive)
+		(at 73.66 204.47 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7eea0a2e-6ff5-52e4-8242-e81bc12675ff")
+	)
+	(wire
+		(pts
+			(xy 71.12 207.01)
+			(xy 73.66 207.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88384f6a-e202-52aa-b890-fa10c155f8d6")
+	)
+	(hierarchical_label "RADIO_RFOFF"
+		(shape passive)
+		(at 73.66 207.01 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "688ee754-7b81-5298-878c-4dcdeaf8f7bf")
 	)
 	(no_connect
 		(at 71.12 209.55)
@@ -5293,7 +5331,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 99.06 170.18 0)
+		(at 100.33 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5302,7 +5340,7 @@
 		(fields_autoplaced yes)
 		(uuid "cbd72e87-723f-5ff3-940a-d2d910972c86")
 		(property "Reference" "C101"
-			(at 99.695 167.64 0)
+			(at 100.965 167.64 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5311,7 +5349,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 99.695 172.72 0)
+			(at 100.965 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5320,7 +5358,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 100.0252 173.99 0)
+			(at 101.2952 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5329,7 +5367,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H104KE14-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 99.06 170.18 0)
+			(at 100.33 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5338,7 +5376,7 @@
 			)
 		)
 		(property "Description" "MLCC 100 nF 50 V X7R 0402"
-			(at 99.06 170.18 0)
+			(at 100.33 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5347,7 +5385,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 99.06 170.18 0)
+			(at 100.33 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5356,7 +5394,7 @@
 			)
 		)
 		(property "MPN" "GRM155R71H104KE14D"
-			(at 99.06 170.18 0)
+			(at 100.33 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5365,7 +5403,7 @@
 			)
 		)
 		(property "LCSC" "C77020"
-			(at 99.06 170.18 0)
+			(at 100.33 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5390,18 +5428,18 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 166.37)
-			(xy 99.06 162.56)
+			(xy 100.33 166.37)
+			(xy 100.33 162.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a5b000fa-fffb-5f30-85e0-1f95a36b092c")
+		(uuid "e40e8a4c-78f7-59f2-a443-4af399226397")
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_MCU")
-		(at 99.06 162.56 0)
+		(at 100.33 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5410,7 +5448,7 @@
 		(fields_autoplaced yes)
 		(uuid "a765ef38-79f5-5bae-8d4a-c363544550fb")
 		(property "Reference" "#PWR009"
-			(at 99.06 166.37 0)
+			(at 100.33 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5419,7 +5457,7 @@
 			)
 		)
 		(property "Value" "+3V3_MCU"
-			(at 99.06 159.004 0)
+			(at 100.33 159.004 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5427,7 +5465,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 162.56 0)
+			(at 100.33 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5436,7 +5474,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 162.56 0)
+			(at 100.33 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5445,7 +5483,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_MCU\""
-			(at 99.06 162.56 0)
+			(at 100.33 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5467,18 +5505,18 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 173.99)
-			(xy 99.06 177.8)
+			(xy 100.33 173.99)
+			(xy 100.33 177.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6b80516d-ef99-5e34-9ab5-2a89178e7c8d")
+		(uuid "4bd0566b-4b5b-5edf-abf6-f4269c331235")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 99.06 177.8 0)
+		(at 100.33 177.8 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5487,7 +5525,7 @@
 		(fields_autoplaced yes)
 		(uuid "47f05145-1945-5767-bef8-646370556741")
 		(property "Reference" "#PWR010"
-			(at 99.06 184.15 0)
+			(at 100.33 184.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5496,7 +5534,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 99.06 181.61 0)
+			(at 100.33 181.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5504,7 +5542,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 99.06 177.8 0)
+			(at 100.33 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5513,7 +5551,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 99.06 177.8 0)
+			(at 100.33 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5522,7 +5560,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 99.06 177.8 0)
+			(at 100.33 177.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5544,7 +5582,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 127 170.18 0)
+		(at 128.27 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5553,7 +5591,7 @@
 		(fields_autoplaced yes)
 		(uuid "baf9eaf6-506e-5eba-bee7-f7cddd96a0e1")
 		(property "Reference" "R101"
-			(at 129.032 170.18 90)
+			(at 130.302 170.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5561,7 +5599,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 127 170.18 90)
+			(at 128.27 170.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5569,7 +5607,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 125.222 170.18 90)
+			(at 126.492 170.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5578,7 +5616,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 127 170.18 0)
+			(at 128.27 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5587,7 +5625,7 @@
 			)
 		)
 		(property "Description" "Resistor 10k 1% 1/16 W 0402 thick film"
-			(at 127 170.18 0)
+			(at 128.27 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5596,7 +5634,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 127 170.18 0)
+			(at 128.27 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5605,7 +5643,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-0710KL"
-			(at 127 170.18 0)
+			(at 128.27 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5614,7 +5652,7 @@
 			)
 		)
 		(property "LCSC" "C60490"
-			(at 127 170.18 0)
+			(at 128.27 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5639,18 +5677,18 @@
 	)
 	(wire
 		(pts
-			(xy 127 166.37)
-			(xy 127 162.56)
+			(xy 128.27 166.37)
+			(xy 128.27 162.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1d1bea9e-2cfb-57a8-9079-cf9a08f1c724")
+		(uuid "138cf3f1-5449-5eeb-811c-4029da01d72b")
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_MCU")
-		(at 127 162.56 0)
+		(at 128.27 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5659,7 +5697,7 @@
 		(fields_autoplaced yes)
 		(uuid "24841755-a44d-5d29-a8a5-b25290bcfeba")
 		(property "Reference" "#PWR011"
-			(at 127 166.37 0)
+			(at 128.27 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5668,7 +5706,7 @@
 			)
 		)
 		(property "Value" "+3V3_MCU"
-			(at 127 159.004 0)
+			(at 128.27 159.004 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5676,7 +5714,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 127 162.56 0)
+			(at 128.27 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5685,7 +5723,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 162.56 0)
+			(at 128.27 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5694,7 +5732,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_MCU\""
-			(at 127 162.56 0)
+			(at 128.27 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5716,18 +5754,18 @@
 	)
 	(wire
 		(pts
-			(xy 127 173.99)
-			(xy 127 177.8)
+			(xy 128.27 173.99)
+			(xy 128.27 177.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "752c5774-6ee4-5b47-ae93-52864f8f6aff")
+		(uuid "2b3e2502-8bf6-5793-8bdd-ab1803a2af55")
 	)
 	(hierarchical_label "IOX_INT"
 		(shape passive)
-		(at 127 177.8 180)
+		(at 128.27 177.8 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5735,11 +5773,11 @@
 			)
 			(justify right)
 		)
-		(uuid "b6b41c9e-5f1c-5110-925b-9a8fc1894485")
+		(uuid "e6eeb0f4-d2c3-594f-bfc1-5b36ad1efc85")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 153.67 170.18 0)
+		(at 154.94 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5748,7 +5786,7 @@
 		(fields_autoplaced yes)
 		(uuid "9e992d2e-b3b7-5c9f-b777-390a645241ba")
 		(property "Reference" "R102"
-			(at 155.702 170.18 90)
+			(at 156.972 170.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5756,7 +5794,7 @@
 			)
 		)
 		(property "Value" "4.7k"
-			(at 153.67 170.18 90)
+			(at 154.94 170.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5764,7 +5802,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 151.892 170.18 90)
+			(at 153.162 170.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5773,7 +5811,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 153.67 170.18 0)
+			(at 154.94 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5782,7 +5820,7 @@
 			)
 		)
 		(property "Description" "Resistor 4.7k 1% 1/16 W 0402 thick film"
-			(at 153.67 170.18 0)
+			(at 154.94 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5791,7 +5829,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 153.67 170.18 0)
+			(at 154.94 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5800,7 +5838,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-074K7L"
-			(at 153.67 170.18 0)
+			(at 154.94 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5809,7 +5847,7 @@
 			)
 		)
 		(property "LCSC" "C105871"
-			(at 153.67 170.18 0)
+			(at 154.94 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5834,18 +5872,18 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 166.37)
-			(xy 153.67 162.56)
+			(xy 154.94 166.37)
+			(xy 154.94 162.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "97e15c7f-5245-51f6-885c-95aa5a1b710d")
+		(uuid "5a599e7b-c345-52b8-8ef3-095244e44f5e")
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_MCU")
-		(at 153.67 162.56 0)
+		(at 154.94 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5854,7 +5892,7 @@
 		(fields_autoplaced yes)
 		(uuid "f24850ee-2323-5051-a93b-dc3258792587")
 		(property "Reference" "#PWR012"
-			(at 153.67 166.37 0)
+			(at 154.94 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5863,7 +5901,7 @@
 			)
 		)
 		(property "Value" "+3V3_MCU"
-			(at 153.67 159.004 0)
+			(at 154.94 159.004 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5871,7 +5909,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 153.67 162.56 0)
+			(at 154.94 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5880,7 +5918,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 153.67 162.56 0)
+			(at 154.94 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5889,7 +5927,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_MCU\""
-			(at 153.67 162.56 0)
+			(at 154.94 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5911,18 +5949,18 @@
 	)
 	(wire
 		(pts
-			(xy 153.67 173.99)
-			(xy 153.67 177.8)
+			(xy 154.94 173.99)
+			(xy 154.94 177.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "32d2fb94-446f-55d8-b49b-73d1d7065e7c")
+		(uuid "6435d2a4-3cd4-5cc9-bab8-cf9bf26ec0d7")
 	)
 	(hierarchical_label "I2C_SDA"
 		(shape passive)
-		(at 153.67 177.8 180)
+		(at 154.94 177.8 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5930,11 +5968,11 @@
 			)
 			(justify right)
 		)
-		(uuid "7225c5e4-f807-5b0d-be4d-5cf8598f9e12")
+		(uuid "82a9f0d6-75ad-5fd5-be1d-c8e042451200")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 181.61 170.18 0)
+		(at 182.88 170.18 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5943,7 +5981,7 @@
 		(fields_autoplaced yes)
 		(uuid "f2c059c4-eec8-50ff-82d4-e25f3b66d08e")
 		(property "Reference" "R103"
-			(at 183.642 170.18 90)
+			(at 184.912 170.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5951,7 +5989,7 @@
 			)
 		)
 		(property "Value" "4.7k"
-			(at 181.61 170.18 90)
+			(at 182.88 170.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5959,7 +5997,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 179.832 170.18 90)
+			(at 181.102 170.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5968,7 +6006,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 181.61 170.18 0)
+			(at 182.88 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5977,7 +6015,7 @@
 			)
 		)
 		(property "Description" "Resistor 4.7k 1% 1/16 W 0402 thick film"
-			(at 181.61 170.18 0)
+			(at 182.88 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5986,7 +6024,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 181.61 170.18 0)
+			(at 182.88 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5995,7 +6033,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-074K7L"
-			(at 181.61 170.18 0)
+			(at 182.88 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6004,7 +6042,7 @@
 			)
 		)
 		(property "LCSC" "C105871"
-			(at 181.61 170.18 0)
+			(at 182.88 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6029,18 +6067,18 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 166.37)
-			(xy 181.61 162.56)
+			(xy 182.88 166.37)
+			(xy 182.88 162.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4dd65248-71ce-5a03-bc70-1e8adeb51b51")
+		(uuid "963468b8-b44b-5145-9dd9-246833629a07")
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_MCU")
-		(at 181.61 162.56 0)
+		(at 182.88 162.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -6049,7 +6087,7 @@
 		(fields_autoplaced yes)
 		(uuid "d9bafe0f-1430-5951-a47a-096bc584111b")
 		(property "Reference" "#PWR013"
-			(at 181.61 166.37 0)
+			(at 182.88 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6058,7 +6096,7 @@
 			)
 		)
 		(property "Value" "+3V3_MCU"
-			(at 181.61 159.004 0)
+			(at 182.88 159.004 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6066,7 +6104,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 181.61 162.56 0)
+			(at 182.88 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6075,7 +6113,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 181.61 162.56 0)
+			(at 182.88 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6084,7 +6122,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_MCU\""
-			(at 181.61 162.56 0)
+			(at 182.88 162.56 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6106,18 +6144,18 @@
 	)
 	(wire
 		(pts
-			(xy 181.61 173.99)
-			(xy 181.61 177.8)
+			(xy 182.88 173.99)
+			(xy 182.88 177.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3781b8fb-b0ea-5dcb-8fab-f0b4ae47cd63")
+		(uuid "764eb7d9-39dc-516b-a78b-f448a7f46924")
 	)
 	(hierarchical_label "I2C_SCL"
 		(shape passive)
-		(at 181.61 177.8 180)
+		(at 182.88 177.8 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6125,9 +6163,9 @@
 			)
 			(justify right)
 		)
-		(uuid "45361675-32cd-5a90-9861-6f21c6694dc0")
+		(uuid "4ea37a15-0178-5327-a96b-226f5b4eb14a")
 	)
-	(text "TEENSY 4.1 PIN MAP (pin: net - function)\n 0: GNSS_RX      Serial1 RX1 <- GNSS TXD\n 1: GNSS_TX      Serial1 TX1 -> GNSS RXD\n 2: PWM1         servo CH1, FlexPWM4.2\n 3: PWM2         servo CH2, FlexPWM4.2\n 4: PWM3         servo CH3, FlexPWM2.0\n 5: PWM4         servo CH4, FlexPWM2.1\n 6: PWM5         servo CH5, FlexPWM2.2\n 7: UART_RX      Serial2 RX2, expansion / umbilical UART\n 8: UART_TX      Serial2 TX2, expansion / umbilical UART\n 9: PWM6         servo CH6, FlexPWM2.2\n10: RADIO_CS     SPI0 CS radio\n11: SPI0_MOSI    SPI0 MOSI (radio + expansion)\n12: SPI0_MISO    SPI0 MISO (radio + expansion)\n13: SPI0_SCK     SPI0 SCK (on-module LED blinks with SCK)\n14: DBG_TX       Serial3 TX3, debug UART\n15: DBG_RX       Serial3 RX3, debug UART\n16: BMI_ACC_INT  BMI088 accel INT1 (data ready)\n17: BMI_GYR_INT  BMI088 gyro INT3 (data ready)\n18: I2C_SDA      Wire SDA (INA228, IO expander, RF-board mag)\n19: I2C_SCL      Wire SCL\n20: BMP581_CS    SPI1 CS BMP581\n21: MS5607_CS    SPI1 CS MS5607"
+	(text "TEENSY 4.1 PIN MAP (pin: net - function)\n 0: GNSS_RX      Serial1 RX1 <- GNSS TXD\n 1: GNSS_TX      Serial1 TX1 -> GNSS RXD\n 2: PWM1         servo CH1, FlexPWM4.2\n 3: PWM2         servo CH2, FlexPWM4.2\n 4: PWM3         servo CH3, FlexPWM2.0\n 5: PWM4         servo CH4, FlexPWM2.1\n 6: PWM5         servo CH5, FlexPWM2.2\n 7: UART_RX      Serial2 RX2, expansion / umbilical UART\n 8: UART_TX      Serial2 TX2, expansion / umbilical UART\n 9: PWM6         servo CH6, FlexPWM2.2\n10: RADIO_CS     SPI0 CS radio\n11: SPI0_MOSI    SPI0 MOSI (radio + expansion)\n12: SPI0_MISO    SPI0 MISO (radio + expansion)\n13: SPI0_SCK     SPI0 SCK (on-module LED blinks with SCK)\n14: DBG_TX       Serial3 TX3, debug UART\n15: DBG_RX       Serial3 RX3, debug UART\n16: BMI_ACC_INT  BMI088 accel INT1 (data ready)\n17: RADIO_TXEN   radio PA enable TX_EN; RX_EN = NOR(TXEN, RFOFF) on RF board\n18: I2C_SDA      Wire SDA (INA228, IO expander, RF-board mag)\n19: I2C_SCL      Wire SCL\n20: BMP581_CS    SPI1 CS BMP581\n21: MS5607_CS    SPI1 CS MS5607"
 		(exclude_from_sim no)
 		(at 20.32 236.22 0)
 		(effects
@@ -6138,7 +6176,7 @@
 		)
 		(uuid "b5cd7c46-7fc5-5bdc-8a46-078c62f97231")
 	)
-	(text "22: GNSS_PPS     GNSS PPS, FreqMeasure capture pin (FlexPWM4.0)\n23: RADIO_IRQ    radio IRQ (DIO1)\n24: RADIO_BUSY   radio BUSY\n25: IOX_INT      TCA9535 INT (open drain, active low)\n26: SPI1_MOSI    SPI1 MOSI1 (sensors)\n27: SPI1_SCK     SPI1 SCK1 (sensors)\n28: PWM7         servo CH7, FlexPWM3.1\n29: PWM8         servo CH8, FlexPWM3.1\n30: CAN_RX       CAN3 CRX3\n31: CAN_TX       CAN3 CTX3\n32: LOOP_TIME    loop-time test output\n33: ICM_INT1     ICM-45686 INT1 (data ready)\n34: BMI_ACC_CS   SPI1 CS BMI088 accel\n35: BMI_GYR_CS   SPI1 CS BMI088 gyro\n36: EXP_SPI_CS   SPI0 CS expansion port\n37: BUZZER_PWM   buzzer 2.7 kHz, FlexPWM2.3\n38: ICM_CS       SPI1 CS ICM-45686\n39: SPI1_MISO    SPI1 MISO1 (alt pin 39)\n40: ADXL_CS      SPI1 CS ADXL375 (DNP)\n41: VBAT_SENSE   A17 ADC, VBAT/5.52 from power board\nVIN: TEENSY_VIN (TPS2116 output)   3.3V: +3V3_MCU (Teensy LDO, 250 mA max)\nNot used: SD card pins 42-47, QSPI pads 48-54 (W25N01 on the large pads), USB host header"
+	(text "22: GNSS_PPS     GNSS PPS, FreqMeasure capture pin (FlexPWM4.0)\n23: RADIO_IRQ    radio IRQ (DIO1)\n24: RADIO_BUSY   radio BUSY\n25: IOX_INT      TCA9535 INT (open drain, active low)\n26: SPI1_MOSI    SPI1 MOSI1 (sensors)\n27: SPI1_SCK     SPI1 SCK1 (sensors)\n28: PWM7         servo CH7, FlexPWM3.1\n29: PWM8         servo CH8, FlexPWM3.1\n30: CAN_RX       CAN3 CRX3\n31: CAN_TX       CAN3 CTX3\n32: LOOP_TIME    loop-time test output\n33: ICM_INT1     ICM-45686 INT1 (data ready)\n34: BMI_ACC_CS   SPI1 CS BMI088 accel\n35: BMI_GYR_CS   SPI1 CS BMI088 gyro\n36: EXP_SPI_CS   SPI0 CS expansion port\n37: BUZZER_PWM   buzzer 2.7 kHz, FlexPWM2.3\n38: ICM_CS       SPI1 CS ICM-45686\n39: SPI1_MISO    SPI1 MISO1 (alt pin 39)\n40: ADXL_CS      SPI1 CS ADXL375 (DNP)\n41: VBAT_SENSE   A17 ADC, VBAT/5.52 from power board\nVIN: TEENSY_VIN (TPS2116 output)   3.3V: +3V3_MCU (Teensy LDO, 250 mA max)\nNot used: SD card pins 42-47, QSPI pads 48-54 (W25N02KV NAND on the large pads), USB host header"
 		(exclude_from_sim no)
 		(at 107.95 236.22 0)
 		(effects
@@ -6149,7 +6187,7 @@
 		)
 		(uuid "7e53be25-6fa0-5c74-9eeb-37f2ffebc875")
 	)
-	(text "TCA9535 PORT MAP (0x20, all pins inputs after power-up)\nP00: SERVO_EN_A  out servo rail A enable (power board 100k pull-down)\nP01: SERVO_EN_B  out servo rail B enable (power board 100k pull-down)\nP02: RADIO_RST   out radio NRESET (10k pull-up)\nP03: LED_LOG_N   out logging LED, active low\nP04: PG_SERVO    in  servo rails power good\nP05: ARM_STATUS  in  hardware arming loop state\nP06: INA_ALERT   in  INA228 alert\nP07: EXP_INT     in  expansion port interrupt\nP10: BMP581_INT  in  BMP581 interrupt\nP11: ADXL_INT1   in  ADXL375 INT1 (DNP)\nP12: PWR_SRC_ST  in  TPS2116 ST: low = running from VUSB\nP13: spare           unused -> configure as output low\nP14: spare           unused -> configure as output low\nP15: spare           unused -> configure as output low\nP16: spare           unused -> configure as output low\nP17: spare           unused -> configure as output low"
+	(text "TCA9535 PORT MAP (0x20, all pins inputs after power-up)\nP00: SERVO_EN_A  out servo rail A enable (power board 100k pull-down)\nP01: SERVO_EN_B  out servo rail B enable (power board 100k pull-down)\nP02: RADIO_RST   out radio NRESET (10k pull-up)\nP03: LED_LOG_N   out logging LED, active low\nP04: PG_SERVO    in  servo rails power good\nP05: ARM_STATUS  in  hardware arming loop state\nP06: INA_ALERT   in  INA228 alert\nP07: EXP_INT     in  expansion port interrupt\nP10: BMP581_INT  in  BMP581 interrupt\nP11: ADXL_INT1   in  ADXL375 INT1 (DNP)\nP12: PWR_SRC_ST  in  TPS2116 ST: low = running from VUSB\nP13: BMI_GYR_INT in  BMI088 gyro INT3 (data ready)\nP14: RADIO_RFOFF out radio PA+LNA off (RF-board pull-up: off at boot)\nP15: spare           unused -> configure as output low\nP16: spare           unused -> configure as output low\nP17: spare           unused -> configure as output low"
 		(exclude_from_sim no)
 		(at 196.85 236.22 0)
 		(effects
@@ -6160,16 +6198,16 @@
 		)
 		(uuid "8c5c9c44-c912-58f2-b915-709e4b60cdf3")
 	)
-	(text "DESIGN NOTES\n- Teensy 4.1 pins are 3.3 V only (not 5 V tolerant). All 42 edge pins are used; slow signals moved to the TCA9535.\n- Socket: Mill-Max 315-43-124-41-001000 (low profile, accepts 0.38-0.64 mm ROUND leads). Standard 0.64 mm square\n  Teensy headers do not fit: solder 2x Mill-Max 350-10-124-00-006000 round-pin headers (0.46 mm pin) to the Teensy.\n- VUSB/VIN: cut the trace between the two pads on the Teensy bottom ('Cut to separate VIN from VUSB') and wire the\n  Teensy bottom VUSB pad to PAD201 (core_power). VIN is then fed only by the TPS2116 mux.\n- W25N01GVZEIG (1 Gbit NAND, WSON-8 8x6) is soldered to the Teensy's large bottom QSPI pads (LittleFS_QPINAND).\n  It is BOM-only here (on_board = no). Leave the carrier area under the Teensy free of tall parts.\n- Clamp strap holes H101/H102 (3.2 mm) either side of the Teensy for a strap or cable tie across the module.\n- SPI1 MISO uses alternate pin 39 (default MISO1 = pin 1 is Serial1 TX). All chip selects are plain GPIOs.\n- Pin 13 (SPI0 SCK) drives the on-module LED through a buffer; the LED flickers with SPI0 traffic.\n- GNSS PPS on pin 22 = PJRC FreqMeasure input for Teensy 4.x (pin 23 then has no analogWrite; it is a GPIO here).\n- Servo PWM pins: 2,3 (FlexPWM4.2), 4 (2.0), 5 (2.1), 6,9 (2.2), 28,29 (3.1); buzzer on 37 (FlexPWM2.3, own submodule).\n- TCA9535: SERVO_EN_A/B stay low (power-board pull-downs) until firmware sets the ports as outputs;\n  the hardware ARM loop still gates both rails. I2C pull-ups 4.7k here (power board pull-ups DNP)."
+	(text "DESIGN NOTES\n- Teensy 4.1 pins are 3.3 V only (not 5 V tolerant). All 42 edge pins are used; slow signals moved to the TCA9535.\n- Socket: Mill-Max 315-43-124-41-001000 (low profile, accepts 0.38-0.64 mm ROUND leads). Standard 0.64 mm square\n  Teensy headers do not fit: solder 2x Mill-Max 350-10-124-00-006000 round-pin headers (0.46 mm pin) to the Teensy.\n- VUSB/VIN: cut the trace between the two pads on the Teensy bottom ('Cut to separate VIN from VUSB') and wire the\n  Teensy bottom VUSB pad to PAD201 (core_power). VIN is then fed only by the TPS2116 mux.\n- W25N02KVZEIR (2 Gbit NAND, WSON-8 8x6; replaces EOL W25N01GVZEIG, LittleFS ID EF AA 22) is soldered to the Teensy's large bottom QSPI pads (LittleFS_QPINAND).\n  It is BOM-only here (on_board = no). Leave the carrier area under the Teensy free of tall parts.\n- Clamp strap holes H101/H102 (3.2 mm) either side of the Teensy for a strap or cable tie across the module.\n- SPI1 MISO uses alternate pin 39 (default MISO1 = pin 1 is Serial1 TX). All chip selects are plain GPIOs.\n- Pin 17 = RADIO_TXEN (E28 PA enable). BMI088 gyro INT3 moved to TCA9535 P13 to free it; the BMI088 is the\n  secondary IMU and its gyro can be read on the accel data-ready (pin 16). ICM-45686 keeps its own direct INT1.\n- Pin 13 (SPI0 SCK) drives the on-module LED through a buffer; the LED flickers with SPI0 traffic.\n- GNSS PPS on pin 22 = PJRC FreqMeasure input for Teensy 4.x (pin 23 then has no analogWrite; it is a GPIO here).\n- Servo PWM pins: 2,3 (FlexPWM4.2), 4 (2.0), 5 (2.1), 6,9 (2.2), 28,29 (3.1); buzzer on 37 (FlexPWM2.3, own submodule).\n- TCA9535: SERVO_EN_A/B stay low (power-board pull-downs) until firmware sets the ports as outputs;\n  the hardware ARM loop still gates both rails. I2C pull-ups 4.7k here (power board pull-ups DNP)."
 		(exclude_from_sim no)
-		(at 441.96 25.4 0)
+		(at 394.97 25.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "e8210706-b419-5f75-bab0-cb4970ab4a6c")
+		(uuid "99f0a390-cf9b-50bf-b8a5-22c7fcaa0917")
 	)
 	(embedded_fonts no)
 )

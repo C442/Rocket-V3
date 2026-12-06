@@ -2825,7 +2825,7 @@
 		)
 		(uuid "13b9aa8a-2ec0-557d-bf11-56611e233bab")
 	)
-	(text "Secondary IMU BMI088 (SPI1, accel CS pin 34 / INT1 pin 16, gyro CS pin 35 / INT3 pin 17)"
+	(text "Secondary IMU BMI088 (SPI1, accel CS pin 34 / INT1 pin 16, gyro CS pin 35 / INT3 via TCA9535 P13)"
 		(exclude_from_sim no)
 		(at 20.32 91.44 0)
 		(effects

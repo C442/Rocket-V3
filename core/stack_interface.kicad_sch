@@ -3275,7 +3275,7 @@
 		)
 		(uuid "7f8014d8-bda0-5f78-815b-0fe03c7bd23d")
 	)
-	(label "RADIO_CS_H"
+	(label "RADIO_NSS"
 		(at 116.84 109.22 180)
 		(fields_autoplaced yes)
 		(effects
@@ -3284,7 +3284,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "91ae5e12-bf92-52b3-b470-e2e1902b7e65")
+		(uuid "dce344df-8b7c-5887-80c9-687bcb8aab20")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -3918,7 +3918,7 @@
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x15")
-		(at 43.18 149.86 0)
+		(at 44.45 149.86 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3927,7 +3927,7 @@
 		(fields_autoplaced yes)
 		(uuid "3f99e4d0-b23f-547c-a2fb-9111a2e2ce74")
 		(property "Reference" "J603"
-			(at 43.18 129.54 0)
+			(at 44.45 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3935,7 +3935,7 @@
 			)
 		)
 		(property "Value" "BM15B-GHS-TBT"
-			(at 43.18 170.18 0)
+			(at 44.45 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3943,7 +3943,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.25mm_Vertical"
-			(at 43.18 149.86 0)
+			(at 44.45 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3952,7 +3952,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
-			(at 43.18 149.86 0)
+			(at 44.45 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3961,7 +3961,7 @@
 			)
 		)
 		(property "Description" "JST GH 1.25 mm 15-pin top-entry SMD header"
-			(at 43.18 149.86 0)
+			(at 44.45 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3970,7 +3970,7 @@
 			)
 		)
 		(property "Manufacturer" "JST"
-			(at 43.18 149.86 0)
+			(at 44.45 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3979,7 +3979,7 @@
 			)
 		)
 		(property "MPN" "BM15B-GHS-TBT"
-			(at 43.18 149.86 0)
+			(at 44.45 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3988,7 +3988,7 @@
 			)
 		)
 		(property "LCSC" "C20089180"
-			(at 43.18 149.86 0)
+			(at 44.45 149.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4052,18 +4052,18 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 132.08)
-			(xy 35.56 132.08)
+			(xy 39.37 132.08)
+			(xy 36.83 132.08)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7bd9f22f-5a27-5572-9cd7-1f2f58d79fed")
+		(uuid "c143e837-5ed8-57a2-ae78-8ce649155458")
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_RF")
-		(at 35.56 132.08 90)
+		(at 36.83 132.08 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4072,7 +4072,7 @@
 		(fields_autoplaced yes)
 		(uuid "5d0a63a2-9128-5dd3-886f-07b4b0b9a92d")
 		(property "Reference" "#PWR125"
-			(at 39.37 132.08 90)
+			(at 40.64 132.08 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4081,7 +4081,7 @@
 			)
 		)
 		(property "Value" "+3V3_RF"
-			(at 32.004 132.08 90)
+			(at 33.274 132.08 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4089,7 +4089,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 132.08 90)
+			(at 36.83 132.08 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4098,7 +4098,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 132.08 90)
+			(at 36.83 132.08 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4107,7 +4107,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_RF\""
-			(at 35.56 132.08 90)
+			(at 36.83 132.08 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4129,18 +4129,18 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 134.62)
-			(xy 35.56 134.62)
+			(xy 39.37 134.62)
+			(xy 36.83 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3facd622-3343-5805-b2fe-882a41202695")
+		(uuid "a3dc5159-009b-5fce-8534-a9ab9033390f")
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_RF")
-		(at 35.56 134.62 90)
+		(at 36.83 134.62 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4149,7 +4149,7 @@
 		(fields_autoplaced yes)
 		(uuid "4e9e1e25-1469-50c9-9c59-c2ada41bfa45")
 		(property "Reference" "#PWR126"
-			(at 39.37 134.62 90)
+			(at 40.64 134.62 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4158,7 +4158,7 @@
 			)
 		)
 		(property "Value" "+3V3_RF"
-			(at 32.004 134.62 90)
+			(at 33.274 134.62 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4166,7 +4166,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 134.62 90)
+			(at 36.83 134.62 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4175,7 +4175,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 134.62 90)
+			(at 36.83 134.62 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4184,7 +4184,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_RF\""
-			(at 35.56 134.62 90)
+			(at 36.83 134.62 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4206,18 +4206,18 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 137.16)
-			(xy 35.56 137.16)
+			(xy 39.37 137.16)
+			(xy 36.83 137.16)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "23f961ec-5e28-5f0d-baea-4be115789e63")
+		(uuid "fa683eea-756a-5561-9b68-9a95cc2f96ad")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 35.56 137.16 270)
+		(at 36.83 137.16 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4226,7 +4226,7 @@
 		(fields_autoplaced yes)
 		(uuid "e737eba3-6f43-52ec-8bb8-caf2a07d02f0")
 		(property "Reference" "#PWR127"
-			(at 29.21 137.16 90)
+			(at 30.48 137.16 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4235,7 +4235,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 31.75 137.16 90)
+			(at 33.02 137.16 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4243,7 +4243,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 137.16 90)
+			(at 36.83 137.16 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4252,7 +4252,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 137.16 90)
+			(at 36.83 137.16 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4261,7 +4261,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 35.56 137.16 90)
+			(at 36.83 137.16 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4283,18 +4283,18 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 139.7)
-			(xy 35.56 139.7)
+			(xy 39.37 139.7)
+			(xy 36.83 139.7)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d8e7a5da-8d8b-5452-b111-ceaf7fe3312f")
+		(uuid "763c8151-59e1-5c59-8f4a-77fac9b5c7e8")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 35.56 139.7 270)
+		(at 36.83 139.7 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4303,7 +4303,7 @@
 		(fields_autoplaced yes)
 		(uuid "6317d153-f3e1-5e85-b4a6-00502b7148e2")
 		(property "Reference" "#PWR128"
-			(at 29.21 139.7 90)
+			(at 30.48 139.7 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4312,7 +4312,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 31.75 139.7 90)
+			(at 33.02 139.7 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4320,7 +4320,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 139.7 90)
+			(at 36.83 139.7 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4329,7 +4329,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 139.7 90)
+			(at 36.83 139.7 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4338,7 +4338,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 35.56 139.7 90)
+			(at 36.83 139.7 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4360,17 +4360,17 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 142.24)
-			(xy 35.56 142.24)
+			(xy 39.37 142.24)
+			(xy 36.83 142.24)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1761d95b-d8d7-5880-bd4c-b90a649e10fc")
+		(uuid "e51da036-670c-5b64-b474-06a2e7bf9e8f")
 	)
 	(label "RADIO_SCK"
-		(at 35.56 142.24 180)
+		(at 36.83 142.24 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4378,22 +4378,22 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f0316bec-bc39-5b32-8d55-070c37945e8b")
+		(uuid "36d0ca46-bb65-52f2-8eed-0bef881996a5")
 	)
 	(wire
 		(pts
-			(xy 38.1 144.78)
-			(xy 35.56 144.78)
+			(xy 39.37 144.78)
+			(xy 36.83 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bd79ca34-4e10-5a29-b235-c7d91b0253da")
+		(uuid "c9a1ee52-4900-5460-9dea-896c47ead81a")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 35.56 144.78 270)
+		(at 36.83 144.78 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4402,7 +4402,7 @@
 		(fields_autoplaced yes)
 		(uuid "dff887b2-c5af-540a-9c70-917c20e0eee8")
 		(property "Reference" "#PWR129"
-			(at 29.21 144.78 90)
+			(at 30.48 144.78 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4411,7 +4411,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 31.75 144.78 90)
+			(at 33.02 144.78 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4419,7 +4419,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 144.78 90)
+			(at 36.83 144.78 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4428,7 +4428,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 144.78 90)
+			(at 36.83 144.78 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4437,7 +4437,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 35.56 144.78 90)
+			(at 36.83 144.78 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4459,17 +4459,17 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 147.32)
-			(xy 35.56 147.32)
+			(xy 39.37 147.32)
+			(xy 36.83 147.32)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "52f9e859-9ce5-5242-a0cf-bf3c38f58aba")
+		(uuid "28a9791e-7e6b-5bb3-93e3-2e993d509edf")
 	)
 	(label "RADIO_MOSI"
-		(at 35.56 147.32 180)
+		(at 36.83 147.32 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4477,21 +4477,21 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "bfe0a04d-d8f0-502e-8da1-f059a12d2ece")
+		(uuid "418d1ab2-bed8-5ad6-9b6f-cd264456ca6b")
 	)
 	(wire
 		(pts
-			(xy 38.1 149.86)
-			(xy 35.56 149.86)
+			(xy 39.37 149.86)
+			(xy 36.83 149.86)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f7a81f8b-d479-56e3-99a5-142eb552ff43")
+		(uuid "a05a16bd-fb24-557c-b9da-cda21d62783f")
 	)
 	(label "RADIO_MISO"
-		(at 35.56 149.86 180)
+		(at 36.83 149.86 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4499,22 +4499,22 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "7351f4c5-66e4-5287-839a-b0d81480f5d9")
+		(uuid "e92a5d26-2218-5039-9ac8-2946bb0d76f8")
 	)
 	(wire
 		(pts
-			(xy 38.1 152.4)
-			(xy 35.56 152.4)
+			(xy 39.37 152.4)
+			(xy 36.83 152.4)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9bf93feb-ac06-5f27-be3e-3bec81ef56c9")
+		(uuid "c773fc0e-d3f7-58b6-b836-dc0e32bdb16c")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 35.56 152.4 270)
+		(at 36.83 152.4 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4523,7 +4523,7 @@
 		(fields_autoplaced yes)
 		(uuid "10a72a62-0ef9-5dfa-8344-27bddb05ba4a")
 		(property "Reference" "#PWR130"
-			(at 29.21 152.4 90)
+			(at 30.48 152.4 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4532,7 +4532,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 31.75 152.4 90)
+			(at 33.02 152.4 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4540,7 +4540,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 152.4 90)
+			(at 36.83 152.4 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4549,7 +4549,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 152.4 90)
+			(at 36.83 152.4 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4558,7 +4558,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 35.56 152.4 90)
+			(at 36.83 152.4 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4580,17 +4580,17 @@
 	)
 	(wire
 		(pts
-			(xy 38.1 154.94)
-			(xy 35.56 154.94)
+			(xy 39.37 154.94)
+			(xy 36.83 154.94)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b2a7b71e-76d1-5f33-be91-105a7ec59a7d")
+		(uuid "18e6fd27-7110-5098-8b74-4e4a6cd660bb")
 	)
-	(label "RADIO_CS_H"
-		(at 35.56 154.94 180)
+	(label "RADIO_NSS"
+		(at 36.83 154.94 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4598,22 +4598,22 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "9e464ad6-6043-5a0c-83f5-8fb50c587c65")
+		(uuid "505f6b90-25eb-5153-b985-e3380316942b")
 	)
 	(wire
 		(pts
-			(xy 38.1 157.48)
-			(xy 35.56 157.48)
+			(xy 39.37 157.48)
+			(xy 36.83 157.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "674b3cac-97b5-5c55-8075-b1b1511db7b5")
+		(uuid "1b308157-25d9-5865-8436-04104f29c632")
 	)
 	(hierarchical_label "RADIO_IRQ"
 		(shape passive)
-		(at 35.56 157.48 180)
+		(at 36.83 157.48 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4621,22 +4621,22 @@
 			)
 			(justify right)
 		)
-		(uuid "6c5bdf2b-7808-546b-bf94-9610d6ec46fa")
+		(uuid "129f4713-c468-50a5-b652-052874476d3d")
 	)
 	(wire
 		(pts
-			(xy 38.1 160.02)
-			(xy 35.56 160.02)
+			(xy 39.37 160.02)
+			(xy 36.83 160.02)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e9a66716-a55e-5564-9a07-9154d51adfca")
+		(uuid "7e6b0121-9959-53f4-ac27-e38cac629137")
 	)
 	(hierarchical_label "RADIO_BUSY"
 		(shape passive)
-		(at 35.56 160.02 180)
+		(at 36.83 160.02 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4644,22 +4644,22 @@
 			)
 			(justify right)
 		)
-		(uuid "274df115-4c0c-5e64-9a24-d9f54667fa08")
+		(uuid "cf470b90-a4e0-525e-b57f-c0bd38ce19d7")
 	)
 	(wire
 		(pts
-			(xy 38.1 162.56)
-			(xy 35.56 162.56)
+			(xy 39.37 162.56)
+			(xy 36.83 162.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bc0a2cd5-5429-5130-b1b6-43e8fb6fe911")
+		(uuid "79092cfc-d4ec-5692-b6f9-5bbc5bb074ea")
 	)
 	(hierarchical_label "RADIO_RST"
 		(shape passive)
-		(at 35.56 162.56 180)
+		(at 36.83 162.56 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4667,165 +4667,57 @@
 			)
 			(justify right)
 		)
-		(uuid "6b39eb30-b3ee-53e6-8bf1-82c82794221c")
+		(uuid "e109279c-f973-5ee6-b19f-c74aee1ee5a5")
 	)
 	(wire
 		(pts
-			(xy 38.1 165.1)
-			(xy 35.56 165.1)
+			(xy 39.37 165.1)
+			(xy 36.83 165.1)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9d136bce-d080-5ce5-8678-08cdf058ab52")
+		(uuid "ff6b3e54-3285-5e04-a471-e64b40b24169")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 35.56 165.1 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
+	(hierarchical_label "RADIO_TXEN"
+		(shape passive)
+		(at 36.83 165.1 180)
 		(fields_autoplaced yes)
-		(uuid "3be0243c-9ece-58de-b2ac-e74f800f6540")
-		(property "Reference" "#PWR131"
-			(at 29.21 165.1 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(property "Value" "GND"
-			(at 31.75 165.1 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 35.56 165.1 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 35.56 165.1 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 35.56 165.1 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "83edf67b-b78d-591c-8c2c-a8ad2be31f12")
-		)
-		(instances
-			(project "core"
-				(path "/cf1e2f30-c5fd-51e3-a6f7-598e42cbe958/c2e59f39-f28e-536a-8f70-d58eb803aae5"
-					(reference "#PWR131")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "5d923c32-a197-57e9-ba0a-31c9e33b6afc")
 	)
 	(wire
 		(pts
-			(xy 38.1 167.64)
-			(xy 35.56 167.64)
+			(xy 39.37 167.64)
+			(xy 36.83 167.64)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "548a8a01-fe42-53c6-aab6-c79fd0e0989a")
+		(uuid "fbc62a10-114d-54b9-b5bd-9d1c06e84a22")
 	)
-	(symbol
-		(lib_id "power:GND")
-		(at 35.56 167.64 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
+	(hierarchical_label "RADIO_RFOFF"
+		(shape passive)
+		(at 36.83 167.64 180)
 		(fields_autoplaced yes)
-		(uuid "f0d9a82a-de76-5ed0-b1e2-1340bc61a8ef")
-		(property "Reference" "#PWR132"
-			(at 29.21 167.64 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right)
 		)
-		(property "Value" "GND"
-			(at 31.75 167.64 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 35.56 167.64 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 35.56 167.64 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 35.56 167.64 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7edec7c8-d0ac-5ddc-aab7-2534bcc38e22")
-		)
-		(instances
-			(project "core"
-				(path "/cf1e2f30-c5fd-51e3-a6f7-598e42cbe958/c2e59f39-f28e-536a-8f70-d58eb803aae5"
-					(reference "#PWR132")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "fb5e403b-bf2d-5297-b8c1-038204328981")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x08")
-		(at 81.28 139.7 0)
+		(at 82.55 139.7 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4834,7 +4726,7 @@
 		(fields_autoplaced yes)
 		(uuid "e94b5829-aed5-5550-aac2-18e8ea4defd6")
 		(property "Reference" "J604"
-			(at 81.28 129.54 0)
+			(at 82.55 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4842,7 +4734,7 @@
 			)
 		)
 		(property "Value" "BM08B-GHS-TBT"
-			(at 81.28 152.4 0)
+			(at 82.55 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4850,7 +4742,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_GH_BM08B-GHS-TBT_1x08-1MP_P1.25mm_Vertical"
-			(at 81.28 139.7 0)
+			(at 82.55 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4859,7 +4751,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
-			(at 81.28 139.7 0)
+			(at 82.55 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4868,7 +4760,7 @@
 			)
 		)
 		(property "Description" "JST GH 1.25 mm 8-pin top-entry SMD header"
-			(at 81.28 139.7 0)
+			(at 82.55 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4877,7 +4769,7 @@
 			)
 		)
 		(property "Manufacturer" "JST"
-			(at 81.28 139.7 0)
+			(at 82.55 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4886,7 +4778,7 @@
 			)
 		)
 		(property "MPN" "BM08B-GHS-TBT"
-			(at 81.28 139.7 0)
+			(at 82.55 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4895,7 +4787,7 @@
 			)
 		)
 		(property "LCSC" "C133062"
-			(at 81.28 139.7 0)
+			(at 82.55 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4938,27 +4830,27 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 132.08)
-			(xy 73.66 132.08)
+			(xy 77.47 132.08)
+			(xy 74.93 132.08)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3b7c64c3-a2d3-55cb-815f-e91d17a37d4c")
+		(uuid "aa2987d5-e8d3-55ce-82b8-825cc6b13ff1")
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_SENS")
-		(at 73.66 132.08 90)
+		(at 74.93 132.08 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "c9e70399-dcd8-56a1-837f-916e931715c6")
-		(property "Reference" "#PWR133"
-			(at 77.47 132.08 90)
+		(uuid "3be0243c-9ece-58de-b2ac-e74f800f6540")
+		(property "Reference" "#PWR131"
+			(at 78.74 132.08 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4967,7 +4859,7 @@
 			)
 		)
 		(property "Value" "+3V3_SENS"
-			(at 70.104 132.08 90)
+			(at 71.374 132.08 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4975,7 +4867,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 73.66 132.08 90)
+			(at 74.93 132.08 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4984,7 +4876,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 73.66 132.08 90)
+			(at 74.93 132.08 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4993,7 +4885,230 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_SENS\""
-			(at 73.66 132.08 90)
+			(at 74.93 132.08 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "83edf67b-b78d-591c-8c2c-a8ad2be31f12")
+		)
+		(instances
+			(project "core"
+				(path "/cf1e2f30-c5fd-51e3-a6f7-598e42cbe958/c2e59f39-f28e-536a-8f70-d58eb803aae5"
+					(reference "#PWR131")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 77.47 134.62)
+			(xy 74.93 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b956bbe-77d0-51fa-a1d6-8c49b8c0bf45")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 74.93 134.62 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f0d9a82a-de76-5ed0-b1e2-1340bc61a8ef")
+		(property "Reference" "#PWR132"
+			(at 68.58 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 71.12 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 74.93 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 74.93 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 74.93 134.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7edec7c8-d0ac-5ddc-aab7-2534bcc38e22")
+		)
+		(instances
+			(project "core"
+				(path "/cf1e2f30-c5fd-51e3-a6f7-598e42cbe958/c2e59f39-f28e-536a-8f70-d58eb803aae5"
+					(reference "#PWR132")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 77.47 137.16)
+			(xy 74.93 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "310c4b26-5626-5dbc-bc07-f4fb017778ef")
+	)
+	(hierarchical_label "GNSS_TX"
+		(shape passive)
+		(at 74.93 137.16 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0d71000f-84b8-5220-93a1-f6052d02650e")
+	)
+	(wire
+		(pts
+			(xy 77.47 139.7)
+			(xy 74.93 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2e25533-2922-5b94-adb8-fd44fce4eacf")
+	)
+	(hierarchical_label "GNSS_RX"
+		(shape passive)
+		(at 74.93 139.7 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b7ffb5ec-4159-5843-b03a-26243870a1f0")
+	)
+	(wire
+		(pts
+			(xy 77.47 142.24)
+			(xy 74.93 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ce176dbb-59ea-52a8-97a1-9701e9ecf778")
+	)
+	(hierarchical_label "GNSS_PPS"
+		(shape passive)
+		(at 74.93 142.24 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b5c5bc64-a386-5c00-8019-9e9ddab8f63f")
+	)
+	(wire
+		(pts
+			(xy 77.47 144.78)
+			(xy 74.93 144.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b880b386-89bf-5bb3-b701-04256dc1d2d1")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 74.93 144.78 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c9e70399-dcd8-56a1-837f-916e931715c6")
+		(property "Reference" "#PWR133"
+			(at 68.58 144.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 71.12 144.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 74.93 144.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 74.93 144.78 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 74.93 144.78 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5015,241 +5130,18 @@
 	)
 	(wire
 		(pts
-			(xy 76.2 134.62)
-			(xy 73.66 134.62)
+			(xy 77.47 147.32)
+			(xy 74.93 147.32)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4240d252-f7fe-5ee2-a0a4-650b40fef964")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 73.66 134.62 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "eef9b87b-b903-5063-8fc9-9670a0d0dab4")
-		(property "Reference" "#PWR134"
-			(at 67.31 134.62 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 69.85 134.62 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 73.66 134.62 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 73.66 134.62 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 73.66 134.62 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5a893976-3568-5564-84d2-9b2e3e489415")
-		)
-		(instances
-			(project "core"
-				(path "/cf1e2f30-c5fd-51e3-a6f7-598e42cbe958/c2e59f39-f28e-536a-8f70-d58eb803aae5"
-					(reference "#PWR134")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 76.2 137.16)
-			(xy 73.66 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "508a5cbb-953e-5544-83a0-db99b46a1db6")
-	)
-	(hierarchical_label "GNSS_TX"
-		(shape passive)
-		(at 73.66 137.16 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "0a3f6327-15ef-51a6-a915-3265ff769d5d")
-	)
-	(wire
-		(pts
-			(xy 76.2 139.7)
-			(xy 73.66 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4b74c6fd-9a4d-5c90-958c-05e7736d2d98")
-	)
-	(hierarchical_label "GNSS_RX"
-		(shape passive)
-		(at 73.66 139.7 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "3415ffea-a2a1-5a04-ab37-33376a3ebd72")
-	)
-	(wire
-		(pts
-			(xy 76.2 142.24)
-			(xy 73.66 142.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "81d79dec-f8ad-51e6-93f7-da9089c56e3d")
-	)
-	(hierarchical_label "GNSS_PPS"
-		(shape passive)
-		(at 73.66 142.24 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "9c4f2014-26b9-5a47-a3ed-0f51845afd0e")
-	)
-	(wire
-		(pts
-			(xy 76.2 144.78)
-			(xy 73.66 144.78)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "53079535-97b2-537b-807c-4f5a9a12c2ab")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 73.66 144.78 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4cd54f90-3796-5eb8-aeae-a216b2a93666")
-		(property "Reference" "#PWR135"
-			(at 67.31 144.78 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 69.85 144.78 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 73.66 144.78 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 73.66 144.78 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 73.66 144.78 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "10959997-8756-5841-95b3-92e0d6186cf9")
-		)
-		(instances
-			(project "core"
-				(path "/cf1e2f30-c5fd-51e3-a6f7-598e42cbe958/c2e59f39-f28e-536a-8f70-d58eb803aae5"
-					(reference "#PWR135")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 76.2 147.32)
-			(xy 73.66 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "20f5b2ac-b6de-56a2-93db-0bab73bb1054")
+		(uuid "2658c3fb-e733-5225-9e71-b859bf96602a")
 	)
 	(hierarchical_label "I2C_SDA"
 		(shape passive)
-		(at 73.66 147.32 180)
+		(at 74.93 147.32 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5257,22 +5149,22 @@
 			)
 			(justify right)
 		)
-		(uuid "04c1d651-f2b2-5ad1-b1d4-dde6dcf17c72")
+		(uuid "a9b54240-d91e-508e-a603-30aa5b87d229")
 	)
 	(wire
 		(pts
-			(xy 76.2 149.86)
-			(xy 73.66 149.86)
+			(xy 77.47 149.86)
+			(xy 74.93 149.86)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a1245696-480f-5d9d-8cb3-b53a6496b21e")
+		(uuid "9bdb7005-2090-524f-b0ae-8abc9cd6003d")
 	)
 	(hierarchical_label "I2C_SCL"
 		(shape passive)
-		(at 73.66 149.86 180)
+		(at 74.93 149.86 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5280,20 +5172,20 @@
 			)
 			(justify right)
 		)
-		(uuid "8117e5d5-5ca3-57a3-9d7a-9c430650454b")
+		(uuid "0e512c93-c286-59d7-9dbb-d31a1ec42c1c")
 	)
-	(text "RF HARNESS PINOUT\nJ603 radio (BM15B-GHS-TBT)\n 1: +3V3_RF\n 2: +3V3_RF\n 3: GND\n 4: GND\n 5: RADIO_SCK (22R)\n 6: GND\n 7: RADIO_MOSI (22R)\n 8: RADIO_MISO (22R)\n 9: GND\n10: RADIO_CS (22R)\n11: RADIO_IRQ\n12: RADIO_BUSY\n13: RADIO_RST (10k pull-up)\n14: GND\n15: GND\nJ604 GNSS / mag (BM08B-GHS-TBT)\n 1: +3V3_SENS\n 2: GND\n 3: GNSS_TX (MCU TX1 -> GNSS RXD)\n 4: GNSS_RX (MCU RX1 <- GNSS TXD)\n 5: GNSS_PPS (GNSS -> MCU pin 22)\n 6: GND\n 7: I2C_SDA (mag)\n 8: I2C_SCL (mag)"
+	(text "RF HARNESS PINOUT\nJ603 radio (BM15B-GHS-TBT)\n 1: +3V3_RF\n 2: +3V3_RF\n 3: GND\n 4: GND\n 5: RADIO_SCK (22R)\n 6: GND\n 7: RADIO_MOSI (22R)\n 8: RADIO_MISO (22R)\n 9: GND\n10: RADIO_NSS (22R)\n11: RADIO_IRQ\n12: RADIO_BUSY\n13: RADIO_RST (10k pull-up)\n14: RADIO_TXEN (pin 17)\n15: RADIO_RFOFF (TCA9535 P14)\nJ604 GNSS / mag (BM08B-GHS-TBT)\n 1: +3V3_SENS\n 2: GND\n 3: GNSS_TX (MCU TX1 -> GNSS RXD)\n 4: GNSS_RX (MCU RX1 <- GNSS TXD)\n 5: GNSS_PPS (GNSS -> MCU pin 22)\n 6: GND\n 7: I2C_SDA (mag)\n 8: I2C_SCL (mag)"
 		(exclude_from_sim no)
-		(at 97.79 127 0)
+		(at 99.06 127 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "88f93536-aa77-53a7-b7e6-1fa0366b1c54")
+		(uuid "8f722ad7-c36a-5674-bc44-b2faaa8d3b89")
 	)
-	(text "DESIGN NOTES\n- J601/J602 nets come from the same source list as power_io (tools/schgen/stack_pinout.py): pin n = pin n.\n- RF harness split into two connectors: one GH-15 cannot carry 15 signals/rails plus enough GND returns.\n  J603 radio: 2x +3V3_RF (~140 mA TX), 7x GND, SPI with GND between SCK and MOSI/MISO.\n  J604: GNSS UART + PPS, magnetometer I2C (Wire, shared with INA228 / TCA9535), +3V3_SENS.\n- SPI0 is shared by the radio (CS pin 10) and the expansion port (CS pin 36); 22R series resistors split the\n  branches so each cable stub is source-terminated. Expansion lines have a further 100R on the power board.\n- RADIO_RST driven by TCA9535 P02, 10k pull-up to +3V3_RF keeps the radio out of reset while the port is input.\n- All harness signals are 3.3 V logic. GNSS and magnetometer are powered from +3V3_SENS, radio from +3V3_RF."
+	(text "DESIGN NOTES\n- J601/J602 nets come from the same source list as power_io (tools/schgen/stack_pinout.py): pin n = pin n.\n- RF harness split into two connectors: one GH-15 cannot carry 15 signals/rails plus enough GND returns.\n  J603 radio: 2x +3V3_RF (~140 mA TX), 4x GND, SPI with GND around SCK, TXEN + RFOFF for the PA/LNA switch.\n  J604: GNSS UART + PPS, magnetometer I2C (Wire, shared with INA228 / TCA9535), +3V3_SENS.\n- SPI0 is shared by the radio (CS pin 10) and the expansion port (CS pin 36); 22R series resistors split the\n  branches so each cable stub is source-terminated. Expansion lines have a further 100R on the power board.\n- RADIO_RST driven by TCA9535 P02, 10k pull-up to +3V3_RF keeps the radio out of reset while the port is input.\n- All harness signals are 3.3 V logic. GNSS and magnetometer are powered from +3V3_SENS, radio from +3V3_RF."
 		(exclude_from_sim no)
 		(at 276.86 25.4 0)
 		(effects

@@ -1010,7 +1010,7 @@
 		)
 		(uuid "1c91c887-9143-5867-a01e-c4eb10e50358")
 	)
-	(label "RADIO_RST"
+	(label "RADIO_RFOFF"
 		(at 39.37 137.16 180)
 		(fields_autoplaced yes)
 		(effects
@@ -1019,7 +1019,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a4480a85-01af-56da-ac06-16437f65c846")
+		(uuid "35190a0e-0282-53ec-bcc2-a665acf2228c")
 	)
 	(wire
 		(pts
@@ -1032,7 +1032,7 @@
 		)
 		(uuid "a5e29479-e478-53ac-918e-978b968cdc35")
 	)
-	(label "SERVO_EN_A"
+	(label "RADIO_RST"
 		(at 39.37 139.7 180)
 		(fields_autoplaced yes)
 		(effects
@@ -1041,7 +1041,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "edee47b7-6bfe-5aaf-8938-b15bbe955508")
+		(uuid "31884584-c5dd-5b13-8087-d8dfbad5c6da")
 	)
 	(wire
 		(pts
@@ -1054,7 +1054,7 @@
 		)
 		(uuid "b75b39b6-4434-5bfb-80ec-01eb9c7d1f26")
 	)
-	(label "SERVO_EN_B"
+	(label "RADIO_TXEN"
 		(at 39.37 142.24 180)
 		(fields_autoplaced yes)
 		(effects
@@ -1063,7 +1063,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c6f800b8-15a1-5723-b541-6c95d0cf586a")
+		(uuid "05a399c6-75a5-55e8-8a84-52bee173e866")
 	)
 	(wire
 		(pts
@@ -1076,7 +1076,7 @@
 		)
 		(uuid "2af0a3eb-4055-57de-af81-b6d03434ed55")
 	)
-	(label "SPI0_MISO"
+	(label "SERVO_EN_A"
 		(at 39.37 144.78 180)
 		(fields_autoplaced yes)
 		(effects
@@ -1085,7 +1085,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "21c2eab6-7c7a-5f2b-b67f-281b47039871")
+		(uuid "d6daba2a-96cb-5303-891d-064e909636fc")
 	)
 	(wire
 		(pts
@@ -1098,7 +1098,7 @@
 		)
 		(uuid "6b35cfe4-e300-57df-84dc-846434862e22")
 	)
-	(label "SPI0_MOSI"
+	(label "SERVO_EN_B"
 		(at 39.37 147.32 180)
 		(fields_autoplaced yes)
 		(effects
@@ -1107,7 +1107,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a6404ac8-969e-5f78-9797-0200649c8919")
+		(uuid "3cae0673-f716-59f5-8ef5-3c7d9bc1e172")
 	)
 	(wire
 		(pts
@@ -1120,7 +1120,7 @@
 		)
 		(uuid "4ce4e318-574f-5c3f-8a9c-b480be69388f")
 	)
-	(label "SPI0_SCK"
+	(label "SPI0_MISO"
 		(at 39.37 149.86 180)
 		(fields_autoplaced yes)
 		(effects
@@ -1129,7 +1129,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "fe8c36f8-f266-5c38-b6cc-04e6132e2de9")
+		(uuid "4c7d39b1-1646-5740-9949-1bcb76092bb3")
 	)
 	(wire
 		(pts
@@ -1142,7 +1142,7 @@
 		)
 		(uuid "944fef01-d877-575d-b483-71b8de16083b")
 	)
-	(label "SPI1_MISO"
+	(label "SPI0_MOSI"
 		(at 39.37 152.4 180)
 		(fields_autoplaced yes)
 		(effects
@@ -1151,7 +1151,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "181388bc-6221-5fe3-b828-56da67c76956")
+		(uuid "0e902b72-34fa-5359-b8ca-4eec7344bb71")
 	)
 	(wire
 		(pts
@@ -1164,7 +1164,7 @@
 		)
 		(uuid "8e1419df-1157-5636-af5c-fb8cb1d65b47")
 	)
-	(label "SPI1_MOSI"
+	(label "SPI0_SCK"
 		(at 39.37 154.94 180)
 		(fields_autoplaced yes)
 		(effects
@@ -1173,7 +1173,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a88cffde-f83b-579c-9d90-7c8f8d2eddd2")
+		(uuid "65a0a1de-3d82-5250-8aeb-8b3fd934c556")
 	)
 	(wire
 		(pts
@@ -1186,7 +1186,7 @@
 		)
 		(uuid "8817c7fa-955c-5a0a-9ba3-a17c4015b30f")
 	)
-	(label "SPI1_SCK"
+	(label "SPI1_MISO"
 		(at 39.37 157.48 180)
 		(fields_autoplaced yes)
 		(effects
@@ -1195,7 +1195,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "1658ad00-b875-5ba2-a905-4bc39984058b")
+		(uuid "d166e160-c6b4-50c2-9fab-c7bc04233e91")
 	)
 	(wire
 		(pts
@@ -1208,7 +1208,7 @@
 		)
 		(uuid "6e57c8a8-b825-5c33-b180-98308c492b5d")
 	)
-	(label "UART_RX"
+	(label "SPI1_MOSI"
 		(at 39.37 160.02 180)
 		(fields_autoplaced yes)
 		(effects
@@ -1217,7 +1217,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "03413bc6-8138-5fb7-be18-3c7f05171ba7")
+		(uuid "01bcecc1-236a-5ae4-af93-87ec0e7a0806")
 	)
 	(wire
 		(pts
@@ -1230,7 +1230,7 @@
 		)
 		(uuid "61f9b527-8bb0-520b-9427-3b9002480fd5")
 	)
-	(label "UART_TX"
+	(label "SPI1_SCK"
 		(at 39.37 162.56 180)
 		(fields_autoplaced yes)
 		(effects
@@ -1239,7 +1239,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "5a7d96d5-9bd5-592a-8a12-7433aa00487a")
+		(uuid "58e06b25-81ac-537a-9df8-9a9c693eb05d")
 	)
 	(wire
 		(pts
@@ -1252,7 +1252,7 @@
 		)
 		(uuid "87922db2-f008-5be4-89e0-c243d4e9707b")
 	)
-	(label "VBAT_SENSE"
+	(label "UART_RX"
 		(at 39.37 165.1 180)
 		(fields_autoplaced yes)
 		(effects
@@ -1261,11 +1261,55 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0a537dbd-9b64-5dd8-b359-687cc0600d44")
+		(uuid "d43d4a9d-f5ab-56a5-98ea-67866b5c446e")
+	)
+	(wire
+		(pts
+			(xy 44.45 167.64)
+			(xy 39.37 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c360720f-e8aa-50df-b397-b29dfbbe4fa4")
+	)
+	(label "UART_TX"
+		(at 39.37 167.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bceab382-6254-56a8-84f8-2089724b1611")
+	)
+	(wire
+		(pts
+			(xy 44.45 170.18)
+			(xy 39.37 170.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c943a321-d795-5f00-9a32-a83988194ead")
+	)
+	(label "VBAT_SENSE"
+		(at 39.37 170.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d4f067d3-13f4-526b-972f-932769928fd0")
 	)
 	(sheet
 		(at 44.45 30.48)
-		(size 49.53 137.16)
+		(size 49.53 142.24)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -1289,7 +1333,7 @@
 			)
 		)
 		(property "Sheetfile" "teensy_mcu.kicad_sch"
-			(at 44.45 168.24 0)
+			(at 44.45 173.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1707,8 +1751,18 @@
 				(justify left)
 			)
 		)
-		(pin "RADIO_RST" passive
+		(pin "RADIO_RFOFF" passive
 			(at 44.45 137.16 180)
+			(uuid "6494e3b4-905a-5e07-9162-2a330c51d4ec")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_RST" passive
+			(at 44.45 139.7 180)
 			(uuid "42f7e180-9619-564a-8996-e52a84a1c62d")
 			(effects
 				(font
@@ -1717,8 +1771,18 @@
 				(justify left)
 			)
 		)
+		(pin "RADIO_TXEN" passive
+			(at 44.45 142.24 180)
+			(uuid "a7867003-b5c4-5c26-8034-01d934ac3744")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "SERVO_EN_A" passive
-			(at 44.45 139.7 180)
+			(at 44.45 144.78 180)
 			(uuid "856c0e9f-db76-5124-a289-beae38f3a200")
 			(effects
 				(font
@@ -1728,7 +1792,7 @@
 			)
 		)
 		(pin "SERVO_EN_B" passive
-			(at 44.45 142.24 180)
+			(at 44.45 147.32 180)
 			(uuid "24576afc-6232-51c8-860d-2f8126477b51")
 			(effects
 				(font
@@ -1738,7 +1802,7 @@
 			)
 		)
 		(pin "SPI0_MISO" passive
-			(at 44.45 144.78 180)
+			(at 44.45 149.86 180)
 			(uuid "3c66f33f-4a5d-5f11-89cd-5f2db4d22104")
 			(effects
 				(font
@@ -1748,7 +1812,7 @@
 			)
 		)
 		(pin "SPI0_MOSI" passive
-			(at 44.45 147.32 180)
+			(at 44.45 152.4 180)
 			(uuid "6eb7cdde-c9c1-5975-8b87-8ed893624e64")
 			(effects
 				(font
@@ -1758,7 +1822,7 @@
 			)
 		)
 		(pin "SPI0_SCK" passive
-			(at 44.45 149.86 180)
+			(at 44.45 154.94 180)
 			(uuid "5b84071b-5e66-5f14-a865-315107b283a8")
 			(effects
 				(font
@@ -1768,7 +1832,7 @@
 			)
 		)
 		(pin "SPI1_MISO" passive
-			(at 44.45 152.4 180)
+			(at 44.45 157.48 180)
 			(uuid "174fcd4e-09b2-58e0-9685-0337646b101c")
 			(effects
 				(font
@@ -1778,7 +1842,7 @@
 			)
 		)
 		(pin "SPI1_MOSI" passive
-			(at 44.45 154.94 180)
+			(at 44.45 160.02 180)
 			(uuid "8aa654c0-de96-55ac-8da7-f5d7375eea1e")
 			(effects
 				(font
@@ -1788,7 +1852,7 @@
 			)
 		)
 		(pin "SPI1_SCK" passive
-			(at 44.45 157.48 180)
+			(at 44.45 162.56 180)
 			(uuid "5ef00a65-a74d-5d96-9e81-f54d835243ad")
 			(effects
 				(font
@@ -1798,7 +1862,7 @@
 			)
 		)
 		(pin "UART_RX" passive
-			(at 44.45 160.02 180)
+			(at 44.45 165.1 180)
 			(uuid "c4da7eee-b4a2-5f5c-8f26-c79c35c6b63c")
 			(effects
 				(font
@@ -1808,7 +1872,7 @@
 			)
 		)
 		(pin "UART_TX" passive
-			(at 44.45 162.56 180)
+			(at 44.45 167.64 180)
 			(uuid "735664f8-29ce-565d-a6cf-0d47270ace27")
 			(effects
 				(font
@@ -1818,7 +1882,7 @@
 			)
 		)
 		(pin "VBAT_SENSE" passive
-			(at 44.45 165.1 180)
+			(at 44.45 170.18 180)
 			(uuid "cf1f36a9-6236-578f-9e4d-5de0c8a6e267")
 			(effects
 				(font
@@ -3834,7 +3898,7 @@
 		)
 		(uuid "53fa08c5-8cee-5425-8bd9-b7496b020708")
 	)
-	(label "RADIO_RST"
+	(label "RADIO_RFOFF"
 		(at 284.48 99.06 180)
 		(fields_autoplaced yes)
 		(effects
@@ -3843,7 +3907,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f544622a-755e-5a70-a1c4-4cbe3df60d58")
+		(uuid "3b437a4d-641c-5b37-bfaa-53ed0a7d7f46")
 	)
 	(wire
 		(pts
@@ -3856,7 +3920,7 @@
 		)
 		(uuid "65cdc818-c53a-5fc7-ae43-0646610befdd")
 	)
-	(label "SERVO_EN_A"
+	(label "RADIO_RST"
 		(at 284.48 101.6 180)
 		(fields_autoplaced yes)
 		(effects
@@ -3865,7 +3929,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "8c4bfcb9-3f37-551d-a3e6-b02361557d63")
+		(uuid "fdd7ee01-6941-583c-96ca-36fcccd6dd0d")
 	)
 	(wire
 		(pts
@@ -3878,7 +3942,7 @@
 		)
 		(uuid "e9c8b9f8-5b90-5770-8cd0-e268dc851ef7")
 	)
-	(label "SERVO_EN_B"
+	(label "RADIO_TXEN"
 		(at 284.48 104.14 180)
 		(fields_autoplaced yes)
 		(effects
@@ -3887,7 +3951,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ce5635ce-4285-5bf3-b952-cd0f92a8e86b")
+		(uuid "af50dcc8-a318-5612-b28c-92511576af35")
 	)
 	(wire
 		(pts
@@ -3900,7 +3964,7 @@
 		)
 		(uuid "755c3cc2-395b-55a0-91d7-ff8285b339f0")
 	)
-	(label "SPI0_MISO"
+	(label "SERVO_EN_A"
 		(at 284.48 106.68 180)
 		(fields_autoplaced yes)
 		(effects
@@ -3909,7 +3973,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "35bda99b-33f7-5ec1-92a9-11ca258022f6")
+		(uuid "12ef4bcc-3f79-5ce7-a2f3-08a46e67c350")
 	)
 	(wire
 		(pts
@@ -3922,7 +3986,7 @@
 		)
 		(uuid "3e2a5fd3-9731-5068-a0ab-c7497e6fa8c0")
 	)
-	(label "SPI0_MOSI"
+	(label "SERVO_EN_B"
 		(at 284.48 109.22 180)
 		(fields_autoplaced yes)
 		(effects
@@ -3931,7 +3995,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "16f934fe-f25f-5be1-ba43-0e79f0f2d6d1")
+		(uuid "fe1e5cdd-0110-5f33-bb3d-ff6ddb618360")
 	)
 	(wire
 		(pts
@@ -3944,7 +4008,7 @@
 		)
 		(uuid "2e9e2c4d-67e1-509e-b9ed-cf20b1b037a6")
 	)
-	(label "SPI0_SCK"
+	(label "SPI0_MISO"
 		(at 284.48 111.76 180)
 		(fields_autoplaced yes)
 		(effects
@@ -3953,7 +4017,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "2a13989e-493d-5b47-ad86-db6c43125098")
+		(uuid "20cfa276-3864-50ec-bf7c-fee7b203426d")
 	)
 	(wire
 		(pts
@@ -3966,7 +4030,7 @@
 		)
 		(uuid "eab836fa-9fec-5abc-9203-71a8a40bba74")
 	)
-	(label "UART_RX"
+	(label "SPI0_MOSI"
 		(at 284.48 114.3 180)
 		(fields_autoplaced yes)
 		(effects
@@ -3975,7 +4039,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c401dcb9-5d60-5c40-ac18-e272920afa7e")
+		(uuid "5b215347-04ee-597a-b71c-218d73e97a40")
 	)
 	(wire
 		(pts
@@ -3988,7 +4052,7 @@
 		)
 		(uuid "10b54098-b1b6-567f-bd33-5f77c05a2a12")
 	)
-	(label "UART_TX"
+	(label "SPI0_SCK"
 		(at 284.48 116.84 180)
 		(fields_autoplaced yes)
 		(effects
@@ -3997,7 +4061,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "fed60f9b-92af-5ded-9961-4cd5782e7204")
+		(uuid "e64d73d8-8a4f-5d32-b0b9-7eede9024ed9")
 	)
 	(wire
 		(pts
@@ -4010,7 +4074,7 @@
 		)
 		(uuid "45c9b433-a648-5033-905d-f53d9549430a")
 	)
-	(label "VBAT_SENSE"
+	(label "UART_RX"
 		(at 284.48 119.38 180)
 		(fields_autoplaced yes)
 		(effects
@@ -4019,11 +4083,55 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0c9de9d0-9522-5050-978a-2f56c69e9642")
+		(uuid "687b87d3-b151-53b8-8821-9e59c2b359e0")
+	)
+	(wire
+		(pts
+			(xy 289.56 121.92)
+			(xy 284.48 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7dbdffc8-fbbe-5542-b9eb-d2ab80902e42")
+	)
+	(label "UART_TX"
+		(at 284.48 121.92 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "853d1fd7-c469-5386-8188-433475b2880e")
+	)
+	(wire
+		(pts
+			(xy 289.56 124.46)
+			(xy 284.48 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c56da9e-b857-5603-8c73-87b00a64d93a")
+	)
+	(label "VBAT_SENSE"
+		(at 284.48 124.46 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6e89a102-afd9-5b52-ac02-45ddaaa01985")
 	)
 	(sheet
 		(at 289.56 30.48)
-		(size 49.53 91.44)
+		(size 49.53 96.52)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -4047,7 +4155,7 @@
 			)
 		)
 		(property "Sheetfile" "stack_interface.kicad_sch"
-			(at 289.56 122.52 0)
+			(at 289.56 127.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4315,8 +4423,18 @@
 				(justify left)
 			)
 		)
-		(pin "RADIO_RST" passive
+		(pin "RADIO_RFOFF" passive
 			(at 289.56 99.06 180)
+			(uuid "91a3db52-c737-5d2d-85de-ff6dd6e7b81d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "RADIO_RST" passive
+			(at 289.56 101.6 180)
 			(uuid "c2ecc29b-4edc-5450-a4bd-156f3f0a2c11")
 			(effects
 				(font
@@ -4325,8 +4443,18 @@
 				(justify left)
 			)
 		)
+		(pin "RADIO_TXEN" passive
+			(at 289.56 104.14 180)
+			(uuid "abf55b9e-ed4c-59a6-bbf4-600f423f6dac")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(pin "SERVO_EN_A" passive
-			(at 289.56 101.6 180)
+			(at 289.56 106.68 180)
 			(uuid "93b3a0ff-887f-5d2a-8e64-9536b637fa83")
 			(effects
 				(font
@@ -4336,7 +4464,7 @@
 			)
 		)
 		(pin "SERVO_EN_B" passive
-			(at 289.56 104.14 180)
+			(at 289.56 109.22 180)
 			(uuid "a7c0ebc3-90e4-5edb-9622-2b7dee903ea1")
 			(effects
 				(font
@@ -4346,7 +4474,7 @@
 			)
 		)
 		(pin "SPI0_MISO" passive
-			(at 289.56 106.68 180)
+			(at 289.56 111.76 180)
 			(uuid "70fe0aca-4a7e-57cb-a773-23304b7270bc")
 			(effects
 				(font
@@ -4356,7 +4484,7 @@
 			)
 		)
 		(pin "SPI0_MOSI" passive
-			(at 289.56 109.22 180)
+			(at 289.56 114.3 180)
 			(uuid "963f6411-0d17-56c7-b76d-d302d85662a8")
 			(effects
 				(font
@@ -4366,7 +4494,7 @@
 			)
 		)
 		(pin "SPI0_SCK" passive
-			(at 289.56 111.76 180)
+			(at 289.56 116.84 180)
 			(uuid "56b71fd2-4752-5a8c-81bd-1a84884c7a72")
 			(effects
 				(font
@@ -4376,7 +4504,7 @@
 			)
 		)
 		(pin "UART_RX" passive
-			(at 289.56 114.3 180)
+			(at 289.56 119.38 180)
 			(uuid "197e16c8-3b8b-5c82-aa75-fe5ab944aba4")
 			(effects
 				(font
@@ -4386,7 +4514,7 @@
 			)
 		)
 		(pin "UART_TX" passive
-			(at 289.56 116.84 180)
+			(at 289.56 121.92 180)
 			(uuid "7c95d339-3805-5519-9a36-7dbb692c1445")
 			(effects
 				(font
@@ -4396,7 +4524,7 @@
 			)
 		)
 		(pin "VBAT_SENSE" passive
-			(at 289.56 119.38 180)
+			(at 289.56 124.46 180)
 			(uuid "87d1814d-1416-5a0d-8f6c-a30874dbe701")
 			(effects
 				(font
@@ -4769,7 +4897,7 @@
 			)
 		)
 	)
-	(text_box "BOARD NOTES - RocketX Avionics – Core board, rev A, 2026-12-06\n- Outline: round, Ø70 mm, 1.6 mm thick, 4 layers (GND plane on L2)\n- Mounting: 4x M2.5 holes (H1-H4, NPTH 2.7 mm) on Ø60 mm bolt circle, 90° spacing (same as Power/IO)\n- MCU: PJRC Teensy 4.1 socketed (2x Mill-Max 315 low profile), clamp strap, W25N01 NAND on Teensy bottom\n- Sensors: ICM-45686 + BMI088 IMUs, ADXL375 (DNP), BMP581 + MS5607 baros on SPI1\n- Links: 2x GH-15 stack to Power/IO, GH-15 + GH-8 harness to RF board\n\nRAILS\n  +5V_LOGIC   5.0 V from Power/IO stack (2 pins per connector)\n  VUSB        Teensy USB 5 V (bottom pad, wired) - VIN/VUSB trace on the Teensy is cut\n  TEENSY_VIN  TPS2116 mux output (+5V_LOGIC priority, VUSB fallback) -> Teensy VIN, LDOs, LEDs, buzzer\n  +3V3_MCU    Teensy on-module 3.3 V (250 mA max) -> IO expander, pull-ups, debug port\n  +3V3_SENS   TPS7A2033 300 mA low noise -> IMUs, baros, GNSS + magnetometer (RF board)\n  +3V3_RF     TLV75533 500 mA -> radio (RF board)\n\nSheet pins on this page connect by label name; global rails use power symbols."
+	(text_box "BOARD NOTES - RocketX Avionics – Core board, rev A, 2026-12-06\n- Outline: round, Ø70 mm, 1.6 mm thick, 4 layers (GND plane on L2)\n- Mounting: 4x M2.5 holes (H1-H4, NPTH 2.7 mm) on Ø60 mm bolt circle, 90° spacing (same as Power/IO)\n- MCU: PJRC Teensy 4.1 socketed (2x Mill-Max 315 low profile), clamp strap, W25N02KV NAND on Teensy bottom\n- Sensors: ICM-45686 + BMI088 IMUs, ADXL375 (DNP), BMP581 + MS5607 baros on SPI1\n- Links: 2x GH-15 stack to Power/IO, GH-15 + GH-8 harness to RF board\n\nRAILS\n  +5V_LOGIC   5.0 V from Power/IO stack (2 pins per connector)\n  VUSB        Teensy USB 5 V (bottom pad, wired) - VIN/VUSB trace on the Teensy is cut\n  TEENSY_VIN  TPS2116 mux output (+5V_LOGIC priority, VUSB fallback) -> Teensy VIN, LDOs, LEDs, buzzer\n  +3V3_MCU    Teensy on-module 3.3 V (250 mA max) -> IO expander, pull-ups, debug port\n  +3V3_SENS   TPS7A2033 300 mA low noise -> IMUs, baros, GNSS + magnetometer (RF board)\n  +3V3_RF     TLV75533 500 mA -> radio (RF board)\n\nSheet pins on this page connect by label name; global rails use power symbols."
 		(exclude_from_sim no)
 		(at 20 210 0)
 		(size 215 75)
