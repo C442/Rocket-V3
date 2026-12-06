@@ -1,0 +1,130 @@
+(footprint "Antenna_Taoglas_CGGBP.18.4.A.02"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Taoglas CGGBP.18.4.A.02 GNSS patch 18x18 mm, pin feed, footprint per datasheet 7.5")
+	(tags "GNSS GPS patch antenna Taoglas")
+	(property "Reference" "REF**"
+		(at 0 -10.2 0)
+		(layer "F.SilkS")
+		(uuid "51d61389-ee53-5dc8-91b9-cc0413290771")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Antenna_Taoglas_CGGBP.18.4.A.02"
+		(at 0 10.2 0)
+		(layer "F.Fab")
+		(uuid "5247d373-fdfc-5b87-9942-efed2ae67162")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.taoglas.com/datasheets/CGGBP.18.4.A.02.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4d501438-77b2-5edc-9f5b-43f443d1fdcb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Taoglas CGGBP.18.4.A.02 GNSS patch 18x18 mm, pin feed, footprint per datasheet 7.5"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9b16ca58-6412-5854-964d-b77733f24486")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(pad "1" thru_hole circle
+		(at 0 1.8)
+		(size 2.5 2.5)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(clearance 0.5)
+		(uuid "e946e031-3a3b-5f3d-99a2-16220f02ad04")
+	)
+	(fp_poly
+		(pts
+			(xy -9 -9)
+			(xy 7 -9)
+			(xy 9 -7)
+			(xy 9 9)
+			(xy -9 9)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "b129115c-2d89-5eb5-aa85-eaa58ed3ac62")
+	)
+	(fp_poly
+		(pts
+			(xy -9.15 -9.15)
+			(xy 7.1 -9.15)
+			(xy 9.15 -7.1)
+			(xy 9.15 9.15)
+			(xy -9.15 9.15)
+		)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "dc6e5cd4-a844-55fd-af62-0855312c24d3")
+	)
+	(fp_rect
+		(start -9.5 -9.5)
+		(end 9.5 9.5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "cd4883be-5d45-55c2-b391-e9d76b138cf2")
+	)
+	(fp_circle
+		(center 0 1.8)
+		(end 1.5 1.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "Dwgs.User")
+		(uuid "92b0e582-f0af-57a8-a311-58ba8adef523")
+	)
+	(fp_text user "top: solid GND under patch, 3 mm keep-out at feed"
+		(at 0 -4 0)
+		(layer "Dwgs.User")
+		(uuid "d9a8bcc9-3207-5e1b-8f56-79934e9eba2f")
+		(effects
+			(font
+				(size 0.6 0.6)
+				(thickness 0.1)
+			)
+		)
+	)
+	(embedded_fonts no)
+)

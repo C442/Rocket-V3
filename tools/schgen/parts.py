@@ -123,6 +123,7 @@ def R(val, size="0402", note=""):
 _CAPS = {
     # key: (value, mpn, footprint, desc)
     "100n": ("100n", "GRM155R71H104KE14D", "Capacitor_SMD:C_0402_1005Metric", "MLCC 100 nF 50 V X7R 0402"),
+    "47p": ("47p", "GRM1555C1H470JA01D", "Capacitor_SMD:C_0402_1005Metric", "MLCC 47 pF 50 V C0G 0402"),
     "10n": ("10n", "GRM155R71H103KA88D", "Capacitor_SMD:C_0402_1005Metric", "MLCC 10 nF 50 V X7R 0402"),
     "4n7": ("4.7n", "GRM155R71H472KA01D", "Capacitor_SMD:C_0402_1005Metric", "MLCC 4.7 nF 50 V X7R 0402"),
     "3n3": ("3.3n", "GRM155R71H332KA01D", "Capacitor_SMD:C_0402_1005Metric", "MLCC 3.3 nF 50 V X7R 0402"),
@@ -353,10 +354,11 @@ def MM_HEADER():
     return p
 
 
-def W25N01():
-    p = _fin(P("RocketX:BOM_ITEM", "W25N01GVZEIG", "", "https://www.pjrc.com/tmp/winbond_w25n01gv.pdf",
-               "1 Gbit SPI/QSPI SLC NAND flash, WSON-8 8x6 mm; soldered to the Teensy 4.1 bottom large QSPI pads (not on this PCB)",
-               "Winbond", "W25N01GVZEIG"))
+def W25N02():
+    p = _fin(P("RocketX:BOM_ITEM", "W25N02KVZEIR", "",
+               "https://www.winbond.com/hq/support/documentation/downloadV2022.jsp?__locale=en&xmlPath=/support/resources/.content/item/DA00-W25N02KV.html&level=1",
+               "2 Gbit SPI/QSPI SLC NAND flash, 8-bit ECC, WSON-8 8x6 mm; soldered to the Teensy 4.1 bottom large QSPI pads "
+               "(not on this PCB), LittleFS_QPINAND", "Winbond", "W25N02KVZEIR"))
     p["on_board"] = False
     return p
 
@@ -397,3 +399,73 @@ def MS5607():
     return _fin(P("Sensor_Pressure:MS5607-02BA", "MS560702BA03-50", "RocketX:TE_MS5607-02BA03_5x3mm_P1.25mm", MS5607_DS,
                   "Barometric pressure sensor 1-120 kPa, 24-bit ADC, SPI 20 MHz, 5x3 mm SMD with steel cap",
                   "TE Connectivity", "MS560702BA03-50"))
+
+
+# ---------------- RF board (datasheet facts checked 2026-12-06) ----------------
+LCSC.update({"MAX-M10S-00B": "C4153167", "E28-2G4M20S": "C411311", "MMC5983MA": "C404329",
+             "1461530100": "C152350", "ESD101-B1-02ELS E6327": "C535144", "U.FL-R-SMT-1(10)": "C88373",
+             "W25N02KVZEIR": "C17626844", "RC0402JR-070RL": "C60485", "LQG15HS27NJ02D": "C12669",
+             "SN74LVC1G02DBVR": "C16360", "GRM1555C1H470JA01D": "C76970", "GRM155R71H103KA88D": "C77019"})
+
+
+def R0(dnp_note=""):
+    return _fin(P("Device:R", "0", "Resistor_SMD:R_0402_1005Metric", YAGEO_DS,
+                  "Resistor 0 Ohm jumper 0402 (RF path select%s)" % dnp_note, "Yageo", "RC0402JR-070RL"))
+
+
+def L27N():
+    return _fin(P("Device:L", "27n", "Inductor_SMD:L_0402_1005Metric",
+                  "https://pim.murata.com/en-global/pim/details/?partNum=LQG15HS27NJ02%23",
+                  "RF inductor 27 nH 5% 0402 multilayer (GNSS bias-T, >500 Ohm at L1)", "Murata", "LQG15HS27NJ02D"))
+
+
+def MAXM10S():
+    return _fin(P("RF_GPS:MAX-M10S", "MAX-M10S-00B", "RF_GPS:ublox_MAX",
+                  "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf",
+                  "u-blox M10 GNSS module, 4 constellations concurrent, UART/I2C, LCC-18 9.7x10.1 mm", "u-blox", "MAX-M10S-00B"))
+
+
+def GNSS_PATCH():
+    return _fin(P("RocketX:Antenna_1pin", "CGGBP.18.4.A.02", "RocketX:Antenna_Taoglas_CGGBP.18.4.A.02",
+                  "https://www.taoglas.com/datasheets/CGGBP.18.4.A.02.pdf",
+                  "Passive ceramic GNSS patch 18x18x4 mm, GPS/GLONASS/Galileo/BeiDou L1, 50 Ohm, pin feed",
+                  "Taoglas", "CGGBP.18.4.A.02"))
+
+
+def UFL():
+    return _fin(P("Connector:Conn_Coaxial", "U.FL", "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical",
+                  "https://www.hirose.com/api/v1/series/U.FL/documents/product_series_catalog/content?lang=EN",
+                  "U.FL (MHF1) receptacle 50 Ohm SMT, 6 GHz", "Hirose", "U.FL-R-SMT-1(10)"))
+
+
+def ESD101():
+    return _fin(P("RocketX:ESD_1line", "ESD101-B1", "Diode_SMD:D_0201_0603Metric",
+                  "https://www.infineon.com/assets/row/public/documents/24/49/infineon-esd101-b1-datasheet-en.pdf",
+                  "RF ESD diode bidirectional 5.5 V, 0.2 pF max, IEC 61000-4-2 +-12 kV contact, 0201",
+                  "Infineon", "ESD101-B1-02ELS E6327"))
+
+
+def E28():
+    return _fin(P("RocketX:E28-2G4M20S", "E28-2G4M20S", "RocketX:Ebyte_E28-2G4M20S",
+                  "https://www.cdebyte.com/pdf-down.aspx?id=3657",
+                  "2.4 GHz SX1281 module with PA/LNA, 20 dBm, SPI, IPEX antenna connector, 26.5x15 mm",
+                  "Chengdu Ebyte", "E28-2G4M20S"))
+
+
+def LVC1G02():
+    return _fin(P("74xGxx:74LVC1G02", "SN74LVC1G02DBVR", "Package_TO_SOT_SMD:SOT-23-5", TI % "sn74lvc1g02",
+                  "Single 2-input NOR gate, 5 V tolerant inputs, SOT-23-5", "Texas Instruments", "SN74LVC1G02DBVR"))
+
+
+def ANT24():
+    p = _fin(P("RocketX:BOM_ITEM", "1461530100", "", "https://www.molex.com/en-us/products/part-detail/1461530100",
+               "2.4/5 GHz flexible PCB antenna, adhesive, 100 mm 1.13 mm coax with MHF1/U.FL plug; mount on the bay wall, "
+               "plug into the E28 IPEX connector", "Molex", "1461530100"))
+    p["on_board"] = False
+    return p
+
+
+def MMC5983MA():
+    return _fin(P("RocketX:MMC5983MA", "MMC5983MA", "RocketX:Memsic_LGA-16_3x3mm_P0.5mm_MMC5983MA",
+                  "https://www.memsic.com/Public/Uploads/uploadfile/files/20220119/MMC5983MADatasheetRevA.pdf",
+                  "3-axis magnetometer +-8 G, 18-bit, I2C 0x30 / SPI, LGA-16 3x3 mm", "Memsic", "MMC5983MA"))

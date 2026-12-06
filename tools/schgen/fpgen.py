@@ -238,9 +238,75 @@ def ms5607():
                 "https://www.te.com/en/product-MS560702BA03-50.html", "MS5607 barometer", pads, 3.0, 5.0, (-1, 1))
 
 
+def mmc5983ma():
+    """Memsic MMC5983MA LGA-16 3x3 mm, land pattern per datasheet Rev A p.20 (0.30 x 0.45 mm pads, rows 2.55 mm apart).
+    Pin 1 top-right of the top row, counter-clockwise (top view)."""
+    a = 1.275
+    xs = (0.75, 0.25, -0.25, -0.75)
+    pads = [(str(1 + i), x, a, 0.30, 0.45) for i, x in enumerate(xs)]
+    pads += [(str(5 + i), -a, y, 0.45, 0.30) for i, y in enumerate(xs)]
+    pads += [(str(9 + i), -x, -a, 0.30, 0.45) for i, x in enumerate(xs)]
+    pads += [(str(13 + i), a, -y, 0.45, 0.30) for i, y in enumerate(xs)]
+    return _lga("Memsic_LGA-16_3x3mm_P0.5mm_MMC5983MA", "Memsic MMC5983MA LGA-16 3x3x1 mm, land pattern per datasheet Rev A",
+                "https://www.memsic.com/Public/Uploads/uploadfile/files/20220119/MMC5983MADatasheetRevA.pdf",
+                "LGA-16 MMC5983MA magnetometer", pads, 3.0, 3.0, (1, 1))
+
+
+def e28():
+    """Ebyte E28-2G4M20S, 26.5 x 15.0 mm, 16 castellated pads at 1.27 mm (user manual p.4-5): pins 1-8 down the left
+    edge, 16-9 down the right, pin 1 centre 2.69 mm from the top edge (end opposite the antenna).
+    Land: 1.8 x 0.8 mm pads centred 0.3 mm inside the module edge (1.2 mm under the module, 0.6 mm outside)."""
+    name = "Ebyte_E28-2G4M20S"
+    ds = "https://www.cdebyte.com/pdf-down.aspx?id=3657"
+    fp = _head(name, "Ebyte E28-2G4M20S SX1281 2.4 GHz module 26.5x15 mm, 16 castellated pads P1.27, per user manual",
+               "Ebyte E28 SX1280 SX1281 2.4GHz module", 14.6, ds)
+    top = -13.25
+    for i in range(8):
+        y = round(top + 2.69 + 1.27 * i, 3)
+        fp.append(_pad(str(1 + i), -7.2, y, 1.8, 0.8, 0))
+        fp.append(_pad(str(16 - i), 7.2, y, 1.8, 0.8, 0))
+    fp += [_rect(-7.5, -13.25, 7.5, 13.25, "F.Fab", 0.1),
+           _rect(-7.5, 1.0, 7.5, 13.25, "Dwgs.User", 0.1),
+           ["fp_text", "user", Q("ANTENNA END - no copper under module PCB antenna"), ["at", 0, 7, 0], ["layer", Q("Dwgs.User")],
+            ["uuid", fuid("fp", name, "ant")], ["effects", ["font", ["size", 0.6, 0.6], ["thickness", 0.1]]]],
+           _rect(-8.4, -13.75, 8.4, 13.75, "F.CrtYd", 0.05),
+           _line(-7.62, -13.37, 7.62, -13.37, "F.SilkS", 0.12),
+           ["fp_circle", ["center", -8.6, -10.56], ["end", -8.45, -10.56], ["stroke", ["width", 0.12], ["type", "solid"]],
+            ["fill", "yes"], ["layer", Q("F.SilkS")], ["uuid", fuid("fp", name, "pin1")]],
+           ["embedded_fonts", "no"]]
+    return name, fp
+
+
+def taoglas_patch():
+    """Taoglas CGGBP.18.4.A.02 18x18x4 mm GNSS patch (datasheet SPE-14-8-072 rev H, sections 5 and 7.5): 0.9 mm feed pin on
+    the vertical centre line, 1.8 mm from the centre away from the C2 chamfer (chamfer at top-right). PCB: 1.0 mm plated
+    hole, 2.5 mm solder ring on the bottom, 3.5 mm keep-out; top side solid ground under the patch with 3 mm keep-out."""
+    name = "Antenna_Taoglas_CGGBP.18.4.A.02"
+    ds = "https://www.taoglas.com/datasheets/CGGBP.18.4.A.02.pdf"
+    fp = _head(name, "Taoglas CGGBP.18.4.A.02 GNSS patch 18x18 mm, pin feed, footprint per datasheet 7.5",
+               "GNSS GPS patch antenna Taoglas", 10.2, ds, "through_hole")
+    pad = ["pad", Q("1"), "thru_hole", "circle", ["at", 0, 1.8], ["size", 2.5, 2.5], ["drill", 1.0],
+           ["layers", Q("*.Cu"), Q("*.Mask")], ["remove_unused_layers", "no"], ["clearance", 0.5],
+           ["uuid", fuid("fp", name, "feed")]]
+    c = 9.0
+    fp += [pad,
+           ["fp_poly", ["pts", ["xy", -c, -c], ["xy", c - 2, -c], ["xy", c, -c + 2], ["xy", c, c], ["xy", -c, c]],
+            ["stroke", ["width", 0.1], ["type", "solid"]], ["fill", "no"], ["layer", Q("F.Fab")], ["uuid", fuid("fp", name, "body")]],
+           ["fp_poly", ["pts", ["xy", -c - 0.15, -c - 0.15], ["xy", c - 1.9, -c - 0.15], ["xy", c + 0.15, -c + 1.9],
+                        ["xy", c + 0.15, c + 0.15], ["xy", -c - 0.15, c + 0.15]],
+            ["stroke", ["width", 0.12], ["type", "solid"]], ["fill", "no"], ["layer", Q("F.SilkS")], ["uuid", fuid("fp", name, "silk")]],
+           _rect(-9.5, -9.5, 9.5, 9.5, "F.CrtYd", 0.05),
+           ["fp_circle", ["center", 0, 1.8], ["end", 1.5, 1.8], ["stroke", ["width", 0.1], ["type", "solid"]], ["fill", "no"],
+            ["layer", Q("Dwgs.User")], ["uuid", fuid("fp", name, "ko")]],
+           ["fp_text", "user", Q("top: solid GND under patch, 3 mm keep-out at feed"), ["at", 0, -4, 0], ["layer", Q("Dwgs.User")],
+            ["uuid", fuid("fp", name, "note")], ["effects", ["font", ["size", 0.6, 0.6], ["thickness", 0.1]]]],
+           ["embedded_fonts", "no"]]
+    return name, fp
+
+
 def build():
     os.makedirs(PRETTY, exist_ok=True)
-    for fn in (rpw0010a, teensy41, mlt8530, icm45686, bmi088, adxl375, bmp581, ms5607):
+    for fn in (rpw0010a, teensy41, mlt8530, icm45686, bmi088, adxl375, bmp581, ms5607, mmc5983ma, e28, taoglas_patch):
         name, fp = fn()
         with open(os.path.join(PRETTY, name + ".kicad_mod"), "w", encoding="utf-8", newline="\n") as f:
             f.write(dumps(fp) + "\n")

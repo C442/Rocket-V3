@@ -8,7 +8,7 @@ import fpgen
 from sch import Sheet, Flow
 import parts as P
 from libdefs import custom_symbols
-from stack_pinout import J601, J602
+from stack_pinout import J601, J602, RF_J603, RF_J604
 
 OUT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "core"))
 PROJECT = "core"
@@ -47,7 +47,7 @@ PINMAP = {
     14: ("DBG_TX", "Serial3 TX3, debug UART"),
     15: ("DBG_RX", "Serial3 RX3, debug UART"),
     16: ("BMI_ACC_INT", "BMI088 accel INT1 (data ready)"),
-    17: ("BMI_GYR_INT", "BMI088 gyro INT3 (data ready)"),
+    17: ("RADIO_TXEN", "radio PA enable TX_EN; RX_EN = NOR(TXEN, RFOFF) on RF board"),
     18: ("I2C_SDA", "Wire SDA (INA228, IO expander, RF-board mag)"),
     19: ("I2C_SCL", "Wire SCL"),
     20: ("BMP581_CS", "SPI1 CS BMP581"),
@@ -86,6 +86,8 @@ IOX = {
     "P10": ("BMP581_INT", "in", "BMP581 interrupt"),
     "P11": ("ADXL_INT1", "in", "ADXL375 INT1 (DNP)"),
     "P12": ("PWR_SRC_ST", "in", "TPS2116 ST: low = running from VUSB"),
+    "P13": ("BMI_GYR_INT", "in", "BMI088 gyro INT3 (data ready)"),
+    "P14": ("RADIO_RFOFF", "out", "radio PA+LNA off (RF-board pull-up: off at boot)"),
 }
 
 
@@ -111,7 +113,7 @@ def teensy_mcu():
     f.place("J102", P.MM_SOCKET(), {})
     f.place("J103", P.MM_HEADER(), {})
     f.place("J104", P.MM_HEADER(), {})
-    f.place("U102", P.W25N01(), {})
+    f.place("U102", P.W25N02(), {})
     f.place("H101", P.STRAP_HOLE(), {})
     f.place("H102", P.STRAP_HOLE(), {})
     f.newline()
@@ -132,7 +134,7 @@ def teensy_mcu():
         net, fn = PINMAP[n]
         rows.append("%2d: %-12s %s" % (n, net, fn))
     rows += ["VIN: TEENSY_VIN (TPS2116 output)   3.3V: +3V3_MCU (Teensy LDO, 250 mA max)",
-             "Not used: SD card pins 42-47, QSPI pads 48-54 (W25N01 on the large pads), USB host header"]
+             "Not used: SD card pins 42-47, QSPI pads 48-54 (W25N02KV NAND on the large pads), USB host header"]
     f.text("\n".join(rows[:23]), width=82)
     f.text("\n".join(rows[23:]), width=82)
     iox = ["TCA9535 PORT MAP (0x20, all pins inputs after power-up)"]
@@ -148,10 +150,12 @@ def teensy_mcu():
         "  Teensy headers do not fit: solder 2x Mill-Max 350-10-124-00-006000 round-pin headers (0.46 mm pin) to the Teensy.\n"
         "- VUSB/VIN: cut the trace between the two pads on the Teensy bottom ('Cut to separate VIN from VUSB') and wire the\n"
         "  Teensy bottom VUSB pad to PAD201 (core_power). VIN is then fed only by the TPS2116 mux.\n"
-        "- W25N01GVZEIG (1 Gbit NAND, WSON-8 8x6) is soldered to the Teensy's large bottom QSPI pads (LittleFS_QPINAND).\n"
+        "- W25N02KVZEIR (2 Gbit NAND, WSON-8 8x6; replaces EOL W25N01GVZEIG, LittleFS ID EF AA 22) is soldered to the Teensy's large bottom QSPI pads (LittleFS_QPINAND).\n"
         "  It is BOM-only here (on_board = no). Leave the carrier area under the Teensy free of tall parts.\n"
         "- Clamp strap holes H101/H102 (3.2 mm) either side of the Teensy for a strap or cable tie across the module.\n"
         "- SPI1 MISO uses alternate pin 39 (default MISO1 = pin 1 is Serial1 TX). All chip selects are plain GPIOs.\n"
+        "- Pin 17 = RADIO_TXEN (E28 PA enable). BMI088 gyro INT3 moved to TCA9535 P13 to free it; the BMI088 is the\n"
+        "  secondary IMU and its gyro can be read on the accel data-ready (pin 16). ICM-45686 keeps its own direct INT1.\n"
         "- Pin 13 (SPI0 SCK) drives the on-module LED through a buffer; the LED flickers with SPI0 traffic.\n"
         "- GNSS PPS on pin 22 = PJRC FreqMeasure input for Teensy 4.x (pin 23 then has no analogWrite; it is a GPIO here).\n"
         "- Servo PWM pins: 2,3 (FlexPWM4.2), 4 (2.0), 5 (2.1), 6,9 (2.2), 28,29 (3.1); buzzer on 37 (FlexPWM2.3, own submodule).\n"
@@ -284,9 +288,8 @@ def ui_debug():
 
 
 # ------------------------------------------------------------------ sheet 6
-RF_RADIO = ["+3V3_RF", "+3V3_RF", "GND", "GND", "RADIO_SCK", "GND", "RADIO_MOSI", "RADIO_MISO", "GND", "RADIO_CS_H",
-            "RADIO_IRQ", "RADIO_BUSY", "RADIO_RST", "GND", "GND"]
-RF_GNSS = ["+3V3_SENS", "GND", "GNSS_TX", "GNSS_RX", "GNSS_PPS", "GND", "I2C_SDA", "I2C_SCL"]
+RF_RADIO = RF_J603
+RF_GNSS = RF_J604
 
 
 def stack_interface():
@@ -306,18 +309,18 @@ def stack_interface():
     f.place("R601", P.R("22"), {"1": "^SPI0_SCK", "2": "RADIO_SCK"})
     f.place("R602", P.R("22"), {"1": "^SPI0_MOSI", "2": "RADIO_MOSI"})
     f.place("R603", P.R("22"), {"1": "RADIO_MISO", "2": "^SPI0_MISO"})
-    f.place("R604", P.R("22"), {"1": "^RADIO_CS", "2": "RADIO_CS_H"})
+    f.place("R604", P.R("22"), {"1": "^RADIO_CS", "2": "RADIO_NSS"})
     f.place("R605", P.R("22"), {"1": "^SPI0_SCK", "2": "^EXP_SPI_SCK"})
     f.place("R606", P.R("22"), {"1": "^SPI0_MOSI", "2": "^EXP_SPI_MOSI"})
     f.place("R607", P.R("22"), {"1": "^EXP_SPI_MISO", "2": "^SPI0_MISO"})
     f.place("R608", P.R("10k"), {"1": "+3V3_RF", "2": "^RADIO_RST"})
     f.newline()
     f.heading("RF board harness: J603 radio (JST GH 15p), J604 GNSS + magnetometer I2C (JST GH 8p)")
-    rn = {"RADIO_SCK", "RADIO_MOSI", "RADIO_MISO", "RADIO_CS_H"}
+    rn = {"RADIO_SCK", "RADIO_MOSI", "RADIO_MISO", "RADIO_NSS"}
     f.place("J603", P.CONN("BM15B-GHS-TBT", 15),
             {str(i + 1): (n if n in sch.POWER or n in rn else "^" + n) for i, n in enumerate(RF_RADIO)})
     f.place("J604", P.CONN("BM08B-GHS-TBT", 8), {str(i + 1): net(n) for i, n in enumerate(RF_GNSS)})
-    desc = {"RADIO_CS_H": "RADIO_CS (22R)", "RADIO_SCK": "RADIO_SCK (22R)", "RADIO_MOSI": "RADIO_MOSI (22R)",
+    desc = {"RADIO_NSS": "RADIO_NSS (22R)", "RADIO_TXEN": "RADIO_TXEN (pin 17)", "RADIO_RFOFF": "RADIO_RFOFF (TCA9535 P14)", "RADIO_SCK": "RADIO_SCK (22R)", "RADIO_MOSI": "RADIO_MOSI (22R)",
             "RADIO_MISO": "RADIO_MISO (22R)", "GNSS_TX": "GNSS_TX (MCU TX1 -> GNSS RXD)",
             "GNSS_RX": "GNSS_RX (MCU RX1 <- GNSS TXD)", "GNSS_PPS": "GNSS_PPS (GNSS -> MCU pin 22)",
             "RADIO_RST": "RADIO_RST (10k pull-up)", "I2C_SDA": "I2C_SDA (mag)", "I2C_SCL": "I2C_SCL (mag)"}
@@ -329,7 +332,7 @@ def stack_interface():
         "DESIGN NOTES\n"
         "- J601/J602 nets come from the same source list as power_io (tools/schgen/stack_pinout.py): pin n = pin n.\n"
         "- RF harness split into two connectors: one GH-15 cannot carry 15 signals/rails plus enough GND returns.\n"
-        "  J603 radio: 2x +3V3_RF (~140 mA TX), 7x GND, SPI with GND between SCK and MOSI/MISO.\n"
+        "  J603 radio: 2x +3V3_RF (~140 mA TX), 4x GND, SPI with GND around SCK, TXEN + RFOFF for the PA/LNA switch.\n"
         "  J604: GNSS UART + PPS, magnetometer I2C (Wire, shared with INA228 / TCA9535), +3V3_SENS.\n"
         "- SPI0 is shared by the radio (CS pin 10) and the expansion port (CS pin 36); 22R series resistors split the\n"
         "  branches so each cable stub is source-terminated. Expansion lines have a further 100R on the power board.\n"
@@ -359,7 +362,7 @@ def root(children):
         "BOARD NOTES - " + BOARD + "\n"
         "- Outline: round, Ø70 mm, 1.6 mm thick, 4 layers (GND plane on L2)\n"
         "- Mounting: 4x M2.5 holes (H1-H4, NPTH 2.7 mm) on Ø60 mm bolt circle, 90° spacing (same as Power/IO)\n"
-        "- MCU: PJRC Teensy 4.1 socketed (2x Mill-Max 315 low profile), clamp strap, W25N01 NAND on Teensy bottom\n"
+        "- MCU: PJRC Teensy 4.1 socketed (2x Mill-Max 315 low profile), clamp strap, W25N02KV NAND on Teensy bottom\n"
         "- Sensors: ICM-45686 + BMI088 IMUs, ADXL375 (DNP), BMP581 + MS5607 baros on SPI1\n"
         "- Links: 2x GH-15 stack to Power/IO, GH-15 + GH-8 harness to RF board\n"
         "\n"

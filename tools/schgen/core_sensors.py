@@ -18,7 +18,7 @@ def imu():
     f.place("C302", P.C("100n"), {"1": "+3V3_SENS", "2": "GND"}, value="100n VDDIO")
     f.place("R301", P.R("10k"), {"1": "+3V3_SENS", "2": "^ICM_CS"})
     f.newline()
-    f.heading("Secondary IMU BMI088 (SPI1, accel CS pin 34 / INT1 pin 16, gyro CS pin 35 / INT3 pin 17)")
+    f.heading("Secondary IMU BMI088 (SPI1, accel CS pin 34 / INT1 pin 16, gyro CS pin 35 / INT3 via TCA9535 P13)")
     f.place("U302", P.BMI088(), {"8": SPI["sck"], "9": SPI["mosi"], "15": SPI["miso"], "10": SPI["miso"],
                                   "14": "^BMI_ACC_CS", "5": "^BMI_GYR_CS", "7": "GND", "16": "^BMI_ACC_INT", "1": "NC",
                                   "12": "^BMI_GYR_INT", "13": "NC", "3": "+3V3_SENS", "11": "+3V3_SENS",
