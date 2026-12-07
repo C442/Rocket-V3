@@ -104,7 +104,9 @@ for u, k, cin in (("U101", 0, ("C101", "C102")), ("U102", 4, ("C105",))):
     for ref, y in ((tim, -1.05), (ilm, 0.0), (dvdt, 1.05)):
         P.rel(ref, u, 3.15, y, 0)          # 0.6 mm gap: room for the GND pin 8 via
     for i, c in enumerate(cin):
-        P.rel(c, u, 0.0 if len(cin) == 1 else (-1.6 + 3.2 * i), -2.35, 0)
+        # C101 turned 180 deg: its VBAT_IN pad sits right above the IN bar, so IN and both caps join in one
+        # solid copper area (no neck between a GND pad and the OUT bar)
+        P.rel(c, u, 0.0 if len(cin) == 1 else (-1.6 + 3.2 * i), -2.35, 180 if c == "C101" else 0)
 # VBAT_SENSE divider + filter (R112/R113, R114, C110 -> J601 pin 15): one row near the J601 end
 for i, ref in enumerate(("R112", "R113", "R114", "C110")):
     P.at(ref, 106.0 + 1.25 * i, 92.0, 90, TOP)

@@ -24,27 +24,27 @@ Freerouting gets the inner layers as power planes, so all signals are on F.Cu / 
 
 ## Hand-routed (fixed before Freerouting)
 
-- **Battery eFuse U101.** The VIN bar leaves at its top end to C102 / C101 / J101, and the VOUT bar leaves at its bottom end. Both use a 0.28 mm neck, which is what fits between the 0.2 mm pin gaps. The path then widens into a 0.8 mm track plus a pour to the shunt. The GND pin 8 sits between pins 7 and 9 and gets a short stub to its own via. To make room for that via, the right-hand part column moved out by 0.6 mm.
+- **Battery eFuse U101.** IN and OUT are each a single 0.3 × 2.4 mm bar pin, 0.2 mm from its neighbours, so there are no paralleled pins to merge. The IN bar leaves at its top end and the OUT bar at its bottom end. Each pour comes to 0.25 mm from the bar end, which is the pour clearance to the neighbouring pins. The only narrow copper is a 0.3 mm stub, 0.27 mm long, the same width as the pin. C101 is turned 180°, so its VBAT_IN pad sits right above the IN bar and IN, C101 and C102 form one solid copper area. Three 0.8 mm vias below C101 / C102 tie it to the B.Cu VBAT_IN pour. The GND pin 8 sits between pins 7 and 9 and gets a short stub to its own via. To make room for that via, the right-hand part column moved out by 0.6 mm.
 - **Shunt to plane.** From C109 the VBAT_PROT side of the shunt drops through four 0.8/0.4 vias (in a row below C109) into the In2 VBAT_PROT plane.
-- **Pad eFuse U102.** Same pattern. VIN goes straight into C105. VOUT goes down to three 0.8 mm vias into the In2 VBAT_PROT plane.
+- **Pad eFuse U102.** Same pattern. The PAD_V_IN pour reaches the IN bar end, and C105 sits above it. The OUT bar goes into a 1.0 mm track and pour, then down three 0.8 mm vias into the In2 VBAT_PROT plane.
 - **Shunt Kelvin sense (R101 → INA228 U103).** The IN+ / IN− sense lines leave from the inner edges of the shunt pads through two vias. They run as a pair on B.Cu and come up next to pins 10 and 9. VBUS (pin 8) is tied to the IN+ line under the IC body. A keep-out between the shunt pads keeps the pours from touching the sense points.
 - **Buck converters U301 / U302.** Three parallel tracks join the SW pins to the inductor, with a switch-node pour over them. The VIN pins go straight to the 0402 HF cap and then to the bulk caps. One output strip runs through the three output caps. In both converters the input loop and output loop close on F.Cu, through the GND pour, the exposed pad and its thermal vias. The exposed-pad thermal vias connect solid to the pour, without thermal spokes. The FB divider resistor R306 / R316 was turned 180°, so its FB pad now sits next to the FB pin. U302 pin 14 (output sense) runs under the switch node to L302.
 
 ## Pours (priority 2 over the GND pour)
 
-- **F.Cu:** VBAT_IN (XT30 → eFuse), VBAT_EFUSE (eFuse → shunt, at least 3 mm wide), VBAT_PROT at the shunt, at both buck inputs and at the pad eFuse output, SERVO_A / SERVO_B at the output caps, both switch nodes, +5V_LOGIC along the 5 V caps, PAD_V_IN.
-- **B.Cu:** VBAT_IN under the XT30 → eFuse path (a second layer for the battery current), SERVO_A / SERVO_B under the eight PTC fuses, PAD_V_IN at J102.
+- **F.Cu:** VBAT_IN (XT30 → eFuse), VBAT_EFUSE (eFuse → shunt, at least 2.9 mm wide), VBAT_PROT at the shunt, at both buck inputs and at the pad eFuse output, SERVO_A / SERVO_B at the output caps, both switch nodes, +5V_LOGIC along the 5 V caps, PAD_V_IN.
+- **B.Cu:** VBAT_IN under the XT30 → eFuse path (a second layer for the battery current), SERVO_A / SERVO_B under the eight PTC fuses, PAD_V_IN at J102. The ESD arrays U401 / U402 sit in the middle of the servo pours, and their signal tracks can cut a pour in two. To prevent that, a 9 × 2 mm strip next to each array is kept free of tracks and vias, and the pour reaches into it. Both halves (two fuses each) always join there. The build checks that each servo pour is one piece (`SERVO POUR CHECK`).
 - **F.Cu and B.Cu:** GND everywhere else.
 - **Connections:** SMD pads connect solid. THT pads get thermal reliefs with 1.0 mm spokes, so the hand-soldered XT30 J101 stays easy to solder and still carries the current.
 
 ## Vias
 
-There are 253 vias in total: 209 at 0.6/0.3 and 44 at 0.8/0.4.
+There are 281 vias in total: 237 at 0.6/0.3 and 44 at 0.8/0.4.
 
-- **Servo rails:** 11 SERVO_A and 8 SERVO_B power vias join the F.Cu output pour to the B.Cu fuse pour.
-- **VBAT_IN:** 8 vias join the F.Cu and B.Cu battery pours.
-- **VBAT_PROT:** 4 shunt vias, 3 at the pad eFuse and 6 more from F.Cu islands into the In2 plane.
-- **GND stitching:** 47 vias on a 4 mm grid, 28 along the edge, and 4 for isolated pour pieces. Every F.Cu / B.Cu GND pour piece reaches the In1 plane.
+- **Servo rails:** 11 SERVO_A and 6 SERVO_B power vias join the F.Cu output pour to the B.Cu fuse pour.
+- **VBAT_IN:** 12 vias join the F.Cu and B.Cu battery pours, 3 of them right next to the eFuse IN pin.
+- **VBAT_PROT:** 4 shunt vias, 3 at the pad eFuse and more from the F.Cu islands into the In2 plane (18 in total).
+- **GND stitching:** 53 vias on a 4 mm grid, 25 along the edge, and 2 for isolated pour pieces. Every F.Cu / B.Cu GND pour piece reaches the In1 plane.
 - **Spacing:** hole-to-hole is at least 0.5 mm everywhere, and fiducials keep their 0.6 mm copper clearance (keep-out rule areas).
 
 ## Tracks inside pours (covered-track check)
@@ -53,32 +53,30 @@ After the pours are filled, `pio_route.py` looks for tracks that lie inside a fi
 
 1. Tracks that are fully covered by a same-net fill are deleted.
 2. Tracks that are mostly covered (50 % or more) are deleted one at a time. After each one the zones are refilled. If the number of unconnected items goes up, the track is put back.
-3. Track ends left dangling are removed.
+3. Track ends left dangling are removed, and so are vias that connect on fewer than two layers.
 
 The build then prints `COVERED-TRACK CHECK: 0`. It fails loudly if a fully covered track is left.
 
-Six partly covered tracks stay, because the connection needs them:
+Three partly covered tracks stay, because the connection needs them:
 
-- SERVO_A at C307
-- GND at U103
-- the VBAT_IN 0.28 mm neck at U101
-- two +5V_LOGIC tracks
-- one 0.5 mm VBAT_PROT track
+- a 0.2 mm GND track at U503
+- a 0.4 mm +5V_LOGIC track at L201
+- a 0.5 mm PAD_V_IN track at C105 / R106 (EN divider feed)
 
-The eFuse necks and the Kelvin sense lines are kept by design. Vias between two same-net pours are not removed, because they are stitching or current vias.
+The Kelvin sense lines are kept by design. Vias between two same-net pours are not removed, because they are stitching or current vias.
 
 ## Before / after (pruning and part turning)
 
 | | First routing (a6fa5e7) | Now |
 |---|---|---|
-| Track length | 2285 mm (F 1273 / B 1012) | 2320 mm (F 1240 / B 1080) |
-| Vias | 310 | 253 |
-| Tracks removed inside pours | 0 | 178 |
+| Track length | 2285 mm (F 1273 / B 1012) | 2096 mm (F 1224 / B 872) |
+| Vias | 310 | 281 |
+| Tracks removed inside pours | 0 | 164 |
 | Long GND tracks removed | 99 | 99 |
 
-24 two-pin parts were turned 180° toward their nets (list in PLACEMENT.md) and the board was rerouted.
+25 two-pin parts were turned 180° toward their nets, plus C101 at the eFuse (list in PLACEMENT.md), and the board was rerouted.
 
-Track length is about the same: Freerouting used the shorter paths for other signals. The removed tracks were short and wide. Via count dropped by 57.
+Track length dropped by about 190 mm. The via count is 29 lower than at first: the power tracks and their vias are gone, but there are more GND grid vias in the larger GND pour areas.
 
 ## Freerouting
 
@@ -90,12 +88,28 @@ Track length is about the same: Freerouting used the shorter paths for other sig
 
 - **DRC (`drc.rpt`):** 0 violations and 0 unconnected items. The 6 schematic-parity items are the fiducials ("extra footprint").
 - **Silkscreen overlap checker:** 0. **Alignment checker:** 0.
-- **Copper length:** 1240 mm on F.Cu, 1080 mm on B.Cu, in 980 segments.
-- **Covered-track check:** 0.
+- **Copper length:** 1224 mm on F.Cu, 872 mm on B.Cu, in 919 segments.
+- **Covered-track check:** 0. **Servo pour check:** one piece each.
 - **Images:** `copper_L1_F.png`, `copper_L2_In1.png`, `copper_L3_In2.png`, `copper_L4_B.png` (bottom mirrored), plus `render_*.png` and the `assembly_*.pdf` files.
+
+## Current capacity estimate (1 oz outer copper)
+
+The temperature rises use the IPC-2221 external-conductor formula for a long conductor. IPC-2152 gives lower values for 1 oz outer copper over a plane, so these are upper estimates. Widths are the narrowest measured cross-section of the fill.
+
+| Path | Current | Narrowest copper | ΔT |
+|---|---|---|---|
+| VBAT_IN, XT30 → eFuse | 5.5 A | 4.8 mm (F.Cu + B.Cu) | ≈ 5 °C |
+| eFuse IN / OUT pin exit | 5.5 A | 0.3 mm × 0.27 mm stub, then pour | see below |
+| VBAT_EFUSE, eFuse → shunt | 5.5 A | 2.9 mm | ≈ 12 °C |
+| Shunt → In2 plane | 5.5 A | 4 × 0.8/0.4 vias, 1.4 A each | ≈ 5 °C per via |
+| Servo rail pour, B.Cu | 3 A (buck limit) | 2.2 mm | ≈ 5 °C |
+| Servo B bridge to F405 / F406 | 2.2 A (2 × hold) / 4.4 A (2 × trip) | 1.6 mm | ≈ 4 °C / 18 °C |
+| Servo channel after the PTC | 1.1 A hold / 2.2 A trip | 0.8 mm track, ≤ 3.2 mm long | ≈ 3 °C / 12 °C |
+
+**Pin exit:** a 0.3 mm conductor at 5.5 A would be far too hot as a long track. Here it is only 0.27 mm long (one square), between the pin and a pour, so the long-track chart does not apply. It has about 0.44 mΩ and dissipates about 13 mW, while the eFuse itself dissipates about 850 mW (28 mΩ). The heat goes into the pin and the pour. The pin is itself 0.3 mm wide, so the land pattern sets the limit, not the routing.
 
 ## Compromises / open points
 
 - **CAN pair:** routed by Freerouting as two 0.2 mm tracks, not as an impedance-controlled 120 Ω pair. At 1 Mbit/s over about 30 mm on the board this is uncritical. A true 120 Ω pair would need its own width / gap calculation for this stack-up.
 - **Track style:** the autorouted signals are clean 45° work, but a few long B.Cu runs cross the board diagonally and split the bottom GND pour. The In1 GND plane under them is solid, so the return paths are intact. A manual tidy-up in KiCad is possible if you want it nicer.
-- **Current capacity:** set by pours and via counts. There is no copper-thickness or current simulation. Battery path (5.5 A): VBAT_IN is on F.Cu and B.Cu with 8 vias between them, VBAT_EFUSE is a pour of at least 3 mm, and four 0.8 mm vias lead from the shunt into the In2 plane. Servo rails: pours on both layers with 11 / 8 vias. 5 V: an F.Cu strip along the caps.
+- **Current capacity:** set by pours and via counts, estimated below. There is no copper-thickness or current simulation.
