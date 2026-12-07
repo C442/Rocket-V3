@@ -1424,18 +1424,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Harness connectors - pin-for-pin mates of core J603 / J604 (tools/schgen/stack_pinout.py)"
-		(exclude_from_sim no)
-		(at 15.24 25.4 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "b99a2439-109c-5acb-84eb-91ff585a036d")
-	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x15")
 		(at 124.46 58.42 0)
@@ -3216,7 +3204,7 @@
 	)
 	(text "HARNESS PINOUT\nJ401 radio = core J603 (BM15B-GHS-TBT)\n 1: +3V3_RF\n 2: +3V3_RF\n 3: GND\n 4: GND\n 5: RADIO_SCK\n 6: GND\n 7: RADIO_MOSI\n 8: RADIO_MISO\n 9: GND\n10: RADIO_NSS\n11: RADIO_IRQ\n12: RADIO_BUSY\n13: RADIO_RST\n14: RADIO_TXEN\n15: RADIO_RFOFF\nJ402 GNSS / mag = core J604 (BM08B-GHS-TBT)\n 1: +3V3_SENS\n 2: GND\n 3: GNSS_TX\n 4: GNSS_RX\n 5: GNSS_PPS\n 6: GND\n 7: I2C_SDA\n 8: I2C_SCL"
 		(exclude_from_sim no)
-		(at 287.02 38.1 0)
+		(at 279.4 27.94 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3224,18 +3212,6 @@
 			(justify left top)
 		)
 		(uuid "71fc8478-c36b-55f6-9085-b4e2966bd63d")
-	)
-	(text "Test points: rails (Keystone 5019), UART / PPS / I2C / radio (1 mm copper pads)"
-		(exclude_from_sim no)
-		(at 15.24 132.08 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "1d1118d3-11fa-52fb-b9b6-446d968f8bb1")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
@@ -5033,21 +5009,9 @@
 		)
 		(uuid "45cc5be2-465c-5299-a635-db2c5a8ce1ab")
 	)
-	(text "Power flags (rails arrive through the harness only)"
-		(exclude_from_sim no)
-		(at 15.24 190.5 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "1be361ae-24b6-56d0-9ecb-ed7ac89d3b6e")
-	)
 	(symbol
 		(lib_id "RocketX:+3V3_RF")
-		(at 30.48 203.2 0)
+		(at 287.02 165.1 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5056,7 +5020,7 @@
 		(fields_autoplaced yes)
 		(uuid "3ba3416f-be3d-51ae-bd13-16f9061dfa21")
 		(property "Reference" "#PWR040"
-			(at 30.48 207.01 0)
+			(at 287.02 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5065,7 +5029,7 @@
 			)
 		)
 		(property "Value" "+3V3_RF"
-			(at 30.48 199.644 0)
+			(at 287.02 161.544 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5073,7 +5037,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 30.48 203.2 0)
+			(at 287.02 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5082,7 +5046,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 203.2 0)
+			(at 287.02 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5091,7 +5055,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_RF\""
-			(at 30.48 203.2 0)
+			(at 287.02 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5113,8 +5077,8 @@
 	)
 	(wire
 		(pts
-			(xy 30.48 203.2)
-			(xy 43.18 203.2)
+			(xy 287.02 165.1)
+			(xy 299.72 165.1)
 		)
 		(stroke
 			(width 0)
@@ -5124,7 +5088,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 43.18 203.2 0)
+		(at 299.72 165.1 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5133,7 +5097,7 @@
 		(fields_autoplaced yes)
 		(uuid "e20fff00-d0d8-58fe-be61-9dcc5a275b2d")
 		(property "Reference" "#FLG002"
-			(at 43.18 201.295 0)
+			(at 299.72 163.195 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5142,7 +5106,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 43.18 199.39 0)
+			(at 299.72 161.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5150,7 +5114,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 43.18 203.2 0)
+			(at 299.72 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5159,7 +5123,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 43.18 203.2 0)
+			(at 299.72 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5168,7 +5132,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 43.18 203.2 0)
+			(at 299.72 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5190,7 +5154,7 @@
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_SENS")
-		(at 74.93 203.2 0)
+		(at 331.47 165.1 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5199,7 +5163,7 @@
 		(fields_autoplaced yes)
 		(uuid "a64bbf52-ee98-5d32-a003-4b3e5a18fba2")
 		(property "Reference" "#PWR041"
-			(at 74.93 207.01 0)
+			(at 331.47 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5208,7 +5172,7 @@
 			)
 		)
 		(property "Value" "+3V3_SENS"
-			(at 74.93 199.644 0)
+			(at 331.47 161.544 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5216,7 +5180,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 74.93 203.2 0)
+			(at 331.47 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5225,7 +5189,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 74.93 203.2 0)
+			(at 331.47 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5234,7 +5198,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_SENS\""
-			(at 74.93 203.2 0)
+			(at 331.47 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5256,8 +5220,8 @@
 	)
 	(wire
 		(pts
-			(xy 74.93 203.2)
-			(xy 87.63 203.2)
+			(xy 331.47 165.1)
+			(xy 344.17 165.1)
 		)
 		(stroke
 			(width 0)
@@ -5267,7 +5231,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 87.63 203.2 0)
+		(at 344.17 165.1 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5276,7 +5240,7 @@
 		(fields_autoplaced yes)
 		(uuid "7dc65005-3729-5975-b5d9-58c58e3a95b9")
 		(property "Reference" "#FLG003"
-			(at 87.63 201.295 0)
+			(at 344.17 163.195 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5285,7 +5249,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 87.63 199.39 0)
+			(at 344.17 161.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5293,7 +5257,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 87.63 203.2 0)
+			(at 344.17 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5302,7 +5266,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 87.63 203.2 0)
+			(at 344.17 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5311,7 +5275,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 87.63 203.2 0)
+			(at 344.17 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5333,7 +5297,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 119.38 203.2 0)
+		(at 375.92 165.1 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5342,7 +5306,7 @@
 		(fields_autoplaced yes)
 		(uuid "79358b2f-befb-56e8-b45a-685c79cc7694")
 		(property "Reference" "#PWR042"
-			(at 119.38 209.55 0)
+			(at 375.92 171.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5351,7 +5315,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 119.38 207.01 0)
+			(at 375.92 168.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5359,7 +5323,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 119.38 203.2 0)
+			(at 375.92 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5368,7 +5332,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 119.38 203.2 0)
+			(at 375.92 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5377,7 +5341,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 119.38 203.2 0)
+			(at 375.92 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5399,8 +5363,8 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 203.2)
-			(xy 132.08 203.2)
+			(xy 375.92 165.1)
+			(xy 388.62 165.1)
 		)
 		(stroke
 			(width 0)
@@ -5410,7 +5374,7 @@
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
-		(at 132.08 203.2 0)
+		(at 388.62 165.1 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5419,7 +5383,7 @@
 		(fields_autoplaced yes)
 		(uuid "8818399f-3fa9-5c54-b6a3-0de07473c024")
 		(property "Reference" "#FLG004"
-			(at 132.08 201.295 0)
+			(at 388.62 163.195 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5428,7 +5392,7 @@
 			)
 		)
 		(property "Value" "PWR_FLAG"
-			(at 132.08 199.39 0)
+			(at 388.62 161.29 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5436,7 +5400,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 132.08 203.2 0)
+			(at 388.62 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5445,7 +5409,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 132.08 203.2 0)
+			(at 388.62 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5454,7 +5418,7 @@
 			)
 		)
 		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 132.08 203.2 0)
+			(at 388.62 165.1 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5474,16 +5438,112 @@
 			)
 		)
 	)
-	(text "DESIGN NOTES\n- Rails come from the core board: +3V3_RF (TLV75533, radio) and +3V3_SENS (TPS7A2033, GNSS + magnetometer).\n- J401/J402 net lists are the same Python lists the core generator uses, so pin n mates pin n.\n- All signals 3.3 V logic. GNSS_TX = Teensy TX1 -> GNSS RXD, GNSS_RX = GNSS TXD -> Teensy RX1."
+	(rectangle
+		(start 15.24 15.24)
+		(end 269.24 116.84)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "cc809a37-b5a0-5a46-944f-6d522df41a13")
+	)
+	(text "Harness connectors: pin-for-pin mates of core J603 / J604"
 		(exclude_from_sim no)
-		(at 281.94 215.9 0)
+		(at 17.78 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "01454fb2-e68f-52c4-8414-adea0d96533b")
+	)
+	(rectangle
+		(start 274.32 15.24)
+		(end 403.86 116.84)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "a4140c70-88ff-57ff-a470-4af673fb8072")
+	)
+	(text "Harness pinout"
+		(exclude_from_sim no)
+		(at 276.86 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "0a0e9242-59b6-567f-8ea5-d977a130fd87")
+	)
+	(rectangle
+		(start 15.24 121.92)
+		(end 269.24 180.34)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "b0d23049-abe5-57b2-b165-33f50454ec74")
+	)
+	(text "Test points: rails (Keystone 5019), UART / PPS / I2C / radio (1 mm pads)"
+		(exclude_from_sim no)
+		(at 17.78 124.46 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "812f0f9c-1d6f-5ace-ac06-215c45acf56c")
+	)
+	(text "- Rails come from the core board: +3V3_RF (TLV75533, radio) and +3V3_SENS (TPS7A2033, GNSS + magnetometer).\n- J401/J402 net lists are the same Python lists the core generator uses, so pin n mates pin n.\n- All signals 3.3 V logic. GNSS_TX = Teensy TX1 -> GNSS RXD, GNSS_RX = GNSS TXD -> Teensy RX1."
+		(exclude_from_sim no)
+		(at 276.86 132.08 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "4c0bb2cf-4bf5-53ca-9244-b1b5bd7bde1c")
+		(uuid "f89cb2f9-881a-522a-a4e5-e0cf83d51da5")
+	)
+	(rectangle
+		(start 274.32 121.92)
+		(end 403.86 180.34)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "c300209f-2b6c-5f57-bec2-07d89baa8486")
+	)
+	(text "Design notes + Power flags"
+		(exclude_from_sim no)
+		(at 276.86 124.46 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "ae409cd1-e6a0-53f0-a2f6-e1e2e9868afc")
 	)
 	(embedded_fonts no)
 )

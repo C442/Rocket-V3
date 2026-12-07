@@ -1717,18 +1717,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "u-blox MAX-M10S-00B (UART to core Serial1, TIMEPULSE = PPS) on +3V3_SENS, RF_IN network wired at the pin"
-		(exclude_from_sim no)
-		(at 20.32 25.4 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "91294824-9002-5c58-b47e-f5ac0affa952")
-	)
 	(symbol
 		(lib_id "RF_GPS:MAX-M10S")
 		(at 101.6 88.9 0)
@@ -4379,9 +4367,20 @@
 		)
 		(uuid "1a8ba9c6-8902-5d63-8439-1284d41576b0")
 	)
+	(wire
+		(pts
+			(xy 203.2 101.6)
+			(xy 218.44 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3eb4eb1a-a5dd-5a7a-8a7c-7d3eadce39b5")
+	)
 	(symbol
 		(lib_id "Device:C")
-		(at 214.63 101.6 90)
+		(at 218.44 109.22 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4390,23 +4389,25 @@
 		(fields_autoplaced no)
 		(uuid "5f447168-e12b-521c-bc13-6ad840c6b15f")
 		(property "Reference" "C105"
-			(at 214.63 95.25 90)
+			(at 220.98 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "10n"
-			(at 214.63 97.79 90)
+			(at 220.98 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 218.44 100.6348 90)
+			(at 219.4052 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4415,7 +4416,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H103KA88-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 214.63 101.6 90)
+			(at 218.44 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4424,7 +4425,7 @@
 			)
 		)
 		(property "Description" "MLCC 10 nF 50 V X7R 0402"
-			(at 214.63 101.6 90)
+			(at 218.44 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4433,7 +4434,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 214.63 101.6 0)
+			(at 218.44 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4442,7 +4443,7 @@
 			)
 		)
 		(property "MPN" "GRM155R71H103KA88D"
-			(at 214.63 101.6 0)
+			(at 218.44 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4451,7 +4452,7 @@
 			)
 		)
 		(property "LCSC" "C77019"
-			(at 214.63 101.6 0)
+			(at 218.44 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4476,40 +4477,29 @@
 	)
 	(wire
 		(pts
-			(xy 210.82 101.6)
-			(xy 208.28 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "82e5883c-b395-568e-92c3-fab3092ae025")
-	)
-	(wire
-		(pts
+			(xy 218.44 105.41)
 			(xy 218.44 101.6)
-			(xy 220.98 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c8c71680-56da-5620-b6b6-a626bbbfa20e")
+		(uuid "6cab2a71-c085-5204-b213-fe4563201dde")
 	)
 	(wire
 		(pts
-			(xy 203.2 101.6)
-			(xy 208.28 101.6)
+			(xy 218.44 113.03)
+			(xy 218.44 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b2528c79-fbba-5761-beb9-745563f489ac")
+		(uuid "f415db04-72ab-5e00-80e5-68aadd473e07")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 220.98 101.6 0)
+		(at 218.44 116.84 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4518,7 +4508,7 @@
 		(fields_autoplaced yes)
 		(uuid "e0787bcc-0ee4-5e03-91d8-9bf138be7aa2")
 		(property "Reference" "#PWR009"
-			(at 220.98 107.95 0)
+			(at 218.44 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4527,16 +4517,15 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 220.98 105.41 0)
+			(at 218.44 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Footprint" ""
-			(at 220.98 101.6 0)
+			(at 218.44 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4545,7 +4534,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 220.98 101.6 0)
+			(at 218.44 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4554,7 +4543,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 220.98 101.6 0)
+			(at 218.44 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4705,16 +4694,64 @@
 		)
 		(uuid "57df2432-86bd-506f-8c90-6cc53a1f007d")
 	)
-	(text "DESIGN NOTES (u-blox MAX-M10S integration manual UBX-20053088, datasheet UBX-20035208)\n- VCC and V_IO tied to +3V3_SENS (u-blox 3.3 V reference design); VIO_SEL open = 3.3 V I/O. No series R > 0.2 Ohm on VCC.\n  u-blox gives no decoupling values: 10 uF + 100 nF at the VCC/V_IO pins is a design choice.\n- V_BCKP: u-blox says leave open when no backup supply is used (it does NOT say tie to VCC), so it is open by default.\n  Hot-start option: fit R101 (1k from +3V3_SENS) + C103 (backup cap) or replace C103 with a small cell.\n- RESET_N / SAFEBOOT_N / EXTINT to test pads only (internal pull-ups). Never put a capacitor on RESET_N.\n  SDA/SCL, LNA_EN unused -> open. UART: TXD -> GNSS_RX (Teensy RX1), RXD <- GNSS_TX (Teensy TX1).\n- RF_IN has an internal DC block and 50 Ohm match: patch feed -> R102 0R -> RF_IN on a short 50 Ohm coplanar line.\n- Active nose-cone antenna: remove R102, fit J101 + C104 (47 pF C0G) + bias-T R103 10R / C105 10 nF / L101 27 nH\n  (u-blox Fig. 28/37, Table 52; VCC_RF = VCC - 0.1 V, max 50 mA).\n- D101 ESD101-B1 (0.2 pF) DNP: u-blox names no RF_IN ESD part; fit for an external (u.FL) antenna.\n- PATCH: Taoglas CGGBP.18.4.A.02 on the TOP side (facing the nose), centred, solid GND (L1/L2) under it, 3 mm\n  keep-out at the feed; Taoglas characterises it on 70x70 mm ground - our Ø70 mm round board is slightly smaller."
+	(rectangle
+		(start 15.24 15.24)
+		(end 248.92 152.4)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f83f242e-b816-5e97-8454-53bb3a8f7070")
+	)
+	(text "GNSS u-blox MAX-M10S-00B (UART to core Serial1, TIMEPULSE = PPS) on +3V3_SENS"
 		(exclude_from_sim no)
-		(at 265.43 154.94 0)
+		(at 17.78 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "81a477b3-3091-5d3a-a0ad-9d3e48eea66b")
+	)
+	(text "- VCC and V_IO tied to +3V3_SENS (u-blox 3.3 V reference design); VIO_SEL open = 3.3 V I/O. No series R > 0.2 Ohm on VCC.\n  u-blox gives no decoupling values: 10 uF + 100 nF at the VCC/V_IO pins is a design choice.\n- V_BCKP: u-blox says leave open when no backup supply is used (it does NOT say tie to VCC), so it is open by default.\n  Hot-start option: fit R101 (1k from +3V3_SENS) + C103 (backup cap) or replace C103 with a small cell.\n- RESET_N / SAFEBOOT_N / EXTINT to test pads only (internal pull-ups). Never put a capacitor on RESET_N.\n  SDA/SCL, LNA_EN unused -> open. UART: TXD -> GNSS_RX (Teensy RX1), RXD <- GNSS_TX (Teensy TX1).\n- RF_IN has an internal DC block and 50 Ohm match: patch feed -> R102 0R -> RF_IN on a short 50 Ohm coplanar line.\n- Active nose-cone antenna: remove R102, fit J101 + C104 (47 pF C0G) + bias-T R103 10R / C105 10 nF / L101 27 nH\n  (u-blox Fig. 28/37, Table 52; VCC_RF = VCC - 0.1 V, max 50 mA).\n- D101 ESD101-B1 (0.2 pF) DNP: u-blox names no RF_IN ESD part; fit for an external (u.FL) antenna.\n- PATCH: Taoglas CGGBP.18.4.A.02 on the TOP side (facing the nose), centred, solid GND (L1/L2) under it, 3 mm\n  keep-out at the feed; Taoglas characterises it on 70x70 mm ground - our Ø70 mm round board is slightly smaller."
+		(exclude_from_sim no)
+		(at 256.54 25.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "336dd204-b027-5833-994a-90f29d8276b1")
+		(uuid "f809cb26-1e6b-5835-a032-74b06716b32c")
+	)
+	(rectangle
+		(start 254 15.24)
+		(end 403.86 152.4)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "28bce222-3d6b-5d35-aa73-41e80c3dc5af")
+	)
+	(text "Design notes"
+		(exclude_from_sim no)
+		(at 256.54 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "6416e458-ea30-5fd7-9a2e-56b1868e0e3b")
 	)
 	(wire
 		(pts

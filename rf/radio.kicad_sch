@@ -1354,18 +1354,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "E28-2G4M20S on +3V3_RF (bottom side), DIO1 = IRQ, IPEX antenna connector on the module"
-		(exclude_from_sim no)
-		(at 20.32 25.4 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "39929e8d-39bf-529a-8204-d190c2ad0e13")
-	)
 	(symbol
 		(lib_id "RocketX:E28-2G4M20S")
 		(at 139.7 76.2 0)
@@ -2551,18 +2539,6 @@
 			)
 		)
 	)
-	(text "PA / LNA switch: TX_EN = RADIO_TXEN (Teensy pin 17), RX_EN = NOR(TXEN, RFOFF)"
-		(exclude_from_sim no)
-		(at 152.4 116.84 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "3a6d93cf-631b-5f52-a1ec-bbc2f888cad4")
-	)
 	(symbol
 		(lib_id "74xGxx:74LVC1G02")
 		(at 91.44 116.84 0)
@@ -2939,9 +2915,20 @@
 		)
 		(uuid "9dc121d5-72c2-53d7-8e78-73bfc9b24140")
 	)
+	(wire
+		(pts
+			(xy 91.44 102.87)
+			(xy 91.44 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f43b9e8a-420f-58d5-b8ef-3fad76acfce7")
+	)
 	(symbol
 		(lib_id "RocketX:+3V3_RF")
-		(at 91.44 95.25 0)
+		(at 91.44 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -2950,7 +2937,7 @@
 		(fields_autoplaced yes)
 		(uuid "1ca4a68e-736a-5798-a8b8-77ec3e412054")
 		(property "Reference" "#PWR016"
-			(at 91.44 99.06 0)
+			(at 91.44 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2959,7 +2946,7 @@
 			)
 		)
 		(property "Value" "+3V3_RF"
-			(at 91.44 91.694 0)
+			(at 91.44 86.614 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2967,7 +2954,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 91.44 95.25 0)
+			(at 91.44 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2976,7 +2963,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 91.44 95.25 0)
+			(at 91.44 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2985,7 +2972,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_RF\""
-			(at 91.44 95.25 0)
+			(at 91.44 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3005,9 +2992,20 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 91.44 90.17)
+			(xy 83.82 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46cba63a-13a9-579c-8b26-ce208be77965")
+	)
 	(symbol
 		(lib_id "Device:C")
-		(at 102.87 99.06 90)
+		(at 83.82 97.79 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3016,23 +3014,25 @@
 		(fields_autoplaced no)
 		(uuid "484dcd41-3d15-5a7d-8930-df5baf579331")
 		(property "Reference" "C204"
-			(at 102.87 92.71 90)
+			(at 81.28 96.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "100n"
-			(at 102.87 95.25 90)
+			(at 81.28 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 106.68 98.0948 90)
+			(at 84.7852 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3041,7 +3041,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H104KE14-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 102.87 99.06 90)
+			(at 83.82 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3050,7 +3050,7 @@
 			)
 		)
 		(property "Description" "MLCC 100 nF 50 V X7R 0402"
-			(at 102.87 99.06 90)
+			(at 83.82 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3059,7 +3059,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 102.87 99.06 0)
+			(at 83.82 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3068,7 +3068,7 @@
 			)
 		)
 		(property "MPN" "GRM155R71H104KE14D"
-			(at 102.87 99.06 0)
+			(at 83.82 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3077,7 +3077,7 @@
 			)
 		)
 		(property "LCSC" "C77020"
-			(at 102.87 99.06 0)
+			(at 83.82 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3102,40 +3102,29 @@
 	)
 	(wire
 		(pts
-			(xy 99.06 99.06)
-			(xy 96.52 99.06)
+			(xy 83.82 93.98)
+			(xy 83.82 90.17)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3706b0b5-b575-531c-af04-4123f68b7a20")
+		(uuid "a1f37eb8-f9b6-57df-98a1-6f12a2c2d540")
 	)
 	(wire
 		(pts
-			(xy 106.68 99.06)
-			(xy 109.22 99.06)
+			(xy 83.82 101.6)
+			(xy 83.82 105.41)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "008114e6-20f9-5d2f-8160-ee26246a2be3")
-	)
-	(wire
-		(pts
-			(xy 91.44 99.06)
-			(xy 96.52 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8a7b2a9a-a57f-55f0-b30e-27146c3dbdcb")
+		(uuid "4cd6e96b-e062-5936-b160-aa7677231d49")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 109.22 99.06 0)
+		(at 83.82 105.41 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -3144,7 +3133,7 @@
 		(fields_autoplaced yes)
 		(uuid "d56c6061-c67e-5aab-9720-a41639f2f6f5")
 		(property "Reference" "#PWR017"
-			(at 109.22 105.41 0)
+			(at 83.82 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3153,16 +3142,15 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 109.22 102.87 0)
+			(at 83.82 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(hide yes)
 			)
 		)
 		(property "Footprint" ""
-			(at 109.22 99.06 0)
+			(at 83.82 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3171,7 +3159,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 109.22 99.06 0)
+			(at 83.82 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3180,7 +3168,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 109.22 99.06 0)
+			(at 83.82 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3638,38 +3626,64 @@
 		)
 		(uuid "b1d83a86-70d4-52ea-95f4-037a3e4fe136")
 	)
-	(text "DESIGN NOTES (Ebyte E28-2G4M20S user manual, chip SX1281)\n- TX_EN (pin 9) and RX_EN (pin 8) are host-driven, active-high PA / LNA enables. The SX128x has no automatic\n  RF-switch DIO (unlike SX126x DIO2), so the MCU must drive them (as ExpressLRS E28 targets do).\n- Teensy had no free pin: pin 17 was freed by moving the BMI088 gyro INT3 to the TCA9535 (core board).\n  One fast GPIO (TXEN) switches TX/RX through the NOR gate; RFOFF (TCA9535 P14, slow) turns both amps off.\n- Supply 1.8-3.6 V (>= 3.3 V for full power), 140 mA TX bursts: 22 uF + 10 uF + 100 nF at pin 1. Ebyte gives no values.\n  Set SX1281 output to about -2 dBm for 20 dBm at the module output (Ebyte recommendation).\n- NRESET has a 50k internal pull-up (+10k pull-up on the core board). DIO2/DIO3 unused.\n- Antenna: Molex 1461530100 2.4 GHz flex antenna (100 mm U.FL lead) plugged into the module IPEX, stuck to the\n  bay wall. No ESD footprint is possible in that path (connector on the module); handle the antenna with ESD care.\n- Module on the BOTTOM side; keep copper away from under its antenna end; module is 26.5 x 15 mm.\n- E28 land pattern built from the manual drawing (pitch 1.27 mm): verify against Ebyte's drawing before layout."
+	(rectangle
+		(start 15.24 15.24)
+		(end 248.92 147.32)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f5280c06-0798-5135-9536-7f8a11d07cd2")
+	)
+	(text "Radio E28-2G4M20S on +3V3_RF (bottom), DIO1 = IRQ, PA/LNA: TX_EN = TXEN, RX_EN = NOR(TXEN, RFOFF)"
 		(exclude_from_sim no)
-		(at 267.97 25.4 0)
+		(at 17.78 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "0bff39ed-3442-5175-8a5c-d3c32e85f0ec")
+	)
+	(text "- TX_EN (pin 9) and RX_EN (pin 8) are host-driven, active-high PA / LNA enables. The SX128x has no automatic\n  RF-switch DIO (unlike SX126x DIO2), so the MCU must drive them (as ExpressLRS E28 targets do).\n- Teensy had no free pin: pin 17 was freed by moving the BMI088 gyro INT3 to the TCA9535 (core board).\n  One fast GPIO (TXEN) switches TX/RX through the NOR gate; RFOFF (TCA9535 P14, slow) turns both amps off.\n- Supply 1.8-3.6 V (>= 3.3 V for full power), 140 mA TX bursts: 22 uF + 10 uF + 100 nF at pin 1. Ebyte gives no values.\n  Set SX1281 output to about -2 dBm for 20 dBm at the module output (Ebyte recommendation).\n- NRESET has a 50k internal pull-up (+10k pull-up on the core board). DIO2/DIO3 unused.\n- Antenna: Molex 1461530100 2.4 GHz flex antenna (100 mm U.FL lead) plugged into the module IPEX, stuck to the\n  bay wall. No ESD footprint is possible in that path (connector on the module); handle the antenna with ESD care.\n- Module on the BOTTOM side; keep copper away from under its antenna end; module is 26.5 x 15 mm.\n- E28 land pattern built from the manual drawing (pitch 1.27 mm): verify against Ebyte's drawing before layout."
+		(exclude_from_sim no)
+		(at 256.54 25.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "a3f6f7f9-9359-580f-8b3e-6d90c1e53be4")
+		(uuid "91cf085d-263d-5d6e-bcb1-670621094e0a")
 	)
-	(wire
-		(pts
-			(xy 91.44 102.87)
-			(xy 91.44 99.06)
-		)
+	(rectangle
+		(start 254 15.24)
+		(end 403.86 147.32)
 		(stroke
-			(width 0)
-			(type default)
+			(width 0.5)
+			(type solid)
 		)
-		(uuid "752a9515-78c4-56a1-a6be-f358f52b6d85")
+		(fill
+			(type none)
+		)
+		(uuid "22c0311d-75ad-5df8-8e0c-f70d41f9c836")
 	)
-	(wire
-		(pts
-			(xy 91.44 99.06)
-			(xy 91.44 95.25)
+	(text "Design notes"
+		(exclude_from_sim no)
+		(at 256.54 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
 		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "90911ae0-2fdb-58fe-a6b7-6e5cf1220d22")
+		(uuid "8b5fc171-085e-5bb4-9605-202b47e4fde1")
 	)
 	(wire
 		(pts
@@ -3732,12 +3746,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c09e1eae-c00c-5d7e-8727-e9e33a16f1ea")
-	)
-	(junction
-		(at 91.44 99.06)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a463ad67-f613-571e-9c40-f70e3e866eb5")
 	)
 	(junction
 		(at 109.22 39.37)

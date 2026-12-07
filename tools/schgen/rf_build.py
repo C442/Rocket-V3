@@ -90,7 +90,7 @@ def gnss():
     # bias-T stack on the u.FL line: VCC_RF - R103 10R - BIAS (C105 10n) - L101 27n - UFL
     t, bias = w.v("R103", P.R("10", "1206"), n3[0], y2 - 30.48, "~GNSS_VCC_RF", "~GNSS_BIAS", dnp=True)
     w.label("GNSS_VCC_RF", n3[0], y2 - 30.48)
-    w.hcap_gnd("C105", P.C("10n"), n3[0], bias[1], "~GNSS_BIAS", dnp=True)
+    w.hcap_gnd("C105", P.C("10n"), n3[0], bias[1], "~GNSS_BIAS", dx=15.24, dnp=True)
     t, b2 = w.v("L101", P.L27N(), n3[0], bias[1], "~GNSS_BIAS", "~GNSS_UFL", dnp=True)
     s.text("RF_IN: 50 Ohm coplanar feed - passive patch via R102 0R (fitted) or u.FL active antenna via C104 (DNP),"
            " ESD D101 (DNP), bias-T R103 / C105 / L101 (DNP)", XU - 50.8, y2 + 25.4, 1.5, True)
@@ -112,6 +112,10 @@ def gnss():
         "- PATCH: Taoglas CGGBP.18.4.A.02 on the TOP side (facing the nose), centred, solid GND (L1/L2) under it, 3 mm\n"
         "  keep-out at the feed; Taoglas characterises it on 70x70 mm ground - our Ø70 mm round board is slightly smaller.",
         page_w=420, page_h=297)
+    # ---------------- block layout (Ben's box style)
+    s.drop_texts(keep=("DESIGN NOTES", "RF_IN:"))
+    s.box(15.24, 15.24, 248.92, 152.4, "GNSS u-blox MAX-M10S-00B (UART to core Serial1, TIMEPULSE = PPS) on +3V3_SENS")
+    s.notes_box(254, 15.24, 403.86, 152.4, "Design notes")
     return s
 
 
@@ -153,9 +157,7 @@ def radio():
     s.move_field("TP201", "Value", o[0] + 6.35, o[1] - 5.08, "left")
     # NOR supply: short rail right above the gate (below the TXEN line), 100n to the right
     vx, vy = g["5"]
-    w.path((vx, vy), (vx, vy - 7.62))
-    w.pwr("+3V3_RF", vx, vy - 7.62)
-    w.hcap_gnd("C204", P.C("100n"), vx, vy - 3.81, "~+3V3_RF")
+    w.rail_cap("C204", P.C("100n"), (vx, vy), "+3V3_RF", right=False, up=12.7)
     # TXEN: E28 TX_EN <- line <- hierarchical label, branch down into NOR input 1, 100k pull-down
     i1, i2 = g["1"], g["2"]
     xn = i1[0] - 5.08
@@ -190,6 +192,11 @@ def radio():
         "- Module on the BOTTOM side; keep copper away from under its antenna end; module is 26.5 x 15 mm.\n"
         "- E28 land pattern built from the manual drawing (pitch 1.27 mm): verify against Ebyte's drawing before layout.",
         page_w=420, page_h=297)
+    # ---------------- block layout (Ben's box style)
+    s.drop_texts(keep=("DESIGN NOTES", "SWITCH TRUTH TABLE"))
+    s.box(15.24, 15.24, 248.92, 147.32,
+          "Radio E28-2G4M20S on +3V3_RF (bottom), DIO1 = IRQ, PA/LNA: TX_EN = TXEN, RX_EN = NOR(TXEN, RFOFF)")
+    s.notes_box(254, 15.24, 403.86, 147.32, "Design notes")
     return s
 
 
@@ -208,14 +215,11 @@ def magnetometer():
     # VDD + VDDIO joined at the rail, 1u at VDD (left), 100n at VDDIO (right)
     (x1, y), (x2, _) = u["2"], u["13"]
     xm = (x1 + x2) / 2
-    w.path((x1, y), (x1, y - 10.16), (xm, y - 10.16), (x2, y - 10.16), (x2, y))
-    w.pwr("+3V3_SENS", xm, y - 10.16)
-    l, r = w.h("C301", P.C("1u25"), x1 - 17.78, y - 5.08, "~GND", "~+3V3_SENS", fields="above", rot=270, value="1u VDD")
-    w.path(r, (x1, y - 5.08))
-    w.gnd(*l, text=False)
-    l, r = w.h("C303", P.C("100n"), x2 + 5.08, y - 5.08, "~+3V3_SENS", "~GND", fields="above", value="100n VDDIO")
-    w.path((x2, y - 5.08), l)
-    w.gnd(*r, text=False)
+    yr = y - 25.4
+    w.path((x1, y), (x1, yr), (xm, yr), (x2, yr), (x2, y))
+    w.pwr("+3V3_SENS", xm, yr)
+    w.hcap_gnd("C301", P.C("1u25"), x1, yr, "~+3V3_SENS", right=False, value="1u VDD")
+    w.hcap_gnd("C303", P.C("100n"), x2, yr, "~+3V3_SENS", right=True, value="100n VDDIO")
     # I2C (pull-ups DNP: the core board has them), staggered so neither pull-up crosses a line
     xn = u["16"][0] - 10.16
     for p, name, ref in (("16", "I2C_SDA", "R301"), ("1", "I2C_SCL", "R302")):
@@ -252,6 +256,11 @@ def magnetometer():
         "  traces; no traces under the sensor or on the opposite side; no magnetisable parts nearby (shield cans, battery,\n"
         "  steel screws - use brass/nylon M2.5 hardware near it). Fields > 10 G need a SET/RESET pulse afterwards.",
         page_w=420, page_h=297)
+    # ---------------- block layout (Ben's box style)
+    s.drop_texts(keep=("DESIGN NOTES",))
+    s.move((15, 20, 200, 115, 0, 12.7))
+    s.box(15.24, 15.24, 200.66, 129.54, "Magnetometer MMC5983MA, I2C mode (CS tied to VDDIO), address 0x30")
+    s.notes_box(205.74, 15.24, 403.86, 129.54, "Design notes")
     return s
 
 
@@ -332,6 +341,14 @@ def stack_interface():
         "- J401/J402 net lists are the same Python lists the core generator uses, so pin n mates pin n.\n"
         "- All signals 3.3 V logic. GNSS_TX = Teensy TX1 -> GNSS RXD, GNSS_RX = GNSS TXD -> Teensy RX1.",
         page_w=420, page_h=297)
+    # ---------------- block layout (Ben's box style)
+    s.drop_texts(keep=("DESIGN NOTES", "HARNESS PINOUT"))
+    s.move((15, 192, 140, 210, 256.54, -38.1))
+    s.set_text("HARNESS PINOUT", 279.4, 27.94)
+    s.box(15.24, 15.24, 269.24, 116.84, "Harness connectors: pin-for-pin mates of core J603 / J604")
+    s.box(274.32, 15.24, 403.86, 116.84, "Harness pinout")
+    s.box(15.24, 121.92, 269.24, 180.34, "Test points: rails (Keystone 5019), UART / PPS / I2C / radio (1 mm pads)")
+    s.notes_box(274.32, 121.92, 403.86, 180.34, "Design notes + Power flags")
     return s
 
 
