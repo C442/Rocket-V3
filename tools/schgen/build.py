@@ -93,15 +93,17 @@ def power_input():
     w.path((xa, R), (xa, e["8"][1]), e["8"])
     w.path((xa, e["10"][1]), e["10"])
     w.path((xb, R), (xb, e["9"][1]), e["9"])
-    s.move_field("U103", "Reference", XI + 2.54, YI - 13.97, "left")
+    s.move_field("U103", "Reference", XI - 8.13, YI - 11.18, "left")
     s.move_field("U103", "Value", XI + 2.54, YI + 13.97, "left")
-    # VS: rail up, decoupling cap horizontal to a GND symbol
+    # VS: rail up, decoupling cap upright beside the pin, GND down
     vs = e["6"]
-    w.path(vs, (vs[0], vs[1] - 2.54))
-    w.pwr("+3V3_EXP", vs[0], vs[1] - 2.54)
-    cl, cr = w.h("C111", P.C("100n"), vs[0] + 2.54, vs[1] - 2.54, "~+3V3_EXP", "~GND")
-    w.path((vs[0], vs[1] - 2.54), cl)
-    w.gnd(*cr, text=False)
+    yr = vs[1] - 11.43
+    w.path(vs, (vs[0], yr), (vs[0] + 6.35, yr))
+    w.pwr("+3V3_EXP", vs[0], yr)
+    c = w.part("C111", P.C("100n"), vs[0] + 6.35, yr + 6.35, {"1": "~+3V3_EXP", "2": "~GND"}, stub=1.27)
+    w.gnd(*c["2"], text=False)
+    s.move_field("C111", "Reference", vs[0] + 8.89, yr + 5.08, "left")
+    s.move_field("C111", "Value", vs[0] + 8.89, yr + 7.62, "left")
     # A1/A0 to GND (address 0x40)
     a1, a0 = e["1"], e["2"]
     w.path(a1, (a1[0] + 2.54, a1[1]), (a0[0] + 2.54, a0[1]), a0)
@@ -201,6 +203,14 @@ def power_input():
         "- UMB UART shares the stack UART_TX/UART_RX with the expansion port (no free stack pins);\n"
         "  expansion RX series resistor R505 is DNP by default (see can_expansion).\n"
         "- XT30PW-M: KiCad footprint marks pad 1 '-' / pad 2 '+'; Amass drawing has no polarity mark -> verify on part.")
+    # ---------------- Ben's block layout
+    s.drop_texts(keep=("DESIGN NOTES",))
+    s.move((255, 30, 300, 70, 53.34, 24.13),          # VBAT_SENSE
+           (185, 236, 330, 250, 73.66, -2.54))        # power flags into the notes box
+    s.box(15.24, 15.24, 246.38, 139.7, "Protected Battery Input with current / voltage measurement")
+    s.box(251.46, 15.24, 403.86, 139.7, "Additional independent voltage measurement")
+    s.box(15.24, 142.24, 246.38, 281.94, "External Power + UART")
+    s.notes_box(251.46, 142.24, 403.86, 248.92, "Design notes + Power flags")
     return s
 
 
@@ -260,6 +270,13 @@ def logic_power():
         "- TLV75533: VIN 1.45-5.5 V, CIN >= 1 uF, COUT 1 uF (>= 0.47 uF effective). +3V3_EXP also powers on-board 3.3 V\n"
         "  logic (INA228, 74LVC2G08, TCAN1044 VIO, pull-ups, arming loop). Expansion port gets it through PTC F504.\n"
         "- Budget: +5V_LOGIC 1 A = core stack (2 pins) + CAN 5 V (0.5 A PTC) + EXP 5 V (0.5 A PTC) + LDO.")
+    # ---------------- Ben's block layout
+    s.drop_texts(keep=("DESIGN NOTES",))
+    s.move((150, 45, 175, 56, 74.93, 97.79),          # +5V_LOGIC power flag into the notes box
+           (15, 20, 149.9, 140, 63.5, 53.34))         # both converters
+    s.box(78.74, 68.58, 210.82, 134.62, "5V Buck Converter for logic")
+    s.box(78.74, 139.7, 210.82, 205.74, "3V3 LDO for local logic and expansion port")
+    s.notes_box(220.98, 104.14, 353.06, 170.18, "Design notes + Power flags", body_dy=12.7)
     return s
 
 
@@ -320,9 +337,7 @@ def servo_power():
         w.path(l2, (xe, y_out))
         yfb = y_out + 15.24
         w.v("R%d" % (n + 5), P.R("536k"), xf, y_out, "SERVO_" + X, "FB_" + X)
-        w.v("R%d" % (n + 6), P.R("102k"), xf, yfb, "FB_" + X, "GND")
-        w.path((xf, yfb), (xf + 10.16, yfb))
-        w.v("R%d" % (n + 7), P.R("432k"), xf + 10.16, yfb, "FB_" + X, "GND", dnp=True)
+        w.v("R%d" % (n + 6), P.R("82.5k"), xf, yfb, "FB_" + X, "GND")
         fb = e["5"]
         w.path(fb, (fb[0] + 5.08, fb[1]), (fb[0] + 5.08, yfb), (xf, yfb))
         w.caps(xf + 20.32, y_out, [("C%d" % (n + k), P.C("22u16")) for k in (5, 6, 7)], "SERVO_" + X)
@@ -375,24 +390,6 @@ def servo_power():
     w.path(r2, (r2[0] + 12.7, ret[1]))
     w.v("R325", P.R("10k"), r2[0] + 5.08, ret[1], "~^ARM_STATUS", "GND")
     w.hlabel("ARM_STATUS", r2[0] + 12.7, ret[1], "output")
-    # ---------------- HV option
-    y0 = 162.56
-    s.text("DNP option: HV servos - U304 eFuse feeds SERVO_B directly from VBAT_PROT", x0r, y0, 2.0, True)
-    R = y0 + 22.86
-    XU = x0r + 55.88
-    e = w.part("U304", P.TPS25947(), XU, R + 7.62, {"5": "VBAT_PROT", "6": "SERVO_B", "1": "EN_B", "2": "~GND",
-                                                    "4": "NC", "3": "NC", "7": "HV_DVDT", "10": "HV_ITMR",
-                                                    "9": "HV_ILM", "8": "GND"}, dnp=True)
-    w.pwr("VBAT_PROT", XU - 27.94, R)
-    w.path((XU - 27.94, R), e["5"])
-    w.path(e["1"], (e["1"][0] - 7.62, e["1"][1]))
-    w.label("EN_B", e["1"][0] - 7.62, e["1"][1], right=False)
-    w.path(e["2"], (e["2"][0] - 2.54, e["2"][1]), (e["2"][0] - 2.54, e["2"][1] + 2.54))
-    w.gnd(e["2"][0] - 2.54, e["2"][1] + 2.54, text=False)
-    w.path(e["6"], (e["6"][0] + 5.08, R))
-    w.pwr("SERVO_B", e["6"][0] + 5.08, R)
-    efuse_bottom(w, XU, R, (("C323", P.C("1n"), {"dnp": True}), ("C322", P.C("2n2"), {"dnp": True}),
-                            ("R326", P.R("1.1k"), {"dnp": True})), ("HV_DVDT", "HV_ITMR", "HV_ILM"))
     f.rows += [(25, 270, 410)]
     f.y = 187.96
     f.notes(
@@ -409,6 +406,20 @@ def servo_power():
         "- HV option (all DNP): fit U304, R326 (3.0 A limit), C322, C323; REMOVE L302 so the buck is disconnected;\n"
         "  change D402 (SERVO_B TVS) to SMF15A. U304 EN = EN_B (arming still applies), OVLO grounded (no OV trip),\n"
         "  SERVO_B then = VBAT (6.0-12.6 V). Servo V+ PTCs (16 V) remain within rating up to 12.6 V.")
+    # ---------------- Ben's block layout
+    s.drop_texts(keep=("DESIGN NOTES",))
+    s.move((25, 28, 182, 100, -11.43, -1.27),          # buck A
+           (25, 100.1, 182, 182, -11.43, 22.86),       # buck B
+           (185, 60, 210, 70, -25.4, 186.69),          # SERVO_A power flag
+           (185, 140, 210, 150, 1.27, 107.95),         # SERVO_B power flag
+           (205, 30, 340, 85, 22.86, 8.89),            # enable logic
+           (340.1, 25, 360, 60, -124.46, 204.47),      # PG_SERVO pull-up
+           (205, 100, 300, 160, 49.53, 44.45))         # arming connector
+    s.box(15.24, 15.24, 182.88, 116.84, "6V Servo A rail (3A)")
+    s.box(15.24, 119.38, 182.88, 220.98, "6V Servo B rail (3A)")
+    s.box(190.5, 15.24, 403.86, 116.84, "Arming logic")
+    s.box(190.5, 119.38, 403.86, 220.98, "Physical Arming Connector: loop closed = ARMED, open/unplugged = SAFE")
+    s.notes_box(15.24, 228.6, 294.64, 279.4, "Design notes + Power flags + Pullup")
     return s
 
 
@@ -466,8 +477,18 @@ def servo_outputs():
         "- 220R series on every PWM signal; TPD4E05U06 (IEC 61000-4-2 +-12 kV contact) on every SIG pin.\n"
         "- V+ pins: protected by the rail TVS SMF9.0A (Vrwm 9 V, 6 V rail option OK) behind the low-ohm PTC.\n"
         "  GND pins are the reference (no TVS). Place D401/D402 at the connector row.\n"
-        "- With the HV option (VBAT on SERVO_B) replace D402 with SMF15A.\n"
         "- Teensy 4.1 PWM outputs are 3.3 V; most servos accept 3.3 V logic.")
+    # ---------------- Ben's block layout
+    s.drop_texts(keep=("DESIGN NOTES",))
+    s.move((20, 30, 130, 136, 25.4, -5.08),            # CH1-CH4
+           (205, 30, 320, 136, 33.02, -5.08),          # CH5-CH8
+           (20, 140, 140, 190, 26.67, 43.18),          # ESD CH1-CH4
+           (205, 140, 330, 190, 38.1, 2.54))           # ESD CH5-CH8
+    s.box(15.24, 15.24, 182.88, 139.7, "CH1-CH4 on SERVO_A (rail TVS at the bottom of the bus)")
+    s.box(193.04, 15.24, 403.86, 139.7, "CH5-CH8 on SERVO_B (rail TVS at the bottom of the bus)")
+    s.box(15.24, 142.24, 182.88, 266.7, "ESD Protection CH1 - CH4")
+    s.box(193.04, 142.24, 403.86, 190.5, "ESD Protection CH5 - CH8")
+    s.notes_box(193.04, 193.04, 403.86, 248.92, "Design Notes", body_dy=17.78)
     return s
 
 
@@ -630,6 +651,14 @@ def can_expansion():
         "- UART_TX/UART_RX are shared with the pad umbilical (power_input). R505 (expansion RX) DNP by default to avoid two\n"
         "  drivers on UART_RX; fit R505 and remove R111 to give the UART to a mission board.\n"
         "- EXP_INT: open-drain / active-low recommended for mission boards, 10k pull-up R511.")
+    # ---------------- Ben's block layout
+    s.drop_texts(keep=("DESIGN NOTES",))
+    s.move((190, 28, 405, 205, 1.27, 0),               # expansion port
+           (15, 160, 185, 210, 2.54, 38.1))            # expansion ESD
+    s.box(15.24, 15.24, 182.88, 157.48, "CAN FD with optional termination")
+    s.box(190.5, 15.24, 403.86, 208.28, "Expansion port")
+    s.box(15.24, 162.56, 182.88, 279.4, "ESD Protection")
+    s.notes_box(190.5, 213.36, 403.86, 248.92, "Design Notes", body_dy=5.08)
     return s
 
 
@@ -704,6 +733,16 @@ def stack_interface():
         "  umbilical UART shares UART_TX/RX with the expansion port. GND pins separate the SPI group.\n"
         "- All stack signals are 3.3 V logic (Teensy 4.1 is NOT 5 V tolerant). +5V_LOGIC 2 pins (JST GH 1 A/pin).\n"
         "- LED currents: VBAT 10k -> ~1 mA at 12.6 V; servo rails 2.7k -> ~1.1 mA at 5 V.")
+    # ---------------- Ben's block layout
+    s.drop_texts(keep=("DESIGN NOTES", "PINOUT"))
+    s.move((20, 138, 265, 160, 17.78, 41.91),          # test points
+           (285, 138, 380, 180, 13.97, 2.54))          # rail LEDs
+    s.set_text("PINOUT", 325.12, 55.88)
+    s.box(15.24, 15.24, 271.78, 129.54, "Stack connectors to core board")
+    s.box(279.4, 15.24, 401.32, 129.54, "Pinout")
+    s.box(15.24, 132.08, 271.78, 246.38, "Test points (every rail + I2C)")
+    s.box(279.4, 132.08, 401.32, 190.5, "Rail indicator LEDs (0603)")
+    s.notes_box(279.4, 193.04, 401.32, 246.38, "Design Notes", body_dy=17.78)
     return s
 
 

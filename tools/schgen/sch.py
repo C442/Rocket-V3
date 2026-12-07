@@ -126,6 +126,86 @@ class Sheet:
                            ["stroke", ["width", 0.2], ["type", "dash"]], ["fill", ["type", "none"]],
                            ["uuid", uid(self.name, "r", x, y)]])
 
+    # ---------- block layout (Ben's style: every functional block in a framed box with its title inside) ----------
+    BOX_STROKE = 0.5
+
+    def box(self, x0, y0, x1, y1, title=None):
+        """Frame (0.5 mm solid, default graphics colour) around a functional block, title 2.54 mm inside the corner."""
+        self.items.append(["rectangle", ["start", x0, y0], ["end", x1, y1],
+                           ["stroke", ["width", self.BOX_STROKE], ["type", "solid"]], ["fill", ["type", "none"]],
+                           ["uuid", uid(self.name, "box", x0, y0)]])
+        if title:
+            self.text(title, round(x0 + 2.54, 4), round(y0 + 2.54, 4), 2.0, True)
+
+    def move(self, *regions):
+        """Translate blocks: regions = (x0, y0, x1, y1, dx, dy), ... Everything anchored inside a region (judged on the
+        ORIGINAL coordinates, first matching region wins) moves by its (dx, dy). A wire end inside a region moves with
+        it (KiCad move with rubber-banding)."""
+        if regions and not isinstance(regions[0], (tuple, list)):
+            regions = (regions,)
+
+        def delta(x, y):
+            for x0, y0, x1, y1, dx, dy in regions:
+                if x0 <= x <= x1 and y0 <= y <= y1:
+                    return dx, dy
+            return None
+        for it in self.items:
+            k = it[0]
+            if k == "wire":
+                for xy in it[1][1:]:
+                    d = delta(xy[1], xy[2])
+                    if d:
+                        xy[1], xy[2] = round(xy[1] + d[0], 4), round(xy[2] + d[1], 4)
+                continue
+            at = next((p for p in it if isinstance(p, list) and p and p[0] in ("at", "start")), None)
+            d = delta(at[1], at[2]) if at is not None else None
+            if not d:
+                continue
+            dx, dy = d
+            if k == "rectangle":
+                for p in it:
+                    if isinstance(p, list) and p and p[0] in ("start", "end"):
+                        p[1], p[2] = round(p[1] + dx, 4), round(p[2] + dy, 4)
+                continue
+            at[1], at[2] = round(at[1] + dx, 4), round(at[2] + dy, 4)
+            for p in it:
+                if isinstance(p, list) and p and p[0] == "property":
+                    pa = p[3]
+                    pa[1], pa[2] = round(pa[1] + dx, 4), round(pa[2] + dy, 4)
+        pts = set()
+        for x, y in self.wire_pts:
+            d = delta(x, y) or (0, 0)
+            pts.add((round(x + d[0], 4), round(y + d[1], 4)))
+        self.wire_pts = pts
+
+    def drop_texts(self, keep=()):
+        """Remove free texts (old headings / captions) except those starting with one of `keep`. Returns removed."""
+        out = [it for it in self.items if it[0] == "text" and not any(str(it[1]).startswith(k) for k in keep)]
+        for it in out:
+            self.items.remove(it)
+        return out
+
+    def set_text(self, prefix, x, y, new=None):
+        """Move (and optionally replace) the free text starting with `prefix`."""
+        for it in self.items:
+            if it[0] == "text" and str(it[1]).startswith(prefix):
+                at = next(p for p in it if isinstance(p, list) and p[0] == "at")
+                at[1], at[2] = x, y
+                if new is not None:
+                    it[1] = Q(new)
+                return it
+        raise KeyError(prefix)
+
+    def notes_box(self, x0, y0, x1, y1, title="Design notes", body_dy=7.62):
+        """Box for the sheet's DESIGN NOTES text: header line dropped, body placed under the box title."""
+        for it in self.items:
+            if it[0] == "text" and str(it[1]).startswith("DESIGN NOTES"):
+                body = str(it[1]).split("\n", 1)[1]
+                self.items.remove(it)
+                self.text(body, round(x0 + 2.54, 4), round(y0 + 2.54 + body_dy, 4))
+                break
+        self.box(x0, y0, x1, y1, title)
+
     # ---------- symbols ----------
     def _symbol(self, lib_id, ref, x, y, rot, unit, props, dnp=False, in_bom=True, mirror=None, hide_ref=False, on_board=True):
         self.libids.add(lib_id)
