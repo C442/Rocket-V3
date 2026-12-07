@@ -81,7 +81,7 @@ Ben's review: the radial zones stay, but parts that belong together must line up
 - The autoplacer searches in the anchor's frame (rotations relative to the anchor), then snaps a part onto a row or column of its group when it is less than 0.35 mm off.
 - The U501 caps (the ones "floating around") are now parallel to the chip.
 - eFuse groups: set resistors left, timer / ILIM / dV/dt right, input caps above, all in straight rows.
-- Small moves to make room for the frames: U101 / U102 to x 78.4 (y 98.5 / 109.5), R101 + U103 to x 87.7, U201 row to y 101.8, U303 to (109.4, 111.8), VBAT SENSE row to y 115.5, D101 under the XT30 (−) pad, D102 / U104 / R110 / R111 rows shifted 0.7 mm along J102.
+- Small moves to make room for the frames: U101 / U102 to x 78.4 (y 98.5 / 109.5), R101 + U103 in one line at y 94.6 (x 88.5 / 95.0), U201 row to y 101.8, U303 to (110.4, 111.8), VBAT SENSE row to y 92.0, D101 under the XT30 (−) pad, D102 / U104 / R110 / R111 rows shifted 0.7 mm along J102.
 
 **Alignment check** (`alignment_check()` in `pio_place.py`, run on every build): each part's rotation equals its group angle mod 90; in the radial zones a fuse / resistor follows its channel connector; parts in one row or column of a group are exactly collinear (anything between 0.01 and 0.35 mm off is flagged). Result: **0 problems**.
 
@@ -89,19 +89,21 @@ Ben's review: the radial zones stay, but parts that belong together must line up
 
 | Side | Frame | Type |
 |---|---|---|
-| Top | BATT eFUSE, PAD eFUSE, SHUNT, SERVO A BUCK, SERVO B BUCK, LOGIC SUPPLY, SERVO EN, STACK, VBAT SENSE | rectangle in the group's frame |
+| Top | BATT eFUSE, PAD eFUSE, SHUNT, SERVO A BUCK, SERVO B BUCK, LOGIC SUPPLY, SERVO EN, STACK, VBAT SENSE | upright rectangle |
 | Top | STATUS | clean polygon (the LEDs fan out radially) |
 | Bottom | SERVO 1-4, SERVO 5-8 | annular sector |
-| Bottom | CAN, CAN XCVR, ARM | rectangle in the connector's / IC's frame |
-| Bottom | EXPANSION, UMBILICAL | clean polygon (convex hull of the group) |
+| Bottom | CAN, CAN XCVR, ARM | upright rectangle (CAN clipped around its turned connector) |
+| Bottom | EXP, UMBILICAL | clean polygon (convex hull of the group) |
 
-- Bold 1.0 mm title in a band of the frame, and a 0.8 mm one-line description under it where there is room. The descriptions of BATT eFUSE, SERVO A/B BUCK, SERVO EN, CAN, EXPANSION, UMBILICAL and ARM did not fit and were left out.
-- Frames never cross a pad, a mask opening, a footprint's silk or the 0.6 mm edge keep-out. Neighbouring frames are kept apart where possible; CAN / SERVO 1-4, EXPANSION / CAN and EXPANSION / SERVO 5-8 touch at a corner.
+- All silk text reads horizontally (Ben, 2026-12-07: "turned randomly"); on the bottom it is mirrored so it reads correctly from the bottom side. Only the parts stay radial.
+- Bold 1.0 mm title and a 0.8 mm description, stacked (SERVO B BUCK: on one line). The title is at the top of its box where it fits; BATT eFUSE, PAD eFUSE and LOGIC SUPPLY have it at the bottom, because the top edge of those boxes is full of pads.
+- 13 of 17 frames carry their description. CAN, EXP, UMBILICAL and ARM have the title only: their free strip is blocked by fiducials, mounting holes, J301's mounting pad and the XT30 outline (moving the fiducials was tried and made it worse).
+- Frames never cross a pad, a mask opening, a footprint's silk or the 0.6 mm edge keep-out. Neighbouring frames are kept apart where possible; EXP / SERVO 5-8 touch at a corner.
 - The battery connector has no frame (a single part): it carries a "BATT XT30" label next to the footprint's +/− marks.
 
-**Labels.** Every test point, LED, solder jumper and servo output carries a function label: TP GND / SRV A / VBAT / 5V / 3V3 / GND / SRV B / SDA / SCL, LEDs VBAT / SRV A / SRV B, JP501/JP502 "CAN TERM", J401–J408 S1–S8. Board names: "RocketX PWR/IO rev A" (top) and "RocketX Power/IO rev A / 2026-12-07" (bottom).
+**Labels.** Every test point, LED, solder jumper and servo output carries a function label: TP GND / SRV A / VBAT / 5V / 3V3 / GND / SRV B / SDA / SCL, LEDs VBAT / SRV A / SRV B, JP501/JP502 "CAN TERM", J401–J408 S1–S8, J101 "BATT XT30". Labels sit just outside the part, never on a part body; a labelled part shows its refdes on Fab only. Board names: "RocketX PWR/IO rev A" (top) and "RocketX Power/IO rev A / 2026-12-07" (bottom).
 
-**Reference designators.** Uniform: 0.8 mm on silk (ICs, connectors, inductors, fuses, diodes) where there is a free spot along the part's axis, readable (bottom mirrored); 0.5 mm on Fab for every part, inside its outline along its long axis. 28 refdes are on silk, the other 125 are Fab-only.
+**Reference designators.** Uniform: 0.8 mm on silk (ICs, connectors, inductors, fuses, diodes) where there is a free spot along the part's axis, readable (bottom mirrored); 0.5 mm on Fab for every part, inside its outline along its long axis. 30 refdes are on silk, the other 123 are Fab-only.
 
 **Overlap checker** (`silk.py`, `Silk.check()`): every silk text against every pad, mask opening, hole, other text, footprint silk text and the edge keep-out; every frame against pads, footprint silk and the edge. Result: **0 problems**.
 

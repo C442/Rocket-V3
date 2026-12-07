@@ -1,14 +1,9 @@
-silk: frame BATT eFUSE: description left out (no room)
-silk: frame SERVO A BUCK: description left out (no room)
-silk: frame SERVO B BUCK: description left out (no room)
-silk: frame SERVO EN: description left out (no room)
-silk: frame CAN touches frame SERVO 1-4
 silk: frame CAN: description left out (no room)
-silk: frame EXPANSION touches frame CAN, frame SERVO 5-8
-silk: frame EXPANSION: description left out (no room)
+silk: frame EXP touches frame SERVO 5-8
+silk: frame EXP: description left out (no room)
 silk: frame UMBILICAL: description left out (no room)
 silk: frame ARM: description left out (no room)
-silk refdes on silk: 28, fab only: 125
+silk refdes on silk: 30, fab only: 123
 OVERLAP CHECK: 0 problem(s)
 ALIGNMENT CHECK: 0 problem(s)
 placed 163 / 163, off-board: -

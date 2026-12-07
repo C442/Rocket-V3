@@ -43,6 +43,19 @@ def readable(direction, side):
     return -phi
 
 
+def _sep_free(a, b):
+    """True when two convex polygons are separated (SAT), False when they overlap."""
+    for poly in (a, b):
+        for i in range(len(poly)):
+            (x1, y1), (x2, y2) = poly[i], poly[(i + 1) % len(poly)]
+            nx, ny = y1 - y2, x2 - x1
+            pa = [nx * x + ny * y for x, y in a]
+            pb = [nx * x + ny * y for x, y in b]
+            if max(pa) < min(pb) or max(pb) < min(pa):
+                return True
+    return False
+
+
 class Silk:
     def __init__(self, board, place, geoms):
         self.b, self.P, self.G = board, place, geoms
@@ -154,10 +167,26 @@ class Silk:
         pts.sort(key=lambda p: math.hypot(p[0] - pref[0], p[1] - pref[1]))
         return [(x, y, 0) for x, y in pts]
 
-    def label(self, side, s, cands, size=0.8, bold=True, kind="label", own=()):
+    def label(self, side, s, cands, size=0.8, bold=True, kind="label", own=(), avoid_court=False):
         """cands: [(x, y, direction_deg)] in board coordinates; first free one wins."""
+        def body(r, k=0.3):                  # courtyard shrunk by its margin ~ the part body
+            c = self.court(r)
+            mx, my = sum(p[0] for p in c) / 4, sum(p[1] for p in c) / 4
+            out = []
+            for px, py in c:
+                d = math.hypot(px - mx, py - my) or 1
+                out.append((px - (px - mx) / d * k, py - (py - my) / d * k))
+            return out
+        courts = [body(r) for r, pos in self.P.pos.items() if pos[3] == side and r in self.G
+                  and not r.startswith(("H", "FID"))]
         for x, y, d in cands:
             t = self._text(s, x, y, side, size, bold, readable(d, side))
+            if avoid_court:                  # never on top of a part body
+                bb = t.GetBoundingBox()
+                l, r_, tp, bt = (pcbnew.ToMM(v) for v in (bb.GetLeft(), bb.GetRight(), bb.GetTop(), bb.GetBottom()))
+                tb = [(l, tp), (r_, tp), (r_, bt), (l, bt)]
+                if any(_sep_free(tb, c) is False for c in courts):
+                    continue
             if not self.conflicts(t, side, own):
                 self.b.Add(t)
                 self._accept(t, side, kind, s)
@@ -358,6 +387,93 @@ class Silk:
             out.append((poly, M.polar(tr, am), M.polar(dr, am) if with_desc else None, am - 90))
         return out
 
+    def _upright_options(self, pts, margin, title, desc, kind):
+        """Upright text (Ben, 2026-12-07): the title reads horizontally at the top of the frame, the description
+        under it. `kind` rect: an axis-aligned rectangle around the group and its title block; hull: the convex
+        hull of the (turned) group plus the title block. Fallback: the block under the group."""
+        th, dh, gap, inner = 1.0, 0.8, 0.45, 0.4
+        grown = [(x + dx * margin, y + dy * margin) for x, y in pts
+                 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1), (.7, .7), (.7, -.7), (-.7, .7), (-.7, -.7))]
+        H = self._hull(grown)
+        xs = [p[0] for p in H]
+        ys = [p[1] for p in H]
+        X0, X1, Y0, Y1 = min(xs), max(xs), min(ys), max(ys)
+        tw = self.width(title, th, True)
+        dw = self.width(desc, dh, False) if desc else 0
+
+        def edge_y(x, top):
+            """y of the hull boundary at x (top: smallest y)."""
+            hits = []
+            for i in range(len(H)):
+                (ax, ay), (bx, by) = H[i], H[(i + 1) % len(H)]
+                if min(ax, bx) - 1e-9 <= x <= max(ax, bx) + 1e-9 and abs(bx - ax) > 1e-9:
+                    hits.append(ay + (by - ay) * (x - ax) / (bx - ax))
+            if not hits:
+                return None
+            return min(hits) if top else max(hits)
+
+        out = []
+        for mode in (("stack", "inline") if desc else ()) + ("none",):
+            with_desc = mode != "none"
+            inline = mode == "inline"                       # title and description on one line
+            stack = th + ((inner + dh) if mode == "stack" else 0)
+            W = ((tw + 0.6 + dw) if inline else max(tw, dw if with_desc else 0)) + 2 * gap + 0.6
+
+            def centres(bx, tcy, W=W, inline=inline, with_desc=with_desc):
+                if inline:
+                    tcx = bx - W / 2 + gap + 0.3 + tw / 2
+                    return (tcx, tcy), (tcx + tw / 2 + 0.6 + dw / 2, tcy + 0.08)
+                return (bx, tcy), ((bx, tcy + th / 2 + inner + dh / 2) if with_desc else None)
+            cxs = [(X0 + X1) / 2, X0 + W / 2, X1 - W / 2]
+            if kind == "hull":
+                tx = min(H, key=lambda p: p[1])[0]
+                cxs = [sum(xs) / len(xs), tx] + cxs
+            # above the group (preferred), beside it top-aligned (right, left), then below it
+            places = [("top", bx) for bx in cxs] + [("inside", bx) for bx in cxs] +                      [("right", X1 + W / 2), ("left", X0 - W / 2)] + [("bottom", bx) for bx in cxs]
+            # last resort: a free spot anywhere inside the frame (scan; once, for the plain hull)
+            if margin < 0.5 and (kind == "hull" or margin > 0.4):
+                nx = max(1, int((X1 - X0 - W) / 0.5))
+                ny = max(1, int((Y1 - Y0 - (2 * gap + stack)) / 0.5))
+                places += [("scan", (X0 + W / 2 + i * 0.5, Y0 + j * 0.5))
+                           for j in range(ny + 1) for i in range(nx + 1)]
+            for where, bx in places:
+                top = where != "bottom"
+                if where == "scan":
+                    bx, b0 = bx
+                    tcy = b0 + gap + th / 2
+                    dcy = tcy + th / 2 + inner + dh / 2
+                    poly = H if kind == "hull" else [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]
+                    out.append((poly,) + centres(bx, tcy) + (0.0,))
+                    continue
+                if True:
+                    if where in ("left", "right", "inside"):
+                        yb = Y0 + gap + stack + gap            # block top-aligned with the group / inside it
+                    elif kind == "rect":
+                        yb = Y0 if top else Y1
+                    else:
+                        smp = [edge_y(bx + f * W / 2, top) for f in (-1, -0.5, 0, 0.5, 1)]
+                        smp = [q for q in smp if q is not None]
+                        if not smp:
+                            continue
+                        yb = min(smp) if top else max(smp)
+                    if top:
+                        b0 = yb - (gap + stack + gap)           # block top
+                    else:
+                        b0 = yb
+                    tcy = b0 + gap + th / 2
+                    dcy = tcy + th / 2 + inner + dh / 2
+                    blk = [(bx - W / 2, b0), (bx + W / 2, b0), (bx + W / 2, b0 + gap + stack + gap),
+                           (bx - W / 2, b0 + gap + stack + gap)]
+                    if kind == "rect":
+                        a0 = min(X0, bx - W / 2); a1 = max(X1, bx + W / 2)
+                        c0 = min(Y0, b0); c1 = max(Y1, b0 + gap + stack + gap)
+                        poly = [(a0, c0), (a1, c0), (a1, c1), (a0, c1)]
+                    else:
+                        poly = self._hull(H + blk)
+                    out.append((poly,) + centres(bx, tcy) + (0.0,))
+        out.append((H if kind == "hull" else [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)], None, None, 0.0))
+        return out
+
     def box(self, side, anchor, members, title, desc=None, margin=0.45, frame="rect"):
         """Frame around the members (rectangle in the anchor's frame, or an annular sector for rim rows) with a
         title band added on the first side that has room: bold title, and the description under it if it fits.
@@ -367,28 +483,36 @@ class Silk:
         for m in members:                    # function labels and silk texts of the members live inside
             fp_texts = [t for t in self.fps[m].GraphicalItems() if isinstance(t, pcbnew.PCB_TEXT)
                         and t.GetLayer() == SILK[side] and t.IsVisible()]
-            for t in self.owned.get(m, []) + fp_texts:
+            for t in (self.owned.get(m, []) if frame != "sector" else []) + fp_texts:
                 bb = t.GetBoundingBox()
                 pts += [(pcbnew.ToMM(x), pcbnew.ToMM(y)) for x in (bb.GetLeft(), bb.GetRight())
                         for y in (bb.GetTop(), bb.GetBottom())]
         lim = M.R_BOARD - EDGE_CLR
         options = []
         for mg in (margin, 0.3, 0.7, 1.0, 1.4):
-            if frame == "rect":
-                options += self._rect_options(ox, oy, u, v, pts, mg, title, desc)
-            elif frame == "hull":
-                options += self._hull_options(ox, oy, u, v, pts, mg, title, desc)
+            if frame == "sector":
+                options += [(p, t, d, 0.0) for p, t, d, _ in self._sector_options(pts, mg, title, desc)]
             else:
-                options += self._sector_options(pts, mg, title, desc)
+                options += self._upright_options(pts, mg, title, desc, "rect")     # upright box first
+        if frame != "sector":
+            for mg in (margin, 0.3, 0.7):
+                options += self._upright_options(pts, mg, title, desc, "hull")     # then a clean polygon
         chosen, first_hits = None, None
+        hit_cache = {}
         # pass 1: the frame stays clear of the other frames; pass 2 lets frames touch
-        for strict in (True, False):
+        with_d = [o for o in options if o[2] is not None]
+        without = [o for o in options if o[2] is None]
+        # a description beats a frame gap: (desc, apart), (desc, touching), (no desc, apart), (no desc, touching)
+        for strict, opts in ((True, with_d), (False, with_d), (True, without), (False, without)):
             self.strict_frames = strict
-            for poly, tc, dc, d in options:
+            for poly, tc, dc, d in opts:
                 if any(math.hypot(p[0] - M.CX, p[1] - M.CY) > lim for p in poly):
                     poly = self._clip_circle(poly, lim)
                 segs = self._poly(side, poly, title)
-                hits = self._pad_hits(segs, side, members)
+                key = (strict, tuple((round(p[0], 3), round(p[1], 3)) for p in poly))
+                if key not in hit_cache:
+                    hit_cache[key] = self._pad_hits(segs, side, members)
+                hits = hit_cache[key]
                 if hits:
                     if not strict and (first_hits is None or len(hits) < len(first_hits)):
                         first_hits = hits

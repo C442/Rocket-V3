@@ -91,8 +91,8 @@ for j, (r, a) in M.STACK_CONN.items():
 
 # ---------------------------------------------------------------- top: power input (180 deg)
 P.at("U101", 78.4, 98.5, 0, TOP)                           # IN left (pin 5), OUT right (pin 6)
-P.at("R101", 87.7, 94.6, 0, TOP)                           # shunt VBAT_EFUSE -> VBAT_PROT
-P.at("U103", 87.7, 89.6, 270, TOP)                         # INA228 right above the shunt (Kelvin)
+P.at("R101", 88.5, 94.6, 0, TOP)                           # shunt VBAT_EFUSE -> VBAT_PROT
+P.at("U103", 95.0, 94.6, 0, TOP)                           # INA228 in line right of the shunt (Kelvin)
 P.at("U102", 78.4, 109.5, 0, TOP)
 # eFuse groups (U101 battery, U102 pad), each one rigid block in the IC frame: UVLO/OVLO divider as a column at
 # the left pins (EN, OVLO), ITIMER / ILM / DVDT parts as a column at the right pins, input cap(s) above IN.
@@ -107,7 +107,7 @@ for u, k, cin in (("U101", 0, ("C101", "C102")), ("U102", 4, ("C105",))):
         P.rel(c, u, 0.0 if len(cin) == 1 else (-1.6 + 3.2 * i), -2.35, 0)
 # VBAT_SENSE divider + filter (R112/R113, R114, C110 -> J601 pin 15): one row near the J601 end
 for i, ref in enumerate(("R112", "R113", "R114", "C110")):
-    P.at(ref, 96.0 + 1.25 * i, 115.5, 90, TOP)
+    P.at(ref, 106.0 + 1.25 * i, 92.0, 90, TOP)
 
 # ---------------------------------------------------------------- top: servo bucks
 # one row per buck (U301 local frame, U302 = the same turned 180 deg): output caps | L | IC | input caps,
@@ -132,7 +132,7 @@ for ref, lx, ly, r in (("C202", -2.2, 0.0, 90), ("C201", -3.9, 0.0, 90), ("L201"
                        ("C203", 7.4, 0.0, 90), ("C204", 9.5, 0.0, 90), ("C205", 11.7, 0.0, 90),
                        ("U202", 15.0, 0.0, 0), ("C206", 18.3, 0.0, 90), ("C207", 20.0, 0.0, 90)):
     P.rel(ref, "U201", lx, ly, r)
-P.at("U303", 109.4, 111.8, 0, TOP)
+P.at("U303", 110.4, 111.8, 0, TOP)
 
 # ---------------------------------------------------------------- top: test points, LEDs (rim)
 TP_TOP = ["TP606", "TP604", "TP601", "TP602", "TP603"]        # GND, SERVO_A, VBAT_PROT, +5V, +3V3
@@ -179,29 +179,29 @@ near("U501", "C501", "C502", "R501")          # placed in the U501 frame (pcbgen
 SERVO_A = ["J401", "J402", "J403", "J404", "F401", "F402", "F403", "F404", "R401", "R402", "R403", "R404", "U401", "D401"]
 SERVO_B = ["J405", "J406", "J407", "J408", "F405", "F406", "F407", "F408", "R405", "R406", "R407", "R408", "U402", "D402"]
 SECTIONS = [
+    (TOP, "U201", ["U201", "L201", "C201", "C202", "C203", "C204", "C205", "U202", "C206", "C207"],
+     "LOGIC SUPPLY", "5 V buck + 3V3 LDO", "rect"),
+    (TOP, "D601", ["D601", "D602", "D603", "R601", "R602", "R603"], "STATUS", "rail LEDs", "hull"),
     (TOP, "U101", ["U101", "R102", "R103", "R104", "C103", "R105", "C104", "C101", "C102"],
-     "BATT eFUSE", "battery in: OV/UV/OC", "rect"),
+     "BATT eFUSE", "OV / UV / OC", "rect"),
     (TOP, "U102", ["U102", "R106", "R107", "R108", "C106", "R109", "C107", "C105"],
      "PAD eFUSE", "umbilical in", "rect"),
     (TOP, "R101", ["R101", "U103", "C111", "R115", "C108", "C109"], "SHUNT", "INA228 I / V monitor", "rect"),
     (TOP, "U301", ["U301", "L301", "C301", "C302", "C303", "C304", "C305", "C306", "C307", "R305", "R306"],
      "SERVO A BUCK", "VBAT -> servo rail A", "rect"),
+    (TOP, "U303", ["U303", "C321", "R321", "R322", "R323", "R325"], "SERVO EN", "ARM AND EN", "rect"),
     (TOP, "U302", ["U302", "L302", "C311", "C312", "C313", "C314", "C315", "C316", "C317", "R315", "R316"],
      "SERVO B BUCK", "VBAT -> servo rail B", "rect"),
-    (TOP, "U201", ["U201", "L201", "C201", "C202", "C203", "C204", "C205", "U202", "C206", "C207"],
-     "LOGIC SUPPLY", "5 V buck + 3V3 LDO", "rect"),
-    (TOP, "U303", ["U303", "C321", "R321", "R322", "R323", "R325"], "SERVO EN", "ARM AND EN", "rect"),
     (TOP, "J601", ["J601", "J602"], "STACK", "to core board", "rect"),
-    (TOP, "R112", ["R112", "R113", "R114", "C110"], "VBAT SENSE", None, "rect"),
-    (TOP, "D601", ["D601", "D602", "D603", "R601", "R602", "R603"], "STATUS", None, "hull"),
+    (TOP, "R112", ["R112", "R113", "R114", "C110"], "VBAT SENSE", "divider -> core ADC", "rect"),
     (BOT, "J402", SERVO_A, "SERVO 1-4", "PTC-fused outputs", "sector"),
     (BOT, "J406", SERVO_B, "SERVO 5-8", "PTC-fused outputs", "sector"),
     (BOT, "J501", ["J501", "U502", "D501", "F501", "JP501", "JP502", "R502", "R503", "C503"],
-     "CAN", "ESD, fuse, split termination", "rect"),
+     "CAN", "ESD + termination", "rect"),
     (BOT, "U501", ["U501", "C501", "C502", "R501"], "CAN XCVR", "transceiver", "rect"),
     (BOT, "J502", ["J502", "D502", "D503", "D504", "D505", "U503", "U504", "F502", "F503", "F504", "R504", "R505",
                    "R506", "R507", "R508", "R509", "R510", "R511", "R512", "R513"],
-     "EXPANSION", "fused VBAT/5V/3V3, I2C, UART, SPI", "hull"),
+     "EXP", "expansion port", "hull"),
     (BOT, "J102", ["J102", "D102", "U104", "R110", "R111"], "UMBILICAL", "pad power + UART", "hull"),
     (BOT, "J301", ["J301", "D302", "R324"], "ARM", "arming switch", "rect"),
 ]
@@ -213,23 +213,39 @@ FUNC = {"TP606": "GND", "TP604": "SRV A", "TP601": "VBAT", "TP602": "5V", "TP603
 FUNC.update({j: "S" + j[-1] for j in SERVO_A + SERVO_B if j.startswith("J")})
 
 
-def around(S, ref, s, size=0.8):
-    """Label spots next to a part: outside each courtyard side in the part frame (inner side first)."""
+def around(S, ref, s, size=0.8, step=0.25):
+    """Upright (horizontal) label spots around a part: left / right / above / below its courtyard as seen on
+    the board, sliding along each side; the spots nearest the board centre (inside of rim parts) first."""
     import math
     x, y, rot, side = P.pos[ref]
+    poly = pcbgen._box(pcbgen.LAST_GEOMS[ref][0], x, y, rot, side)
+    X0, X1 = min(p[0] for p in poly), max(p[0] for p in poly)
+    Y0, Y1 = min(p[1] for p in poly), max(p[1] for p in poly)
+    w = S.width(s, size, True)
+    h = size + 0.3
+    g = 0.3
+    cx, cy = (X0 + X1) / 2, (Y0 + Y1) / 2
+    # first: just outside each side of the part's own (turned) courtyard, text upright
     bb = pcbgen.LAST_GEOMS[ref][0]
-    cx, cy = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
-    w = len(s) * 0.72 * size
-    g = 0.2 + size / 2
-    out = []
-    loc = [((cx, bb[3] + g), rot), ((cx, bb[1] - g), rot), ((bb[2] + 0.25 + w / 2, cy), rot),
-           ((bb[0] - 0.25 - w / 2, cy), rot), ((bb[2] + g, cy), rot + 90), ((bb[0] - g, cy), rot + 90)]
-    for (lx, ly), d in loc:
+    first = []
+    for (lx, ly), (nx, ny) in ((((bb[0] + bb[2]) / 2, bb[3]), (0, 1)), (((bb[0] + bb[2]) / 2, bb[1]), (0, -1)),
+                               ((bb[2], (bb[1] + bb[3]) / 2), (1, 0)), ((bb[0], (bb[1] + bb[3]) / 2), (-1, 0))):
         px, py = pcbgen._xform((lx, ly), x, y, rot, side)
-        out.append((px, py, d))
-    # prefer the spot closest to the board centre (inside of rim parts)
-    out.sort(key=lambda p: math.hypot(p[0] - M.CX, p[1] - M.CY))
-    return out
+        qx, qy = pcbgen._xform((lx + nx, ly + ny), x, y, rot, side)
+        ux, uy = qx - px, qy - py
+        ext = abs(ux) * w / 2 + abs(uy) * h / 2 + g
+        first.append((px + ux * ext, py + uy * ext, 0))
+    first.sort(key=lambda p: math.hypot(p[0] - M.CX, p[1] - M.CY))
+    out = []
+    for k in range(-4, 5):
+        out += [(cx + k * step, Y1 + g + h / 2, 0), (cx + k * step, Y0 - g - h / 2, 0),
+                (X1 + g + w / 2, cy + k * step, 0), (X0 - g - w / 2, cy + k * step, 0)]
+    out.sort(key=lambda p: (round(math.hypot(p[0] - M.CX, p[1] - M.CY), 1), abs(p[0] - cx) + abs(p[1] - cy)))
+    # fallback: any free spot within 6 mm of the part, nearest first
+    grid = [(x + i * step, y + j * step, 0) for i in range(-24, 25) for j in range(-24, 25)
+            if 1.0 < math.hypot(i * step, j * step) <= 6.0]
+    grid.sort(key=lambda p: math.hypot(p[0] - x, p[1] - y))
+    return first + out + grid
 
 
 def local_spots(ref, spots):
@@ -241,23 +257,25 @@ def local_spots(ref, spots):
 def extras(b):
     import silk
     S = silk.Silk(b, P, pcbgen.LAST_GEOMS)
-    # function labels first (they belong to one part), then the section frames, then the board names
+    # the radial servo sectors first (fixed by the fans), then the function labels (they belong to one part),
+    # then the other section frames, then the board names
+    for side, anchor, members, title, desc, frame in SECTIONS:
+        if frame == "sector":
+            S.box(side, anchor, members, title, desc, frame=frame)
     for ref, s in FUNC.items():
         side = P.pos[ref][3]
         cands = around(S, ref, s)
-        if ref.startswith("D60"):            # status LEDs: radial label inward of the series resistor
-            a = LED_ANG[int(ref[-1]) - 1]
-            r = 29.7 - 0.9 - 0.35 - S.width(s, 0.8, True) / 2
-            cands = [M.polar(r, a) + (a,)] + cands
-        S.label(side, s, cands, 0.8, True, "label", own=(ref,))
-    S.label(BOT, "CAN TERM", local_spots("J501", ((2.1, 11.4, 90), (2.4, 12.6, 90), (-1.15, 15.4, 0)))
-            + around(S, "JP502", "CAN TERM") + around(S, "JP501", "CAN TERM"), 0.8, True, "label",
+        if ref.startswith("D60"):            # status LEDs: label inward of the series resistor
+            cands = around(S, "R60" + ref[-1], s) + cands
+        S.label(side, s, cands, 0.8, True, "label", own=(ref,), avoid_court=True)
+    S.label(BOT, "CAN TERM", around(S, "JP502", "CAN TERM") + around(S, "JP501", "CAN TERM"), 0.8, True, "label",
             own=("JP501", "JP502"))
     for side, anchor, members, title, desc, frame in SECTIONS:
-        S.box(side, anchor, members, title, desc, frame=frame)
+        if frame != "sector":
+            S.box(side, anchor, members, title, desc, frame=frame)
     S.label(BOT, "RocketX Power/IO rev A\n2026-12-07", S.free_spots((100, 100), 24), 1.0, True, "label")
-    S.label(TOP, "RocketX PWR/IO rev A", S.free_spots((92, 118), 22), 1.0, True, "label")
-    placed, fab_only = S.refdes(lambda r: r[0] in "UJLF" or (r[0] == "D" and not r.startswith("D60")))
+    S.label(TOP, "RocketX PWR/IO rev A", S.free_spots((95, 112), 22), 1.0, True, "label")
+    placed, fab_only = S.refdes(lambda r: r not in FUNC and (r[0] in "UJLF" or r[0] == "D"))   # labelled parts: Fab refdes
     probs = S.check()
     global SILK_REPORT
     SILK_REPORT = (S.report, probs, placed, fab_only)
