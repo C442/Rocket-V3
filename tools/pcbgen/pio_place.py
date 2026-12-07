@@ -208,6 +208,9 @@ def extras(b):
     text(b, "RocketX PWR/IO rev A", 100, 113.5, F, 0.9, True)
 
 
+# XT30 (THT): hand-soldered by Ben, not JLC-assembled (excluded from the CPL / JLC BOM)
+HAND_SOLDERED = ("J101",)
+
 # ---------------------------------------------------------------- net classes (track, clearance, via, drill)
 NETCLASSES = {
     "Default": (0.2, 0.15, 0.6, 0.3),        # signals (0.15 allowed where needed)
@@ -225,7 +228,8 @@ NETCLASS_PATTERNS = (
 
 def main():
     comps, missing, log = pcbgen.build(NET, PCB, P, extras=extras, auto=A, extra_fps=FIDS,
-                                       silk_ref=lambda r: False)   # silk = functional labels only
+                                       silk_ref=lambda r: False,   # silk = functional labels only
+                                       no_pos=HAND_SOLDERED)
     for line in log:
         print(line)
     pcbgen.netclasses(PCB.replace(".kicad_pcb", ".kicad_pro"), NETCLASSES, NETCLASS_PATTERNS,

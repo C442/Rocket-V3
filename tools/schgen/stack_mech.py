@@ -13,6 +13,10 @@ CX, CY = 100.0, 100.0          # board centre in the .kicad_pcb
 R_BOARD = 35.0                 # outline radius (Ø70.0 mm), airframe 76 mm ID -> ~3 mm to the wall
 THICKNESS = 1.6
 STANDOFF = 12.0                # board-to-board spacing (M2.5 standoffs)
+# Below the stack (Ben, 2026-12-07): ~16 mm standoffs from the Power/IO bottom side to the mission board, so the
+# vertical JST GH plugs + cable bends fit; the mission board gets a notch at ANG 180 for the XT30 battery lead.
+STANDOFF_BELOW = 16.0
+MISSION_NOTCH_ANG = 180.0
 
 # 4x M2.5 on a Ø60 bolt circle, on the diagonals so the 4 quadrants (0/90/180/270 deg) stay free for connectors
 HOLE_R = 30.0
@@ -43,4 +47,6 @@ def holes():
 # straight 1:1 harnesses on the harness side. Both lie tangential at ANG 0; J601 outer, J602 inner, with a
 # ~2.7 mm channel between them for the escape vias of the outer row.
 # (radius of the connector centre, angle) - the pin row faces the board centre.
+# Core board (Ben, 2026-12-07): its mating connectors on the bottom side are offset sideways from these positions
+# (not straight above), so two mated plugs fit in the 12 mm gap and the 1:1 cables form a short loop.
 STACK_CONN = {"J601": (28.9, 0.0), "J602": (19.5, 0.0)}

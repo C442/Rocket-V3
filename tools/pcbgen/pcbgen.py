@@ -354,7 +354,7 @@ def autoplace(place, geoms, padnet, order, obst, log):
 
 
 # ------------------------------------------------------------------ build
-def build(netfile, pcbfile, place, extras=None, offboard_x=None, auto=(), extra_fps=None, silk_ref=None):
+def build(netfile, pcbfile, place, extras=None, offboard_x=None, auto=(), extra_fps=None, silk_ref=None, no_pos=()):
     comps, nets = netlist.load(netfile)
     for ref, (fpid, val) in (extra_fps or {}).items():      # fiducials etc. (no nets, not in the schematic)
         comps[ref] = {"ref": ref, "value": val, "footprint": fpid, "fields": {}}
@@ -403,6 +403,8 @@ def build(netfile, pcbfile, place, extras=None, offboard_x=None, auto=(), extra_
             fp.SetPath(pcbnew.KIID_PATH(c["path"].rstrip("/")))
         if "dnp" in c["fields"]:
             fp.SetDNP(True)
+            fp.SetExcludedFromPosFiles(True)
+        if ref in no_pos:          # fitted by hand: stays in the BOM, but not in the assembler's CPL
             fp.SetExcludedFromPosFiles(True)
         b.Add(fp)
         for pad in fp.Pads():

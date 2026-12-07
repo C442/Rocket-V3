@@ -1,5 +1,5 @@
 ** Drc report for power_io.kicad_pcb **
-** Created on 2026-12-07T14:37:16+0100 **
+** Created on 2026-12-07T14:42:12+0100 **
 
 ** Found 0 DRC violations **
 
@@ -1138,7 +1138,7 @@
     @(80.2500 mm, 108.0200 mm): Pad 1 [Net-(U102-DVDT)] of C107 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
-    @(76.2400 mm, 104.5000 mm): Pad 1 [Net-(U102-EN/UVLO)] of R107 on F.Cu
+    @(77.2600 mm, 104.5000 mm): Pad 1 [Net-(U102-EN/UVLO)] of R107 on F.Cu
     @(78.6000 mm, 105.2750 mm): Pad 1 [Net-(U102-EN/UVLO)] of U102 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
@@ -1159,7 +1159,7 @@
 [unconnected_items]: Missing connection between items
     Local override; error
     @(78.6000 mm, 105.7500 mm): Pad 2 [Net-(U102-OVLO)] of U102 on F.Cu
-    @(77.2600 mm, 104.5000 mm): Pad 2 [Net-(U102-OVLO)] of R107 on F.Cu
+    @(76.2400 mm, 104.5000 mm): Pad 2 [Net-(U102-OVLO)] of R107 on F.Cu
 [unconnected_items]: Missing connection between items
     Local override; error
     @(94.9500 mm, 100.7500 mm): Pad 7 [Net-(U201-SW)] of U201 on F.Cu
@@ -1391,16 +1391,16 @@
     @(116.6000 mm, 71.2480 mm): Footprint FID1
 [extra_footprint]: Extra footprint
     Local override; warning
-    @(68.8022 mm, 111.3551 mm): Footprint FID2
-[extra_footprint]: Extra footprint
-    Local override; warning
     @(128.7520 mm, 116.6000 mm): Footprint FID3
 [extra_footprint]: Extra footprint
     Local override; warning
-    @(73.8380 mm, 79.5600 mm): Footprint FID5
+    @(68.8022 mm, 111.3551 mm): Footprint FID2
 [extra_footprint]: Extra footprint
     Local override; warning
     @(79.5600 mm, 126.1620 mm): Footprint FID6
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(73.8380 mm, 79.5600 mm): Footprint FID5
 [extra_footprint]: Extra footprint
     Local override; warning
     @(120.4400 mm, 73.8380 mm): Footprint FID4

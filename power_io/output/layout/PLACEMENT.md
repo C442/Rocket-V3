@@ -85,13 +85,22 @@ Fiducials: 3 per side (1 mm copper / 2 mm mask), for JLC PCBA on both sides.
 - DRC: 0 violations and 345 unconnected items. Nothing is routed yet, so the unconnected items are expected.
 - Schematic parity: only the 6 fiducials show up, as "extra footprint".
 
+## Decisions (Ben, 2026-12-07)
+
+| Topic | Decision |
+|---|---|
+| Below the stack | About 16 mm standoffs from the Power/IO bottom side to the mission board. That leaves room for the vertical GH plugs and their cable bends. The mission board gets a notch at 180° for the XT30 battery lead. Recorded in `stack_mech.py` (`STANDOFF_BELOW`, `MISSION_NOTCH_ANG`). |
+| Stack harness | On the core board, the mating J601/J602 on the bottom side are offset sideways, not straight above. That way two mated plugs fit in the 12 mm gap and the 1:1 cables form a short loop. Recorded in `stack_mech.py`. |
+| XT30 (J101) | Ben solders it by hand. It stays in the BOM but is excluded from the CPL (position file), so JLC does not assemble it. It is also to be left out of the JLC BOM. Set in `pio_place.py` (`HAND_SOLDERED`). |
+| Buck thermal vias | The 0.3 mm thermal vias under the U301/U302/U201 exposed pads stay open (not plugged). |
+
 ## Files
 
 | File | Content |
 |---|---|
 | `render_top.png`, `render_bottom.png` | 3D render, top and bottom |
-| `render_iso_*.png` | 3D render, angled view |
-| `assembly_*.svg` | Fab layer with refdes, bottom mirrored |
+| `render_iso_top.png`, `render_iso_bottom.png` | 3D render, angled view |
+| `assembly_top.pdf`, `assembly_bottom.pdf` | Fab + silkscreen + courtyard with refdes and pad outlines, bottom mirrored, cropped to the board (vector, zoomable) |
 | `drc.rpt` | DRC report |
 
 Some 3D models are missing from the KiCad library: the 1812 fuses and the XT30 have none.
