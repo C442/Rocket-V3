@@ -1,42 +1,86 @@
 """Core board sensor sheets (imu, baro). SPI1 = SCK1 27 / MOSI1 26 / MISO1 39, every device its own CS."""
 from sch import Sheet, Flow
+from wired import W
 import parts as P
 
 BOARD = "RocketX Avionics – Core board, rev A, 2026-12-06"
 SPI = {"sck": "^SPI1_SCK", "mosi": "^SPI1_MOSI", "miso": "^SPI1_MISO"}
 
 
+def _supply2(w, e, p1, p2, net, c1, c2, dnp=False):
+    """VDD (left) + VDDIO (right) top pins joined at the rail, one symbol, one cap per pin on its own side."""
+    (x1, y), (x2, _) = e[p1], e[p2]
+    xm = (x1 + x2) / 2
+    w.path((x1, y), (x1, y - 10.16), (xm, y - 10.16), (x2, y - 10.16), (x2, y))
+    w.pwr(net, xm, y - 10.16)
+    for (ref, val, value), x, right in ((c1, x1, False), (c2, x2, True)):
+        kw = {"dnp": dnp, "value": value}
+        if right:
+            l, r = w.h(ref, P.C(val), x + 5.08, y - 5.08, "~" + net, "~GND", fields="above", **kw)
+            w.path((x, y - 5.08), l)
+            w.gnd(*r, text=False)
+        else:
+            l, r = w.h(ref, P.C(val), x - 17.78, y - 5.08, "~GND", "~" + net, fields="above", rot=270, **kw)
+            w.path(r, (x, y - 5.08))
+            w.gnd(*l, text=False)
+
+
+def _fields(s, ref, x, y):
+    s.move_field(ref, "Reference", x, y, "left")
+    s.move_field(ref, "Value", x, y + 2.54, "left")
+
+
+def _cs_pullup(w, e, pin, name, rref, rail, dx=20.32, rv="10k"):
+    """Chip select: line left past the other labels, 10k pull-up up to the rail, hierarchical label at the end."""
+    x, y = e[pin]
+    xn = x - dx
+    w.path((x, y), (xn - 5.08, y))
+    w.pullup(rref, P.R(rv), xn, y, rail, "~^" + name)
+    w.hlabel(name, xn - 5.08, y, "input", right=False)
+
+
 def imu():
     s = Sheet("imu", "IMUs: ICM-45686 (primary), BMI088, ADXL375 high-g (DNP) on SPI1", page=4,
               comments=(BOARD, "Sheet 3/6: imu"))
+    w = W(s)
+    s.text("Primary IMU ICM-45686 (SPI1, CS pin 38, INT1 pin 33)", 20.32, 25.4, 2.0, True)
+    e = w.part("U301", P.ICM45686(), 114.3, 68.58, {"14": SPI["mosi"], "13": SPI["sck"], "12": "~^ICM_CS",
+                                                    "1": SPI["miso"], "4": "^ICM_INT1", "9": "NC", "2": "NC", "3": "NC",
+                                                    "7": "NC", "10": "NC", "11": "NC", "8": "~+3V3_SENS",
+                                                    "5": "~+3V3_SENS", "6": "GND"})
+    _supply2(w, e, "8", "5", "+3V3_SENS", ("C301", "100n", "100n VDD"), ("C302", "100n", "100n VDDIO"))
+    _fields(s, "U301", 114.3 + 17.78, 68.58 - 13.97)
+    _cs_pullup(w, e, "12", "ICM_CS", "R301", "+3V3_SENS")
+    s.text("Secondary IMU BMI088 (SPI1, accel CS pin 34 / INT1 pin 16, gyro CS pin 35 / INT3 via TCA9535 P13)",
+           20.32, 109.22, 2.0, True)
+    e = w.part("U302", P.BMI088(), 114.3, 152.4, {"8": SPI["sck"], "9": SPI["mosi"], "15": SPI["miso"],
+                                                  "10": SPI["miso"], "14": "~^BMI_ACC_CS", "5": "~^BMI_GYR_CS",
+                                                  "7": "~GND", "16": "^BMI_ACC_INT", "1": "NC",
+                                                  "12": "^BMI_GYR_INT", "13": "NC", "3": "~+3V3_SENS",
+                                                  "11": "~+3V3_SENS", "4": "GND", "6": "GND", "2": "GND"})
+    _supply2(w, e, "3", "11", "+3V3_SENS", ("C303", "100n", "100n VDD"), ("C304", "100n", "100n VDDIO"))
+    _fields(s, "U302", 114.3 + 17.78, 152.4 - 13.97)
+    _cs_pullup(w, e, "14", "BMI_ACC_CS", "R302", "+3V3_SENS")
+    _cs_pullup(w, e, "5", "BMI_GYR_CS", "R303", "+3V3_SENS", dx=45.72)
+    x, y = e["7"]
+    w.path((x, y), (x - 2.54, y))
+    w.gnd(x - 2.54, y)
+    s.text("High-g accelerometer ADXL375 - footprint only, DNP (SPI1, CS pin 40, INT1 via TCA9535 P11)",
+           215.9, 25.4, 2.0, True)
+    e = w.part("U303", P.ADXL375(), 297.18, 68.58, {"14": SPI["sck"], "13": SPI["mosi"], "12": SPI["miso"],
+                                                    "7": "~^ADXL_CS", "8": "~^ADXL_INT1", "9": "NC", "3": "NC",
+                                                    "11": "NC", "10": "NC", "6": "~+3V3_SENS", "1": "~+3V3_SENS",
+                                                    "2": "GND", "4": "~GND", "5": "~GND"}, dnp=True)
+    _supply2(w, e, "6", "1", "+3V3_SENS", ("C305", "1u25", "1u VS"), ("C306", "100n", "100n VDDIO"), dnp=True)
+    _fields(s, "U303", 297.18 + 17.78, 68.58 - 11.43)
+    _cs_pullup(w, e, "7", "ADXL_CS", "R304", "+3V3_SENS")
+    x, y = e["8"]
+    w.path((x, y), (x + 15.24, y))
+    w.v("R305", P.R("100k"), x + 7.62, y, "~^ADXL_INT1", "GND")
+    w.hlabel("ADXL_INT1", x + 15.24, y, "output")
     f = Flow(s, 20, 25, 400)
-    f.heading("Primary IMU ICM-45686 (SPI1, CS pin 38, INT1 pin 33)")
-    f.place("U301", P.ICM45686(), {"14": SPI["mosi"], "13": SPI["sck"], "12": "^ICM_CS", "1": SPI["miso"],
-                                    "4": "^ICM_INT1", "9": "NC", "2": "NC", "3": "NC", "7": "NC", "10": "NC", "11": "NC",
-                                    "8": "+3V3_SENS", "5": "+3V3_SENS", "6": "GND"})
-    f.place("C301", P.C("100n"), {"1": "+3V3_SENS", "2": "GND"}, value="100n VDD")
-    f.place("C302", P.C("100n"), {"1": "+3V3_SENS", "2": "GND"}, value="100n VDDIO")
-    f.place("R301", P.R("10k"), {"1": "+3V3_SENS", "2": "^ICM_CS"})
-    f.newline()
-    f.heading("Secondary IMU BMI088 (SPI1, accel CS pin 34 / INT1 pin 16, gyro CS pin 35 / INT3 via TCA9535 P13)")
-    f.place("U302", P.BMI088(), {"8": SPI["sck"], "9": SPI["mosi"], "15": SPI["miso"], "10": SPI["miso"],
-                                  "14": "^BMI_ACC_CS", "5": "^BMI_GYR_CS", "7": "GND", "16": "^BMI_ACC_INT", "1": "NC",
-                                  "12": "^BMI_GYR_INT", "13": "NC", "3": "+3V3_SENS", "11": "+3V3_SENS",
-                                  "4": "GND", "6": "GND", "2": "GND"})
-    f.place("C303", P.C("100n"), {"1": "+3V3_SENS", "2": "GND"}, value="100n VDD")
-    f.place("C304", P.C("100n"), {"1": "+3V3_SENS", "2": "GND"}, value="100n VDDIO")
-    f.place("R302", P.R("10k"), {"1": "+3V3_SENS", "2": "^BMI_ACC_CS"})
-    f.place("R303", P.R("10k"), {"1": "+3V3_SENS", "2": "^BMI_GYR_CS"})
-    f.newline()
-    f.heading("High-g accelerometer ADXL375 - footprint only, DNP (SPI1, CS pin 40, INT1 via TCA9535 P11)")
-    f.place("U303", P.ADXL375(), {"14": SPI["sck"], "13": SPI["mosi"], "12": SPI["miso"], "7": "^ADXL_CS",
-                                   "8": "^ADXL_INT1", "9": "NC", "3": "NC", "11": "NC", "10": "NC",
-                                   "6": "+3V3_SENS", "1": "+3V3_SENS", "2": "GND", "4": "GND", "5": "GND"}, dnp=True)
-    f.place("C305", P.C("1u25"), {"1": "+3V3_SENS", "2": "GND"}, dnp=True, value="1u VS")
-    f.place("C306", P.C("100n"), {"1": "+3V3_SENS", "2": "GND"}, dnp=True, value="100n VDDIO")
-    f.place("R304", P.R("10k"), {"1": "+3V3_SENS", "2": "^ADXL_CS"})
-    f.place("R305", P.R("100k"), {"1": "^ADXL_INT1", "2": "GND"})
-    f.newline()
+    f.rows += [(25, 185, 410)]
+    f.y = 190.5
     f.notes(
         "DESIGN NOTES\n"
         "- PLACEMENT: put U301/U302 (and U303) within 10 mm of a mounting standoff (stiffest point, least board flex),\n"
@@ -55,20 +99,37 @@ def imu():
 
 def baro():
     s = Sheet("baro", "Barometers: BMP581 and MS5607 on SPI1", page=5, comments=(BOARD, "Sheet 4/6: baro"))
+    w = W(s)
+    s.text("BMP581 (SPI1, CS pin 20, INT via TCA9535 P10)", 20.32, 25.4, 2.0, True)
+    e = w.part("U401", P.BMP581(), 101.6, 63.5, {"2": SPI["sck"], "4": SPI["mosi"], "5": SPI["miso"],
+                                                 "6": "~^BMP581_CS", "7": "^BMP581_INT", "10": "~+3V3_SENS",
+                                                 "1": "~+3V3_SENS", "3": "GND", "8": "~GND", "9": "~GND"})
+    _supply2(w, e, "10", "1", "+3V3_SENS", ("C401", "100n", "100n VDD"), ("C402", "100n", "100n VDDIO"))
+    _fields(s, "U401", 101.6 + 17.78, 63.5 - 8.89)
+    _cs_pullup(w, e, "6", "BMP581_CS", "R401", "+3V3_SENS")
+    s.text("MS5607 (MS560702BA03-50, SPI1, CS pin 21)", 20.32, 104.14, 2.0, True)
+    e = w.part("U402", P.MS5607(), 101.6, 142.24, {"1": "~+3V3_SENS", "2": "~GND", "3": "GND",
+                                                   "4": "~^MS5607_CS", "5": "~^MS5607_CS",
+                                                   "6": SPI["miso"], "7": SPI["mosi"], "8": SPI["sck"]})
+    x, y = e["1"]
+    w.path((x, y), (x, y - 10.16))
+    w.pwr("+3V3_SENS", x, y - 10.16)
+    w.hcap_gnd("C403", P.C("100n"), x, y - 5.08, "~+3V3_SENS")
+    _fields(s, "U402", 101.6 + 10.16, 142.24 - 3.81)
+    # CSB: label at the pin, pull-up drawn below (PS = GND is routed around the left side)
+    xs, yc = e["4"]
+    w.path((xs, yc), (xs - 7.62, yc))
+    w.hlabel("MS5607_CS", xs - 7.62, yc, "input", right=False)
+    w.path((xs - 2.54, yc), (xs - 2.54, yc + 10.16), (xs - 10.16, yc + 10.16))
+    l, r = w.h("R402", P.R("10k"), xs - 22.86, yc + 10.16, "~+3V3_SENS", "~^MS5607_CS", fields="below")
+    w.path(l, (l[0] - 5.08, l[1]))
+    w.pwr("+3V3_SENS", l[0] - 5.08, l[1])
+    px, py = e["2"]
+    w.path((px, py), (px - 35.56, py), (px - 35.56, yc + 15.24))
+    w.gnd(px - 35.56, yc + 15.24)
     f = Flow(s, 20, 25, 400)
-    f.heading("BMP581 (SPI1, CS pin 20, INT via TCA9535 P10)")
-    f.place("U401", P.BMP581(), {"2": SPI["sck"], "4": SPI["mosi"], "5": SPI["miso"], "6": "^BMP581_CS",
-                                  "7": "^BMP581_INT", "10": "+3V3_SENS", "1": "+3V3_SENS", "3": "GND", "8": "GND", "9": "GND"})
-    f.place("C401", P.C("100n"), {"1": "+3V3_SENS", "2": "GND"}, value="100n VDD")
-    f.place("C402", P.C("100n"), {"1": "+3V3_SENS", "2": "GND"}, value="100n VDDIO")
-    f.place("R401", P.R("10k"), {"1": "+3V3_SENS", "2": "^BMP581_CS"})
-    f.newline()
-    f.heading("MS5607 (MS560702BA03-50, SPI1, CS pin 21)")
-    f.place("U402", P.MS5607(), {"1": "+3V3_SENS", "2": "GND", "3": "GND", "4": "^MS5607_CS", "5": "^MS5607_CS",
-                                  "6": SPI["miso"], "7": SPI["mosi"], "8": SPI["sck"]})
-    f.place("C403", P.C("100n"), {"1": "+3V3_SENS", "2": "GND"})
-    f.place("R402", P.R("10k"), {"1": "+3V3_SENS", "2": "^MS5607_CS"})
-    f.newline()
+    f.rows += [(25, 175, 410)]
+    f.y = 180.34
     f.notes(
         "DESIGN NOTES\n"
         "- MECHANICAL: both barometers sit under one 3D-printed cap filled with open-cell foam (blocks light, airflow\n"

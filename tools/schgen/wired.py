@@ -7,13 +7,11 @@ import lib
 import sch
 from sch import snap
 
-POWER = sch.POWER
-
 
 def _term(net):
     """Pin net for Sheet.place: power nets and hierarchical labels keep their own terminal, everything else is
     wire-only ('~'), so the caller draws the wire."""
-    if net == "NC" or net in POWER or net.startswith("^") or net.startswith("~") or net.startswith("="):
+    if net == "NC" or net in sch.POWER or net.startswith("^") or net.startswith("~") or net.startswith("="):
         return net[1:] if net.startswith("=") else net
     return "~" + net
 
@@ -54,7 +52,7 @@ class W:
         pins = lib.pins(part["lib_id"], unit)
         c = {}
         for k, v in conns.items():
-            if v in POWER:
+            if v in sch.POWER:
                 out = (pins[k][2] + 180 + rot) % 360
                 if mirror == "y":
                     out = (180 - out) % 360
@@ -96,7 +94,7 @@ class W:
         (n_l, (lx, ly)), (n_r, (rx, ry)) = sorted(pos.items(), key=lambda kv: kv[1][0])
         xc = snap(xleft - lx + 2.54)
         self.part(ref, part, xc, y, {n_l: left, n_r: right}, rot=rot, **kw)
-        d = 2.54 if rot != 0 else 3.81
+        d = 2.54 if rot != 0 and part["lib_id"] != "Device:C" else 3.81
         ry, vy = {"split": (y - d, y + d), "above": (y - d - 2.54, y - d), "below": (y + d, y + d + 2.54)}[fields]
         self.s.move_field(ref, "Reference", xc, ry)
         self.s.move_field(ref, "Value", xc, vy)
