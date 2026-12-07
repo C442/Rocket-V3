@@ -140,17 +140,79 @@ P.at("U303", 110.4, 111.8, 0, TOP)
 TP_TOP = ["TP606", "TP604", "TP601", "TP602", "TP603"]        # GND, SERVO_A, VBAT_PROT, +5V, +3V3
 TP_BOT = ["TP607", "TP605", "TP608", "TP609"]                 # GND, SERVO_B, SDA, SCL
 for i, t in enumerate(TP_TOP):
-    P.polar(t, 31.3, 109.0 - i * 9.5, TOP, face=(0, 1))
+    P.polar(t, 31.8, 109.0 - i * 9.5, TOP, face=(0, 1))
 for i, t in enumerate(TP_BOT):
-    P.polar(t, 31.3, 251.0 + i * 9.5, TOP, face=(0, 1))
+    P.polar(t, 31.8, 251.0 + i * 9.5, TOP, face=(0, 1))
 LED_ANG = (145, 152, 159)                                    # 8 deg pitch: room for the radial function label
 for i, d in enumerate(("D601", "D602", "D603")):
     P.polar(d, 32.2, LED_ANG[i], TOP, face=(0, 1))              # LED at the rim, its resistor straight inward
     P.polar("R60%d" % (i + 1), 29.7, LED_ANG[i], TOP, face=(0, 1))
 
-# fiducials (JLC PCBA: 3 per assembled side)
+# ---------------------------------------------------------------- single-sided assembly
+# JLC assembles the top only (Economic PCBA). The bottom keeps what Ben fits with a soldering iron: the cable
+# connectors, the 1812 PTC fuses, the XT30 and the solder jumpers. Every other part that the bottom layout above
+# put next to its connector moves to the top at the same spot (straight above its pads, one via apart).
+BOTTOM_KEEP = {r for r in P.pos if P.pos[r][3] == BOT and (r[0] == "J" or r[0] == "F" or r.startswith("JP"))}
+for r, (x, y, rot, side) in list(P.pos.items()):
+    if side == BOT and r not in BOTTOM_KEEP:
+        P.pos[r] = (x, y, rot, TOP)
+# SOD-123F TVS diodes whose top spot is taken stay on the bottom (iron-friendly, big pads)
+for r in ("D102", "D502", "D503"):
+    x, y, rot, side = P.pos[r]
+    P.pos[r] = (x, y, rot, BOT)
+BOTTOM_KEEP |= {"D102", "D502", "D503"}
+
+
+def top_rel(ref, base, lx, ly, rot=0.0):
+    """Top-side part in the local frame of a (bottom) connector: same spot as P.rel, but on the top."""
+    P.pos.pop(ref, None)
+    P.rel(ref, base, lx, ly, rot)
+    x, y, r, _ = P.pos[ref]
+    P.pos[ref] = (x, y, r, TOP)
+
+
+# servo series R: radial, just outside pin 1 (between the buck rows and the test-point ring); SIG ESD on the
+# group centre line at the same radius
+for j in SERVO_ANG:
+    # outer channels (1, 4, 5, 8): 0.4 mm further out, clear of the buck frames' corners
+    top_rel("R40" + j[-1], j, -1.25, 1.2 if j[-1] in "1458" else 1.6, 90)
+for u, a in (("U401", 90), ("U402", 270)):
+    P.pos.pop(u)
+    P.polar(u, 28.0, a, TOP, face=(1, 0))
+# rail TVS at the output side of its buck (A: left of L301, B: right of L302, point-symmetric rows)
+for ref, x, y in (("D401", 84.1, 77.5), ("D402", 116.0, 122.5)):
+    P.pos.pop(ref)
+    P.at(ref, x, y, 90, TOP)
+# umbilical UART: ESD array at the pin 5/6 end of J102, series R beside it (clear of the pad eFuse and H3)
+for ref, x, y, r in (("U104", 78.6, 114.6, 90), ("R110", 81.6, 114.6, 90), ("R111", 82.9, 114.6, 90)):
+    P.pos.pop(ref)
+    P.at(ref, x, y, r, TOP)
+# ARM: ESD + series R of the arming input inward of J301, between the status LEDs and the battery eFuse
+for ref, x, y, r in (("D302", 78.4, 86.6, 90), ("R324", 80.0, 86.6, 90)):
+    P.pos.pop(ref)
+    P.at(ref, x, y, r, TOP)
+# CAN: J501 sits under the stack connectors' end, so its protection and the transceiver move to the free top
+# area between the servo A buck and J602: TVS D501 at the connector, CAN ESD U502, split termination R502 / R503 /
+# C503 in one column, transceiver U501 beside it (its decoupling follows by `near`)
+for ref, x, y, r in (("U502", 116.6, 84.5, 0), ("R502", 113.3, 81.6, 90), ("R503", 113.3, 83.6, 90),
+                     ("C503", 113.3, 85.6, 90), ("U501", 108.5, 84.5, 0), ("D501", 121.6, 84.0, 90),
+                     ("C501", 103.8, 85.1, 0), ("C502", 110.5, 88.6, 0), ("R501", 110.5, 80.8, 0)):
+    P.pos.pop(ref, None)
+    P.at(ref, x, y, r, TOP)
+# EXP: J502's signal pins sit under J601, so its series R / pull-ups form one row and its ESD parts a second
+# row in the free top area below the stack connectors (signals reach them through the inner layers)
+EXP_R = ("R512", "R513", "R504", "R505", "R506", "R511", "R507", "R508", "R509", "R510")
+for i, ref in enumerate(EXP_R):
+    P.pos.pop(ref)
+    P.at(ref, 115.4 + 1.0 * i, 113.0, 90, TOP)
+for ref, x, r in (("D504", 115.4, 90), ("U503", 118.4, 90), ("U504", 121.9, 90), ("D505", 124.4, 90)):
+    P.pos.pop(ref)
+    P.at(ref, x, 116.2, r, TOP)
+TO_TOP_DONE = True
+
+# fiducials (JLC PCBA: 3 on the assembled side)
 FIDS = {}
-for side, angs in ((TOP, (60, 200, 330)), (BOT, (12, 142, 322))):
+for side, angs in ((TOP, (60, 200, 300)),):
     for a in angs:
         ref = "FID%d" % (len(FIDS) + 1)
         FIDS[ref] = ("Fiducial:Fiducial_1mm_Mask2mm", "Fiducial")
@@ -172,14 +234,13 @@ near("R101", "C108", "C109", rots=(0, 180))
 # logic supplies
 near("U303", "C321", "R321", "R322", "R323", "R325", rots=(90, 270))
 # CAN transceiver
-near("U501", "C501", "C502", "R501")          # placed in the U501 frame (pcbgen)
 # LEDs
 
 
 # ---------------------------------------------------------------- silkscreen
 # section frames (Ben's box style): (side, anchor, members, title, description, frame type)
-SERVO_A = ["J401", "J402", "J403", "J404", "F401", "F402", "F403", "F404", "R401", "R402", "R403", "R404", "U401", "D401"]
-SERVO_B = ["J405", "J406", "J407", "J408", "F405", "F406", "F407", "F408", "R405", "R406", "R407", "R408", "U402", "D402"]
+SERVO_A = ["J401", "J402", "J403", "J404", "F401", "F402", "F403", "F404"]
+SERVO_B = ["J405", "J406", "J407", "J408", "F405", "F406", "F407", "F408"]
 SECTIONS = [
     (TOP, "U201", ["U201", "L201", "C201", "C202", "C203", "C204", "C205", "U202", "C206", "C207"],
      "LOGIC SUPPLY", "5 V buck + 3V3 LDO", "rect"),
@@ -198,14 +259,17 @@ SECTIONS = [
     (TOP, "R112", ["R112", "R113", "R114", "C110"], "VBAT SENSE", "divider -> core ADC", "rect"),
     (BOT, "J402", SERVO_A, "SERVO 1-4", "PTC-fused outputs", "sector"),
     (BOT, "J406", SERVO_B, "SERVO 5-8", "PTC-fused outputs", "sector"),
-    (BOT, "J501", ["J501", "U502", "D501", "F501", "JP501", "JP502", "R502", "R503", "C503"],
-     "CAN", "ESD + termination", "rect"),
-    (BOT, "U501", ["U501", "C501", "C502", "R501"], "CAN XCVR", "transceiver", "rect"),
-    (BOT, "J502", ["J502", "D502", "D503", "D504", "D505", "U503", "U504", "F502", "F503", "F504", "R504", "R505",
-                   "R506", "R507", "R508", "R509", "R510", "R511", "R512", "R513"],
-     "EXP", "expansion port", "hull"),
-    (BOT, "J102", ["J102", "D102", "U104", "R110", "R111"], "UMBILICAL", "pad power + UART", "hull"),
-    (BOT, "J301", ["J301", "D302", "R324"], "ARM", "arming switch", "rect"),
+    # bottom: only what Ben solders by hand (connectors, PTC fuses, big TVS, solder jumpers)
+    (BOT, "J501", ["J501", "F501", "JP501", "JP502"], "CAN", "fused 5 V + termination", "rect"),
+    (BOT, "J502", ["J502", "D502", "D503", "F502", "F503", "F504"], "EXP", "expansion port", "hull"),
+    (BOT, "J102", ["J102", "D102"], "UMBILICAL", "pad power + UART", "hull"),
+    (BOT, "J301", ["J301"], "ARM", "arming switch", "rect"),
+    # top: the protection / interface parts of the bottom connectors (JLC-assembled)
+    (TOP, "U501", ["U501", "C501", "C502", "R501", "U502", "R502", "R503", "C503", "D501"],
+     "CAN", "XCVR + ESD + term", "rect"),
+    (TOP, "U503", list(EXP_R) + ["D504", "U503", "U504", "D505"], "EXP", "series R + ESD", "rect"),
+    (TOP, "U104", ["U104", "R110", "R111"], "UART", "ESD + series R", "rect"),
+    (TOP, "D302", ["D302", "R324"], "ARM", "ESD + 1k", "rect"),
 ]
 # function labels for test points, LEDs, solder jumpers, servo outputs
 FUNC = {"TP606": "GND", "TP604": "SRV A", "TP601": "VBAT", "TP602": "5V", "TP603": "3V3",
@@ -371,7 +435,7 @@ def alignment_check(tol=0.01, near=0.35):
 
 
 # XT30 (THT): hand-soldered by Ben, not JLC-assembled (excluded from the CPL / JLC BOM)
-HAND_SOLDERED = ("J101",)
+HAND_SOLDERED = tuple(sorted(BOTTOM_KEEP))     # bottom side: fitted by Ben with an iron, not in JLC's CPL
 
 # ---------------------------------------------------------------- net classes (track, clearance, via, drill)
 NETCLASSES = {

@@ -3237,7 +3237,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61E105KA12-01-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A105KB8NNNC.do"
 			(at 106.68 180.34 0)
 			(effects
 				(font
@@ -3246,7 +3246,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 1 uF 25 V X5R 0603"
+		(property "Description" "MLCC 1 uF 25 V X5R 0603 (JLC Basic)"
 			(at 106.68 180.34 0)
 			(effects
 				(font
@@ -3255,7 +3255,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 106.68 180.34 0)
 			(effects
 				(font
@@ -3264,7 +3264,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 106.68 180.34 0)
 			(effects
 				(font
@@ -3273,7 +3273,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77046"
+		(property "LCSC" "C15849"
 			(at 106.68 180.34 0)
 			(effects
 				(font
@@ -3422,7 +3422,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61E105KA12-01-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A105KB8NNNC.do"
 			(at 152.4 180.34 0)
 			(effects
 				(font
@@ -3431,7 +3431,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 1 uF 25 V X5R 0603"
+		(property "Description" "MLCC 1 uF 25 V X5R 0603 (JLC Basic)"
 			(at 152.4 180.34 0)
 			(effects
 				(font
@@ -3440,7 +3440,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 152.4 180.34 0)
 			(effects
 				(font
@@ -3449,7 +3449,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 152.4 180.34 0)
 			(effects
 				(font
@@ -3458,7 +3458,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77046"
+		(property "LCSC" "C15849"
 			(at 152.4 180.34 0)
 			(effects
 				(font
@@ -3607,7 +3607,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H104KE14-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KO5NNNC.do"
 			(at 162.56 180.34 0)
 			(effects
 				(font
@@ -3616,7 +3616,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 100 nF 50 V X7R 0402"
+		(property "Description" "MLCC 100 nF 16 V X7R 0402 (JLC Basic)"
 			(at 162.56 180.34 0)
 			(effects
 				(font
@@ -3625,7 +3625,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 162.56 180.34 0)
 			(effects
 				(font
@@ -3634,7 +3634,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM155R71H104KE14D"
+		(property "MPN" "CL05B104KO5NNNC"
 			(at 162.56 180.34 0)
 			(effects
 				(font
@@ -3643,7 +3643,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77020"
+		(property "LCSC" "C1525"
 			(at 162.56 180.34 0)
 			(effects
 				(font

@@ -47,7 +47,7 @@ LCSC = {
     "150060VS75000": "C6848499",
     "AC0402FR-071M5L": "C226871",
     "AC0402FR-07536KL": "C144748",
-    "CL21A226MAQNNNE": "C45783",
+    "CL21A226MAQNNNE": "C45783", "CL05B104KO5NNNC": "C1525", "0402B102K500NT": "C1523", "CL10A105KB8NNNC": "C15849",
     "RC0402FR-07100KL": "C60491",
     "RC0402FR-07100RL": "C106232",
     "RC0402FR-07102KL": "C188254",
@@ -145,6 +145,21 @@ def R(val, size="0402", note=""):
                   "Resistor %s 1%% %s %s thick film%s" % (val, pw, size, (", " + note) if note else ""), "Yageo", mpn))
 
 
+# JLC Basic thick-film resistors (UNI-ROYAL 0402WGF, 1 %, 1/16 W; no type fee under Economic PCBA). Ben approved
+# UniOhm for generic resistors; precision ones (eFuse dividers / ILM, buck feedback, VBAT_SENSE divider, shunt,
+# CAN termination) stay Yageo via R(). Checked on jlcpcb.com 2026-12-07.
+RB_LCSC = {"100": ("0402WGF1000TCE", "C25076"), "220": ("0402WGF2200TCE", "C25091"), "1k": ("0402WGF1001TCE", "C11702"),
+           "10k": ("0402WGF1002TCE", "C25744"), "100k": ("0402WGF1003TCE", "C25741")}
+UNIROYAL_DS = "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
+
+
+def RB(val):
+    mpn, lcsc = RB_LCSC[val]
+    LCSC[mpn] = lcsc
+    return _fin(P("Device:R", val, "Resistor_SMD:R_0402_1005Metric", UNIROYAL_DS,
+                  "Resistor %s 1%% 1/16 W 0402 thick film (JLC Basic)" % val, "UNI-ROYAL", mpn))
+
+
 _CAPS = {
     # key: (value, mpn, footprint, desc)
     "100n": ("100n", "GRM155R71H104KE14D", "Capacitor_SMD:C_0402_1005Metric", "MLCC 100 nF 50 V X7R 0402"),
@@ -158,13 +173,20 @@ _CAPS = {
     "10u25": ("10u", "GRM21BR61E106KA73L", "Capacitor_SMD:C_0805_2012Metric", "MLCC 10 uF 25 V X5R 0805"),
     "22u16": ("22u", "GRM21BR61C226ME44L", "Capacitor_SMD:C_0805_2012Metric", "MLCC 22 uF 16 V X5R 0805"),
     # JLC Basic part for low-voltage rails (5 V / servo); battery-voltage caps stay Murata >= 25 V (Ben's rule)
+    # JLC Basic, low-voltage nets only (<= 6 V or small-signal nodes; never VBAT)
+    "100nb": ("100n", "CL05B104KO5NNNC", "Capacitor_SMD:C_0402_1005Metric", "MLCC 100 nF 16 V X7R 0402 (JLC Basic)"),
+    "1nb": ("1n", "0402B102K500NT", "Capacitor_SMD:C_0402_1005Metric", "MLCC 1 nF 50 V X7R 0402 (JLC Basic)"),
+    "1u25b": ("1u", "CL10A105KB8NNNC", "Capacitor_SMD:C_0603_1608Metric", "MLCC 1 uF 25 V X5R 0603 (JLC Basic)"),
     "22u25b": ("22u", "CL21A226MAQNNNE", "Capacitor_SMD:C_0805_2012Metric", "MLCC 22 uF 25 V X5R 0805 (JLC Basic)"),
 }
 SAMSUNG_DS = "https://product.samsungsem.com/mlcc/%s.do"
+FH_DS = "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0402B102K500NT_C1523.pdf"
 
 
 def C(key):
     v, mpn, fp, d = _CAPS[key]
+    if mpn.startswith("0402B"):
+        return _fin(P("Device:C", v, fp, FH_DS, d, "FH (Guangdong Fenghua)", mpn))
     if mpn.startswith("CL"):
         return _fin(P("Device:C", v, fp, SAMSUNG_DS % mpn, d, "Samsung Electro-Mechanics", mpn))
     url = MURATA_DS % mpn[:-1]

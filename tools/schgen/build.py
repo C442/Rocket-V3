@@ -69,7 +69,7 @@ def power_input():
                      [("D101", P.TVS("SMF15CA"), {"rot": 270}), ("C101", P.C("1u25"), {}), ("C102", P.C("1u25"), {})],
                      {"u": "U101", "upart": P.TPS25947(), "rtop": ("R102", P.R("1.5M")), "rmid": ("R103", P.R("255k")),
                       "rbot": ("R104", P.R("160k")), "rilm": ("R105", P.R("604")), "citmr": ("C103", P.C("2n2")),
-                      "cdvdt": ("C104", P.C("1n")), "en": "BAT_EN", "ov": "BAT_OV", "dvdt": "BAT_DVDT",
+                      "cdvdt": ("C104", P.C("1nb")), "en": "BAT_EN", "ov": "BAT_OV", "dvdt": "BAT_DVDT",
                       "itmr": "BAT_ITMR", "ilm": "BAT_ILM", "out": "VBAT_EFUSE"}, "VBAT_IN", 0, None)
     w.path((45.72, R), (xin, R))
     w.label("VBAT_IN", 46.99, R)
@@ -100,7 +100,7 @@ def power_input():
     yr = vs[1] - 11.43
     w.path(vs, (vs[0], yr), (vs[0] + 6.35, yr))
     w.pwr("+3V3_EXP", vs[0], yr)
-    c = w.part("C111", P.C("100n"), vs[0] + 6.35, yr + 6.35, {"1": "~+3V3_EXP", "2": "~GND"}, stub=1.27)
+    c = w.part("C111", P.C("100nb"), vs[0] + 6.35, yr + 6.35, {"1": "~+3V3_EXP", "2": "~GND"}, stub=1.27)
     w.gnd(*c["2"], text=False)
     s.move_field("C111", "Reference", vs[0] + 8.89, yr + 5.08, "left")
     s.move_field("C111", "Value", vs[0] + 8.89, yr + 7.62, "left")
@@ -112,17 +112,17 @@ def power_input():
     al = e["3"]
     xn = al[0] + 17.78
     w.path(al, (xn, al[1]), (xn + 2.54, al[1]))
-    w.pullup("R115", P.R("10k"), xn, al[1], "+3V3_EXP", "~^INA_ALERT")
+    w.pullup("R115", P.RB("10k"), xn, al[1], "+3V3_EXP", "~^INA_ALERT")
     w.hlabel("INA_ALERT", xn + 2.54, al[1])
     # ---------------- VBAT_SENSE divider + RC filter (to the right of the INA228)
     xv, yv = XI + 60.96, YI - 22.86
     s.text("VBAT_SENSE (VBAT_PROT / 5.52, 3.08 V at 17 V) + RC filter", xv - 7.62, yv - 12.7, 1.524, True)
     w.v("R112", P.R("100k"), xv, yv, "VBAT_PROT", "VSNS_DIV")
     w.v("R113", P.R("22.1k"), xv, yv + 15.24, "VSNS_DIV", "GND")
-    rl2, rr2 = w.h("R114", P.R("1k"), xv + 2.54, yv + 15.24, "VSNS_DIV", "~^VBAT_SENSE")
+    rl2, rr2 = w.h("R114", P.RB("1k"), xv + 2.54, yv + 15.24, "VSNS_DIV", "~^VBAT_SENSE")
     w.path((xv, yv + 15.24), rl2)
     w.path(rr2, (rr2[0] + 7.62, yv + 15.24))
-    w.v("C110", P.C("100n"), rr2[0] + 2.54, yv + 15.24, "~^VBAT_SENSE", "GND")
+    w.v("C110", P.C("100nb"), rr2[0] + 2.54, yv + 15.24, "~^VBAT_SENSE", "GND")
     w.hlabel("VBAT_SENSE", rr2[0] + 7.62, yv + 15.24, "passive")
     # ---------------- pad / umbilical input
     y0 = R + 60.96
@@ -141,7 +141,7 @@ def power_input():
                        [("D102", P.TVS("SMF15CA"), {"rot": 270}), ("C105", P.C("1u25"), {})],
                        {"u": "U102", "upart": P.TPS25947(), "rtop": ("R106", P.R("1.5M")), "rmid": ("R107", P.R("255k")),
                         "rbot": ("R108", P.R("160k")), "rilm": ("R109", P.R("1.65k")), "citmr": ("C106", P.C("2n2")),
-                        "cdvdt": ("C107", P.C("1n")), "en": "PAD_EN", "ov": "PAD_OV", "dvdt": "PAD_DVDT",
+                        "cdvdt": ("C107", P.C("1nb")), "en": "PAD_EN", "ov": "PAD_OV", "dvdt": "PAD_DVDT",
                         "itmr": "PAD_ITMR", "ilm": "PAD_ILM", "out": "~VBAT_PROT"}, "PAD_V_IN", 0, None)
     w.path((55.88, R2), (xin2, R2))
     w.label("PAD_V_IN", 44.45, R2)
@@ -161,8 +161,8 @@ def power_input():
     w.path((45.72, yR), ue["2"])
     w.gnd(*ue["3"])
     yt2, yr2 = YU - 17.78, YU + 24.13
-    t1, t2 = w.h("R110", P.R("100"), XE + 2.54, yt2, "UMB_TX_C", "~^UART_TX", rot=270)
-    r1, r2 = w.h("R111", P.R("100"), XE + 5.08, yr2, "UMB_RX_C", "~^UART_RX")
+    t1, t2 = w.h("R110", P.RB("100"), XE + 2.54, yt2, "UMB_TX_C", "~^UART_TX", rot=270)
+    r1, r2 = w.h("R111", P.RB("100"), XE + 5.08, yr2, "UMB_RX_C", "~^UART_RX")
     w.path((53.34, yT), (53.34, yt2), t1)
     w.path((50.8, yR), (50.8, yr2), r1)
     w.hlabel("UART_TX", t2[0], yt2)
@@ -256,10 +256,10 @@ def logic_power():
     w.pwr("+5V_LOGIC", 30.48, R2)
     w.path((30.48, R2), e["1"])
     w.path(e["3"], (e["3"][0] - 2.54, e["3"][1]), (e["3"][0] - 2.54, R2))
-    w.caps(43.18, R2, [("C205", P.C("1u25"))], "+5V_LOGIC")
+    w.caps(43.18, R2, [("C205", P.C("1u25b"))], "+5V_LOGIC")
     xo = e["5"][0]
     w.path(e["5"], (xo + 30.48, R2))
-    w.caps(xo + 7.62, R2, [("C206", P.C("1u25")), ("C207", P.C("100n"))], "+3V3_EXP")
+    w.caps(xo + 7.62, R2, [("C206", P.C("1u25b")), ("C207", P.C("100nb"))], "+3V3_EXP")
     w.pwr("+3V3_EXP", xo + 30.48, R2)
     f.rows += [(25, R2 + 25, 200)]
     f.y = R2 + 30
@@ -355,18 +355,18 @@ def servo_power():
         e = w.part("U303", P.LVC2G08(), XG, yy, {pa: "~^SERVO_EN_" + X, pb: "~^ARM_STATUS", po: "EN_" + X}, unit=k + 1)
         a, b, o = e[pa], e[pb], e[po]
         w.path(a, (a[0] - 33.02, a[1]))
-        w.v(rr, P.R("100k"), a[0] - 27.94, a[1], "~^SERVO_EN_" + X, "GND", label_side="left")
+        w.v(rr, P.RB("100k"), a[0] - 27.94, a[1], "~^SERVO_EN_" + X, "GND", label_side="left")
         w.hlabel("SERVO_EN_" + X, a[0] - 33.02, a[1], "input", right=False)
         w.path(b, (b[0] - 5.08, b[1]))
         w.hlabel("ARM_STATUS", b[0] - 5.08, b[1], "input", right=False)
         w.path(o, (o[0] + 5.08, o[1]))
         w.label("EN_" + X, o[0] + 5.08, o[1])
     e = w.part("U303", P.LVC2G08(), XG + 50.8, y0 + 30.48, {"8": "~+3V3_EXP", "4": "GND"}, unit=3)
-    w.rail_cap("C321", P.C("100n"), e["8"], "+3V3_EXP", up=5.08)
+    w.rail_cap("C321", P.C("100nb"), e["8"], "+3V3_EXP", up=5.08)
     # PG_SERVO pull-up (open-drain PG of U301 + U302)
     xp = XG + 76.2
     w.path((xp, y0 + 30.48), (xp + 5.08, y0 + 30.48))
-    w.pullup("R323", P.R("100k"), xp, y0 + 30.48, "+3V3_EXP", "~^PG_SERVO")
+    w.pullup("R323", P.RB("100k"), xp, y0 + 30.48, "+3V3_EXP", "~^PG_SERVO")
     w.hlabel("PG_SERVO", xp + 5.08, y0 + 30.48, "input")
     # ---------------- arming connector (RBF shorting plug: inserted = SAFE, pulled = ARMED)
     y0 = 93.98
@@ -382,9 +382,9 @@ def servo_power():
     # ESD on the sense line (connector side), series 1k, 10k pull-up to +3V3_EXP on the board side
     d = w.part("D302", P.TPD1E10B06(), xr + 11.43, yl + 17.78, {"1": "ARM_SENSE", "2": "GND"})
     w.path((xr, yl), d["1"])
-    r1, r2 = w.h("R324", P.R("1k"), xr + 22.86, yl, "ARM_SENSE", "~^ARM_STATUS")
+    r1, r2 = w.h("R324", P.RB("1k"), xr + 22.86, yl, "ARM_SENSE", "~^ARM_STATUS")
     w.path(r2, (r2[0] + 12.7, yl))
-    w.pullup("R325", P.R("10k"), r2[0] + 5.08, yl, "+3V3_EXP", "~^ARM_STATUS")
+    w.pullup("R325", P.RB("10k"), r2[0] + 5.08, yl, "+3V3_EXP", "~^ARM_STATUS")
     w.hlabel("ARM_STATUS", r2[0] + 12.7, yl, "output")
     f.rows += [(25, 270, 410)]
     f.y = 187.96
@@ -435,7 +435,7 @@ def servo_outputs():
             yc = 50.8 + 20.32 * i
             xh = xb + 25.4                    # PWM hlabel point / R left end
             w.hlabel("PWM%d" % ch, xh, yc - 7.62, "input", right=False)
-            l, r = w.h("R%d" % (400 + ch), P.R("220"), xh, yc - 7.62, "~^PWM%d" % ch, "~SIG%d" % ch)
+            l, r = w.h("R%d" % (400 + ch), P.RB("220"), xh, yc - 7.62, "~^PWM%d" % ch, "~SIG%d" % ch)
             xj = xb + 83.82                   # connector pin stub ends
             xd = xj - 5.08                    # SIG jog down to pin 1
             w.path(r, (xd, yc - 7.62), (xd, yc - 2.54), (xj, yc - 2.54))
@@ -504,9 +504,9 @@ def can_expansion():
         x, y = u[pin]
         if right:                                    # VIO: jog right so the two rail names do not touch
             w.path((x, y), (x, y - 10.16), (x + 10.16, y - 10.16))
-            w.rail_cap(ref, P.C("100n"), (x + 10.16, y - 10.16), net, right=True, up=10.16)
+            w.rail_cap(ref, P.C("100nb"), (x + 10.16, y - 10.16), net, right=True, up=10.16)
         else:
-            w.rail_cap(ref, P.C("100n"), (x, y), net, right=False, up=20.32)
+            w.rail_cap(ref, P.C("100nb"), (x, y), net, right=False, up=20.32)
     s.move_field("U501", "Reference", XU + 5.08, YU + 12.7, "left")
     s.move_field("U501", "Value", XU + 5.08, YU + 15.24, "left")
     for pin, name, shape in (("1", "CAN_TX", "input"), ("4", "CAN_RX", "output")):
@@ -515,7 +515,7 @@ def can_expansion():
         w.hlabel(name, x - 7.62, y, shape, right=False)
     x, y = u["8"]
     w.path((x, y), (x - 5.08, y))
-    w.v("R501", P.R("10k"), x - 5.08, y, "~CAN_STB", "GND", label_side="left")
+    w.v("R501", P.RB("10k"), x - 5.08, y, "~CAN_STB", "GND", label_side="left")
     hx, hy = u["7"]
     lx, ly = u["6"]
     # termination column hanging from CANH down to the CANL run
@@ -606,8 +606,8 @@ def can_expansion():
     # INT: pull-up on the MCU side, then 100R
     xh = 289.56
     w.hlabel("EXP_INT", xh, Y(9), "bidirectional", right=False)
-    w.pullup("R511", P.R("10k"), xh + 5.08, Y(9), "+3V3_EXP", "~^EXP_INT")
-    l, r = w.h("R506", P.R("100"), xh + 10.16, Y(9), "~^EXP_INT", "~EXP_INT_C", rot=270)
+    w.pullup("R511", P.RB("10k"), xh + 5.08, Y(9), "+3V3_EXP", "~^EXP_INT")
+    l, r = w.h("R506", P.RB("100"), xh + 10.16, Y(9), "~^EXP_INT", "~EXP_INT_C", rot=270)
     w.path((xh, Y(9)), l)
     w.label("EXP_INT_C", *r)
     fan(9, r[0])
@@ -620,7 +620,7 @@ def can_expansion():
                                                     (14, "EXP_SPI_CS", "R510", "input", True, 289.56, False)):
         cnet = jn[str(k)]
         w.hlabel(name, xh, Y(k), shape, right=False)
-        l, r = w.h(ref, P.R("100"), xh, Y(k), "~^" + name, cnet, rot=None if pin1_left else 270, dnp=dnp)
+        l, r = w.h(ref, P.RB("100"), xh, Y(k), "~^" + name, cnet, rot=None if pin1_left else 270, dnp=dnp)
         w.label(cnet[1:], *r)
         fan(k, r[0])
     # ESD arrays on the connector-side nets (joined by label: 4 lanes per package)
@@ -723,7 +723,7 @@ def stack_interface():
     x = 297.18
     for ref, rref, rail, rv in (("D601", "R601", "VBAT_PROT", "10k"), ("D602", "R602", "SERVO_A", "2.7k"),
                                 ("D603", "R603", "SERVO_B", "2.7k")):
-        a, m = w.v(rref, P.R(rv), x, 144.78, rail, "~LED_" + rail)
+        a, m = w.v(rref, P.RB(rv) if rv in P.RB_LCSC else P.R(rv), x, 144.78, rail, "~LED_" + rail)
         w.v(ref, P.LED(), x, m[1], "~LED_" + rail, "GND", rot=90)
         x += 30.48
     f = Flow(s, 20, 25, 400)
