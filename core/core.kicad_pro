@@ -397,7 +397,7 @@
     },
     "net_format_name": "",
     "page_layout_descr_file": "",
-    "plot_directory": "",
+    "plot_directory": "output/",
     "space_save_all_events": true,
     "spice_current_sheet_as_root": false,
     "spice_external_command": "spice \"%I\"",
@@ -408,6 +408,35 @@
     "subpart_first_id": 65,
     "subpart_id_separator": 0
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "cf1e2f30-c5fd-51e3-a6f7-598e42cbe958",
+      "Root"
+    ],
+    [
+      "453c3579-045e-50c9-b93d-1421313fd074",
+      "teensy_mcu"
+    ],
+    [
+      "dbf2fa45-c814-5fec-9738-b5ccaa3f64f5",
+      "core_power"
+    ],
+    [
+      "c47aefbd-ac95-53c8-b271-1158d632c1a1",
+      "imu"
+    ],
+    [
+      "e91fe9f9-cb8a-5670-8f0a-afa63a7cc722",
+      "baro"
+    ],
+    [
+      "0c4b4298-85d2-5734-ad0d-29dd408523d6",
+      "ui_debug"
+    ],
+    [
+      "c2e59f39-f28e-536a-8f70-d58eb803aae5",
+      "stack_interface"
+    ]
+  ],
   "text_variables": {}
 }

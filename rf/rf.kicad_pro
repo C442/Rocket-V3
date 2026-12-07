@@ -408,6 +408,27 @@
     "subpart_first_id": 65,
     "subpart_id_separator": 0
   },
-  "sheets": [],
+  "sheets": [
+    [
+      "76de94bb-6fcc-55ca-b3d1-158a89c8ee60",
+      "Root"
+    ],
+    [
+      "68c820fa-4600-567d-bdc7-54d5adfe113b",
+      "gnss"
+    ],
+    [
+      "947d7f6b-1309-535f-a684-0c18a35ee373",
+      "radio"
+    ],
+    [
+      "d47f0ff3-c369-55a5-bfe4-9cdc060be3a9",
+      "magnetometer"
+    ],
+    [
+      "e1304d2a-9c6f-5602-bab0-73008df3ea31",
+      "stack_interface"
+    ]
+  ],
   "text_variables": {}
 }
