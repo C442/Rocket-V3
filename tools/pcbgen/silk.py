@@ -98,6 +98,7 @@ class Silk:
         self.report = []
         self.strict_frames = False
         self.owned = {}                                  # ref -> function labels placed for it
+        self.frames = []                                 # planned frames (side, title, poly, members)
 
     # ------------------------------------------------------------ geometry helpers
     def frame_of(self, ref):
@@ -109,6 +110,18 @@ class Silk:
         bb = self.G[ref][0]
         x, y, rot, side = self.P.pos[ref]
         return _box(bb, x, y, rot, side)
+
+    def extent(self, ref):
+        """Courtyard corners plus the corners of the footprint's own silk graphics (a frame drawn around a part
+        must clear both)."""
+        pts = list(self.court(ref))
+        side = self.P.pos[ref][3]
+        for fsh, fbb, name, is_text in self.fpsilk[side]:
+            if name == ref:                          # graphics and visible texts (polarity marks)
+                x0, y0 = pcbnew.ToMM(fbb.GetLeft()), pcbnew.ToMM(fbb.GetTop())
+                x1, y1 = pcbnew.ToMM(fbb.GetRight()), pcbnew.ToMM(fbb.GetBottom())
+                pts += [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        return pts
 
     @staticmethod
     def _bbox_hit(b1, b2, clr):
@@ -567,6 +580,177 @@ class Silk:
         elif len(texts) == 1 and desc:
             self.report.append("frame %s: description left out (no room)" % title)
         return True
+
+    # ------------------------------------------------------------ planned frames (floorplan)
+    def member_box(self, members, margin=0.45):
+        pts = [p for m in members for p in self.court(m)]
+        xs, ys = [p[0] for p in pts], [p[1] for p in pts]
+        return min(xs) - margin, min(ys) - margin, max(xs) + margin, max(ys) + margin
+
+    def plan_rect(self, side, members, title, desc=None, band="bottom", grow=None, margin=0.45):
+        """Planned frame (Ben, 2026-12-07: clean rectangles): the members' courtyard box (+ margin), grown to
+        `grow` (x0, y0, x1, y1) if given, with the title band on `band` (bottom / top: title, description under
+        it; right / left: the same block beside the parts, top-aligned). Always drawn; problems are reported."""
+        th, dh, gap, inner = 1.0, 0.8, 0.45, 0.4
+        X0, Y0, X1, Y1 = self.member_box(members, margin)
+        if grow:
+            g = [v if v is not None else d for v, d in zip(grow, (X0, Y0, X1, Y1))]
+            X0, Y0, X1, Y1 = min(X0, g[0]), min(Y0, g[1]), max(X1, g[2]), max(Y1, g[3])
+        tw = self.width(title, th, True) if title else 0
+        dw = self.width(desc, dh, False) if desc else 0
+        need = max(tw, dw) + 2 * gap + 0.6
+        stack = (th + ((inner + dh) if desc else 0)) if title else 0
+        bh = gap + stack + gap if title else 0
+        if band in ("bottom", "top"):
+            if X1 - X0 < need:
+                e = (need - (X1 - X0)) / 2
+                X0, X1 = X0 - e, X1 + e
+            cx = (X0 + X1) / 2
+            if band == "bottom":
+                t0 = Y1 + gap + th / 2
+                Y1 += bh
+            else:
+                Y0 -= bh
+                t0 = Y0 + gap + th / 2
+        else:
+            W = need
+            cx = X1 + W / 2 if band == "right" else X0 - W / 2
+            t0 = Y0 + gap + th / 2
+            if band == "right":
+                X1 += W
+            else:
+                X0 -= W
+            Y1 = max(Y1, Y0 + bh)
+        poly = [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]
+        lim = M.R_BOARD - EDGE_CLR - STROKE
+        if any(math.hypot(p[0] - M.CX, p[1] - M.CY) > lim for p in poly):
+            poly = self._clip_circle(poly, lim)
+        return self._draw_planned(side, poly, title, desc, (cx, t0) if title else None,
+                                  (cx, t0 + th / 2 + inner + dh / 2) if desc else None, members)
+
+    def plan_sector(self, side, members, title, desc=None, r_out=None, margin=0.45, mode="scan", pref=None,
+                    r_in=None):
+        """Ring sector around rim members, from their innermost courtyard point to r_out (default: the board
+        edge clearance). mode "band": the sector grows inwards by a text band and the title / description sit on
+        the bisector (servo fans at 90 / 270 deg, where that band is horizontal); mode "scan": the upright title
+        goes to the free spot inside the sector nearest `pref` (default: the bisector, mid-radius)."""
+        th, dh, gap, inner = 1.0, 0.8, 0.45, 0.4
+        pts = [p for m in members for p in self.extent(m)]
+        ang = [math.degrees(math.atan2(M.CY - p[1], p[0] - M.CX)) for p in pts]
+        a_ref = ang[0]
+        ang = [a_ref + ((a - a_ref + 180) % 360) - 180 for a in ang]
+        rad = [math.hypot(p[0] - M.CX, p[1] - M.CY) for p in pts]
+        r0 = min(rad) - margin
+        r1 = r_out if r_out else M.R_BOARD - EDGE_CLR - STROKE
+        # angular margin per courtyard point (margin / its own radius): the frame edge keeps `margin` from
+        # every point, not more (the inner radius would over-widen the sector at the rim)
+        a0 = min(a - math.degrees(margin / r) for a, r in zip(ang, rad))
+        a1 = max(a + math.degrees(margin / r) for a, r in zip(ang, rad))
+        am = (a0 + a1) / 2
+        tc = dc = None
+        if mode == "band" and title:
+            band = gap + th + ((inner + dh) if desc else 0) + gap
+            R0 = r0
+            r0 = R0 - band
+            tc = M.polar(R0 - gap - th / 2, am)
+            if desc:
+                dc = M.polar(R0 - gap - th - inner - dh / 2, am)
+        if r_in is not None:            # common inner radius (one ring for all rim groups of a side)
+            r0 = min(r0, r_in)
+        n = max(8, int((a1 - a0) / 2))
+        poly = [M.polar(r1, a0 + (a1 - a0) * k / n) for k in range(n + 1)] +                [M.polar(r0, a1 - (a1 - a0) * k / n) for k in range(n + 1)]
+        if mode == "scan" and title:
+            tc, dc = self._scan_text(side, poly, title, desc, pref or M.polar((r0 + r1) / 2, am), members)
+        return self._draw_planned(side, poly, title, desc, tc, dc, members, sector=(r0, r1, a0, a1))
+
+    def plan_orect(self, side, anchor, members, title, desc=None, margin=0.45, grow=(0, 0, 0, 0), pref=None):
+        """Rectangle in the anchor connector's own frame (bottom rim groups that sit at an angle): the members'
+        courtyards + margin, grown by `grow` (local -x, -y, +x, +y, mm) to make room for the title, which goes
+        upright to the free spot inside nearest `pref` (default: the rectangle centre)."""
+        ox, oy, u, v, _ = self.frame_of(anchor)
+        pts = [p for m in members for p in self.extent(m)]
+        lx = [(p[0] - ox) * u[0] + (p[1] - oy) * u[1] for p in pts]
+        ly = [(p[0] - ox) * v[0] + (p[1] - oy) * v[1] for p in pts]
+        X0, X1 = min(lx) - margin - grow[0], max(lx) + margin + grow[2]
+        Y0, Y1 = min(ly) - margin - grow[1], max(ly) + margin + grow[3]
+        L = lambda a, b: (ox + a * u[0] + b * v[0], oy + a * u[1] + b * v[1])
+        poly = [L(X0, Y0), L(X1, Y0), L(X1, Y1), L(X0, Y1)]
+        lim = M.R_BOARD - EDGE_CLR - STROKE
+        if any(math.hypot(p[0] - M.CX, p[1] - M.CY) > lim for p in poly):
+            poly = self._clip_circle(poly, lim)
+        tc = dc = None
+        if title:
+            c = L((X0 + X1) / 2, (Y0 + Y1) / 2)
+            tc, dc = self._scan_text(side, poly, title, desc, pref or c, members)
+        return self._draw_planned(side, poly, title, desc, tc, dc, members)
+
+    @staticmethod
+    def _inside(poly, x, y):
+        c = False
+        for i in range(len(poly)):
+            (x1, y1), (x2, y2) = poly[i], poly[i - 1]
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                c = not c
+        return c
+
+    def _scan_text(self, side, poly, title, desc, pref, members, inset=0.35):
+        """Free spot for an upright title (+ description under it) fully inside poly, nearest pref."""
+        th, dh, inner = 1.0, 0.8, 0.4
+        xs, ys = [p[0] for p in poly], [p[1] for p in poly]
+        for with_desc in ((True, False) if desc else (False,)):
+            tw = self.width(title, th, True)
+            dw = self.width(desc, dh, False) if with_desc else 0
+            W = max(tw, dw) / 2 + inset
+            H0 = th / 2 + inset
+            H1 = (th / 2 + inner + dh + inset) if with_desc else H0
+            cands = []
+            x = min(xs)
+            while x <= max(xs):
+                y = min(ys)
+                while y <= max(ys):
+                    if all(self._inside(poly, x + dx, y + dy) for dx in (-W, 0, W) for dy in (-H0, H1)):
+                        cands.append((math.hypot(x - pref[0], y - pref[1]), x, y))
+                    y += 0.25
+                x += 0.25
+            cands.sort()
+            for _, x, y in cands[:4000]:
+                t = self._text(title, x, y, side, th, True, readable(0, side))
+                ts = [t]
+                d = None
+                if with_desc:
+                    d = (x, y + th / 2 + inner + dh / 2)
+                    ts.append(self._text(desc, d[0], d[1], side, dh, False, readable(0, side)))
+                if not any(self.conflicts(q, side) for q in ts) and self._texts_ok(ts, [], side):
+                    return (x, y), d
+        self.report.append("PLAN sector %s: no room for its title" % title)
+        return None, None
+
+    def _draw_planned(self, side, poly, title, desc, tc, dc, members, sector=None):
+        segs = self._poly(side, poly, title)
+        hits = self._pad_hits(segs, side, members)
+        if hits:
+            self.report.append("PLAN frame %s crosses %s" % (title, hits[:6]))
+        texts = []
+        if tc and title:
+            texts.append(self._text(title, tc[0], tc[1], side, 1.0, True, readable(0, side)))
+            if dc and desc:
+                texts.append(self._text(desc, dc[0], dc[1], side, 0.8, False, readable(0, side)))
+            for t in texts:
+                c = self.conflicts(t, side)
+                if c:
+                    self.report.append("PLAN text %r: %s" % (t.GetText(), c[:6]))
+        for sh in segs:
+            self.b.Add(sh)
+            self._accept(sh, side, "frame", title)
+            fab = sh.Duplicate()
+            fab.SetLayer(FAB[side])
+            self.b.Add(fab)
+        for t, kind in zip(texts, ("title", "desc")):
+            self.b.Add(t)
+            self._accept(t, side, kind, t.GetText())
+        self.frames.append({"side": side, "title": title, "poly": poly, "members": list(members),
+                            "sector": sector})
+        return poly
 
     # ------------------------------------------------------------ reference designators
     def refdes(self, on_silk, size=0.8, fab_size=0.5):
