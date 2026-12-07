@@ -254,8 +254,52 @@ def local_spots(ref, spots):
     return [pcbgen._xform((lx, ly), x, y, rot, side) + (rot + dr,) for lx, ly, dr in spots]
 
 
+# parts whose pad positions the hand routes in pio_route.py rely on, and the radial servo channels (designed
+# with the fuse rail pad inward): never flipped
+NO_FLIP = {"L201", "L301", "L302", "R101", "C101", "C102", "C105", "C301", "C302", "C303", "C305", "C306", "C307",
+           "C311", "C312", "C313", "C315", "C316", "C317", "R306", "R316", "R305", "R315",
+           "C201", "C202", "C203", "C204", "C205", "C206", "C207"}     # logic supply row: GND pads on one side
+PLANE_NETS = ("GND", "VBAT_PROT")      # pads of these nets only need a via into their plane
+FLIPPED = []
+
+
+def flip_passives(b, gain=0.3):
+    """Ben: "a lot of routing could have been done easier by simply turning the part". Every 2-pin part is
+    turned 180 deg (same footprint outline, so groups, frames and alignment stay) when that brings its pads
+    closer to the other pads of their nets: cost = for each pad, distance to the nearest same-net pad of
+    another part (plane nets count 0)."""
+    pads = {}
+    for fp in b.GetFootprints():
+        for pd in fp.Pads():
+            if pd.GetNetname():
+                pads.setdefault(pd.GetNetname(), []).append((fp.GetReference(), pd.GetPosition()))
+
+    def cost(ref, assign):
+        c = 0.0
+        for net, pos in assign:
+            if not net or net in PLANE_NETS or net.startswith("unconnected"):
+                continue
+            ds = [(pos - q).EuclideanNorm() / 1e6 for r, q in pads.get(net, []) if r != ref]
+            c += min(ds) if ds else 0.0
+        return c
+    for fp in b.GetFootprints():
+        ref = fp.GetReference()
+        ps = [pd for pd in fp.Pads() if pd.GetNumber()]
+        if ref in NO_FLIP or ref[0] not in "RCDF" or len({pd.GetNumber() for pd in ps}) != 2 or len(ps) != 2                 or ref.startswith(("F40", "R40", "D40", "R60", "D60", "FID")):
+            continue
+        a, c = ps
+        now = cost(ref, [(a.GetNetname(), a.GetPosition()), (c.GetNetname(), c.GetPosition())])
+        flip = cost(ref, [(a.GetNetname(), c.GetPosition()), (c.GetNetname(), a.GetPosition())])
+        if flip < now - gain:
+            fp.SetOrientationDegrees((fp.GetOrientationDegrees() + 180) % 360)
+            x, y, rot, side = P.pos[ref]
+            P.pos[ref] = (x, y, (rot + 180) % 360, side)
+            FLIPPED.append("%s (%.1f -> %.1f mm)" % (ref, now, flip))
+
+
 def extras(b):
     import silk
+    flip_passives(b)
     S = silk.Silk(b, P, pcbgen.LAST_GEOMS)
     # the radial servo sectors first (fixed by the fans), then the function labels (they belong to one part),
     # then the other section frames, then the board names
@@ -364,6 +408,7 @@ def main():
         print("  ", line)
     pcbgen.netclasses(PCB.replace(".kicad_pcb", ".kicad_pro"), NETCLASSES, NETCLASS_PATTERNS,
                       track_widths=(0.15, 0.2, 0.3, 0.5, 0.8, 1.2, 2.5), vias=((0.6, 0.3), (0.8, 0.4)))
+    print("turned 180 deg towards their nets: %d  %s" % (len(FLIPPED), ", ".join(FLIPPED)))
     print("placed %d / %d, off-board: %s" % (len(comps) - len(missing), len(comps), " ".join(missing) or "-"))
 
 

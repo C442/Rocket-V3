@@ -101,7 +101,7 @@ class Router:
         z.SetLocalClearance(MM(clearance))
         z.SetMinThickness(MM(min_w))
         z.SetThermalReliefGap(MM(0.3))
-        z.SetThermalReliefSpokeWidth(MM(0.5))
+        z.SetThermalReliefSpokeWidth(MM(1.0))    # XT30 (only THT pad in a pour): 4 x 1 mm spokes
         z.SetPadConnection({"smd_solid": pcbnew.ZONE_CONNECTION_THT_THERMAL,
                             "thermal": pcbnew.ZONE_CONNECTION_THERMAL,
                             "solid": pcbnew.ZONE_CONNECTION_FULL}[thermal])
@@ -183,6 +183,13 @@ def hand_routes(R):
     R.track("VBAT_PROT", F, [(79.0, 111.6), (84.8, 111.6)], 0.8)
     for x in (83.0, 83.9, 84.8):
         R.via("VBAT_PROT", x, 111.6)
+
+    # --- shunt output into the In2 plane: battery current leaves R101.2 / C109.1 through four 0.8 mm vias
+    #     below C109 (the B.Cu Kelvin pair runs at y 93.7 / 94.9, so not beside the shunt)
+    R.track("VBAT_PROT", F, [(89.95, 97.0), (89.95, 98.95)], 1.0)
+    R.track("VBAT_PROT", F, [(88.6, 98.95), (91.6, 98.95)], 1.0)
+    for x in (88.6, 89.6, 90.6, 91.6):
+        R.via("VBAT_PROT", x, 98.95)
 
     # --- shunt Kelvin sense (INA228: pin 10 IN+, pin 9 IN-, pin 8 VBUS) on B.Cu from the pad inner edges
     R.track("/power_input/VBAT_EFUSE", F, [(87.04, 94.2), (88.1, 94.2)], 0.25)
@@ -353,8 +360,9 @@ def rect(x0, y0, x1, y1):
 # power islands on the outer layers: (net, layer, polygon); filled before GND, knocked out around other nets
 POWER_POURS = [
     ("/power_input/VBAT_IN", F, [(68.3, 93.2), (81.0, 93.2), (81.0, 95.35), (79.9, 95.35), (79.9, 96.9), (68.3, 96.9)]),
-    ("/power_input/VBAT_EFUSE", F, [(78.3, 100.15), (86.0, 100.15), (86.0, 94.0), (87.6, 94.0), (87.6, 101.4), (78.3, 101.4)]),
-    ("VBAT_PROT", F, rect(89.3, 91.4, 91.6, 98.3)),
+    ("/power_input/VBAT_IN", B, rect(67.5, 93.0, 81.0, 97.5)),     # second layer for the battery current
+    ("/power_input/VBAT_EFUSE", F, [(78.3, 100.15), (83.3, 100.15), (83.3, 93.6), (87.6, 93.6), (87.6, 102.6), (78.3, 102.6)]),
+    ("VBAT_PROT", F, rect(88.0, 91.4, 92.2, 99.8)),
     ("VBAT_PROT", F, rect(101.0, 76.9, 107.6, 80.6)),           # buck A input
     ("VBAT_PROT", F, rect(92.4, 119.3, 98.6, 123.1)),           # buck B input
     ("VBAT_PROT", F, rect(77.2, 110.9, 86.0, 112.6)),           # PAD eFuse out
@@ -402,6 +410,7 @@ def stitching(R, zs):
     both("SERVO_A", (86.4, 78.3, 94.6, 86.6), 1.3, maxn=12)
     both("SERVO_B", (104.5, 115.8, 113.6, 121.7), 1.3, maxn=12)
     both("/power_input/PAD_V_IN", (74.7, 107.4, 77.4, 108.0), 0.9, maxn=4)
+    both("/power_input/VBAT_IN", (71.0, 93.2, 81.0, 96.9), 0.7, maxn=8)
     # VBAT_PROT F.Cu islands -> In2 plane
     for net, L, poly in POWER_POURS:
         if net == "VBAT_PROT":
@@ -462,6 +471,103 @@ def cleanup(b, long_mm=2.0):
         if t.GetClass() == "PCB_TRACK" and t.GetWidth() < MM(0.15):
             t.SetWidth(MM(0.15))
     print("cleanup: removed %d GND track segments" % n)
+
+
+def covered_tracks(b, step=0.1, report=None, mostly=None):
+    """Ben (review of the routing): where a pour already covers a track, the track is redundant. Remove every
+    track segment that lies completely inside the fill of a zone of its own net on its layer. Thin locked hand
+    routes (Kelvin sense, eFuse necks, <= 0.25 mm) always stay."""
+    fills = {}
+    for i in range(b.GetAreaCount()):
+        z = b.GetArea(i)
+        if z.GetIsRuleArea() or not z.GetNetCode():
+            continue
+        for L in (F, B):
+            if z.IsOnLayer(L):
+                fills.setdefault((z.GetNetCode(), L), []).append(z.GetFilledPolysList(L))
+    dead = []
+    for t in b.GetTracks():
+        if t.GetClass() != "PCB_TRACK" or (t.IsLocked() and t.GetWidth() <= MM(0.25)):
+            continue
+        polys = fills.get((t.GetNetCode(), t.GetLayer()))
+        if not polys:
+            continue
+        x0, y0 = t.GetStart().x / 1e6, t.GetStart().y / 1e6
+        x1, y1 = t.GetEnd().x / 1e6, t.GetEnd().y / 1e6
+        h = t.GetWidth() / 2e6 + 0.02
+        ln = math.hypot(x1 - x0, y1 - y0)
+        ux, uy = ((x1 - x0) / ln, (y1 - y0) / ln) if ln > 1e-6 else (1.0, 0.0)
+        nx, ny = -uy, ux
+        pts = []
+        k = max(1, int(ln / step))
+        for i in range(k + 1):
+            cx, cy = x0 + (x1 - x0) * i / k, y0 + (y1 - y0) * i / k
+            for o in (-h, 0.0, h):
+                pts.append((cx + nx * o, cy + ny * o))
+        for cx, cy, sgn in ((x0, y0, -1), (x1, y1, 1)):            # round end caps
+            pts.append((cx + sgn * ux * h, cy + sgn * uy * h))
+        inside = sum(1 for px, py in pts if any(p.Contains(V(px, py)) for p in polys))
+        if mostly is not None:
+            if inside >= mostly * len(pts):
+                dead.append((inside / len(pts), t))
+            continue
+        if inside == len(pts):
+            dead.append(t)
+        elif report is not None and inside >= 0.5 * len(pts):
+            fp = [f.GetReference() for f in b.GetFootprints() for pd in f.Pads()
+                  if pd.GetNetCode() == t.GetNetCode() and pd.IsOnLayer(t.GetLayer()) and
+                  (pd.HitTest(t.GetStart()) or pd.HitTest(t.GetEnd()))]
+            report.append("%s %s %.2f mm wide, %.1f mm long, %d %% in the pour%s" % (
+                t.GetNetname(), t.GetLayerName(), t.GetWidth() / 1e6, ln, 100 * inside // len(pts),
+                (" (at " + ", ".join(sorted(set(fp))) + ")") if fp else ""))
+    if mostly is not None:
+        return [t for _, t in sorted(dead, key=lambda d: -d[0])]
+    for t in dead:
+        b.Delete(t)
+    return len(dead)
+
+
+def drop_dangling(b):
+    """Remove track pieces left with an open end after pruning (they carry nothing)."""
+    n = 0
+    while True:
+        b.BuildConnectivity()
+        c = b.GetConnectivity()
+        dead = [t for t in b.GetTracks() if t.GetClass() == "PCB_TRACK" and not t.IsLocked() and
+                c.TestTrackEndpointDangling(t, False)]
+        if not dead:
+            break
+        for t in dead:
+            b.Delete(t)
+            n += 1
+        fill(b)
+    return n
+
+
+def prune_tracks(b, mostly=0.5):
+    """Tracks mostly inside a same-net pour: remove one at a time, refill, and keep the removal only if every
+    connection still exists (the pour takes over). Returns (removed, kept-for-connectivity)."""
+    def unconnected():
+        b.BuildConnectivity()
+        return b.GetConnectivity().GetUnconnectedCount(False)
+    base = unconnected()
+    removed = kept = 0
+    for t in covered_tracks(b, mostly=mostly):
+        a, e = t.GetStart(), t.GetEnd()
+        d = (pcbnew.VECTOR2I(a.x, a.y), pcbnew.VECTOR2I(e.x, e.y), t.GetWidth(), t.GetLayer(), t.GetNetCode(),
+             t.IsLocked())
+        b.Delete(t)
+        fill(b)
+        if unconnected() > base:
+            n = pcbnew.PCB_TRACK(b)
+            n.SetStart(d[0]); n.SetEnd(d[1]); n.SetWidth(d[2]); n.SetLayer(d[3]); n.SetNetCode(d[4])
+            n.SetLocked(d[5])
+            b.Add(n)
+            fill(b)
+            kept += 1
+        else:
+            removed += 1
+    return removed, kept
 
 
 def island_vias(R, zs):
@@ -526,6 +632,24 @@ def main():
     fill(b)
     n["GND island vias"] = island_vias(R, zs)
     fill(b)
+    for _ in range(3):                       # a removed track can let the pour cover the next one
+        k = covered_tracks(b)
+        n["tracks covered by a pour, removed"] = n.get("tracks covered by a pour, removed", 0) + k
+        fill(b)
+        if not k:
+            break
+    r, k = prune_tracks(b)
+    r += drop_dangling(b)
+    n["tracks covered by a pour, removed"] += r
+    print("mostly-covered tracks: %d removed, %d kept (needed for the connection)" % (r, k))
+    kept = []
+    left = covered_tracks(b, report=kept)
+    print("COVERED-TRACK CHECK: %d track(s) fully inside a same-net pour" % left)
+    if left:
+        raise SystemExit("covered-track check failed: %d track(s) fully inside a same-net pour" % left)
+    print("tracks kept that are partly (>= 50 %%) in a pour: %d" % len(kept))
+    for line in kept:
+        print("   ", line)
     print("stitching vias:", n)
     pcbnew.SaveBoard(PCB, b)
     # Freerouting's 0.8 / 0.4 vias placed in a pad come back as 0.6 / 0.4 after saving (0.1 mm ring):
