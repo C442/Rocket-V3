@@ -330,13 +330,17 @@ def autoplace(place, geoms, padnet, order, obst, log):
         mine = pads_on(ref, net) if net else []
         mine = mine[0] if mine else ((bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2)
         best = None
-        rots = opt.get("rots", (0, 90, 180, 270))
+        # rotations and search grid follow the anchor's frame, so small parts end up parallel to a turned IC
+        rots = [(arot + k) % 360 for k in opt.get("rots", (0, 90, 180, 270))]   # relative to the anchor
+        ux, uy = Placement.screen_dir((1, 0), arot, aside)
+        vx, vy = -uy, ux
+        square = abs(round(arot / 90) * 90 - arot) < 1e-6
         for rot in rots:
             d = Placement.screen_dir(mine, rot, side)
             bx, by = tx - d[0], ty - d[1]
-            gx, gy = round(bx * 4) / 4, round(by * 4) / 4
+            gx, gy = (round(bx * 4) / 4, round(by * 4) / 4) if square else (bx, by)
             for ox, oy in _offsets():
-                cx, cy = gx + ox, gy + oy
+                cx, cy = gx + ox * ux + oy * vx, gy + ox * uy + oy * vy
                 box = _box(bb, cx, cy, rot, side)
                 if not inside(box) or obst.hit(side, box):
                     continue
@@ -348,6 +352,29 @@ def autoplace(place, geoms, padnet, order, obst, log):
             log.append("autoplace: no spot for " + ref)
             continue
         _, cx, cy, rot = best
+        # line up with the group: snap the centre onto a row / column of a part already placed in the
+        # anchor's frame (same rotation mod 90, within 10 mm) when it is less than 0.35 mm off
+        lx = (cx - ax) * ux + (cy - ay) * uy
+        ly = (cx - ax) * vx + (cy - ay) * vy
+        xs, ys = [], []
+        for r2, (x2, y2, rot2, s2) in place.pos.items():
+            dr = (rot2 - arot) % 90
+            if s2 != side or min(dr, 90 - dr) > 0.05 or math.hypot(x2 - ax, y2 - ay) > 10:
+                continue
+            xs.append((x2 - ax) * ux + (y2 - ay) * uy)
+            ys.append((x2 - ax) * vx + (y2 - ay) * vy)
+        nx = min(xs, key=lambda q: abs(q - lx), default=lx)
+        ny = min(ys, key=lambda q: abs(q - ly), default=ly)
+        nx = nx if abs(nx - lx) < 0.35 else lx
+        ny = ny if abs(ny - ly) < 0.35 else ly
+        for qx, qy in ((nx, ny), (nx, ly), (lx, ny)):
+            if (qx, qy) == (lx, ly):
+                continue
+            px, py = ax + qx * ux + qy * vx, ay + qx * uy + qy * vy
+            box = _box(bb, px, py, rot, side)
+            if inside(box) and not obst.hit(side, box):
+                cx, cy = px, py
+                break
         place.at(ref, cx, cy, rot, side)
         for s, b in obstacles_of(geoms[ref], place.pos[ref]):
             obst.add(s, b, ref)
@@ -426,7 +453,11 @@ def build(netfile, pcbfile, place, extras=None, offboard_x=None, auto=(), extra_
         # reference text: on silk only where silk_ref(ref) says so (connectors), else on the fab layer
         # (assembly drawing); value hidden
         rf = fp.Reference()
-        if silk_ref is None or silk_ref(ref):
+        fab_ref = any(isinstance(it, pcbnew.PCB_TEXT) and it.GetText() == "${REFERENCE}"
+                      for it in fp.GraphicalItems())
+        if silk_ref is not None and not silk_ref(ref) and fab_ref:
+            rf.SetVisible(False)          # the footprint's own fab text already shows the refdes
+        elif silk_ref is None or silk_ref(ref):
             rf.SetTextSize(V(0.8, 0.8))
             rf.SetTextThickness(MM(0.15))
         else:
@@ -435,6 +466,8 @@ def build(netfile, pcbfile, place, extras=None, offboard_x=None, auto=(), extra_
             rf.SetTextThickness(MM(0.08))
             rf.SetPosition(fp.GetPosition())
         fp.Value().SetVisible(False)
+    global LAST_GEOMS
+    LAST_GEOMS = geoms
     if extras:
         extras(b)
     pcbnew.SaveBoard(pcbfile, b)
