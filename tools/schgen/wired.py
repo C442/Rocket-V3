@@ -34,6 +34,15 @@ class W:
     def pwr(self, net, x, y):
         self.s.power(net, snap(x), snap(y), 90)
 
+    def flag(self, net, x, y):
+        """PWR_FLAG sitting directly on a wire end at (x, y) of net `net`."""
+        x, y = snap(x), snap(y)
+        sch._counters["#FLG"] += 1
+        ref = "#FLG%03d" % sch._counters["#FLG"]
+        self.s._symbol("power:PWR_FLAG", ref, x, y, 0, 1, {"Reference": ref, "Value": "PWR_FLAG"}, in_bom=False,
+                       hide_ref=True)
+        self.s.intent.append(("#FLG", ref, self.s.netkey(net)))
+
     def label(self, net, x, y, right=True):
         """Local net label at a wire end; text runs to the right (or left)."""
         self.s.label(net, snap(x), snap(y), 0 if right else 180)
@@ -116,14 +125,14 @@ class W:
             x += pitch
         return x
 
-    def hcap_gnd(self, ref, part, x, y, net, right=True):
+    def hcap_gnd(self, ref, part, x, y, net, right=True, **kw):
         """Decoupling cap drawn horizontally from the node (x, y) to a GND symbol (pointing down, no text)."""
         if right:
-            l, r = self.h(ref, part, x + 5.08, y, net, "~GND", fields="above")
+            l, r = self.h(ref, part, x + 5.08, y, net, "~GND", fields="above", **kw)
             self.path((x, y), l)
             self.gnd(*r, text=False)
         else:
-            l, r = self.h(ref, part, x - 17.78, y, "~GND", net, fields="above", rot=270)
+            l, r = self.h(ref, part, x - 17.78, y, "~GND", net, fields="above", rot=270, **kw)
             self.path(r, (x, y))
             self.gnd(*l, text=False)
         return l, r

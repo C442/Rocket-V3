@@ -1717,7 +1717,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "u-blox MAX-M10S-00B (UART to core Serial1, TIMEPULSE = PPS) on +3V3_SENS"
+	(text "u-blox MAX-M10S-00B (UART to core Serial1, TIMEPULSE = PPS) on +3V3_SENS, RF_IN network wired at the pin"
 		(exclude_from_sim no)
 		(at 20.32 25.4 0)
 		(effects
@@ -1731,32 +1731,34 @@
 	)
 	(symbol
 		(lib_id "RF_GPS:MAX-M10S")
-		(at 57.15 69.85 0)
+		(at 101.6 88.9 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "22b6260f-1790-5181-b44e-4fc707bd3cbe")
 		(property "Reference" "U101"
-			(at 46.99 53.34 0)
+			(at 119.38 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "MAX-M10S-00B"
-			(at 68.58 53.34 0)
+			(at 119.38 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "RF_GPS:ublox_MAX"
-			(at 67.31 86.36 0)
+			(at 111.76 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1765,7 +1767,7 @@
 			)
 		)
 		(property "Datasheet" "https://content.u-blox.com/sites/default/files/MAX-M10S_DataSheet_UBX-20035208.pdf"
-			(at 57.15 69.85 0)
+			(at 101.6 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1774,7 +1776,7 @@
 			)
 		)
 		(property "Description" "u-blox M10 GNSS module, 4 constellations concurrent, UART/I2C, LCC-18 9.7x10.1 mm"
-			(at 57.15 69.85 0)
+			(at 101.6 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1783,7 +1785,7 @@
 			)
 		)
 		(property "Manufacturer" "u-blox"
-			(at 57.15 69.85 0)
+			(at 101.6 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1792,7 +1794,7 @@
 			)
 		)
 		(property "MPN" "MAX-M10S-00B"
-			(at 57.15 69.85 0)
+			(at 101.6 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1801,7 +1803,7 @@
 			)
 		)
 		(property "LCSC" "C4153167"
-			(at 57.15 69.85 0)
+			(at 101.6 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1874,18 +1876,18 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 59.69)
-			(xy 39.37 59.69)
+			(xy 86.36 78.74)
+			(xy 83.82 78.74)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "738776d8-0bec-5634-a237-a659ada9b02e")
+		(uuid "b3177c8a-29a5-5df1-a6ad-11244a8dc4f9")
 	)
 	(hierarchical_label "GNSS_TX"
 		(shape passive)
-		(at 39.37 59.69 180)
+		(at 83.82 78.74 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1893,22 +1895,22 @@
 			)
 			(justify right)
 		)
-		(uuid "c0c8d940-76e2-505d-9365-983b908b2d12")
+		(uuid "c7969be7-eff7-5ec1-8cd0-6e3005b5eacf")
 	)
 	(wire
 		(pts
-			(xy 41.91 62.23)
-			(xy 39.37 62.23)
+			(xy 86.36 81.28)
+			(xy 83.82 81.28)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "17a1a0f5-5024-5ea4-b142-3b56e19acdc3")
+		(uuid "86be65c5-0298-5b85-a3e5-cad830f630d4")
 	)
 	(hierarchical_label "GNSS_RX"
 		(shape passive)
-		(at 39.37 62.23 180)
+		(at 83.82 81.28 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -1916,100 +1918,100 @@
 			)
 			(justify right)
 		)
-		(uuid "80d7287b-a3cc-51a0-997b-63ba3ccd6ab2")
+		(uuid "f7f4f208-b064-5113-bd73-27e66fefa0b5")
 	)
 	(no_connect
-		(at 41.91 67.31)
-		(uuid "98f9a3dd-1721-55c2-a6c6-f2f0cb0abeaa")
+		(at 86.36 86.36)
+		(uuid "3917d1c8-2f8d-5ab9-905c-425a79cdaea6")
 	)
 	(no_connect
-		(at 41.91 69.85)
-		(uuid "210a7619-7847-5cc5-9e3d-9ce02e5edb5d")
+		(at 86.36 88.9)
+		(uuid "1b704562-9f6c-5bee-ac73-0aa0d5bbe2fa")
 	)
 	(wire
 		(pts
-			(xy 41.91 74.93)
-			(xy 39.37 74.93)
+			(xy 86.36 93.98)
+			(xy 83.82 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "63757ae1-2c8c-52c0-af10-c472ac83a12b")
-	)
-	(label "GNSS_EXTINT"
-		(at 39.37 74.93 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2cfcaf3f-5bd6-5e93-b69b-67c3dcd5874f")
+		(uuid "b33830e0-8a58-5389-a288-e08f1c71c35a")
 	)
 	(wire
 		(pts
-			(xy 41.91 77.47)
-			(xy 39.37 77.47)
+			(xy 86.36 96.52)
+			(xy 83.82 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1549b100-95f0-5756-8ffd-29dae66ecb44")
-	)
-	(label "GNSS_SAFEBOOT_N"
-		(at 39.37 77.47 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "984a5c5d-6795-566e-bd19-49551dc6895c")
+		(uuid "0d482b3e-0424-50cd-b7c3-d4eb9e9031b4")
 	)
 	(wire
 		(pts
-			(xy 41.91 80.01)
-			(xy 39.37 80.01)
+			(xy 86.36 99.06)
+			(xy 83.82 99.06)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "bbe58f14-4cee-5db9-9226-e5390d16cf00")
-	)
-	(label "GNSS_RESET_N"
-		(at 39.37 80.01 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1abbaf37-731e-52f5-b819-a7a16e3fbf3d")
+		(uuid "bff7606c-a88f-5c3a-a07f-3bd285e081e2")
 	)
 	(no_connect
-		(at 41.91 82.55)
-		(uuid "dcccbbc7-6aea-548d-bc1c-1b318a0ea65a")
+		(at 86.36 101.6)
+		(uuid "50700a06-f0a2-5cf3-8827-9849461b51bd")
 	)
 	(wire
 		(pts
-			(xy 52.07 52.07)
-			(xy 52.07 48.26)
+			(xy 96.52 71.12)
+			(xy 96.52 67.31)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b476fb15-d487-575a-8b8e-3ec817fbb73e")
+		(uuid "016f2a1b-2051-502c-bfc1-3f8d27ec77d7")
+	)
+	(wire
+		(pts
+			(xy 99.06 71.12)
+			(xy 99.06 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d9dbb7ca-e463-5777-8500-43161558fbc2")
+	)
+	(wire
+		(pts
+			(xy 101.6 71.12)
+			(xy 101.6 67.31)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f927b8eb-9a92-563b-ac1a-c663af775453")
+	)
+	(wire
+		(pts
+			(xy 101.6 106.68)
+			(xy 101.6 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db879ba7-3297-54c1-bda7-c654b7da168f")
 	)
 	(symbol
-		(lib_id "RocketX:+3V3_SENS")
-		(at 52.07 48.26 0)
+		(lib_id "power:GND")
+		(at 101.6 110.49 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -2018,7 +2020,7 @@
 		(fields_autoplaced yes)
 		(uuid "c4788f92-f8b3-501e-b8ff-fec8bec7120d")
 		(property "Reference" "#PWR001"
-			(at 52.07 52.07 0)
+			(at 101.6 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2026,8 +2028,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+3V3_SENS"
-			(at 52.07 44.704 0)
+		(property "Value" "GND"
+			(at 101.6 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2035,7 +2037,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 52.07 48.26 0)
+			(at 101.6 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2044,7 +2046,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 52.07 48.26 0)
+			(at 101.6 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2052,8 +2054,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3_SENS\""
-			(at 52.07 48.26 0)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 101.6 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2075,18 +2077,122 @@
 	)
 	(wire
 		(pts
-			(xy 54.61 52.07)
-			(xy 54.61 48.26)
+			(xy 106.68 71.12)
+			(xy 106.68 67.31)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "599791c6-d9fe-53e7-b6d3-92ff01f6a877")
+		(uuid "9b2ab802-3f0b-5e4b-be63-a2070f0ebfdf")
+	)
+	(no_connect
+		(at 116.84 83.82)
+		(uuid "d744b58d-9f76-52b0-a306-dcb9baf17af5")
+	)
+	(wire
+		(pts
+			(xy 116.84 88.9)
+			(xy 119.38 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4619342d-602d-5aa0-b065-b69de7ca2e66")
+	)
+	(wire
+		(pts
+			(xy 116.84 96.52)
+			(xy 119.38 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e44d9181-acf7-596a-ac30-002d2e995166")
+	)
+	(hierarchical_label "GNSS_PPS"
+		(shape passive)
+		(at 119.38 96.52 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "02c7f0d1-ef2b-500e-b5f8-265112b04050")
+	)
+	(wire
+		(pts
+			(xy 99.06 67.31)
+			(xy 99.06 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "567a0a6d-dad0-5931-9584-9d8d04960862")
+	)
+	(wire
+		(pts
+			(xy 99.06 53.34)
+			(xy 96.52 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a688af82-7732-527f-8566-e075f5d48f75")
+	)
+	(wire
+		(pts
+			(xy 96.52 67.31)
+			(xy 96.52 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05338ac2-7599-505c-97b8-8d3ea2ed4ac5")
+	)
+	(wire
+		(pts
+			(xy 96.52 53.34)
+			(xy 83.82 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f42ea04-cb0b-5b21-97de-063a3d25a01b")
+	)
+	(wire
+		(pts
+			(xy 83.82 53.34)
+			(xy 73.66 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5563f3cf-e2ac-5e4e-afa5-b25e6faabd9d")
+	)
+	(wire
+		(pts
+			(xy 73.66 53.34)
+			(xy 66.04 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "706e06ce-3b57-5ce6-88d1-1fc678be4cf3")
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_SENS")
-		(at 54.61 48.26 0)
+		(at 66.04 53.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -2095,7 +2201,7 @@
 		(fields_autoplaced yes)
 		(uuid "c4008211-cb95-5592-806d-fc596d96c8ef")
 		(property "Reference" "#PWR002"
-			(at 54.61 52.07 0)
+			(at 66.04 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2104,7 +2210,7 @@
 			)
 		)
 		(property "Value" "+3V3_SENS"
-			(at 54.61 44.704 0)
+			(at 66.04 49.784 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2112,7 +2218,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 54.61 48.26 0)
+			(at 66.04 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2121,7 +2227,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 54.61 48.26 0)
+			(at 66.04 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2130,7 +2236,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_SENS\""
-			(at 54.61 48.26 0)
+			(at 66.04 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2150,439 +2256,18 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 57.15 52.07)
-			(xy 57.15 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b63e6fdc-b40b-550a-ba2e-10516c3d5775")
-	)
-	(label "GNSS_VBCKP"
-		(at 57.15 48.26 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "75ac1090-a134-5c9f-af35-3f829b33dde7")
-	)
-	(wire
-		(pts
-			(xy 57.15 87.63)
-			(xy 57.15 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0de6fada-5824-5b22-beaa-dc0f87e2f871")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 57.15 91.44 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "4002d135-1513-54f0-aace-729d0891e5a9")
-		(property "Reference" "#PWR003"
-			(at 57.15 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 57.15 95.25 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 57.15 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 57.15 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 57.15 91.44 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "138e1a41-3d32-53b9-bd93-5f0cc4719aee")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "#PWR003")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 62.23 52.07)
-			(xy 62.23 48.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "82cdf9ee-0e5a-542c-ad79-e1589cde783a")
-	)
-	(label "GNSS_VCC_RF"
-		(at 62.23 48.26 90)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "76dc5973-df14-5c4f-9d68-61ffc0c08b30")
-	)
-	(no_connect
-		(at 72.39 64.77)
-		(uuid "f4d3f907-8fd3-5e7a-b613-671c6f8c501e")
-	)
-	(wire
-		(pts
-			(xy 72.39 69.85)
-			(xy 74.93 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5ae0b507-deda-56ef-9b5a-2eff83f2a6c3")
-	)
-	(label "GNSS_RF"
-		(at 74.93 69.85 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f68a04f0-6689-5242-a3a9-277c874e3bd2")
-	)
-	(wire
-		(pts
-			(xy 72.39 77.47)
-			(xy 74.93 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "43258e32-f984-50a5-8465-653607c0b44e")
-	)
-	(hierarchical_label "GNSS_PPS"
-		(shape passive)
-		(at 74.93 77.47 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "97f0560b-eb53-5741-b860-6ede7f5d8aae")
-	)
 	(symbol
 		(lib_id "Device:C")
-		(at 97.79 45.72 0)
+		(at 83.82 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "937a7a8f-528c-5015-8318-e160e3dc1fdd")
-		(property "Reference" "C101"
-			(at 98.425 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10u"
-			(at 98.425 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 98.7552 49.53 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61E106KA73-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 97.79 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "MLCC 10 uF 25 V X5R 0805"
-			(at 97.79 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 97.79 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "GRM21BR61E106KA73L"
-			(at 97.79 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C84416"
-			(at 97.79 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b497f00a-c0dd-5455-a252-ee7d7c3c2e84")
-		)
-		(pin "2"
-			(uuid "46fcac7c-36ba-5dbc-b316-d88e8a0dd070")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "C101")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 97.79 41.91)
-			(xy 97.79 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c7f3ea18-2637-580b-a667-f604eab1f74e")
-	)
-	(symbol
-		(lib_id "RocketX:+3V3_SENS")
-		(at 97.79 38.1 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5283935a-c732-500e-ab34-ec965485b232")
-		(property "Reference" "#PWR004"
-			(at 97.79 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3_SENS"
-			(at 97.79 34.544 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 97.79 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 97.79 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3_SENS\""
-			(at 97.79 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "8d2a7f6a-740b-5bfb-b03f-e3ef04880308")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "#PWR004")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 97.79 49.53)
-			(xy 97.79 53.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "663c32db-1881-5a1f-9f68-790fc2f1feeb")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 97.79 53.34 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "11e9ed01-0642-5653-bf9f-f40ea2529535")
-		(property "Reference" "#PWR005"
-			(at 97.79 59.69 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 97.79 57.15 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 97.79 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 97.79 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 97.79 53.34 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d4a82598-87f0-542d-8ead-28a2758b7b1b")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "#PWR005")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 115.57 45.72 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "be56bc1d-5a30-5da1-97ac-3f41fc3d2df3")
 		(property "Reference" "C102"
-			(at 116.205 43.18 0)
+			(at 86.36 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2591,7 +2276,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 116.205 48.26 0)
+			(at 86.36 62.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2600,7 +2285,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 116.5352 49.53 0)
+			(at 84.7852 64.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2609,7 +2294,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H104KE14-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 115.57 45.72 0)
+			(at 83.82 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2618,7 +2303,7 @@
 			)
 		)
 		(property "Description" "MLCC 100 nF 50 V X7R 0402"
-			(at 115.57 45.72 0)
+			(at 83.82 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2627,7 +2312,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 115.57 45.72 0)
+			(at 83.82 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2636,7 +2321,7 @@
 			)
 		)
 		(property "MPN" "GRM155R71H104KE14D"
-			(at 115.57 45.72 0)
+			(at 83.82 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2645,7 +2330,7 @@
 			)
 		)
 		(property "LCSC" "C77020"
-			(at 115.57 45.72 0)
+			(at 83.82 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2670,104 +2355,38 @@
 	)
 	(wire
 		(pts
-			(xy 115.57 41.91)
-			(xy 115.57 38.1)
+			(xy 83.82 57.15)
+			(xy 83.82 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "73783cfe-cbab-5ade-89dd-b46bd418cb54")
-	)
-	(symbol
-		(lib_id "RocketX:+3V3_SENS")
-		(at 115.57 38.1 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ca99a3a2-7db3-581e-9797-246a8d56c85c")
-		(property "Reference" "#PWR006"
-			(at 115.57 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3_SENS"
-			(at 115.57 34.544 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 115.57 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 115.57 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3_SENS\""
-			(at 115.57 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7073b214-21c0-5f09-88b4-cfe2304f3488")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "#PWR006")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "9c436677-39c4-52a5-8b60-336553570b6a")
 	)
 	(wire
 		(pts
-			(xy 115.57 49.53)
-			(xy 115.57 53.34)
+			(xy 83.82 64.77)
+			(xy 83.82 68.58)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a74dc602-df25-5e02-a5cb-da734c912d46")
+		(uuid "647c09d5-bb7a-5d20-b644-bb10317d49ee")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 115.57 53.34 0)
+		(at 83.82 68.58 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b0b42df4-b98a-5c4b-8ee8-9ed0cb99bf4f")
-		(property "Reference" "#PWR007"
-			(at 115.57 59.69 0)
+		(uuid "4002d135-1513-54f0-aace-729d0891e5a9")
+		(property "Reference" "#PWR003"
+			(at 83.82 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2776,7 +2395,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 115.57 57.15 0)
+			(at 83.82 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2784,7 +2403,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 115.57 53.34 0)
+			(at 83.82 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2793,7 +2412,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 115.57 53.34 0)
+			(at 83.82 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2802,7 +2421,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 115.57 53.34 0)
+			(at 83.82 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2811,45 +2430,265 @@
 			)
 		)
 		(pin "1"
-			(uuid "382fc39a-5969-5d17-bd1b-c9ab0c23c95f")
+			(uuid "138e1a41-3d32-53b9-bd93-5f0cc4719aee")
 		)
 		(instances
 			(project "rf"
 				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "#PWR007")
+					(reference "#PWR003")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 73.66 60.96 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "937a7a8f-528c-5015-8318-e160e3dc1fdd")
+		(property "Reference" "C101"
+			(at 76.2 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10u"
+			(at 76.2 62.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 74.6252 64.77 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61E106KA73-01A-EN_PDF_CERAMICCAPACITORSMD"
+			(at 73.66 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "MLCC 10 uF 25 V X5R 0805"
+			(at 73.66 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 73.66 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM21BR61E106KA73L"
+			(at 73.66 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C84416"
+			(at 73.66 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b497f00a-c0dd-5455-a252-ee7d7c3c2e84")
+		)
+		(pin "2"
+			(uuid "46fcac7c-36ba-5dbc-b316-d88e8a0dd070")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
+					(reference "C101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 73.66 57.15)
+			(xy 73.66 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74e22720-e225-588e-9dde-fe8c3b5ba379")
+	)
+	(wire
+		(pts
+			(xy 73.66 64.77)
+			(xy 73.66 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "706997ce-95e0-5079-90f5-e9014faf1595")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 73.66 68.58 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5283935a-c732-500e-ab34-ec965485b232")
+		(property "Reference" "#PWR004"
+			(at 73.66 74.93 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 73.66 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 73.66 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 73.66 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 73.66 68.58 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8d2a7f6a-740b-5bfb-b03f-e3ef04880308")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
+					(reference "#PWR004")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 101.6 67.31)
+			(xy 101.6 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77ed5c46-8bfa-5c54-86af-80f468dd04e5")
+	)
+	(wire
+		(pts
+			(xy 101.6 59.69)
+			(xy 132.08 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7668ff5d-a402-577f-bf68-63b7e7379af9")
+	)
+	(wire
+		(pts
+			(xy 132.08 59.69)
+			(xy 137.16 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3ce00d5-c7e6-5a72-95f0-00cd0375c526")
+	)
+	(symbol
 		(lib_id "Device:R")
-		(at 143.51 45.72 0)
+		(at 132.08 52.07 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "f3669c78-49a7-58ed-ba40-825be3c91fcc")
 		(property "Reference" "R101"
-			(at 145.542 45.72 90)
+			(at 134.62 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "1k"
-			(at 143.51 45.72 90)
+			(at 134.62 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 141.732 45.72 90)
+			(at 130.302 52.07 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2858,7 +2697,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 143.51 45.72 0)
+			(at 132.08 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2867,7 +2706,7 @@
 			)
 		)
 		(property "Description" "Resistor 1k 1% 1/16 W 0402 thick film"
-			(at 143.51 45.72 0)
+			(at 132.08 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2876,7 +2715,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 143.51 45.72 0)
+			(at 132.08 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2885,7 +2724,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-071KL"
-			(at 143.51 45.72 0)
+			(at 132.08 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2894,7 +2733,7 @@
 			)
 		)
 		(property "LCSC" "C106235"
-			(at 143.51 45.72 0)
+			(at 132.08 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2919,27 +2758,27 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 41.91)
-			(xy 143.51 38.1)
+			(xy 132.08 48.26)
+			(xy 132.08 44.45)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "be838584-9da0-5ed3-b58b-dd891bf9813e")
+		(uuid "bf1c98b3-4118-5cff-9a67-983a8a27dc76")
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_SENS")
-		(at 143.51 38.1 0)
+		(at 132.08 44.45 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "ba564f80-49c6-54b4-965b-73460dcc3275")
-		(property "Reference" "#PWR008"
-			(at 143.51 41.91 0)
+		(uuid "11e9ed01-0642-5653-bf9f-f40ea2529535")
+		(property "Reference" "#PWR005"
+			(at 132.08 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2948,7 +2787,7 @@
 			)
 		)
 		(property "Value" "+3V3_SENS"
-			(at 143.51 34.544 0)
+			(at 132.08 40.894 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2956,7 +2795,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 143.51 38.1 0)
+			(at 132.08 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2965,7 +2804,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 143.51 38.1 0)
+			(at 132.08 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2974,7 +2813,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_SENS\""
-			(at 143.51 38.1 0)
+			(at 132.08 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2983,12 +2822,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2ffcb530-67bc-535c-bfd0-45a6dc69aa5e")
+			(uuid "d4a82598-87f0-542d-8ead-28a2758b7b1b")
 		)
 		(instances
 			(project "rf"
 				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "#PWR008")
+					(reference "#PWR005")
 					(unit 1)
 				)
 			)
@@ -2996,38 +2835,27 @@
 	)
 	(wire
 		(pts
-			(xy 143.51 49.53)
-			(xy 143.51 53.34)
+			(xy 132.08 55.88)
+			(xy 132.08 59.69)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3d31084a-440d-5033-9c31-59d751c48310")
-	)
-	(label "GNSS_VBCKP"
-		(at 143.51 53.34 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9f2b1787-9159-52b7-a22b-89abcb401039")
+		(uuid "1b55740a-1a91-5432-89fc-b5b6767d7b55")
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 170.18 44.45 0)
+		(at 137.16 67.31 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "75aefcd8-6e3a-52b4-aa10-8441c0c25861")
 		(property "Reference" "C103"
-			(at 170.815 41.91 0)
+			(at 139.7 66.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3036,7 +2864,7 @@
 			)
 		)
 		(property "Value" "22u"
-			(at 170.815 46.99 0)
+			(at 139.7 68.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3045,7 +2873,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 171.1452 48.26 0)
+			(at 138.1252 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3054,7 +2882,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61C226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 170.18 44.45 0)
+			(at 137.16 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3063,7 +2891,7 @@
 			)
 		)
 		(property "Description" "MLCC 22 uF 16 V X5R 0805"
-			(at 170.18 44.45 0)
+			(at 137.16 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3072,7 +2900,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 170.18 44.45 0)
+			(at 137.16 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3081,7 +2909,7 @@
 			)
 		)
 		(property "MPN" "GRM21BR61C226ME44L"
-			(at 170.18 44.45 0)
+			(at 137.16 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3090,7 +2918,7 @@
 			)
 		)
 		(property "LCSC" "C86817"
-			(at 170.18 44.45 0)
+			(at 137.16 67.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3115,49 +2943,38 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 40.64)
-			(xy 170.18 36.83)
+			(xy 137.16 63.5)
+			(xy 137.16 59.69)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "45f3930c-6d2a-5ed7-9388-d65cb14b49c4")
-	)
-	(label "GNSS_VBCKP"
-		(at 170.18 36.83 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c76b3a6b-2530-5883-9311-ffa5638efe37")
+		(uuid "271f5b7a-2939-57c5-9e10-a1f2d84c8826")
 	)
 	(wire
 		(pts
-			(xy 170.18 48.26)
-			(xy 170.18 52.07)
+			(xy 137.16 71.12)
+			(xy 137.16 74.93)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "124fc911-0a4a-58a2-92ca-2b26708ab489")
+		(uuid "0ef207f0-b244-5ae4-a12e-c120862d122c")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 170.18 52.07 0)
+		(at 137.16 74.93 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "e0787bcc-0ee4-5e03-91d8-9bf138be7aa2")
-		(property "Reference" "#PWR009"
-			(at 170.18 58.42 0)
+		(uuid "ca99a3a2-7db3-581e-9797-246a8d56c85c")
+		(property "Reference" "#PWR006"
+			(at 137.16 81.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3166,7 +2983,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 170.18 55.88 0)
+			(at 137.16 78.74 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3174,7 +2991,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 170.18 52.07 0)
+			(at 137.16 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3183,7 +3000,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 52.07 0)
+			(at 137.16 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3192,7 +3009,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 170.18 52.07 0)
+			(at 137.16 74.93 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3201,104 +3018,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3c72fc2c-ce65-55c9-8d04-b3ae23d951c0")
+			(uuid "7073b214-21c0-5f09-88b4-cfe2304f3488")
 		)
 		(instances
 			(project "rf"
 				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "#PWR009")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 35.56 110.49 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "9d2558c3-f248-58cf-96ef-5f353d746d21")
-		(property "Reference" "TP101"
-			(at 35.56 103.632 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "RESET_N"
-			(at 35.56 105.41 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 40.64 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 40.64 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 35.56 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "N/A (PCB copper)"
-			(at 35.56 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "N/A"
-			(at 35.56 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" ""
-			(at 35.56 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "9d339b10-1bf1-5065-b62d-1672f797cfeb")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "TP101")
+					(reference "#PWR006")
 					(unit 1)
 				)
 			)
@@ -3306,54 +3031,27 @@
 	)
 	(wire
 		(pts
-			(xy 35.56 110.49)
-			(xy 35.56 114.3)
+			(xy 137.16 59.69)
+			(xy 144.78 59.69)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "dc913269-8969-5ffc-94db-818fa1b81372")
-	)
-	(label "GNSS_RESET_N"
-		(at 35.56 114.3 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "01c4d9dc-0c5f-57a7-bee0-71139c055178")
+		(uuid "13c1e1ab-7b46-5283-8d2b-3b15b4e13936")
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 72.39 110.49 0)
+		(lib_id "power:PWR_FLAG")
+		(at 144.78 59.69 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "04b52cf8-4a5f-51f4-80e8-24aa1635606e")
-		(property "Reference" "TP102"
-			(at 72.39 103.632 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SAFEBOOT_N"
-			(at 72.39 105.41 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 77.47 110.49 0)
+		(uuid "96746d56-af67-5c38-996d-8be7ec29e629")
+		(property "Reference" "#FLG001"
+			(at 144.78 57.785 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3361,8 +3059,16 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" ""
-			(at 77.47 110.49 0)
+		(property "Value" "PWR_FLAG"
+			(at 144.78 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 144.78 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3370,8 +3076,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 72.39 110.49 0)
+		(property "Datasheet" "~"
+			(at 144.78 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3379,26 +3085,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "N/A (PCB copper)"
-			(at 72.39 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "N/A"
-			(at 72.39 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" ""
-			(at 72.39 110.49 0)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 144.78 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3407,67 +3095,69 @@
 			)
 		)
 		(pin "1"
-			(uuid "17d5862f-6169-5752-8982-6121bb60562d")
+			(uuid "f96ec47b-0bde-5421-941b-1feef6c6ce8c")
 		)
 		(instances
 			(project "rf"
 				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "TP102")
+					(reference "#FLG001")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 72.39 110.49)
-			(xy 72.39 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fc36d0a-206e-5514-81fc-f51e680fa99f")
-	)
-	(label "GNSS_SAFEBOOT_N"
-		(at 72.39 114.3 180)
+	(label "GNSS_VCC_RF"
+		(at 106.68 67.31 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "ad5afd55-c133-52e2-bf1a-d77b0116754d")
+		(uuid "272f7676-57b4-5742-a241-b40afedeb4e7")
+	)
+	(wire
+		(pts
+			(xy 83.82 93.98)
+			(xy 76.2 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6f58f33d-ebfa-5183-a919-a10d0d7d2013")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 107.95 110.49 0)
+		(at 76.2 90.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "faded71e-e004-55a5-a5b2-c33a54de8a8f")
 		(property "Reference" "TP103"
-			(at 107.95 103.632 0)
+			(at 74.93 86.36 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Value" "EXTINT"
-			(at 107.95 105.41 0)
+			(at 74.93 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify right)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 113.03 110.49 0)
+			(at 81.28 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3476,7 +3166,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 113.03 110.49 0)
+			(at 81.28 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3485,7 +3175,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 107.95 110.49 0)
+			(at 76.2 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3494,7 +3184,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 107.95 110.49 0)
+			(at 76.2 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3503,7 +3193,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 107.95 110.49 0)
+			(at 76.2 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3512,7 +3202,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 107.95 110.49 0)
+			(at 76.2 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3534,60 +3224,56 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 110.49)
-			(xy 107.95 114.3)
+			(xy 76.2 90.17)
+			(xy 76.2 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "22735c2a-7908-5f99-a65a-b9d8ba2a4499")
-	)
-	(label "GNSS_EXTINT"
-		(at 107.95 114.3 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "69241aad-60ee-5042-b1ba-9a71a314fa79")
-	)
-	(label "GNSS_VBCKP"
-		(at 139.7 109.22 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "856e4ed8-c38d-5c36-952e-303f5783ac1f")
+		(uuid "4f72bb04-356b-5a43-9aa9-2f87b71e06e2")
 	)
 	(wire
 		(pts
-			(xy 139.7 109.22)
-			(xy 152.4 109.22)
+			(xy 83.82 96.52)
+			(xy 60.96 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4b12efb2-08cd-5494-bf32-6cbf31cde472")
+		(uuid "58040e44-ae1b-5912-aa3f-374b9900be30")
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 152.4 109.22 0)
+		(lib_id "Connector:TestPoint")
+		(at 60.96 92.71 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "96746d56-af67-5c38-996d-8be7ec29e629")
-		(property "Reference" "#FLG001"
-			(at 152.4 107.315 0)
+		(fields_autoplaced no)
+		(uuid "04b52cf8-4a5f-51f4-80e8-24aa1635606e")
+		(property "Reference" "TP102"
+			(at 59.69 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SAFEBOOT_N"
+			(at 59.69 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 66.04 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3595,16 +3281,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "PWR_FLAG"
-			(at 152.4 105.41 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 152.4 109.22 0)
+		(property "Datasheet" ""
+			(at 66.04 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3612,8 +3290,8 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "~"
-			(at 152.4 109.22 0)
+		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
+			(at 60.96 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3621,8 +3299,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Special symbol for telling ERC where power comes from"
-			(at 152.4 109.22 0)
+		(property "Manufacturer" "N/A (PCB copper)"
+			(at 60.96 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3630,96 +3308,8 @@
 				(hide yes)
 			)
 		)
-		(pin "1"
-			(uuid "f96ec47b-0bde-5421-941b-1feef6c6ce8c")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "#FLG001")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "RF_IN: 50 Ohm coplanar feed - passive patch (fitted) or u.FL active antenna (DNP)"
-		(exclude_from_sim no)
-		(at 20.32 121.92 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "4bde449a-bd1f-5795-bcfc-1e5b00ebb00c")
-	)
-	(symbol
-		(lib_id "RocketX:Antenna_1pin")
-		(at 41.91 137.16 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "9fb21a17-0326-5328-849d-1d5f5b17545e")
-		(property "Reference" "AE101"
-			(at 36.83 133.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "CGGBP.18.4.A.02"
-			(at 36.83 130.81 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" "RocketX:Antenna_Taoglas_CGGBP.18.4.A.02"
-			(at 41.91 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.taoglas.com/datasheets/CGGBP.18.4.A.02.pdf"
-			(at 41.91 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Passive ceramic GNSS patch 18x18x4 mm, GPS/GLONASS/Galileo/BeiDou L1, 50 Ohm, pin feed"
-			(at 41.91 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Taoglas"
-			(at 41.91 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "CGGBP.18.4.A.02"
-			(at 41.91 137.16 0)
+		(property "MPN" "N/A"
+			(at 60.96 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3728,7 +3318,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 41.91 137.16 0)
+			(at 60.96 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3737,12 +3327,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "6e0a5f7b-c5cb-5166-96f5-532861b89128")
+			(uuid "17d5862f-6169-5752-8982-6121bb60562d")
 		)
 		(instances
 			(project "rf"
 				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "AE101")
+					(reference "TP102")
 					(unit 1)
 				)
 			)
@@ -3750,38 +3340,154 @@
 	)
 	(wire
 		(pts
-			(xy 34.29 137.16)
-			(xy 31.75 137.16)
+			(xy 60.96 92.71)
+			(xy 60.96 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "232f14c1-436a-58a8-8a19-f139c43cc196")
+		(uuid "fbd513b4-8edd-5f92-a393-5695801c82e5")
 	)
-	(label "GNSS_ANT"
-		(at 31.75 137.16 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 83.82 99.06)
+			(xy 45.72 99.06)
 		)
-		(uuid "d173d10f-0eb5-5933-b63c-5d904eb1ba9e")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "affe0d6f-0824-57cb-97d1-0e19cdd46087")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 45.72 95.25 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "9d2558c3-f248-58cf-96ef-5f353d746d21")
+		(property "Reference" "TP101"
+			(at 44.45 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "RESET_N"
+			(at 44.45 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 50.8 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
+			(at 45.72 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "N/A (PCB copper)"
+			(at 45.72 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "N/A"
+			(at 45.72 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 45.72 95.25 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "9d339b10-1bf1-5065-b62d-1672f797cfeb")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
+					(reference "TP101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 45.72 95.25)
+			(xy 45.72 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6409a7d4-7e94-57de-aaaa-46568523e747")
+	)
+	(wire
+		(pts
+			(xy 119.38 88.9)
+			(xy 144.78 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1a325c9-5c18-537a-8f7d-dcffa86c999f")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 71.12 140.97 0)
+		(at 151.13 88.9 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "3ac6c74c-bddb-5dfb-a663-c6ab5cf5ca6d")
 		(property "Reference" "R102"
-			(at 73.152 140.97 90)
+			(at 151.13 83.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3789,7 +3495,7 @@
 			)
 		)
 		(property "Value" "0R patch"
-			(at 71.12 140.97 90)
+			(at 151.13 86.36 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3797,7 +3503,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 69.342 140.97 90)
+			(at 151.13 87.122 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3806,7 +3512,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 71.12 140.97 0)
+			(at 151.13 88.9 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3815,7 +3521,7 @@
 			)
 		)
 		(property "Description" "Resistor 0 Ohm jumper 0402 (RF path select)"
-			(at 71.12 140.97 0)
+			(at 151.13 88.9 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3824,7 +3530,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 71.12 140.97 0)
+			(at 151.13 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3833,7 +3539,7 @@
 			)
 		)
 		(property "MPN" "RC0402JR-070RL"
-			(at 71.12 140.97 0)
+			(at 151.13 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3842,7 +3548,7 @@
 			)
 		)
 		(property "LCSC" "C60485"
-			(at 71.12 140.97 0)
+			(at 151.13 88.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3867,78 +3573,172 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 137.16)
-			(xy 71.12 133.35)
+			(xy 154.94 88.9)
+			(xy 157.48 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a797fe87-0f34-5c7f-99e9-2cb9a3461f7b")
-	)
-	(label "GNSS_ANT"
-		(at 71.12 133.35 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "dc317185-0587-588b-b5bd-96bfa24e9c47")
+		(uuid "3cb77f71-85e6-5ae0-b1a4-7b24fa26820a")
 	)
 	(wire
 		(pts
-			(xy 71.12 144.78)
-			(xy 71.12 148.59)
+			(xy 147.32 88.9)
+			(xy 144.78 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "140d3329-ef7c-55f6-854e-1b0341b81be3")
+		(uuid "c68f609c-193c-58f4-afa5-c54889e2e3da")
 	)
-	(label "GNSS_RF"
-		(at 71.12 148.59 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 157.48 88.9)
+			(xy 172.72 88.9)
 		)
-		(uuid "c6f4d21c-7a5f-544c-8ca4-c46e59282800")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15679433-f559-5d73-b973-521c1e79c4f6")
+	)
+	(symbol
+		(lib_id "RocketX:Antenna_1pin")
+		(at 182.88 88.9 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9fb21a17-0326-5328-849d-1d5f5b17545e")
+		(property "Reference" "AE101"
+			(at 177.8 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "CGGBP.18.4.A.02"
+			(at 177.8 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" "RocketX:Antenna_Taoglas_CGGBP.18.4.A.02"
+			(at 182.88 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.taoglas.com/datasheets/CGGBP.18.4.A.02.pdf"
+			(at 182.88 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Passive ceramic GNSS patch 18x18x4 mm, GPS/GLONASS/Galileo/BeiDou L1, 50 Ohm, pin feed"
+			(at 182.88 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Taoglas"
+			(at 182.88 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "CGGBP.18.4.A.02"
+			(at 182.88 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 182.88 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6e0a5f7b-c5cb-5166-96f5-532861b89128")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
+					(reference "AE101")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 175.26 88.9)
+			(xy 172.72 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "993591d3-faf9-5e9f-a9ef-a48aa64f653c")
 	)
 	(symbol
 		(lib_id "RocketX:ESD_1line")
-		(at 111.76 137.16 0)
+		(at 161.29 99.06 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "9c56258d-91b7-53e8-acf9-91b61e059e11")
 		(property "Reference" "D101"
-			(at 105.41 130.81 0)
+			(at 168.91 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
+				(justify left)
 			)
 		)
 		(property "Value" "ESD101-B1"
-			(at 105.41 128.27 0)
+			(at 168.91 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left bottom)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_0201_0603Metric"
-			(at 111.76 137.16 0)
+			(at 161.29 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3947,7 +3747,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.infineon.com/assets/row/public/documents/24/49/infineon-esd101-b1-datasheet-en.pdf"
-			(at 111.76 137.16 0)
+			(at 161.29 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3956,7 +3756,7 @@
 			)
 		)
 		(property "Description" "RF ESD diode bidirectional 5.5 V, 0.2 pF max, IEC 61000-4-2 +-12 kV contact, 0201"
-			(at 111.76 137.16 0)
+			(at 161.29 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3965,7 +3765,7 @@
 			)
 		)
 		(property "Manufacturer" "Infineon"
-			(at 111.76 137.16 0)
+			(at 161.29 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3974,7 +3774,7 @@
 			)
 		)
 		(property "MPN" "ESD101-B1-02ELS E6327"
-			(at 111.76 137.16 0)
+			(at 161.29 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3983,7 +3783,7 @@
 			)
 		)
 		(property "LCSC" "C535144"
-			(at 111.76 137.16 0)
+			(at 161.29 99.06 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4008,49 +3808,38 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 134.62)
-			(xy 100.33 134.62)
+			(xy 152.4 96.52)
+			(xy 149.86 96.52)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9771de37-18b1-5f0e-88b4-8e01fbd96559")
-	)
-	(label "GNSS_RF"
-		(at 100.33 134.62 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ee30658e-56b1-5a70-8eda-ce16d084c580")
+		(uuid "f4323356-bd95-5de0-9111-281b6f56203b")
 	)
 	(wire
 		(pts
-			(xy 111.76 144.78)
-			(xy 111.76 148.59)
+			(xy 161.29 106.68)
+			(xy 161.29 110.49)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e0913008-becf-5b78-8dc2-44a6d8ed2835")
+		(uuid "8764fef0-b5e3-5461-b331-ce7f05afc7d4")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 111.76 148.59 0)
+		(at 161.29 110.49 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "bdc00203-7fc6-571f-8fc7-3f8ed088f2ad")
-		(property "Reference" "#PWR010"
-			(at 111.76 154.94 0)
+		(uuid "b0b42df4-b98a-5c4b-8ee8-9ed0cb99bf4f")
+		(property "Reference" "#PWR007"
+			(at 161.29 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4059,7 +3848,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 111.76 152.4 0)
+			(at 161.29 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4067,7 +3856,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 111.76 148.59 0)
+			(at 161.29 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4076,7 +3865,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 111.76 148.59 0)
+			(at 161.29 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4085,7 +3874,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 111.76 148.59 0)
+			(at 161.29 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4094,47 +3883,56 @@
 			)
 		)
 		(pin "1"
-			(uuid "a521516f-805b-52e6-bed3-66b568ed7c8b")
+			(uuid "382fc39a-5969-5d17-bd1b-c9ab0c23c95f")
 		)
 		(instances
 			(project "rf"
 				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "#PWR010")
+					(reference "#PWR007")
 					(unit 1)
 				)
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 144.78 96.52)
+			(xy 149.86 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f85287d-3f07-57bf-85d7-389f13ede82f")
+	)
 	(symbol
 		(lib_id "Device:C")
-		(at 137.16 140.97 0)
+		(at 151.13 116.84 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "d6d8cd02-2939-5624-8f83-bfc3ec9ed6bc")
 		(property "Reference" "C104"
-			(at 137.795 138.43 0)
+			(at 151.13 120.65 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "47p DC block"
-			(at 137.795 143.51 0)
+			(at 151.13 123.19 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 138.1252 144.78 0)
+			(at 147.32 117.8052 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4143,7 +3941,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM1555C1H470JA01-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 137.16 140.97 0)
+			(at 151.13 116.84 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4152,7 +3950,7 @@
 			)
 		)
 		(property "Description" "MLCC 47 pF 50 V C0G 0402"
-			(at 137.16 140.97 0)
+			(at 151.13 116.84 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4161,7 +3959,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 137.16 140.97 0)
+			(at 151.13 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4170,7 +3968,7 @@
 			)
 		)
 		(property "MPN" "GRM1555C1H470JA01D"
-			(at 137.16 140.97 0)
+			(at 151.13 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4179,7 +3977,7 @@
 			)
 		)
 		(property "LCSC" "C76970"
-			(at 137.16 140.97 0)
+			(at 151.13 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4204,51 +4002,51 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 137.16)
-			(xy 137.16 133.35)
+			(xy 154.94 116.84)
+			(xy 157.48 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8df0a395-a71e-5b2b-a387-a2c86cb76dcb")
-	)
-	(label "GNSS_UFL"
-		(at 137.16 133.35 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c71a4080-0911-57e3-8b08-f924632070c7")
+		(uuid "78b9815d-5fd3-5144-a45c-246fddf15b6c")
 	)
 	(wire
 		(pts
-			(xy 137.16 144.78)
-			(xy 137.16 148.59)
+			(xy 147.32 116.84)
+			(xy 144.78 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2112b041-f353-55f3-b6cc-c454dc091095")
+		(uuid "441f751a-2932-5902-8cd1-3f64023cfe59")
 	)
-	(label "GNSS_RF"
-		(at 137.16 148.59 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 157.48 116.84)
+			(xy 170.18 116.84)
 		)
-		(uuid "ef84ad67-be26-50a3-a515-205cbc5a48d7")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "51e88d2f-57b1-58db-8af8-4746aa952a82")
+	)
+	(wire
+		(pts
+			(xy 170.18 116.84)
+			(xy 203.2 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a96ff747-1e11-5403-9966-442a827f2e62")
 	)
 	(symbol
 		(lib_id "Connector:Conn_Coaxial")
-		(at 179.07 137.16 0)
+		(at 180.34 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4257,7 +4055,7 @@
 		(fields_autoplaced yes)
 		(uuid "44da91fb-a370-550c-9c3d-9b2fb7b08f3e")
 		(property "Reference" "J101"
-			(at 179.324 134.112 0)
+			(at 180.594 123.952 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4265,7 +4063,7 @@
 			)
 		)
 		(property "Value" "U.FL"
-			(at 181.991 137.16 90)
+			(at 183.261 127 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4273,7 +4071,7 @@
 			)
 		)
 		(property "Footprint" "Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical"
-			(at 179.07 137.16 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4282,7 +4080,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.hirose.com/api/v1/series/U.FL/documents/product_series_catalog/content?lang=EN"
-			(at 179.07 137.16 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4291,7 +4089,7 @@
 			)
 		)
 		(property "Description" "U.FL (MHF1) receptacle 50 Ohm SMT, 6 GHz"
-			(at 179.07 137.16 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4300,7 +4098,7 @@
 			)
 		)
 		(property "Manufacturer" "Hirose"
-			(at 179.07 137.16 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4309,7 +4107,7 @@
 			)
 		)
 		(property "MPN" "U.FL-R-SMT-1(10)"
-			(at 179.07 137.16 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4318,7 +4116,7 @@
 			)
 		)
 		(property "LCSC" "C88373"
-			(at 179.07 137.16 0)
+			(at 180.34 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4343,49 +4141,38 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 137.16)
-			(xy 171.45 137.16)
+			(xy 175.26 127)
+			(xy 172.72 127)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "08333eab-b874-5988-b84d-125cc02622e5")
-	)
-	(label "GNSS_UFL"
-		(at 171.45 137.16 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "22026665-22e0-581d-b516-89b5492f408f")
+		(uuid "7ea0626f-d894-5889-944c-2b6e9e2f4ccf")
 	)
 	(wire
 		(pts
-			(xy 179.07 142.24)
-			(xy 179.07 146.05)
+			(xy 180.34 132.08)
+			(xy 180.34 135.89)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c3b5e6df-687f-5f67-83e0-d9729f95891a")
+		(uuid "2c9d8342-1212-575d-add7-23d2e6e814d6")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 179.07 146.05 0)
+		(at 180.34 135.89 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "8e198347-9c6d-54d1-9e66-9b6224c3b8e2")
-		(property "Reference" "#PWR011"
-			(at 179.07 152.4 0)
+		(uuid "ba564f80-49c6-54b4-965b-73460dcc3275")
+		(property "Reference" "#PWR008"
+			(at 180.34 142.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4394,7 +4181,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 179.07 149.86 0)
+			(at 180.34 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4402,7 +4189,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 179.07 146.05 0)
+			(at 180.34 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4411,7 +4198,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 179.07 146.05 0)
+			(at 180.34 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4420,7 +4207,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 179.07 146.05 0)
+			(at 180.34 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4429,57 +4216,69 @@
 			)
 		)
 		(pin "1"
-			(uuid "f1423c6b-d92a-552b-b3a0-aa2445fa8caf")
+			(uuid "2ffcb530-67bc-535c-bfd0-45a6dc69aa5e")
 		)
 		(instances
 			(project "rf"
 				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "#PWR011")
+					(reference "#PWR008")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(text "Active-antenna bias-T (all DNP): VCC_RF - 10R - 10n - 27 nH onto the u.FL line"
-		(exclude_from_sim no)
-		(at 20.32 158.75 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
+	(wire
+		(pts
+			(xy 170.18 116.84)
+			(xy 170.18 127)
 		)
-		(uuid "5473aff4-6087-5ce7-9dd8-f80c54729718")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "438faf58-a544-599e-84f1-c9bf3bec462a")
+	)
+	(wire
+		(pts
+			(xy 170.18 127)
+			(xy 172.72 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a32e55d-159a-5720-a084-4ec83f1378e6")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 34.29 177.8 0)
+		(at 203.2 93.98 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "25d15a2d-afe8-5e8f-8b4d-4f4552fbc928")
 		(property "Reference" "R103"
-			(at 36.322 177.8 90)
+			(at 205.74 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "10"
-			(at 34.29 177.8 90)
+			(at 205.74 95.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 32.512 177.8 90)
+			(at 201.422 93.98 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4488,7 +4287,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 34.29 177.8 0)
+			(at 203.2 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4497,7 +4296,7 @@
 			)
 		)
 		(property "Description" "Resistor 10 1% 1/4 W 1206 thick film"
-			(at 34.29 177.8 0)
+			(at 203.2 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4506,7 +4305,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 34.29 177.8 0)
+			(at 203.2 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4515,7 +4314,7 @@
 			)
 		)
 		(property "MPN" "RC1206FR-0710RL"
-			(at 34.29 177.8 0)
+			(at 203.2 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4524,7 +4323,7 @@
 			)
 		)
 		(property "LCSC" "C108080"
-			(at 34.29 177.8 0)
+			(at 203.2 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4549,78 +4348,65 @@
 	)
 	(wire
 		(pts
-			(xy 34.29 173.99)
-			(xy 34.29 170.18)
+			(xy 203.2 90.17)
+			(xy 203.2 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "dd697faa-e0e7-5a3a-aad0-8cb84a9c4458")
-	)
-	(label "GNSS_VCC_RF"
-		(at 34.29 170.18 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9566a3ee-2c4b-5ca0-949f-b58a13f62e9a")
+		(uuid "d8642df1-f037-518c-84c3-bcb069d10096")
 	)
 	(wire
 		(pts
-			(xy 34.29 181.61)
-			(xy 34.29 185.42)
+			(xy 203.2 97.79)
+			(xy 203.2 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "90fe880e-cd2f-570b-ac89-fc40b07d4cac")
+		(uuid "def34253-6bfc-5be0-b371-a1730a526776")
 	)
-	(label "GNSS_BIAS"
-		(at 34.29 185.42 180)
+	(label "GNSS_VCC_RF"
+		(at 203.2 86.36 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "24e397e8-b064-524b-8d33-62af2b9684aa")
+		(uuid "1a8ba9c6-8902-5d63-8439-1284d41576b0")
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 59.69 177.8 0)
+		(at 214.63 101.6 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "5f447168-e12b-521c-bc13-6ad840c6b15f")
 		(property "Reference" "C105"
-			(at 60.325 175.26 0)
+			(at 214.63 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "10n"
-			(at 60.325 180.34 0)
+			(at 214.63 97.79 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 60.6552 181.61 0)
+			(at 218.44 100.6348 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4629,7 +4415,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H103KA88-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 59.69 177.8 0)
+			(at 214.63 101.6 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4638,7 +4424,7 @@
 			)
 		)
 		(property "Description" "MLCC 10 nF 50 V X7R 0402"
-			(at 59.69 177.8 0)
+			(at 214.63 101.6 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4647,7 +4433,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 59.69 177.8 0)
+			(at 214.63 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4656,7 +4442,7 @@
 			)
 		)
 		(property "MPN" "GRM155R71H103KA88D"
-			(at 59.69 177.8 0)
+			(at 214.63 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4665,7 +4451,7 @@
 			)
 		)
 		(property "LCSC" "C77019"
-			(at 59.69 177.8 0)
+			(at 214.63 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4690,49 +4476,49 @@
 	)
 	(wire
 		(pts
-			(xy 59.69 173.99)
-			(xy 59.69 170.18)
+			(xy 210.82 101.6)
+			(xy 208.28 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f7f08e26-b02b-58ba-9fbb-c63b1011cb0f")
-	)
-	(label "GNSS_BIAS"
-		(at 59.69 170.18 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c11048e8-16c1-5fbc-889f-8afd2e64a1f7")
+		(uuid "82e5883c-b395-568e-92c3-fab3092ae025")
 	)
 	(wire
 		(pts
-			(xy 59.69 181.61)
-			(xy 59.69 185.42)
+			(xy 218.44 101.6)
+			(xy 220.98 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "eb831b41-aca4-5130-a1ee-5d3302b364e1")
+		(uuid "c8c71680-56da-5620-b6b6-a626bbbfa20e")
+	)
+	(wire
+		(pts
+			(xy 203.2 101.6)
+			(xy 208.28 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b2528c79-fbba-5761-beb9-745563f489ac")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 59.69 185.42 0)
+		(at 220.98 101.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "43b87588-6326-5bbf-a2a8-b29fdf064915")
-		(property "Reference" "#PWR012"
-			(at 59.69 191.77 0)
+		(uuid "e0787bcc-0ee4-5e03-91d8-9bf138be7aa2")
+		(property "Reference" "#PWR009"
+			(at 220.98 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4741,15 +4527,16 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 59.69 189.23 0)
+			(at 220.98 105.41 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" ""
-			(at 59.69 185.42 0)
+			(at 220.98 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4758,7 +4545,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 59.69 185.42 0)
+			(at 220.98 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4767,7 +4554,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 59.69 185.42 0)
+			(at 220.98 101.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4776,12 +4563,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8ffd6f0f-59c2-5823-9a43-58dec4e2b221")
+			(uuid "3c72fc2c-ce65-55c9-8d04-b3ae23d951c0")
 		)
 		(instances
 			(project "rf"
 				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/68c820fa-4600-567d-bdc7-54d5adfe113b"
-					(reference "#PWR012")
+					(reference "#PWR009")
 					(unit 1)
 				)
 			)
@@ -4789,32 +4576,34 @@
 	)
 	(symbol
 		(lib_id "Device:L")
-		(at 86.36 177.8 0)
+		(at 203.2 109.22 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp yes)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "7104cc32-0274-5dad-a8e8-5e8878fbfdad")
 		(property "Reference" "L101"
-			(at 85.09 177.8 90)
+			(at 205.74 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "27n"
-			(at 88.265 177.8 90)
+			(at 205.74 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Inductor_SMD:L_0402_1005Metric"
-			(at 86.36 177.8 0)
+			(at 203.2 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4823,7 +4612,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/en-global/pim/details/?partNum=LQG15HS27NJ02%23"
-			(at 86.36 177.8 0)
+			(at 203.2 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4832,7 +4621,7 @@
 			)
 		)
 		(property "Description" "RF inductor 27 nH 5% 0402 multilayer (GNSS bias-T, >500 Ohm at L1)"
-			(at 86.36 177.8 0)
+			(at 203.2 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4841,7 +4630,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 86.36 177.8 0)
+			(at 203.2 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4850,7 +4639,7 @@
 			)
 		)
 		(property "MPN" "LQG15HS27NJ02D"
-			(at 86.36 177.8 0)
+			(at 203.2 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4859,7 +4648,7 @@
 			)
 		)
 		(property "LCSC" "C12669"
-			(at 86.36 177.8 0)
+			(at 203.2 109.22 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4884,58 +4673,124 @@
 	)
 	(wire
 		(pts
-			(xy 86.36 173.99)
-			(xy 86.36 170.18)
+			(xy 203.2 105.41)
+			(xy 203.2 101.6)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "dce1970a-8c03-52e2-b182-98e66d99e5ab")
-	)
-	(label "GNSS_BIAS"
-		(at 86.36 170.18 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "de18630e-3e38-560d-94e0-67a9e338c341")
+		(uuid "39bec5c2-57c0-5736-8021-bbd839179b61")
 	)
 	(wire
 		(pts
-			(xy 86.36 181.61)
-			(xy 86.36 185.42)
+			(xy 203.2 113.03)
+			(xy 203.2 116.84)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c0d4aef6-9940-5d39-a5ad-30ac74efcba5")
+		(uuid "52aecba2-4d62-51f2-81a6-a8a16c0f285e")
 	)
-	(label "GNSS_UFL"
-		(at 86.36 185.42 180)
-		(fields_autoplaced yes)
+	(text "RF_IN: 50 Ohm coplanar feed - passive patch via R102 0R (fitted) or u.FL active antenna via C104 (DNP), ESD D101 (DNP), bias-T R103 / C105 / L101 (DNP)"
+		(exclude_from_sim no)
+		(at 50.8 142.24 0)
 		(effects
 			(font
-				(size 1.27 1.27)
+				(size 1.5 1.5)
+				(bold yes)
 			)
-			(justify right bottom)
+			(justify left top)
 		)
-		(uuid "d7969c81-c65b-5e1d-a24f-6f018aa0d7fc")
+		(uuid "57df2432-86bd-506f-8c90-6cc53a1f007d")
 	)
 	(text "DESIGN NOTES (u-blox MAX-M10S integration manual UBX-20053088, datasheet UBX-20035208)\n- VCC and V_IO tied to +3V3_SENS (u-blox 3.3 V reference design); VIO_SEL open = 3.3 V I/O. No series R > 0.2 Ohm on VCC.\n  u-blox gives no decoupling values: 10 uF + 100 nF at the VCC/V_IO pins is a design choice.\n- V_BCKP: u-blox says leave open when no backup supply is used (it does NOT say tie to VCC), so it is open by default.\n  Hot-start option: fit R101 (1k from +3V3_SENS) + C103 (backup cap) or replace C103 with a small cell.\n- RESET_N / SAFEBOOT_N / EXTINT to test pads only (internal pull-ups). Never put a capacitor on RESET_N.\n  SDA/SCL, LNA_EN unused -> open. UART: TXD -> GNSS_RX (Teensy RX1), RXD <- GNSS_TX (Teensy TX1).\n- RF_IN has an internal DC block and 50 Ohm match: patch feed -> R102 0R -> RF_IN on a short 50 Ohm coplanar line.\n- Active nose-cone antenna: remove R102, fit J101 + C104 (47 pF C0G) + bias-T R103 10R / C105 10 nF / L101 27 nH\n  (u-blox Fig. 28/37, Table 52; VCC_RF = VCC - 0.1 V, max 50 mA).\n- D101 ESD101-B1 (0.2 pF) DNP: u-blox names no RF_IN ESD part; fit for an external (u.FL) antenna.\n- PATCH: Taoglas CGGBP.18.4.A.02 on the TOP side (facing the nose), centred, solid GND (L1/L2) under it, 3 mm\n  keep-out at the feed; Taoglas characterises it on 70x70 mm ground - our Ø70 mm round board is slightly smaller."
 		(exclude_from_sim no)
-		(at 265.43 25.4 0)
+		(at 265.43 154.94 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "f07aee58-ca53-512d-bb5d-b76aaae0d292")
+		(uuid "336dd204-b027-5833-994a-90f29d8276b1")
+	)
+	(wire
+		(pts
+			(xy 144.78 88.9)
+			(xy 144.78 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a83e387a-883e-5c68-9494-36b032d284f4")
+	)
+	(wire
+		(pts
+			(xy 144.78 96.52)
+			(xy 144.78 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9f28f5d-cbc1-5544-bf1b-3091be4142e1")
+	)
+	(junction
+		(at 73.66 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ce2dbaa7-a537-5865-ba6a-90c75ff14ac0")
+	)
+	(junction
+		(at 83.82 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f84cd8c8-403f-5a6e-abe9-da4da84e7832")
+	)
+	(junction
+		(at 96.52 53.34)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "58560a17-07f5-5dda-9380-fa5be9fb557f")
+	)
+	(junction
+		(at 132.08 59.69)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d0941c2d-c056-57d2-a3c9-b44bf71f2d1b")
+	)
+	(junction
+		(at 137.16 59.69)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9ccbf9ee-fa86-55d3-a562-4d31ae62a883")
+	)
+	(junction
+		(at 144.78 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ab8276ff-14a2-5f3f-b4ea-84b6788f36aa")
+	)
+	(junction
+		(at 144.78 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d5ab9db5-ad68-590b-9f39-5e0387cc3172")
+	)
+	(junction
+		(at 170.18 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4714cd6f-e657-52fd-878c-8ca375e5b9fc")
+	)
+	(junction
+		(at 203.2 101.6)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3bb0884a-00a6-5c10-aec8-1099cc50d744")
 	)
 	(embedded_fonts no)
 )
