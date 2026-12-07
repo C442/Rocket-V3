@@ -125,14 +125,17 @@ class W:
             x += pitch
         return x
 
-    def hcap_gnd(self, ref, part, x, y, net, right=True, **kw):
-        """Decoupling cap drawn horizontally from the node (x, y) to a GND symbol (pointing down, no text)."""
-        if right:
-            l, r = self.h(ref, part, x + 5.08, y, net, "~GND", fields="above", **kw)
-            self.path((x, y), l)
-            self.gnd(*r, text=False)
-        else:
-            l, r = self.h(ref, part, x - 17.78, y, "~GND", net, fields="above", rot=270, **kw)
-            self.path(r, (x, y))
-            self.gnd(*l, text=False)
-        return l, r
+    def hcap_gnd(self, ref, part, x, y, net, right=True, dx=7.62, **kw):
+        """Decoupling cap hanging UPRIGHT from the node (x, y): short wire sideways (dx) to the cap top, cap down to a
+        GND symbol pointing down. Needs ~20 mm free below the node. Returns (top, bottom) stub ends."""
+        xc = snap(x + dx if right else x - dx)
+        self.path((x, y), (xc, y))
+        return self.v(ref, part, xc, y, net, "GND", label_side="right" if right else "left", **kw)
+
+    def rail_cap(self, ref, part, pin_end, net, right=True, up=20.32, **kw):
+        """Supply pin pointing up: wire up by `up` to the power symbol, decoupling cap hanging upright beside it."""
+        x, y = pin_end
+        n = net.lstrip("~")
+        self.path((x, y), (x, y - up))
+        self.pwr(n, x, y - up)
+        return self.hcap_gnd(ref, part, x, y - up, "~" + n, right=right, **kw)

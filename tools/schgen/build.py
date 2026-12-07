@@ -361,8 +361,8 @@ def servo_power():
         w.hlabel("ARM_STATUS", b[0] - 5.08, b[1], "input", right=False)
         w.path(o, (o[0] + 5.08, o[1]))
         w.label("EN_" + X, o[0] + 5.08, o[1])
-    e = w.part("U303", P.LVC2G08(), XG + 50.8, y0 + 30.48, {"8": "+3V3_EXP", "4": "GND"}, unit=3)
-    w.hcap_gnd("C321", P.C("100n"), e["8"][0], e["8"][1], "~+3V3_EXP")
+    e = w.part("U303", P.LVC2G08(), XG + 50.8, y0 + 30.48, {"8": "~+3V3_EXP", "4": "GND"}, unit=3)
+    w.rail_cap("C321", P.C("100n"), e["8"], "+3V3_EXP", up=5.08)
     # PG_SERVO pull-up (open-drain PG of U301 + U302)
     xp = XG + 76.2
     w.path((xp, y0 + 30.48), (xp + 5.08, y0 + 30.48))
@@ -502,9 +502,13 @@ def can_expansion():
                                                 "6": "~CANL", "3": "~+5V_LOGIC", "5": "~+3V3_EXP", "2": "GND"})
     for pin, net, right, ref in (("3", "+5V_LOGIC", False, "C501"), ("5", "+3V3_EXP", True, "C502")):
         x, y = u[pin]
-        w.path((x, y), (x, y - 10.16))
-        w.pwr(net, x, y - 10.16)
-        w.hcap_gnd(ref, P.C("100n"), x, y - 5.08, "~" + net, right=right)
+        if right:                                    # VIO: jog right so the two rail names do not touch
+            w.path((x, y), (x, y - 10.16), (x + 10.16, y - 10.16))
+            w.rail_cap(ref, P.C("100n"), (x + 10.16, y - 10.16), net, right=True, up=10.16)
+        else:
+            w.rail_cap(ref, P.C("100n"), (x, y), net, right=False, up=20.32)
+    s.move_field("U501", "Reference", XU + 5.08, YU + 12.7, "left")
+    s.move_field("U501", "Value", XU + 5.08, YU + 15.24, "left")
     for pin, name, shape in (("1", "CAN_TX", "input"), ("4", "CAN_RX", "output")):
         x, y = u[pin]
         w.path((x, y), (x - 7.62, y))
@@ -524,7 +528,7 @@ def can_expansion():
         a, t = w.v(ref, part, xt, t[1], top, bot, **kw)
         if ref == "R502":
             ymid = t[1]
-    w.hcap_gnd("C503", P.C("4n7"), xt, ymid, "~TERM_MID")
+    w.hcap_gnd("C503", P.C("4n7"), xt, ymid, "~TERM_MID", dx=12.7)
     yl = t[1]
     xc = lx + 5.08
     w.path((lx, ly), (xc, ly), (xc, yl))
