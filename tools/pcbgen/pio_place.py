@@ -102,7 +102,7 @@ for u, k, cin in (("U101", 0, ("C101", "C102")), ("U102", 4, ("C105",))):
         P.rel(ref, u, -2.55, y, 0)
     tim, ilm, dvdt = ("C103", "R105", "C104") if u == "U101" else ("C106", "R109", "C107")
     for ref, y in ((tim, -1.05), (ilm, 0.0), (dvdt, 1.05)):
-        P.rel(ref, u, 2.55, y, 0)
+        P.rel(ref, u, 3.15, y, 0)          # 0.6 mm gap: room for the GND pin 8 via
     for i, c in enumerate(cin):
         P.rel(c, u, 0.0 if len(cin) == 1 else (-1.6 + 3.2 * i), -2.35, 0)
 # VBAT_SENSE divider + filter (R112/R113, R114, C110 -> J601 pin 15): one row near the J601 end
@@ -122,7 +122,7 @@ for u, k in (("U301", "30"), ("U302", "31")):
                            (k + "5", -8.4, -0.4, 90), (k + "6", -10.5, -0.4, 90), (k + "7", -12.6, -0.4, 90),
                            (k + "4", 1.6, 3.2, 90)):
         P.rel("C" + ref, u, lx, ly, r)
-    P.rel("R" + k + "6", u, -0.6, 3.2, 90)
+    P.rel("R" + k + "6", u, -0.6, 3.2, 270)                  # FB pad next to the FB pin, GND pad away
     P.rel("R" + k + "5", u, -1.8, 3.2, 90)
 
 # ---------------------------------------------------------------- top: logic supplies, enable logic

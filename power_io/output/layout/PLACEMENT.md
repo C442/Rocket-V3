@@ -107,6 +107,8 @@ Ben's review: the radial zones stay, but parts that belong together must line up
 
 **Overlap checker** (`silk.py`, `Silk.check()`): every silk text against every pad, mask opening, hole, other text, footprint silk text and the edge keep-out; every frame against pads, footprint silk and the edge. Result: **0 problems**.
 
+**Changes for routing (2026-12-07).** The ITIMER / ILM / DVDT column of both eFuses sits 0.6 mm further right (3.15 mm from the IC), which leaves room for the GND pin 8 via. The buck FB resistors R306 / R316 are turned 180°, so their FB pad faces the FB pin. Routing details are in ROUTING.md.
+
 ## Numbers
 
 | Side | Parts | Courtyard area |
