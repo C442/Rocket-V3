@@ -188,7 +188,7 @@ for ref, x, y, r in (("U104", 78.6, 114.6, 90), ("R110", 81.6, 114.6, 90), ("R11
     P.pos.pop(ref)
     P.at(ref, x, y, r, TOP)
 # ARM: ESD + series R of the arming input inward of J301, between the status LEDs and the battery eFuse
-for ref, x, y, r in (("D302", 78.4, 86.6, 90), ("R324", 80.0, 86.6, 90)):
+for ref, x, y, r in (("D302", 83.2, 87.4, 90), ("R324", 84.8, 87.4, 90)):
     P.pos.pop(ref)
     P.at(ref, x, y, r, TOP)
 # CAN: J501 sits under the stack connectors' end, so its protection and the transceiver move to the free top
@@ -250,18 +250,18 @@ SECTIONS = [
     (TOP, "U102", ["U102", "R106", "R107", "R108", "C106", "R109", "C107", "C105"],
      "PAD eFUSE", "umbilical in", "rect"),
     (TOP, "R101", ["R101", "U103", "C111", "R115", "C108", "C109"], "SHUNT", "INA228 I / V monitor", "rect"),
-    (TOP, "U301", ["U301", "L301", "C301", "C302", "C303", "C304", "C305", "C306", "C307", "R305", "R306"],
+    (TOP, "U301", ["U301", "L301", "C301", "C302", "C303", "C304", "C305", "C306", "C307", "R305", "R306", "D401"],
      "SERVO A BUCK", "VBAT -> servo rail A", "rect"),
     (TOP, "U303", ["U303", "C321", "R321", "R322", "R323", "R325"], "SERVO EN", "ARM AND EN", "rect"),
-    (TOP, "U302", ["U302", "L302", "C311", "C312", "C313", "C314", "C315", "C316", "C317", "R315", "R316"],
+    (TOP, "U302", ["U302", "L302", "C311", "C312", "C313", "C314", "C315", "C316", "C317", "R315", "R316", "D402"],
      "SERVO B BUCK", "VBAT -> servo rail B", "rect"),
-    (TOP, "J601", ["J601", "J602"], "STACK", "to core board", "rect"),
+    (TOP, "J601", ["J601", "J602"], "", None, "rect"),      # title: vertical label between the rows (extras)
     (TOP, "R112", ["R112", "R113", "R114", "C110"], "VBAT SENSE", "divider -> core ADC", "rect"),
-    (BOT, "J402", SERVO_A, "SERVO 1-4", "PTC-fused outputs", "sector"),
-    (BOT, "J406", SERVO_B, "SERVO 5-8", "PTC-fused outputs", "sector"),
+    (BOT, "J402", SERVO_A, "SERVO 1-4", "F401-F404 1.1 A PTC", "sector"),
+    (BOT, "J406", SERVO_B, "SERVO 5-8", "F405-F408 1.1 A PTC", "sector"),
     # bottom: only what Ben solders by hand (connectors, PTC fuses, big TVS, solder jumpers)
-    (BOT, "J501", ["J501", "F501", "JP501", "JP502"], "CAN", "fused 5 V + termination", "rect"),
     (BOT, "J502", ["J502", "D502", "D503", "F502", "F503", "F504"], "EXP", "expansion port", "hull"),
+    (BOT, "J501", ["J501", "F501", "JP501", "JP502"], "CAN", "fused 5 V", "rect"),
     (BOT, "J102", ["J102", "D102"], "UMBILICAL", "pad power + UART", "hull"),
     (BOT, "J301", ["J301"], "ARM", "arming switch", "rect"),
     # top: the protection / interface parts of the bottom connectors (JLC-assembled)
@@ -277,6 +277,17 @@ FUNC = {"TP606": "GND", "TP604": "SRV A", "TP601": "VBAT", "TP602": "5V", "TP603
         "D601": "VBAT", "D602": "SRV A", "D603": "SRV B",
         "J101": "BATT XT30"}                     # single connector: a label instead of a frame
 FUNC.update({j: "S" + j[-1] for j in SERVO_A + SERVO_B if j.startswith("J")})
+# top: each servo series R carries its channel, the SIG ESD arrays their group (no room for frames at the rim)
+FUNC.update({"R40" + n: "S" + n for n in "12345678"})
+FUNC.update({"U401": "ESD 1-4", "U402": "ESD 5-8"})
+# bottom, for hand assembly: every part Ben solders gets its refdes on silk, the ones that differ also their
+# value (the servo fuses are all 1.1 A: said once in their sector's description)
+HINT = {"F501": "F501 0.5A", "F503": "F503 0.5A", "F504": "F504 0.5A", "F502": "F502 1.1A",
+        "D102": "D102 / SMF15CA".replace(" / ", "\n"), "D502": "D502 / SMF15A".replace(" / ", "\n"),
+        "D503": "D503 / SMF5.0A".replace(" / ", "\n")}
+SERVO_F = ["F40" + n for n in "12345678"]       # named in their sector's description (no room per fuse)
+# placed after these labels (frames go around them), so the late group: rim labels that must avoid the frames
+LATE = ("TP", "R40", "U40")
 
 
 def around(S, ref, s, size=0.8, step=0.25):
@@ -369,23 +380,47 @@ def extras(b):
     S = silk.Silk(b, P, pcbgen.LAST_GEOMS)
     # the radial servo sectors first (fixed by the fans), then the function labels (they belong to one part),
     # then the other section frames, then the board names
+    import math
     for side, anchor, members, title, desc, frame in SECTIONS:
         if frame == "sector":
             S.box(side, anchor, members, title, desc, frame=frame)
-    for ref, s in FUNC.items():
+    def func_label(ref, s):
         side = P.pos[ref][3]
         cands = around(S, ref, s)
         if ref.startswith("D60"):            # status LEDs: label inward of the series resistor
             cands = around(S, "R60" + ref[-1], s) + cands
+        if ref.startswith("TP"):             # rim test points: label outward, at the board edge (the band
+            import math                      # inside the ring holds the servo series R / ESD)
+            x, y = P.pos[ref][:2]
+            a = math.atan2(y - M.CY, x - M.CX)
+            t = (-math.sin(a), math.cos(a))
+            out = []
+            for rr in (33.7, 33.9, 33.5):
+                for k in (0, 1, -1, 2, -2, 3, -3):
+                    out.append((M.CX + rr * math.cos(a) + t[0] * 0.4 * k, M.CY + rr * math.sin(a) + t[1] * 0.4 * k, 0))
+            cands = out + cands
         S.label(side, s, cands, 0.8, True, "label", own=(ref,), avoid_court=True)
+    for ref, s in FUNC.items():
+        if not ref.startswith(LATE):
+            func_label(ref, s)
+    for ref, s in HINT.items():            # bottom hand-assembly labels (refdes + value)
+        S.label(P.pos[ref][3], s, around(S, ref, s, size=0.7), 0.7, False, "label", own=(ref,), avoid_court=True)
+    # STACK: the CAN block sits above the connectors and EXP below them, so the title runs up the gap between
+    # J602 and J601 (the same direction as their pin rows and refdes)
+    S.label(TOP, "STACK", [(124.2, 100.0 + 0.5 * k, 90) for k in (0, 1, -1, 2, -2)], 1.0, True, "label",
+            own=("J601", "J602"))
     S.label(BOT, "CAN TERM", around(S, "JP502", "CAN TERM") + around(S, "JP501", "CAN TERM"), 0.8, True, "label",
             own=("JP501", "JP502"))
     for side, anchor, members, title, desc, frame in SECTIONS:
         if frame != "sector":
             S.box(side, anchor, members, title, desc, frame=frame)
-    S.label(BOT, "RocketX Power/IO rev A\n2026-12-07", S.free_spots((100, 100), 24), 1.0, True, "label")
+    for ref, s in FUNC.items():
+        if ref.startswith(LATE):
+            func_label(ref, s)
+    S.label(BOT, "RocketX Power/IO rev A\n2026-12-07", S.free_spots((107, 100), 24), 1.0, True, "label")
     S.label(TOP, "RocketX PWR/IO rev A", S.free_spots((95, 112), 22), 1.0, True, "label")
-    placed, fab_only = S.refdes(lambda r: r not in FUNC and (r[0] in "UJLF" or r[0] == "D"))   # labelled parts: Fab refdes
+    placed, fab_only = S.refdes(lambda r: r not in FUNC and r not in HINT and r not in SERVO_F
+                                and (r[0] in "UJLF" or r[0] == "D"))
     probs = S.check()
     global SILK_REPORT
     SILK_REPORT = (S.report, probs, placed, fab_only)

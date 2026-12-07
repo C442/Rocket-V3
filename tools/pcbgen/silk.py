@@ -23,6 +23,7 @@ MASK = {"top": pcbnew.F_Mask, "bottom": pcbnew.B_Mask}
 
 PAD_CLR = 0.15          # silk to copper pad / hole
 SILK_CLR = 0.12         # silk text to other silk
+TEXT_CLR = 0.35         # silk text to other silk text (labels must not read as one word)
 EDGE_CLR = 0.6          # silk to board edge
 STROKE = 0.15
 
@@ -41,6 +42,14 @@ def readable(direction, side):
     if phi > 180:
         phi -= 360
     return -phi
+
+
+def _shape(item, layer):
+    """Collision shape on silk: a text counts as its whole box (a frame line must not pass between its letters
+    or words), everything else as its own outline."""
+    if isinstance(item, pcbnew.PCB_TEXT):
+        return pcbnew.SHAPE_RECT(item.GetEffectiveShape(layer).BBox())      # tight box around the strokes
+    return item.GetEffectiveShape(layer)
 
 
 def _sep_free(a, b):
@@ -84,7 +93,7 @@ class Silk:
             for it in fp.GraphicalItems():
                 for side in ("top", "bottom"):
                     if it.GetLayer() == SILK[side] and (not isinstance(it, pcbnew.PCB_TEXT) or it.IsVisible()):
-                        self.fpsilk[side].append((it.GetEffectiveShape(SILK[side]), it.GetBoundingBox(), ref,
+                        self.fpsilk[side].append((_shape(it, SILK[side]), it.GetBoundingBox(), ref,
                                                   isinstance(it, pcbnew.PCB_TEXT)))
         self.report = []
         self.strict_frames = False
@@ -110,8 +119,8 @@ class Silk:
     def conflicts(self, item, side, own=()):
         """Names of everything `item` (PCB_TEXT / PCB_SHAPE on silk) collides with."""
         lay = SILK[side]
-        sh = item.GetEffectiveShape(lay)
-        bb = item.GetBoundingBox()
+        sh = _shape(item, lay)
+        bb = sh.BBox() if isinstance(item, pcbnew.PCB_TEXT) else item.GetBoundingBox()
         out = []
         for csh, cbb, name in self.copper[side]:
             if name.split(".")[0] in own and isinstance(item, pcbnew.PCB_SHAPE):
@@ -128,7 +137,8 @@ class Silk:
                 if self.strict_frames and self._bbox_hit(bb, obb, 0.15) and sh.Collide(osh, MM(0.15)):
                     out.append("frame " + name)
                 continue            # otherwise frames may meet each other
-            if self._bbox_hit(bb, obb, SILK_CLR) and sh.Collide(osh, MM(SILK_CLR)):
+            clr = TEXT_CLR if isinstance(item, pcbnew.PCB_TEXT) and kind != "frame" else SILK_CLR
+            if self._bbox_hit(bb, obb, clr) and sh.Collide(osh, MM(clr)):
                 out.append("%s %s" % (kind, name))
         lim = M.R_BOARD - EDGE_CLR
         for px, py in ((bb.GetLeft(), bb.GetTop()), (bb.GetRight(), bb.GetTop()),
@@ -139,7 +149,9 @@ class Silk:
         return out
 
     def _accept(self, item, side, kind, name):
-        self.items[side].append((item.GetEffectiveShape(SILK[side]), item.GetBoundingBox(), kind, name))
+        sh = _shape(item, SILK[side])
+        bb = sh.BBox() if isinstance(item, pcbnew.PCB_TEXT) else item.GetBoundingBox()
+        self.items[side].append((sh, bb, kind, name))
 
     # ------------------------------------------------------------ text
     def _text(self, s, x, y, side, size, bold, angle, layer=None):
@@ -182,7 +194,7 @@ class Silk:
         for x, y, d in cands:
             t = self._text(s, x, y, side, size, bold, readable(d, side))
             if avoid_court:                  # never on top of a part body
-                bb = t.GetBoundingBox()
+                bb = _shape(t, SILK[side]).BBox()
                 l, r_, tp, bt = (pcbnew.ToMM(v) for v in (bb.GetLeft(), bb.GetRight(), bb.GetTop(), bb.GetBottom()))
                 tb = [(l, tp), (r_, tp), (r_, bt), (l, bt)]
                 if any(_sep_free(tb, c) is False for c in courts):
@@ -257,9 +269,9 @@ class Silk:
         for i, t in enumerate(texts):
             if self.conflicts(t, side):
                 return False
-            sh = t.GetEffectiveShape(lay)
+            sh = _shape(t, lay)
             for o in segs + texts[i + 1:]:
-                if sh.Collide(o.GetEffectiveShape(lay), MM(SILK_CLR)):
+                if sh.Collide(_shape(o, lay), MM(SILK_CLR)):
                     return False
         return True
 
@@ -518,7 +530,7 @@ class Silk:
                         first_hits = hits
                     continue
                 texts = []
-                if tc is not None:
+                if tc is not None and title:
                     texts.append(self._text(title, tc[0], tc[1], side, 1.0, True, readable(d, side)))
                     if dc is not None:
                         texts.append(self._text(desc, dc[0], dc[1], side, 0.8, False, readable(d, side)))
@@ -550,7 +562,7 @@ class Silk:
             f = self._text(t.GetText(), pcbnew.ToMM(t.GetPosition().x), pcbnew.ToMM(t.GetPosition().y), side,
                            pcbnew.ToMM(t.GetTextSize().x), kind == "title", t.GetTextAngleDegrees(), FAB[side])
             self.b.Add(f)
-        if not texts:
+        if not texts and title:
             self.report.append("frame %s: no room for its title" % title)
         elif len(texts) == 1 and desc:
             self.report.append("frame %s: description left out (no room)" % title)
