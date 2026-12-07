@@ -97,6 +97,9 @@ class Sheet:
                 for p in it:
                     if isinstance(p, list) and p[0] == "property" and p[1] == Q(key):
                         p[3] = ["at", x, y, 90 if rot in (90, 270) else 0]
+                        if rot in (90, 180) and justify in ("left", "right"):
+                            # KiCad keeps the text upright by flipping it: mirror the justification to compensate
+                            justify = {"left": "right", "right": "left"}[justify]
                         p[4] = fnt(justify=justify)
                 return
         raise KeyError(ref)

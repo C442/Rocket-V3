@@ -1755,9 +1755,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "CH1-CH4 on SERVO_A"
+	(text "CH1-CH4 on SERVO_A (rail TVS at the bottom of the bus)"
 		(exclude_from_sim no)
-		(at 20.32 25.4 0)
+		(at 20.32 27.94 0)
 		(effects
 			(font
 				(size 2 2)
@@ -1765,20 +1765,98 @@
 			)
 			(justify left top)
 		)
-		(uuid "876b3931-e3ee-5457-89a8-059eee6cd4d5")
+		(uuid "c6d6740f-5ba6-5049-acf7-c42b45ac6dae")
+	)
+	(symbol
+		(lib_id "RocketX:SERVO_A")
+		(at 25.4 38.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "457c6555-a7d5-5629-93bb-1edee0eb7126")
+		(property "Reference" "#PWR095"
+			(at 25.4 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "SERVO_A"
+			(at 25.4 34.544 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 25.4 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 25.4 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"SERVO_A\""
+			(at 25.4 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "fbb13805-2340-52f0-a905-656692a06ea6")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "#PWR095")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(hierarchical_label "PWM1"
+		(shape input)
+		(at 50.8 43.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "e395812f-c59f-5861-9dac-b021ea73f530")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 29.21 44.45 0)
+		(at 57.15 43.18 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "2f936d4d-cbf7-56ab-9c2d-28fbb500e737")
 		(property "Reference" "R401"
-			(at 31.242 44.45 90)
+			(at 57.15 40.64 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1786,7 +1864,7 @@
 			)
 		)
 		(property "Value" "220"
-			(at 29.21 44.45 90)
+			(at 57.15 45.72 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1794,7 +1872,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 27.432 44.45 90)
+			(at 57.15 44.958 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1803,7 +1881,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 29.21 44.45 0)
+			(at 57.15 43.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1812,7 +1890,7 @@
 			)
 		)
 		(property "Description" "Resistor 220 1% 1/16 W 0402 thick film"
-			(at 29.21 44.45 0)
+			(at 57.15 43.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1821,7 +1899,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 29.21 44.45 0)
+			(at 57.15 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1830,7 +1908,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-07220RL"
-			(at 29.21 44.45 0)
+			(at 57.15 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1839,7 +1917,7 @@
 			)
 		)
 		(property "LCSC" "C112291"
-			(at 29.21 44.45 0)
+			(at 57.15 43.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1864,61 +1942,82 @@
 	)
 	(wire
 		(pts
-			(xy 29.21 40.64)
-			(xy 29.21 36.83)
+			(xy 53.34 43.18)
+			(xy 50.8 43.18)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "12a9dec7-114c-5b02-8f83-a500ce4a1437")
-	)
-	(hierarchical_label "PWM1"
-		(shape passive)
-		(at 29.21 36.83 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ec5a6688-f122-599a-b01e-6998f95d03cb")
+		(uuid "a958cf92-22a5-58b6-9385-d0d5832ed722")
 	)
 	(wire
 		(pts
-			(xy 29.21 48.26)
-			(xy 29.21 52.07)
+			(xy 60.96 43.18)
+			(xy 63.5 43.18)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0601f5ae-c12f-5131-bf54-af9642e19138")
+		(uuid "7a44f8c8-afcf-5dee-bc27-9ed950bfa566")
+	)
+	(wire
+		(pts
+			(xy 63.5 43.18)
+			(xy 104.14 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dad0113e-453c-5ba1-a00d-33078a3d756d")
+	)
+	(wire
+		(pts
+			(xy 104.14 43.18)
+			(xy 104.14 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d16698f-26bf-5088-aced-b0727a03e8d9")
+	)
+	(wire
+		(pts
+			(xy 104.14 48.26)
+			(xy 109.22 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7032b227-09aa-5e98-9756-509915cd4f1d")
 	)
 	(label "SIG1"
-		(at 29.21 52.07 180)
+		(at 104.14 43.18 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "9773abc7-5edd-5217-a536-f78748214849")
+		(uuid "5e5e5a8c-9cfc-52b8-92a2-f706f914c0bf")
 	)
 	(symbol
 		(lib_id "Device:Polyfuse")
-		(at 48.26 45.72 0)
+		(at 82.55 50.8 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "15224ef6-644e-5927-bd01-055161279bdd")
 		(property "Reference" "F401"
-			(at 45.72 45.72 90)
+			(at 82.55 54.61 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1926,7 +2025,7 @@
 			)
 		)
 		(property "Value" "MF-MSMF110/16X"
-			(at 50.8 45.72 90)
+			(at 82.55 57.15 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1934,7 +2033,7 @@
 			)
 		)
 		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
-			(at 49.53 50.8 0)
+			(at 87.63 49.53 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1944,7 +2043,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
-			(at 48.26 45.72 0)
+			(at 82.55 50.8 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1953,7 +2052,7 @@
 			)
 		)
 		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"
-			(at 48.26 45.72 0)
+			(at 82.55 50.8 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1962,7 +2061,7 @@
 			)
 		)
 		(property "Manufacturer" "Bourns"
-			(at 48.26 45.72 0)
+			(at 82.55 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1971,7 +2070,7 @@
 			)
 		)
 		(property "MPN" "MF-MSMF110/16X-2"
-			(at 48.26 45.72 0)
+			(at 82.55 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1980,7 +2079,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 48.26 45.72 0)
+			(at 82.55 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2005,131 +2104,78 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 41.91)
-			(xy 48.26 38.1)
+			(xy 78.74 50.8)
+			(xy 76.2 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "450cdf69-cb75-5c0b-93a1-068ed9bd3fb8")
-	)
-	(symbol
-		(lib_id "RocketX:SERVO_A")
-		(at 48.26 38.1 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1095946c-286b-52f2-b69d-e255e098a91e")
-		(property "Reference" "#PWR124"
-			(at 48.26 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "SERVO_A"
-			(at 48.26 34.544 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 48.26 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 48.26 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"SERVO_A\""
-			(at 48.26 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1ddec820-f505-5591-a4e3-affa6dc5c814")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR124")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "5a21b954-5215-58b7-8b69-9ff8a0f686ce")
 	)
 	(wire
 		(pts
-			(xy 48.26 49.53)
-			(xy 48.26 53.34)
+			(xy 86.36 50.8)
+			(xy 88.9 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7d60953a-c167-5327-bdff-b55331063271")
+		(uuid "f4de04bf-d20c-5e2a-99d6-8d4678d07ef4")
 	)
-	(label "VS1"
-		(at 48.26 53.34 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 25.4 50.8)
+			(xy 76.2 50.8)
 		)
-		(uuid "2db4feb3-7ace-5485-97fd-d745b43f7114")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3d524103-71fb-5a3c-9ce0-7c8d95685b4f")
+	)
+	(wire
+		(pts
+			(xy 88.9 50.8)
+			(xy 109.22 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "143caac9-6042-54a3-8561-e5ca918af778")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 88.9 39.37 0)
+		(at 116.84 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "7e86f5c1-4bbd-582a-a8e0-eaeab606dce4")
 		(property "Reference" "J401"
-			(at 88.9 34.29 0)
+			(at 119.38 49.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "SM03B-GHS-TB"
-			(at 88.9 44.45 0)
+			(at 119.38 52.07 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal"
-			(at 88.9 39.37 0)
+			(at 116.84 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2138,7 +2184,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
-			(at 88.9 39.37 0)
+			(at 116.84 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2147,7 +2193,7 @@
 			)
 		)
 		(property "Description" "JST GH 1.25 mm 3-pin side-entry SMD header"
-			(at 88.9 39.37 0)
+			(at 116.84 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2156,7 +2202,7 @@
 			)
 		)
 		(property "Manufacturer" "JST"
-			(at 88.9 39.37 0)
+			(at 116.84 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2165,7 +2211,7 @@
 			)
 		)
 		(property "MPN" "SM03B-GHS-TB"
-			(at 88.9 39.37 0)
+			(at 116.84 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2174,7 +2220,7 @@
 			)
 		)
 		(property "LCSC" "C514175"
-			(at 88.9 39.37 0)
+			(at 116.84 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2202,71 +2248,49 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 36.83)
-			(xy 81.28 36.83)
+			(xy 111.76 48.26)
+			(xy 109.22 48.26)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "aee08d29-331f-5a66-9ddb-f94a961b768d")
-	)
-	(label "SIG1"
-		(at 81.28 36.83 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c97f754b-f0c7-561e-9efd-d7bead24601d")
+		(uuid "ffcb020b-01d7-5a3a-9c14-75e8df6b63e7")
 	)
 	(wire
 		(pts
-			(xy 83.82 39.37)
-			(xy 81.28 39.37)
+			(xy 111.76 50.8)
+			(xy 109.22 50.8)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "80b92a26-4da5-5d5e-890c-effb3dbafecd")
-	)
-	(label "VS1"
-		(at 81.28 39.37 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "0a653d16-293d-527a-aa62-4b8ee525724c")
+		(uuid "748fa95d-92a0-5b9e-ba31-855ffab22f54")
 	)
 	(wire
 		(pts
-			(xy 83.82 41.91)
-			(xy 81.28 41.91)
+			(xy 111.76 53.34)
+			(xy 109.22 53.34)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3d148ea3-b587-50d3-b4b4-5b02b4cce869")
+		(uuid "f5eb590c-96c2-5aaf-ba3c-744699434b2c")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 81.28 41.91 270)
+		(at 109.22 53.34 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "940263f6-6f07-55bb-85af-6562ce3ad28e")
-		(property "Reference" "#PWR125"
-			(at 74.93 41.91 90)
+		(uuid "7c8eea8f-e189-5fe3-882c-e19452d6cd7b")
+		(property "Reference" "#PWR096"
+			(at 109.22 59.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2275,15 +2299,16 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 77.47 41.91 90)
+			(at 109.22 57.15 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" ""
-			(at 81.28 41.91 90)
+			(at 109.22 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2292,7 +2317,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 81.28 41.91 90)
+			(at 109.22 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2301,7 +2326,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 81.28 41.91 90)
+			(at 109.22 53.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2310,29 +2335,41 @@
 			)
 		)
 		(pin "1"
-			(uuid "547411b4-0c45-59a7-b50e-eadb0710a05c")
+			(uuid "5d733859-d1f6-5474-9636-eba19f8c5397")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR125")
+					(reference "#PWR096")
 					(unit 1)
 				)
 			)
 		)
 	)
+	(hierarchical_label "PWM2"
+		(shape input)
+		(at 50.8 63.5 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6c4e50db-94f1-5c8c-a347-5674f346d507")
+	)
 	(symbol
 		(lib_id "Device:R")
-		(at 114.3 44.45 0)
+		(at 57.15 63.5 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "842ad4d4-d1a6-5dd0-be83-6c7f90f15962")
 		(property "Reference" "R402"
-			(at 116.332 44.45 90)
+			(at 57.15 60.96 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2340,7 +2377,7 @@
 			)
 		)
 		(property "Value" "220"
-			(at 114.3 44.45 90)
+			(at 57.15 66.04 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2348,7 +2385,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 112.522 44.45 90)
+			(at 57.15 65.278 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2357,7 +2394,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 114.3 44.45 0)
+			(at 57.15 63.5 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2366,7 +2403,7 @@
 			)
 		)
 		(property "Description" "Resistor 220 1% 1/16 W 0402 thick film"
-			(at 114.3 44.45 0)
+			(at 57.15 63.5 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2375,7 +2412,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 114.3 44.45 0)
+			(at 57.15 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2384,7 +2421,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-07220RL"
-			(at 114.3 44.45 0)
+			(at 57.15 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2393,7 +2430,7 @@
 			)
 		)
 		(property "LCSC" "C112291"
-			(at 114.3 44.45 0)
+			(at 57.15 63.5 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2418,61 +2455,82 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 40.64)
-			(xy 114.3 36.83)
+			(xy 53.34 63.5)
+			(xy 50.8 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e4c64917-de29-5f45-98a2-d3739304cb5c")
-	)
-	(hierarchical_label "PWM2"
-		(shape passive)
-		(at 114.3 36.83 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6dc569ba-a7ac-5531-89df-e94757bf4559")
+		(uuid "891ae24a-b581-5326-a82f-ed0fca4024e9")
 	)
 	(wire
 		(pts
-			(xy 114.3 48.26)
-			(xy 114.3 52.07)
+			(xy 60.96 63.5)
+			(xy 63.5 63.5)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "72f039f6-97d8-5d29-ae00-287a616a6aff")
+		(uuid "b86c00c9-34e2-5330-8194-cb1c4eccd6fd")
+	)
+	(wire
+		(pts
+			(xy 63.5 63.5)
+			(xy 104.14 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0cfef12-1fde-535c-87df-653f9ceeb4d5")
+	)
+	(wire
+		(pts
+			(xy 104.14 63.5)
+			(xy 104.14 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81ad4c31-067a-5a81-ad4a-eeb415b66bec")
+	)
+	(wire
+		(pts
+			(xy 104.14 68.58)
+			(xy 109.22 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da3a6dea-2ed5-5cde-ba88-389addd39dff")
 	)
 	(label "SIG2"
-		(at 114.3 52.07 180)
+		(at 104.14 63.5 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "add963b5-dd95-5786-b4fc-6b8087473d09")
+		(uuid "c0d25b4a-939b-5b37-8842-f5b7de507b93")
 	)
 	(symbol
 		(lib_id "Device:Polyfuse")
-		(at 133.35 45.72 0)
+		(at 82.55 71.12 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "05f1edd2-a20a-59a5-8f14-a3800e7519c1")
 		(property "Reference" "F402"
-			(at 130.81 45.72 90)
+			(at 82.55 74.93 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2480,7 +2538,7 @@
 			)
 		)
 		(property "Value" "MF-MSMF110/16X"
-			(at 135.89 45.72 90)
+			(at 82.55 77.47 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2488,7 +2546,7 @@
 			)
 		)
 		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
-			(at 134.62 50.8 0)
+			(at 87.63 69.85 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2498,7 +2556,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
-			(at 133.35 45.72 0)
+			(at 82.55 71.12 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2507,7 +2565,7 @@
 			)
 		)
 		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"
-			(at 133.35 45.72 0)
+			(at 82.55 71.12 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2516,7 +2574,7 @@
 			)
 		)
 		(property "Manufacturer" "Bourns"
-			(at 133.35 45.72 0)
+			(at 82.55 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2525,7 +2583,7 @@
 			)
 		)
 		(property "MPN" "MF-MSMF110/16X-2"
-			(at 133.35 45.72 0)
+			(at 82.55 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2534,7 +2592,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 133.35 45.72 0)
+			(at 82.55 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2559,131 +2617,78 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 41.91)
-			(xy 133.35 38.1)
+			(xy 78.74 71.12)
+			(xy 76.2 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "66a92867-38ab-5020-9221-6b62383c473b")
-	)
-	(symbol
-		(lib_id "RocketX:SERVO_A")
-		(at 133.35 38.1 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "9aabcd39-95fe-5929-b860-197c7cf43168")
-		(property "Reference" "#PWR126"
-			(at 133.35 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "SERVO_A"
-			(at 133.35 34.544 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 133.35 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 133.35 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"SERVO_A\""
-			(at 133.35 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "3403f24c-d437-518f-81fd-4407a28745a7")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR126")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "3fa9e4f4-8a67-56ed-9c27-9f8682b21aa4")
 	)
 	(wire
 		(pts
-			(xy 133.35 49.53)
-			(xy 133.35 53.34)
+			(xy 86.36 71.12)
+			(xy 88.9 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6667a79a-8fdc-55c4-9746-54bc10241033")
+		(uuid "aa04bbfd-b466-5eea-b04c-1a095e70946d")
 	)
-	(label "VS2"
-		(at 133.35 53.34 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 25.4 71.12)
+			(xy 76.2 71.12)
 		)
-		(uuid "e9a69b63-cfb6-5da5-ad0d-0518326776d4")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c3b2ca4-f36c-5f09-822f-6b75d47fb9d2")
+	)
+	(wire
+		(pts
+			(xy 88.9 71.12)
+			(xy 109.22 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c3438ad-3188-5407-adc5-2b66a7810749")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 173.99 39.37 0)
+		(at 116.84 71.12 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "60de72e6-29ef-5357-818f-fa1eeee21504")
 		(property "Reference" "J402"
-			(at 173.99 34.29 0)
+			(at 119.38 69.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "SM03B-GHS-TB"
-			(at 173.99 44.45 0)
+			(at 119.38 72.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal"
-			(at 173.99 39.37 0)
+			(at 116.84 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2692,7 +2697,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
-			(at 173.99 39.37 0)
+			(at 116.84 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2701,7 +2706,7 @@
 			)
 		)
 		(property "Description" "JST GH 1.25 mm 3-pin side-entry SMD header"
-			(at 173.99 39.37 0)
+			(at 116.84 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2710,7 +2715,7 @@
 			)
 		)
 		(property "Manufacturer" "JST"
-			(at 173.99 39.37 0)
+			(at 116.84 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2719,7 +2724,7 @@
 			)
 		)
 		(property "MPN" "SM03B-GHS-TB"
-			(at 173.99 39.37 0)
+			(at 116.84 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2728,7 +2733,7 @@
 			)
 		)
 		(property "LCSC" "C514175"
-			(at 173.99 39.37 0)
+			(at 116.84 71.12 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2756,71 +2761,49 @@
 	)
 	(wire
 		(pts
-			(xy 168.91 36.83)
-			(xy 166.37 36.83)
+			(xy 111.76 68.58)
+			(xy 109.22 68.58)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4d4194be-9fe5-5e62-bb72-c4ede3b54351")
-	)
-	(label "SIG2"
-		(at 166.37 36.83 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e95ff9e1-1b26-57a6-b713-83fac08d8f47")
+		(uuid "8491050e-5428-5366-8e5a-cf469f814990")
 	)
 	(wire
 		(pts
-			(xy 168.91 39.37)
-			(xy 166.37 39.37)
+			(xy 111.76 71.12)
+			(xy 109.22 71.12)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a1f6c161-f533-52ba-9590-da75a8dfb174")
-	)
-	(label "VS2"
-		(at 166.37 39.37 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9e357c6a-9236-5e83-b1e2-d639cf1e9ac9")
+		(uuid "db6abd9c-c5fa-5d24-a473-8c539995aaaf")
 	)
 	(wire
 		(pts
-			(xy 168.91 41.91)
-			(xy 166.37 41.91)
+			(xy 111.76 73.66)
+			(xy 109.22 73.66)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "09bb8c54-a2b6-5b72-b53a-a5415c60ad3d")
+		(uuid "fca02a2a-c5ea-5e80-b57f-a6b90b3bb24d")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 166.37 41.91 270)
+		(at 109.22 73.66 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "69b6bf56-91e9-5dbc-b380-e52573e7ec5b")
-		(property "Reference" "#PWR127"
-			(at 160.02 41.91 90)
+		(uuid "f7a86bfa-0380-5eb3-b0b2-987e02890f8d")
+		(property "Reference" "#PWR097"
+			(at 109.22 80.01 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2829,15 +2812,16 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 162.56 41.91 90)
+			(at 109.22 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" ""
-			(at 166.37 41.91 90)
+			(at 109.22 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2846,7 +2830,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 166.37 41.91 90)
+			(at 109.22 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2855,7 +2839,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 166.37 41.91 90)
+			(at 109.22 73.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2864,29 +2848,41 @@
 			)
 		)
 		(pin "1"
-			(uuid "a44be8f5-0ef4-55cb-ae34-364617ce7553")
+			(uuid "982d2f45-7915-55bf-b9f4-0ef92028d74e")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR127")
+					(reference "#PWR097")
 					(unit 1)
 				)
 			)
 		)
 	)
+	(hierarchical_label "PWM3"
+		(shape input)
+		(at 50.8 83.82 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3a29d925-52ae-5b6b-a583-6c1019978594")
+	)
 	(symbol
 		(lib_id "Device:R")
-		(at 199.39 44.45 0)
+		(at 57.15 83.82 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "55b3ec1b-170b-5aa5-bb56-988439b95609")
 		(property "Reference" "R403"
-			(at 201.422 44.45 90)
+			(at 57.15 81.28 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2894,7 +2890,7 @@
 			)
 		)
 		(property "Value" "220"
-			(at 199.39 44.45 90)
+			(at 57.15 86.36 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2902,7 +2898,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 197.612 44.45 90)
+			(at 57.15 85.598 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2911,7 +2907,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 199.39 44.45 0)
+			(at 57.15 83.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2920,7 +2916,7 @@
 			)
 		)
 		(property "Description" "Resistor 220 1% 1/16 W 0402 thick film"
-			(at 199.39 44.45 0)
+			(at 57.15 83.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2929,7 +2925,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 199.39 44.45 0)
+			(at 57.15 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2938,7 +2934,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-07220RL"
-			(at 199.39 44.45 0)
+			(at 57.15 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2947,7 +2943,7 @@
 			)
 		)
 		(property "LCSC" "C112291"
-			(at 199.39 44.45 0)
+			(at 57.15 83.82 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2972,61 +2968,82 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 40.64)
-			(xy 199.39 36.83)
+			(xy 53.34 83.82)
+			(xy 50.8 83.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0047dc93-e682-5b0f-bd9c-023fae429461")
-	)
-	(hierarchical_label "PWM3"
-		(shape passive)
-		(at 199.39 36.83 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "503aa92c-e751-501b-b02a-4a5e379f8620")
+		(uuid "a6d02967-cf0e-53d6-8979-0938ed98f3fa")
 	)
 	(wire
 		(pts
-			(xy 199.39 48.26)
-			(xy 199.39 52.07)
+			(xy 60.96 83.82)
+			(xy 63.5 83.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "808bd3a5-83ce-58d2-a947-5adaf8760880")
+		(uuid "072b7339-5116-55f7-8efa-e6ad7652b016")
+	)
+	(wire
+		(pts
+			(xy 63.5 83.82)
+			(xy 104.14 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e41722b3-930d-5147-9a37-2acf7be3e70e")
+	)
+	(wire
+		(pts
+			(xy 104.14 83.82)
+			(xy 104.14 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3b83494-fbd3-5475-81aa-0255deee340d")
+	)
+	(wire
+		(pts
+			(xy 104.14 88.9)
+			(xy 109.22 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2cc5f9d4-d940-5a3f-8c93-782a803b1951")
 	)
 	(label "SIG3"
-		(at 199.39 52.07 180)
+		(at 104.14 83.82 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "46026c09-19a6-5bd4-990d-d745b0138937")
+		(uuid "fd4287ec-e502-50d3-8b52-2936c864ce88")
 	)
 	(symbol
 		(lib_id "Device:Polyfuse")
-		(at 218.44 45.72 0)
+		(at 82.55 91.44 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "c16dd717-cc91-50a1-a48b-f8e15bd21f8a")
 		(property "Reference" "F403"
-			(at 215.9 45.72 90)
+			(at 82.55 95.25 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3034,7 +3051,7 @@
 			)
 		)
 		(property "Value" "MF-MSMF110/16X"
-			(at 220.98 45.72 90)
+			(at 82.55 97.79 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3042,7 +3059,7 @@
 			)
 		)
 		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
-			(at 219.71 50.8 0)
+			(at 87.63 90.17 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3052,7 +3069,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
-			(at 218.44 45.72 0)
+			(at 82.55 91.44 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3061,7 +3078,7 @@
 			)
 		)
 		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"
-			(at 218.44 45.72 0)
+			(at 82.55 91.44 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3070,7 +3087,7 @@
 			)
 		)
 		(property "Manufacturer" "Bourns"
-			(at 218.44 45.72 0)
+			(at 82.55 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3079,7 +3096,7 @@
 			)
 		)
 		(property "MPN" "MF-MSMF110/16X-2"
-			(at 218.44 45.72 0)
+			(at 82.55 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3088,7 +3105,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 218.44 45.72 0)
+			(at 82.55 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3113,131 +3130,78 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 41.91)
-			(xy 218.44 38.1)
+			(xy 78.74 91.44)
+			(xy 76.2 91.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e944e8d7-b4c4-539f-9d28-addb6d8ec08f")
-	)
-	(symbol
-		(lib_id "RocketX:SERVO_A")
-		(at 218.44 38.1 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "deb59df1-2929-5404-b65c-61372dc612b9")
-		(property "Reference" "#PWR128"
-			(at 218.44 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "SERVO_A"
-			(at 218.44 34.544 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 218.44 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 218.44 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"SERVO_A\""
-			(at 218.44 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7617af49-71fe-5f73-a30b-8c5b4c284520")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR128")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "0ed89bbe-a774-57af-8eaf-ea5af10efba0")
 	)
 	(wire
 		(pts
-			(xy 218.44 49.53)
-			(xy 218.44 53.34)
+			(xy 86.36 91.44)
+			(xy 88.9 91.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f62fbc64-3a90-5310-bf85-eba1fd517778")
+		(uuid "149be16b-4138-5b6d-8faf-da960ce0d8fe")
 	)
-	(label "VS3"
-		(at 218.44 53.34 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 25.4 91.44)
+			(xy 76.2 91.44)
 		)
-		(uuid "0808f64f-6133-56fd-ad84-87c51421d21b")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3ed7c0d-53bf-5719-9eab-1c2e83537802")
+	)
+	(wire
+		(pts
+			(xy 88.9 91.44)
+			(xy 109.22 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "15f20dde-fc67-5740-95b9-d8402f6133d9")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 259.08 39.37 0)
+		(at 116.84 91.44 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "61d62322-8272-539b-a0e3-efa33bc3172f")
 		(property "Reference" "J403"
-			(at 259.08 34.29 0)
+			(at 119.38 90.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "SM03B-GHS-TB"
-			(at 259.08 44.45 0)
+			(at 119.38 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal"
-			(at 259.08 39.37 0)
+			(at 116.84 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3246,7 +3210,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
-			(at 259.08 39.37 0)
+			(at 116.84 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3255,7 +3219,7 @@
 			)
 		)
 		(property "Description" "JST GH 1.25 mm 3-pin side-entry SMD header"
-			(at 259.08 39.37 0)
+			(at 116.84 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3264,7 +3228,7 @@
 			)
 		)
 		(property "Manufacturer" "JST"
-			(at 259.08 39.37 0)
+			(at 116.84 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3273,7 +3237,7 @@
 			)
 		)
 		(property "MPN" "SM03B-GHS-TB"
-			(at 259.08 39.37 0)
+			(at 116.84 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3282,7 +3246,7 @@
 			)
 		)
 		(property "LCSC" "C514175"
-			(at 259.08 39.37 0)
+			(at 116.84 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3310,71 +3274,49 @@
 	)
 	(wire
 		(pts
-			(xy 254 36.83)
-			(xy 251.46 36.83)
+			(xy 111.76 88.9)
+			(xy 109.22 88.9)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "1ffd3305-6c41-5817-98f5-6cb684f3d1b9")
-	)
-	(label "SIG3"
-		(at 251.46 36.83 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "2a6497e4-3cf3-5261-80a5-104796092015")
+		(uuid "a8ef0b3f-390e-59f7-8ad0-65b24c33e99d")
 	)
 	(wire
 		(pts
-			(xy 254 39.37)
-			(xy 251.46 39.37)
+			(xy 111.76 91.44)
+			(xy 109.22 91.44)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "c65d2dad-2ae4-5d54-9eeb-da5ccae5ab52")
-	)
-	(label "VS3"
-		(at 251.46 39.37 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f23cec49-015b-5ea2-a455-a3f12deecb1f")
+		(uuid "a2b820ec-e8a5-5354-9188-a1a6200f2640")
 	)
 	(wire
 		(pts
-			(xy 254 41.91)
-			(xy 251.46 41.91)
+			(xy 111.76 93.98)
+			(xy 109.22 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f0da9a4d-09ca-5afb-a406-a02f8abed15e")
+		(uuid "c536f312-e3c7-56af-9452-0a6444fcbff5")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 251.46 41.91 270)
+		(at 109.22 93.98 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "56469039-cd04-56d6-b850-70d2f1d778d5")
-		(property "Reference" "#PWR129"
-			(at 245.11 41.91 90)
+		(uuid "cd459f20-7dde-5fcc-ad62-329af281f6c5")
+		(property "Reference" "#PWR098"
+			(at 109.22 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3383,15 +3325,16 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 247.65 41.91 90)
+			(at 109.22 97.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" ""
-			(at 251.46 41.91 90)
+			(at 109.22 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3400,7 +3343,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 251.46 41.91 90)
+			(at 109.22 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3409,7 +3352,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 251.46 41.91 90)
+			(at 109.22 93.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3418,29 +3361,41 @@
 			)
 		)
 		(pin "1"
-			(uuid "c8456e7d-b8af-56e1-b0f1-4f5305dd2f33")
+			(uuid "1991068f-6259-5f05-b0d0-1e7cc43ba420")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR129")
+					(reference "#PWR098")
 					(unit 1)
 				)
 			)
 		)
 	)
+	(hierarchical_label "PWM4"
+		(shape input)
+		(at 50.8 104.14 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "54581aec-081b-57dc-910d-88db60187b9e")
+	)
 	(symbol
 		(lib_id "Device:R")
-		(at 284.48 44.45 0)
+		(at 57.15 104.14 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "1d33012c-43bd-5e61-b066-0dba108a247e")
 		(property "Reference" "R404"
-			(at 286.512 44.45 90)
+			(at 57.15 101.6 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3448,7 +3403,7 @@
 			)
 		)
 		(property "Value" "220"
-			(at 284.48 44.45 90)
+			(at 57.15 106.68 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3456,7 +3411,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 282.702 44.45 90)
+			(at 57.15 105.918 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3465,7 +3420,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 284.48 44.45 0)
+			(at 57.15 104.14 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3474,7 +3429,7 @@
 			)
 		)
 		(property "Description" "Resistor 220 1% 1/16 W 0402 thick film"
-			(at 284.48 44.45 0)
+			(at 57.15 104.14 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3483,7 +3438,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 284.48 44.45 0)
+			(at 57.15 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3492,7 +3447,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-07220RL"
-			(at 284.48 44.45 0)
+			(at 57.15 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3501,7 +3456,7 @@
 			)
 		)
 		(property "LCSC" "C112291"
-			(at 284.48 44.45 0)
+			(at 57.15 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3526,61 +3481,82 @@
 	)
 	(wire
 		(pts
-			(xy 284.48 40.64)
-			(xy 284.48 36.83)
+			(xy 53.34 104.14)
+			(xy 50.8 104.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "e5b5f4f1-0fb2-50fc-8cb9-4f9de4236dcc")
-	)
-	(hierarchical_label "PWM4"
-		(shape passive)
-		(at 284.48 36.83 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "5aec4b28-a71f-5dd5-a48e-db95c7b5765c")
+		(uuid "b4ba8b32-b085-51a0-87a2-128511a814b0")
 	)
 	(wire
 		(pts
-			(xy 284.48 48.26)
-			(xy 284.48 52.07)
+			(xy 60.96 104.14)
+			(xy 63.5 104.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0e8438ee-87b0-5ad3-a47f-cc928e09b040")
+		(uuid "57385af9-e631-5afd-9670-91736b19eca7")
+	)
+	(wire
+		(pts
+			(xy 63.5 104.14)
+			(xy 104.14 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c38e0187-a32e-57d7-aeb9-80855adb7d7d")
+	)
+	(wire
+		(pts
+			(xy 104.14 104.14)
+			(xy 104.14 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3964e939-a7bb-537a-82b3-687a6d94ddc9")
+	)
+	(wire
+		(pts
+			(xy 104.14 109.22)
+			(xy 109.22 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3a0baad7-70f6-5e17-93d5-1ccf1b09a54f")
 	)
 	(label "SIG4"
-		(at 284.48 52.07 180)
+		(at 104.14 104.14 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "34a8eb70-2621-508c-b1c6-110aa7afba96")
+		(uuid "c89a8706-45d7-5796-8969-b85913865186")
 	)
 	(symbol
 		(lib_id "Device:Polyfuse")
-		(at 303.53 45.72 0)
+		(at 82.55 111.76 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "9c6f9e74-15b1-51d7-889b-a7d6b0cc7d1a")
 		(property "Reference" "F404"
-			(at 300.99 45.72 90)
+			(at 82.55 115.57 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3588,7 +3564,7 @@
 			)
 		)
 		(property "Value" "MF-MSMF110/16X"
-			(at 306.07 45.72 90)
+			(at 82.55 118.11 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3596,7 +3572,7 @@
 			)
 		)
 		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
-			(at 304.8 50.8 0)
+			(at 87.63 110.49 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3606,7 +3582,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
-			(at 303.53 45.72 0)
+			(at 82.55 111.76 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3615,7 +3591,7 @@
 			)
 		)
 		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"
-			(at 303.53 45.72 0)
+			(at 82.55 111.76 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3624,7 +3600,7 @@
 			)
 		)
 		(property "Manufacturer" "Bourns"
-			(at 303.53 45.72 0)
+			(at 82.55 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3633,7 +3609,7 @@
 			)
 		)
 		(property "MPN" "MF-MSMF110/16X-2"
-			(at 303.53 45.72 0)
+			(at 82.55 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3642,7 +3618,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 303.53 45.72 0)
+			(at 82.55 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3667,131 +3643,78 @@
 	)
 	(wire
 		(pts
-			(xy 303.53 41.91)
-			(xy 303.53 38.1)
+			(xy 78.74 111.76)
+			(xy 76.2 111.76)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9f3be0eb-4ba5-5540-a861-42c0ab92cf42")
-	)
-	(symbol
-		(lib_id "RocketX:SERVO_A")
-		(at 303.53 38.1 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5dd14566-ef86-5853-be62-c971e6c353d1")
-		(property "Reference" "#PWR130"
-			(at 303.53 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "SERVO_A"
-			(at 303.53 34.544 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 303.53 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 303.53 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"SERVO_A\""
-			(at 303.53 38.1 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "83f8a218-3e69-54d2-aa57-5b3321805f4e")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR130")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "f8ebc6ed-dbd6-5313-bf30-a266bc330478")
 	)
 	(wire
 		(pts
-			(xy 303.53 49.53)
-			(xy 303.53 53.34)
+			(xy 86.36 111.76)
+			(xy 88.9 111.76)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a9c3ee9d-cda1-5331-9e1e-43e30d28a2c4")
+		(uuid "3cce62e9-9d96-5193-ad89-ee425ad60d12")
 	)
-	(label "VS4"
-		(at 303.53 53.34 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 25.4 111.76)
+			(xy 76.2 111.76)
 		)
-		(uuid "00899bf0-a8b0-5ceb-a863-be8484ca2362")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c08ce8c8-92e8-5f94-9f65-80a258f9e4bd")
+	)
+	(wire
+		(pts
+			(xy 88.9 111.76)
+			(xy 109.22 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e43d3f1-a608-54d7-ad30-488d36ccae2b")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x03")
-		(at 344.17 39.37 0)
+		(at 116.84 111.76 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "fe18916e-3149-5cb1-a978-2284b336b9fc")
 		(property "Reference" "J404"
-			(at 344.17 34.29 0)
+			(at 119.38 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Value" "SM03B-GHS-TB"
-			(at 344.17 44.45 0)
+			(at 119.38 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal"
-			(at 344.17 39.37 0)
+			(at 116.84 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3800,7 +3723,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
-			(at 344.17 39.37 0)
+			(at 116.84 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3809,7 +3732,7 @@
 			)
 		)
 		(property "Description" "JST GH 1.25 mm 3-pin side-entry SMD header"
-			(at 344.17 39.37 0)
+			(at 116.84 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3818,7 +3741,7 @@
 			)
 		)
 		(property "Manufacturer" "JST"
-			(at 344.17 39.37 0)
+			(at 116.84 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3827,7 +3750,7 @@
 			)
 		)
 		(property "MPN" "SM03B-GHS-TB"
-			(at 344.17 39.37 0)
+			(at 116.84 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3836,7 +3759,7 @@
 			)
 		)
 		(property "LCSC" "C514175"
-			(at 344.17 39.37 0)
+			(at 116.84 111.76 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3864,71 +3787,49 @@
 	)
 	(wire
 		(pts
-			(xy 339.09 36.83)
-			(xy 336.55 36.83)
+			(xy 111.76 109.22)
+			(xy 109.22 109.22)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7a2cfe57-0c43-5e7a-8b9e-b4121d4b50d8")
-	)
-	(label "SIG4"
-		(at 336.55 36.83 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "fa020d9b-2d00-5f7c-86ef-c16fba0ea80a")
+		(uuid "d598514b-9a0e-5d13-9984-71d74f098319")
 	)
 	(wire
 		(pts
-			(xy 339.09 39.37)
-			(xy 336.55 39.37)
+			(xy 111.76 111.76)
+			(xy 109.22 111.76)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a2fd78e5-d5f2-5b8e-9b5c-c8355c8c034f")
-	)
-	(label "VS4"
-		(at 336.55 39.37 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "aef96434-9205-5c20-8b1d-206744d10df4")
+		(uuid "3fb65dae-97b5-5afe-bc3d-cf10a365a14a")
 	)
 	(wire
 		(pts
-			(xy 339.09 41.91)
-			(xy 336.55 41.91)
+			(xy 111.76 114.3)
+			(xy 109.22 114.3)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "26ec2cc7-4a43-5bd5-8159-63fb5dbd46b7")
+		(uuid "bfea6fce-be00-5f06-bfe4-fdcf47b1c58f")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 336.55 41.91 270)
+		(at 109.22 114.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "085dea3a-723c-5718-9a86-73d0c8702e11")
-		(property "Reference" "#PWR131"
-			(at 330.2 41.91 90)
+		(uuid "6e31e51b-7ce3-5ea0-a52e-47cd0fc17baa")
+		(property "Reference" "#PWR099"
+			(at 109.22 120.65 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3937,15 +3838,16 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 332.74 41.91 90)
+			(at 109.22 118.11 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(hide yes)
 			)
 		)
 		(property "Footprint" ""
-			(at 336.55 41.91 90)
+			(at 109.22 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3954,7 +3856,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 336.55 41.91 90)
+			(at 109.22 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3963,7 +3865,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 336.55 41.91 90)
+			(at 109.22 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3972,761 +3874,47 @@
 			)
 		)
 		(pin "1"
-			(uuid "8920b5ff-157e-5980-afa2-c4d0745f6b22")
+			(uuid "1830901c-de69-5a41-9072-a67c82282063")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR131")
+					(reference "#PWR099")
 					(unit 1)
 				)
 			)
 		)
 	)
-	(text "CH5-CH8 on SERVO_B"
-		(exclude_from_sim no)
-		(at 20.32 60.96 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "f1a2cf0a-c455-58c0-9785-243c6466dfbe")
-	)
 	(symbol
-		(lib_id "Device:R")
-		(at 29.21 80.01 0)
+		(lib_id "Device:D_Zener")
+		(at 25.4 127 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "da74e7f4-cb32-5d43-a62a-f5ee3c7f2e37")
-		(property "Reference" "R405"
-			(at 31.242 80.01 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "220"
-			(at 29.21 80.01 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 27.432 80.01 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 29.21 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor 220 1% 1/16 W 0402 thick film"
-			(at 29.21 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 29.21 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "RC0402FR-07220RL"
-			(at 29.21 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C112291"
-			(at 29.21 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "75472b6f-32c9-5e36-95aa-1e050c65c980")
-		)
-		(pin "2"
-			(uuid "97854a82-1d15-5bd3-b3be-b4e846ea9f6b")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "R405")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 29.21 76.2)
-			(xy 29.21 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9ec3ecd3-e4b1-5eeb-b6a9-704687b82903")
-	)
-	(hierarchical_label "PWM5"
-		(shape passive)
-		(at 29.21 72.39 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "495cb875-30da-59d4-acbf-4dccbaf4922d")
-	)
-	(wire
-		(pts
-			(xy 29.21 83.82)
-			(xy 29.21 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0a6b83e7-a304-5c8a-8d42-a2572460b99d")
-	)
-	(label "SIG5"
-		(at 29.21 87.63 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "77e4d83e-9379-5435-953a-dab082e74bef")
-	)
-	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 48.26 82.55 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "e0057630-7702-5b85-81de-f6ce2a5bda7e")
-		(property "Reference" "F405"
-			(at 45.72 82.55 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MF-MSMF110/16X"
-			(at 50.8 82.55 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
-			(at 49.53 87.63 0)
+		(fields_autoplaced no)
+		(uuid "c8d6270b-0838-5985-a0da-64e5b4e3b325")
+		(property "Reference" "D401"
+			(at 27.94 125.73 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
-			(at 48.26 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"
-			(at 48.26 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Bourns"
-			(at 48.26 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "MF-MSMF110/16X-2"
-			(at 48.26 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" ""
-			(at 48.26 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "0677987b-8617-5bca-ad9c-695437fef06e")
-		)
-		(pin "2"
-			(uuid "2284d855-bb5f-54c2-8a39-788ac4c8fe63")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "F405")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 48.26 78.74)
-			(xy 48.26 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8c7806f8-312b-59f2-a5d3-ea2cdd6fae24")
-	)
-	(symbol
-		(lib_id "RocketX:SERVO_B")
-		(at 48.26 74.93 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d0c042a9-6292-51bb-a910-0b8c254be8fa")
-		(property "Reference" "#PWR132"
-			(at 48.26 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "SERVO_B"
-			(at 48.26 71.374 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 48.26 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 48.26 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"SERVO_B\""
-			(at 48.26 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "eb2d4092-d25b-5e92-8a77-51f185c63502")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR132")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 48.26 86.36)
-			(xy 48.26 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0457f77a-1488-5b89-8d1b-dd31222690ac")
-	)
-	(label "VS5"
-		(at 48.26 90.17 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "edc93af3-b5fc-57e0-8f27-ae965fef8b05")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 88.9 76.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "970c9d90-62da-5e46-92c7-a760cc334513")
-		(property "Reference" "J405"
-			(at 88.9 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SM03B-GHS-TB"
-			(at 88.9 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal"
-			(at 88.9 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
-			(at 88.9 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "JST GH 1.25 mm 3-pin side-entry SMD header"
-			(at 88.9 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "JST"
-			(at 88.9 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "SM03B-GHS-TB"
-			(at 88.9 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C514175"
-			(at 88.9 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "45a58137-6bbf-5071-85f7-7ca9dfc2b9df")
-		)
-		(pin "2"
-			(uuid "4cc940b7-46ee-5988-979c-f3f186884cf2")
-		)
-		(pin "3"
-			(uuid "cb459d8f-29db-569f-996b-38edfa1caded")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "J405")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 83.82 73.66)
-			(xy 81.28 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0864b4ec-41bc-5e6d-a7ad-2bc651689c37")
-	)
-	(label "SIG5"
-		(at 81.28 73.66 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "193a7bf6-6b7c-5c52-8d4a-9b4d3728c35f")
-	)
-	(wire
-		(pts
-			(xy 83.82 76.2)
-			(xy 81.28 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "481f75bf-ee3c-5f0e-a4d4-43f519f31f45")
-	)
-	(label "VS5"
-		(at 81.28 76.2 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c8e6c656-72d8-5a1c-a882-7224b89e9c39")
-	)
-	(wire
-		(pts
-			(xy 83.82 78.74)
-			(xy 81.28 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9670f40f-0894-5b89-998f-369ae57bfbaa")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 81.28 78.74 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "7c6e62a8-3c89-5858-be00-3d20742037cc")
-		(property "Reference" "#PWR133"
-			(at 74.93 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 77.47 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 81.28 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 81.28 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 81.28 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "a4b16e8a-1035-5253-a7f0-64248b19eb1a")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR133")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 114.3 80.01 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "8336a4e8-a566-5f84-826a-3d0c7d4a45a9")
-		(property "Reference" "R406"
-			(at 116.332 80.01 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "220"
-			(at 114.3 80.01 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 112.522 80.01 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 114.3 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor 220 1% 1/16 W 0402 thick film"
-			(at 114.3 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 114.3 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "RC0402FR-07220RL"
-			(at 114.3 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C112291"
-			(at 114.3 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5de3ac80-c098-5e18-a44d-843ca1370f60")
-		)
-		(pin "2"
-			(uuid "bac4951e-fc83-594f-8303-6f71a60cae5e")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "R406")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 114.3 76.2)
-			(xy 114.3 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f3110b13-982d-51fc-b863-84057493b849")
-	)
-	(hierarchical_label "PWM6"
-		(shape passive)
-		(at 114.3 72.39 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6ddc9a31-972a-5f1c-9095-f5313eebaa29")
-	)
-	(wire
-		(pts
-			(xy 114.3 83.82)
-			(xy 114.3 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "576583a9-6a1a-5508-a288-6626e00518b0")
-	)
-	(label "SIG6"
-		(at 114.3 87.63 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3e8be66f-d040-54b5-a024-6bbbb3c422fe")
-	)
-	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 133.35 82.55 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "a645c977-a9d8-5b55-b504-8a172ac69873")
-		(property "Reference" "F406"
-			(at 130.81 82.55 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MF-MSMF110/16X"
-			(at 135.89 82.55 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
-			(at 134.62 87.63 0)
+		(property "Value" "SMF9.0A"
+			(at 27.94 128.27 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(justify left)
-				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
-			(at 133.35 82.55 0)
+		(property "Footprint" "Diode_SMD:D_SOD-123F"
+			(at 25.4 127 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4734,8 +3922,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"
-			(at 133.35 82.55 0)
+		(property "Datasheet" "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=7EB8A5B6-BDD0-4561-8F19-0C3CC6F9B2AF&filename=TVS-SMF-1103"
+			(at 25.4 127 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4743,8 +3931,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Bourns"
-			(at 133.35 82.55 0)
+		(property "Description" "TVS diode unidirectional 200 W SOD-123FL, Vrwm 9.0 V, Vbr 10.0 V min, Vc 15.4 V @ 13 A, IEC 61000-4-2 30 kV contact"
+			(at 25.4 127 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4752,8 +3940,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MF-MSMF110/16X-2"
-			(at 133.35 82.55 0)
+		(property "Manufacturer" "Littelfuse"
+			(at 25.4 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4761,8 +3949,17 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
-			(at 133.35 82.55 0)
+		(property "MPN" "SMF9.0A"
+			(at 25.4 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1973343"
+			(at 25.4 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4771,15 +3968,15 @@
 			)
 		)
 		(pin "1"
-			(uuid "ad1a8640-cd24-577f-9f72-7029cf334e23")
+			(uuid "acea2a4c-94ab-5510-86f3-65d00e90d4c3")
 		)
 		(pin "2"
-			(uuid "bde124a9-25e5-5193-9571-85a06002fbb8")
+			(uuid "a26597e1-e6d7-50a0-a386-2fc9953e01fd")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "F406")
+					(reference "D401")
 					(unit 1)
 				)
 			)
@@ -4787,268 +3984,38 @@
 	)
 	(wire
 		(pts
-			(xy 133.35 78.74)
-			(xy 133.35 74.93)
+			(xy 25.4 123.19)
+			(xy 25.4 119.38)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "0457e360-4727-5383-9b58-e3d3c18b7b11")
-	)
-	(symbol
-		(lib_id "RocketX:SERVO_B")
-		(at 133.35 74.93 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "68fd50d4-9e42-5726-8700-485cdd5bb9bc")
-		(property "Reference" "#PWR134"
-			(at 133.35 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "SERVO_B"
-			(at 133.35 71.374 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 133.35 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 133.35 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"SERVO_B\""
-			(at 133.35 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "f8ed3725-8a0c-52f2-9871-378ad74fb503")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR134")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "1982df1d-1f1a-5273-ab08-7ec3f3c82ea9")
 	)
 	(wire
 		(pts
-			(xy 133.35 86.36)
-			(xy 133.35 90.17)
+			(xy 25.4 130.81)
+			(xy 25.4 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "057151e4-e21f-5ee5-ad27-8c98c76d3a07")
-	)
-	(label "VS6"
-		(at 133.35 90.17 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "430cc959-a07d-5192-9592-58a14a22782e")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 173.99 76.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "144fe963-9bf8-5984-bda1-f303eb942b09")
-		(property "Reference" "J406"
-			(at 173.99 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SM03B-GHS-TB"
-			(at 173.99 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal"
-			(at 173.99 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
-			(at 173.99 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "JST GH 1.25 mm 3-pin side-entry SMD header"
-			(at 173.99 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "JST"
-			(at 173.99 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "SM03B-GHS-TB"
-			(at 173.99 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C514175"
-			(at 173.99 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "430ef2c4-a253-5f89-9d1c-824ee9996b9a")
-		)
-		(pin "2"
-			(uuid "2dc106b5-92ce-585c-8121-dedf2a203ac7")
-		)
-		(pin "3"
-			(uuid "3866dd78-27e8-5e2e-bf51-96d5bc4367a9")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "J406")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 168.91 73.66)
-			(xy 166.37 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d49bcd62-f218-5437-9f49-0baee8c4ec47")
-	)
-	(label "SIG6"
-		(at 166.37 73.66 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "58b1a9fa-9816-5d61-b46c-ad4ce9973828")
-	)
-	(wire
-		(pts
-			(xy 168.91 76.2)
-			(xy 166.37 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "578157d3-7bc1-5e27-845c-23d71c999b65")
-	)
-	(label "VS6"
-		(at 166.37 76.2 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6eaee162-5add-5ce5-9c58-f4c987244315")
-	)
-	(wire
-		(pts
-			(xy 168.91 78.74)
-			(xy 166.37 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "60b5793c-7fbb-5b26-915d-6c129558e92e")
+		(uuid "8f6e9508-4870-5eb0-92b4-ac67966b87e8")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 166.37 78.74 270)
+		(at 25.4 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "d4df3aff-659d-589f-b2ce-66d16b44effc")
-		(property "Reference" "#PWR135"
-			(at 160.02 78.74 90)
+		(uuid "a3363f08-c442-5cc0-94a6-8b76a56a1950")
+		(property "Reference" "#PWR100"
+			(at 25.4 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5057,7 +4024,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 162.56 78.74 90)
+			(at 25.4 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5065,7 +4032,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 166.37 78.74 90)
+			(at 25.4 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5074,7 +4041,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 166.37 78.74 90)
+			(at 25.4 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5083,7 +4050,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 166.37 78.74 90)
+			(at 25.4 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5092,1149 +4059,29 @@
 			)
 		)
 		(pin "1"
-			(uuid "b004b947-0545-567e-bf63-08240fdf1862")
+			(uuid "1ebc000d-da2a-5d51-be4b-8fef3216d461")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR135")
+					(reference "#PWR100")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 199.39 80.01 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f49534d1-3cc8-5bb0-bcf8-25a599b9f151")
-		(property "Reference" "R407"
-			(at 201.422 80.01 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "220"
-			(at 199.39 80.01 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 197.612 80.01 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 199.39 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor 220 1% 1/16 W 0402 thick film"
-			(at 199.39 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 199.39 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "RC0402FR-07220RL"
-			(at 199.39 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C112291"
-			(at 199.39 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b7fe48b6-3416-56ab-9508-6e5a75f0f7dd")
-		)
-		(pin "2"
-			(uuid "c937f318-063d-515e-ad2b-e20958da889a")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "R407")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 199.39 76.2)
-			(xy 199.39 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fac545f8-b3bb-5e9f-ad55-240951617bb2")
-	)
-	(hierarchical_label "PWM7"
-		(shape passive)
-		(at 199.39 72.39 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "9ad27b53-02e3-50df-bb23-d3f41a322f48")
-	)
-	(wire
-		(pts
-			(xy 199.39 83.82)
-			(xy 199.39 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "33126b2e-e2fc-555c-a164-ada68fc402da")
-	)
-	(label "SIG7"
-		(at 199.39 87.63 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "29a0e13e-e8b9-5517-a5f5-94c06e8d946d")
-	)
-	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 218.44 82.55 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f8ed59d2-34ba-5c05-8e60-e100507a4b84")
-		(property "Reference" "F407"
-			(at 215.9 82.55 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MF-MSMF110/16X"
-			(at 220.98 82.55 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
-			(at 219.71 87.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
-			(at 218.44 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"
-			(at 218.44 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Bourns"
-			(at 218.44 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "MF-MSMF110/16X-2"
-			(at 218.44 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" ""
-			(at 218.44 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "43194704-da12-57da-90f6-99f65c143bde")
-		)
-		(pin "2"
-			(uuid "20c471ab-e54e-5373-8efa-6d0e0e422da1")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "F407")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 218.44 78.74)
-			(xy 218.44 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a81b4b00-3b10-5cf7-9b1e-3608b6fd2466")
-	)
-	(symbol
-		(lib_id "RocketX:SERVO_B")
-		(at 218.44 74.93 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "587436a9-eea1-5384-a9f3-2ab2b10092c6")
-		(property "Reference" "#PWR136"
-			(at 218.44 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "SERVO_B"
-			(at 218.44 71.374 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 218.44 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 218.44 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"SERVO_B\""
-			(at 218.44 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "8b30cfad-de75-5159-b384-2775781a1a3f")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR136")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 218.44 86.36)
-			(xy 218.44 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7b187e34-8ff3-5e76-92c5-c2cd0f063d28")
-	)
-	(label "VS7"
-		(at 218.44 90.17 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d54df98f-75e8-55e3-9648-4ba9cd5dba48")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 259.08 76.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "21b7e62f-0a9c-51b9-8c10-23b16df4295f")
-		(property "Reference" "J407"
-			(at 259.08 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SM03B-GHS-TB"
-			(at 259.08 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal"
-			(at 259.08 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
-			(at 259.08 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "JST GH 1.25 mm 3-pin side-entry SMD header"
-			(at 259.08 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "JST"
-			(at 259.08 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "SM03B-GHS-TB"
-			(at 259.08 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C514175"
-			(at 259.08 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "09dd2142-9dfc-5444-a65f-1c5b4b5e4e1c")
-		)
-		(pin "2"
-			(uuid "e6e2f820-06d4-5d95-bae1-f35b8c2ca632")
-		)
-		(pin "3"
-			(uuid "fcddb52a-2e26-5080-a3f6-290d63e8dc59")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "J407")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 254 73.66)
-			(xy 251.46 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4ef0ce47-a9aa-592b-b92d-3dd7ecf2b4f8")
-	)
-	(label "SIG7"
-		(at 251.46 73.66 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "91b78af3-5805-5296-aced-dee60f572f42")
-	)
-	(wire
-		(pts
-			(xy 254 76.2)
-			(xy 251.46 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b54d5106-c5d7-5d3c-938d-ebbe367ded8a")
-	)
-	(label "VS7"
-		(at 251.46 76.2 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "95923dbd-8959-54c8-851f-17e201abc9ae")
-	)
-	(wire
-		(pts
-			(xy 254 78.74)
-			(xy 251.46 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "28eba18e-c449-5da0-90ce-390d33592f7c")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 251.46 78.74 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b7ce0d42-158c-5db9-b88d-14373d868b76")
-		(property "Reference" "#PWR137"
-			(at 245.11 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 247.65 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 251.46 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 251.46 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 251.46 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "ef34f95b-6d0a-5bc9-867c-591983202105")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR137")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 284.48 80.01 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "63b13e68-2968-59cb-809b-65fdd017ebd6")
-		(property "Reference" "R408"
-			(at 286.512 80.01 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "220"
-			(at 284.48 80.01 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 282.702 80.01 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 284.48 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor 220 1% 1/16 W 0402 thick film"
-			(at 284.48 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 284.48 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "RC0402FR-07220RL"
-			(at 284.48 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C112291"
-			(at 284.48 80.01 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "c5c0a0c1-996b-5f61-b1ea-456647893945")
-		)
-		(pin "2"
-			(uuid "b3a2f71d-947a-5026-b701-37f138848431")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "R408")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 284.48 76.2)
-			(xy 284.48 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "353a27ff-c804-5f7d-95ff-6c534cac389a")
-	)
-	(hierarchical_label "PWM8"
-		(shape passive)
-		(at 284.48 72.39 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a523e261-9dea-56c5-849d-debd8c502407")
-	)
-	(wire
-		(pts
-			(xy 284.48 83.82)
-			(xy 284.48 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1f9f8f40-7636-5551-ae56-ae4bcf1aa627")
-	)
-	(label "SIG8"
-		(at 284.48 87.63 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "cf3d01c0-e656-5667-a479-b8d9d2a41758")
-	)
-	(symbol
-		(lib_id "Device:Polyfuse")
-		(at 303.53 82.55 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "30fd87c1-473b-5fa5-a80e-2d48d21a7785")
-		(property "Reference" "F408"
-			(at 300.99 82.55 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MF-MSMF110/16X"
-			(at 306.07 82.55 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
-			(at 304.8 87.63 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
-			(at 303.53 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"
-			(at 303.53 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Bourns"
-			(at 303.53 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "MF-MSMF110/16X-2"
-			(at 303.53 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" ""
-			(at 303.53 82.55 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "8df93c4a-71cd-51f8-9050-4cd32eddabcd")
-		)
-		(pin "2"
-			(uuid "19cfcbe3-b5fc-5aa1-9936-4b9fc12a4966")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "F408")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 303.53 78.74)
-			(xy 303.53 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "14aa64b1-468d-5e2b-8cc4-12e8a3e64474")
-	)
-	(symbol
-		(lib_id "RocketX:SERVO_B")
-		(at 303.53 74.93 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "63b26a90-bf88-5a1b-b2e3-23a0604370ef")
-		(property "Reference" "#PWR138"
-			(at 303.53 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "SERVO_B"
-			(at 303.53 71.374 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 303.53 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 303.53 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"SERVO_B\""
-			(at 303.53 74.93 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1d19f89f-7170-512c-b07a-2340bf086989")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR138")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 303.53 86.36)
-			(xy 303.53 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f6053073-2eb1-5d93-a134-cbe02cf9e928")
-	)
-	(label "VS8"
-		(at 303.53 90.17 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4a54182a-a33c-54f9-a74c-64021ef7f1dd")
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x03")
-		(at 344.17 76.2 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "67edc2b9-ea2d-5c80-a981-f61912c72acf")
-		(property "Reference" "J408"
-			(at 344.17 71.12 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SM03B-GHS-TB"
-			(at 344.17 81.28 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal"
-			(at 344.17 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
-			(at 344.17 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "JST GH 1.25 mm 3-pin side-entry SMD header"
-			(at 344.17 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "JST"
-			(at 344.17 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "SM03B-GHS-TB"
-			(at 344.17 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C514175"
-			(at 344.17 76.2 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "e3fadf7d-a224-53da-a1ff-72bf87c602a5")
-		)
-		(pin "2"
-			(uuid "89f44d31-d03e-53aa-80bc-0bdec16c686d")
-		)
-		(pin "3"
-			(uuid "de68c3b9-d8d1-57e3-b2ee-08f3afdceba0")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "J408")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 339.09 73.66)
-			(xy 336.55 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1e9acc07-bf84-5ef6-8d3f-0d0dd34ac229")
-	)
-	(label "SIG8"
-		(at 336.55 73.66 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a466bfe0-2ce7-5473-bf72-b9afc36fd39f")
-	)
-	(wire
-		(pts
-			(xy 339.09 76.2)
-			(xy 336.55 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "275a359e-47db-51c4-b3ae-da508389c8dc")
-	)
-	(label "VS8"
-		(at 336.55 76.2 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "491e3975-d330-5f96-ab58-83b1f17409d1")
-	)
-	(wire
-		(pts
-			(xy 339.09 78.74)
-			(xy 336.55 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4e1067ee-2121-5ce4-8b6a-56b965477ea8")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 336.55 78.74 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "e399e2e4-5196-52d5-9c8f-ef36b176cc3c")
-		(property "Reference" "#PWR139"
-			(at 330.2 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 332.74 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 336.55 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 336.55 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 336.55 78.74 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1c3bd0f2-b3a2-5e07-baaa-e9a2dcf26d89")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR139")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(text "Signal ESD and rail TVS"
-		(exclude_from_sim no)
-		(at 20.32 97.79 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "afb263ab-5b01-56f8-9b60-da1e211233a0")
 	)
 	(symbol
 		(lib_id "Power_Protection:TPD4E05U06DQA")
-		(at 41.91 118.11 0)
+		(at 71.12 160.02 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
+		(fields_autoplaced no)
 		(uuid "422b0671-5711-5f45-ae1f-b4820048a67f")
 		(property "Reference" "U401"
-			(at 41.275 109.22 0)
+			(at 70.485 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6242,7 +4089,7 @@
 			)
 		)
 		(property "Value" "TPD4E05U06DQAR"
-			(at 43.815 128.27 0)
+			(at 74.93 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6251,7 +4098,7 @@
 			)
 		)
 		(property "Footprint" "Package_SON:USON-10_2.5x1.0mm_P0.5mm"
-			(at 43.815 130.175 0)
+			(at 73.025 172.085 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6261,7 +4108,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf"
-			(at 43.815 132.08 0)
+			(at 73.025 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6271,7 +4118,7 @@
 			)
 		)
 		(property "Description" "4-ch ESD protection 5.5 V, IEC 61000-4-2 +-12 kV contact, USON-10"
-			(at 41.91 118.11 0)
+			(at 71.12 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6280,7 +4127,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 41.91 118.11 0)
+			(at 71.12 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6289,7 +4136,7 @@
 			)
 		)
 		(property "MPN" "TPD4E05U06DQAR"
-			(at 41.91 118.11 0)
+			(at 71.12 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6298,7 +4145,7 @@
 			)
 		)
 		(property "LCSC" "C138714"
-			(at 41.91 118.11 0)
+			(at 71.12 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6346,80 +4193,58 @@
 		)
 	)
 	(no_connect
-		(at 29.21 110.49)
-		(uuid "eeb24e33-acd7-5c42-9ebb-32ded4dea15b")
+		(at 58.42 152.4)
+		(uuid "92a97c75-682d-531c-a585-12458cf06e5c")
 	)
 	(wire
 		(pts
-			(xy 29.21 115.57)
-			(xy 26.67 115.57)
+			(xy 58.42 157.48)
+			(xy 55.88 157.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "a23cdac3-b1b2-5202-bd32-74c9e3e6c439")
-	)
-	(label "SIG1"
-		(at 26.67 115.57 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "129d8502-62d5-5dc5-bd22-9c5a8efdd50d")
+		(uuid "4ac3b64e-e624-58ac-bb1b-8ac0d4559cf2")
 	)
 	(wire
 		(pts
-			(xy 29.21 120.65)
-			(xy 26.67 120.65)
+			(xy 58.42 162.56)
+			(xy 55.88 162.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "4b669583-43cf-5fbc-9d8c-f324f937d335")
-	)
-	(label "SIG2"
-		(at 26.67 120.65 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e05ea033-a071-5e54-9e46-84758af47029")
+		(uuid "2864bf37-fd04-5a97-93b5-0c58e8783142")
 	)
 	(no_connect
-		(at 29.21 125.73)
-		(uuid "33cb9770-9a80-554d-89a0-bfaccf3647d3")
+		(at 58.42 167.64)
+		(uuid "685dbbc1-71af-5284-8283-e34f0178d432")
 	)
 	(wire
 		(pts
-			(xy 41.91 130.81)
-			(xy 41.91 134.62)
+			(xy 71.12 172.72)
+			(xy 71.12 176.53)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9979749f-eacf-5735-ad09-421e2e53ac47")
+		(uuid "348b63f7-2e92-5243-9f65-65f77d3591ff")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 41.91 134.62 0)
+		(at 71.12 176.53 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "5ad92048-d294-5c08-99b2-2a6c2dee0133")
-		(property "Reference" "#PWR140"
-			(at 41.91 140.97 0)
+		(uuid "eb020d17-72ec-5083-88fb-60db5b8b84df")
+		(property "Reference" "#PWR101"
+			(at 71.12 182.88 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6428,7 +4253,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 41.91 138.43 0)
+			(at 71.12 180.34 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6436,7 +4261,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 41.91 134.62 0)
+			(at 71.12 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6445,7 +4270,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 134.62 0)
+			(at 71.12 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6454,7 +4279,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 41.91 134.62 0)
+			(at 71.12 176.53 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6463,81 +4288,2430 @@
 			)
 		)
 		(pin "1"
-			(uuid "515726c8-7e83-57df-a1be-bd0e2ea50e9f")
+			(uuid "aa5f3783-2c33-53ea-8e26-0432ac01aedc")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR140")
+					(reference "#PWR101")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(no_connect
-		(at 54.61 110.49)
-		(uuid "5b595938-0ce1-5f84-ab3c-cb69379a0b8e")
+		(at 83.82 152.4)
+		(uuid "e55c5178-a967-51bf-976d-34875b155f50")
 	)
 	(wire
 		(pts
-			(xy 54.61 115.57)
-			(xy 57.15 115.57)
+			(xy 83.82 157.48)
+			(xy 86.36 157.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "232cc7a3-9e06-5070-ac12-f23ee132f288")
-	)
-	(label "SIG3"
-		(at 57.15 115.57 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f533d1c5-fc53-5c5e-8e33-f63c87b2b3c0")
+		(uuid "aa90124c-f149-5355-bb92-8435922ff2ac")
 	)
 	(wire
 		(pts
-			(xy 54.61 120.65)
-			(xy 57.15 120.65)
+			(xy 83.82 162.56)
+			(xy 86.36 162.56)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "485867d0-5459-56c5-be0b-235c00fc9b91")
-	)
-	(label "SIG4"
-		(at 57.15 120.65 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "55497a24-4b3f-5375-ab90-48f9a7e4ef54")
+		(uuid "659cb317-2b47-598d-9d5d-9017865d3885")
 	)
 	(no_connect
-		(at 54.61 125.73)
-		(uuid "3c01dc8b-2fb1-5850-8c7a-58197ba4271c")
+		(at 83.82 167.64)
+		(uuid "d18bffe5-8e4e-51fb-99e2-e04a2c87210e")
+	)
+	(label "SIG1"
+		(at 55.88 157.48 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "731d0e02-b626-523c-a486-de95abfaa982")
+	)
+	(label "SIG2"
+		(at 55.88 162.56 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "94d4250e-a4f3-5507-b50b-17ef3b8848eb")
+	)
+	(label "SIG3"
+		(at 86.36 157.48 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "2c4bc0d9-b10b-506a-a12f-0b85ba0e3cba")
+	)
+	(label "SIG4"
+		(at 86.36 162.56 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dc479940-c6a7-515e-8be5-bf5ad37f96d1")
+	)
+	(text "Signal ESD U401 (IEC 61000-4-2 +-12 kV) for CH1-CH4"
+		(exclude_from_sim no)
+		(at 20.32 142.24 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "f8646767-e96d-5f89-aa0c-429cc0b583bd")
+	)
+	(text "CH5-CH8 on SERVO_B (rail TVS at the bottom of the bus)"
+		(exclude_from_sim no)
+		(at 210.82 27.94 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "481a1a97-4625-5082-bd41-5539c382c8e1")
 	)
 	(symbol
-		(lib_id "Power_Protection:TPD4E05U06DQA")
-		(at 91.44 118.11 0)
+		(lib_id "RocketX:SERVO_B")
+		(at 215.9 38.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1bcfa699-8baa-571d-93bb-0419bb5dcba8")
+		(property "Reference" "#PWR102"
+			(at 215.9 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "SERVO_B"
+			(at 215.9 34.544 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 215.9 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"SERVO_B\""
+			(at 215.9 38.1 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "73da90c8-b5e5-57ab-b59e-4c6c65b43591")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "#PWR102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(hierarchical_label "PWM5"
+		(shape input)
+		(at 241.3 43.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bdffe210-f0ca-57d7-b6fe-488647698514")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 247.65 43.18 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(fields_autoplaced no)
+		(uuid "da74e7f4-cb32-5d43-a62a-f5ee3c7f2e37")
+		(property "Reference" "R405"
+			(at 247.65 40.64 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220"
+			(at 247.65 45.72 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 247.65 44.958 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+			(at 247.65 43.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor 220 1% 1/16 W 0402 thick film"
+			(at 247.65 43.18 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 247.65 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0402FR-07220RL"
+			(at 247.65 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C112291"
+			(at 247.65 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "75472b6f-32c9-5e36-95aa-1e050c65c980")
+		)
+		(pin "2"
+			(uuid "97854a82-1d15-5bd3-b3be-b4e846ea9f6b")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "R405")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 243.84 43.18)
+			(xy 241.3 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1c4eeed-5c7c-5910-91e0-c2d4205ab7e6")
+	)
+	(wire
+		(pts
+			(xy 251.46 43.18)
+			(xy 254 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a462e9f-6519-5138-a7bf-835b02489a00")
+	)
+	(wire
+		(pts
+			(xy 254 43.18)
+			(xy 294.64 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd4bc9e7-5ebd-58d2-8b3a-3b4aaefccadd")
+	)
+	(wire
+		(pts
+			(xy 294.64 43.18)
+			(xy 294.64 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fbffc03d-e619-5497-b8a8-9a725328f3dc")
+	)
+	(wire
+		(pts
+			(xy 294.64 48.26)
+			(xy 299.72 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dc4595db-bbf2-53cf-90e8-e70898612ad3")
+	)
+	(label "SIG5"
+		(at 294.64 43.18 0)
 		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "62e45beb-2e07-5ef9-8edd-dee01e745a96")
+	)
+	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 273.05 50.8 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "e0057630-7702-5b85-81de-f6ce2a5bda7e")
+		(property "Reference" "F405"
+			(at 273.05 54.61 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MF-MSMF110/16X"
+			(at 273.05 57.15 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
+			(at 278.13 49.53 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
+			(at 273.05 50.8 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"
+			(at 273.05 50.8 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Bourns"
+			(at 273.05 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MF-MSMF110/16X-2"
+			(at 273.05 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 273.05 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0677987b-8617-5bca-ad9c-695437fef06e")
+		)
+		(pin "2"
+			(uuid "2284d855-bb5f-54c2-8a39-788ac4c8fe63")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "F405")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 269.24 50.8)
+			(xy 266.7 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e412fd4-c31b-520e-8557-9c661f70d4a5")
+	)
+	(wire
+		(pts
+			(xy 276.86 50.8)
+			(xy 279.4 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30a37547-6a3b-594f-bbb7-4b09b1d9b744")
+	)
+	(wire
+		(pts
+			(xy 215.9 50.8)
+			(xy 266.7 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5c623e3-f841-5a7b-a479-4a4710f8f6aa")
+	)
+	(wire
+		(pts
+			(xy 279.4 50.8)
+			(xy 299.72 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44149eae-05f7-533d-b045-685bda8e2747")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 307.34 50.8 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "970c9d90-62da-5e46-92c7-a760cc334513")
+		(property "Reference" "J405"
+			(at 309.88 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SM03B-GHS-TB"
+			(at 309.88 52.07 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal"
+			(at 307.34 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
+			(at 307.34 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "JST GH 1.25 mm 3-pin side-entry SMD header"
+			(at 307.34 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 307.34 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SM03B-GHS-TB"
+			(at 307.34 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C514175"
+			(at 307.34 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "45a58137-6bbf-5071-85f7-7ca9dfc2b9df")
+		)
+		(pin "2"
+			(uuid "4cc940b7-46ee-5988-979c-f3f186884cf2")
+		)
+		(pin "3"
+			(uuid "cb459d8f-29db-569f-996b-38edfa1caded")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "J405")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 302.26 48.26)
+			(xy 299.72 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fd88e603-a2c7-5c8c-be8e-b3a724f211f3")
+	)
+	(wire
+		(pts
+			(xy 302.26 50.8)
+			(xy 299.72 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24f274c7-0df2-54f1-ad90-bbf6605aa8c1")
+	)
+	(wire
+		(pts
+			(xy 302.26 53.34)
+			(xy 299.72 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c43a2d44-7b92-55df-84f4-19cf7596053b")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 299.72 53.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f1c93e3a-dc74-57b6-9278-1073154e5705")
+		(property "Reference" "#PWR103"
+			(at 299.72 59.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 299.72 57.15 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 299.72 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 299.72 53.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5aa2f989-dd65-5003-87d7-70f83a734652")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "#PWR103")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(hierarchical_label "PWM6"
+		(shape input)
+		(at 241.3 63.5 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "18a394ab-570a-5850-ab94-b5e621288e6a")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 247.65 63.5 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "8336a4e8-a566-5f84-826a-3d0c7d4a45a9")
+		(property "Reference" "R406"
+			(at 247.65 60.96 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220"
+			(at 247.65 66.04 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 247.65 65.278 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+			(at 247.65 63.5 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor 220 1% 1/16 W 0402 thick film"
+			(at 247.65 63.5 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 247.65 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0402FR-07220RL"
+			(at 247.65 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C112291"
+			(at 247.65 63.5 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5de3ac80-c098-5e18-a44d-843ca1370f60")
+		)
+		(pin "2"
+			(uuid "bac4951e-fc83-594f-8303-6f71a60cae5e")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "R406")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 243.84 63.5)
+			(xy 241.3 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fb89e2e-1c39-5f2e-92c4-2c018a3635c4")
+	)
+	(wire
+		(pts
+			(xy 251.46 63.5)
+			(xy 254 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "32b28298-ad0c-575b-8516-3a2862f61c46")
+	)
+	(wire
+		(pts
+			(xy 254 63.5)
+			(xy 294.64 63.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7312977e-6e61-5b5f-bfc4-c0f4476d1a82")
+	)
+	(wire
+		(pts
+			(xy 294.64 63.5)
+			(xy 294.64 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "025d2853-4fd0-5752-9504-9ba2ca9e1aff")
+	)
+	(wire
+		(pts
+			(xy 294.64 68.58)
+			(xy 299.72 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "624e9d15-08c3-588a-81ce-2eac08b352cd")
+	)
+	(label "SIG6"
+		(at 294.64 63.5 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5b666c65-b152-5ad2-9278-d238a56f8dba")
+	)
+	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 273.05 71.12 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "a645c977-a9d8-5b55-b504-8a172ac69873")
+		(property "Reference" "F406"
+			(at 273.05 74.93 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MF-MSMF110/16X"
+			(at 273.05 77.47 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
+			(at 278.13 69.85 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
+			(at 273.05 71.12 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"
+			(at 273.05 71.12 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Bourns"
+			(at 273.05 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MF-MSMF110/16X-2"
+			(at 273.05 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 273.05 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "ad1a8640-cd24-577f-9f72-7029cf334e23")
+		)
+		(pin "2"
+			(uuid "bde124a9-25e5-5193-9571-85a06002fbb8")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "F406")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 269.24 71.12)
+			(xy 266.7 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac75bd4b-ba84-52ba-82b5-13c7153066b9")
+	)
+	(wire
+		(pts
+			(xy 276.86 71.12)
+			(xy 279.4 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "81081e62-bd83-5567-a2e3-e745ed029a24")
+	)
+	(wire
+		(pts
+			(xy 215.9 71.12)
+			(xy 266.7 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b30e3bcb-5ad7-522c-b78a-066770156b31")
+	)
+	(wire
+		(pts
+			(xy 279.4 71.12)
+			(xy 299.72 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4ecd4603-db80-53a2-be66-31dbb630f55d")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 307.34 71.12 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "144fe963-9bf8-5984-bda1-f303eb942b09")
+		(property "Reference" "J406"
+			(at 309.88 69.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SM03B-GHS-TB"
+			(at 309.88 72.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal"
+			(at 307.34 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
+			(at 307.34 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "JST GH 1.25 mm 3-pin side-entry SMD header"
+			(at 307.34 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 307.34 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SM03B-GHS-TB"
+			(at 307.34 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C514175"
+			(at 307.34 71.12 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "430ef2c4-a253-5f89-9d1c-824ee9996b9a")
+		)
+		(pin "2"
+			(uuid "2dc106b5-92ce-585c-8121-dedf2a203ac7")
+		)
+		(pin "3"
+			(uuid "3866dd78-27e8-5e2e-bf51-96d5bc4367a9")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "J406")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 302.26 68.58)
+			(xy 299.72 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55c2fcd7-6db3-5dba-92b5-eba64bf69ced")
+	)
+	(wire
+		(pts
+			(xy 302.26 71.12)
+			(xy 299.72 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10fc9991-3a5d-5bbd-9d96-5542bcdaf153")
+	)
+	(wire
+		(pts
+			(xy 302.26 73.66)
+			(xy 299.72 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "11c2f23d-cfa2-5b11-85f9-1c4e59e1541c")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 299.72 73.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1aceba2d-b1c3-5973-9b55-8ac0b1864699")
+		(property "Reference" "#PWR104"
+			(at 299.72 80.01 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 299.72 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 299.72 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 299.72 73.66 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "426f44ef-ad45-538d-94f8-81e73331ea9d")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "#PWR104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(hierarchical_label "PWM7"
+		(shape input)
+		(at 241.3 83.82 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3611a652-6cc5-5ec1-81ec-889d573136e8")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 247.65 83.82 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "f49534d1-3cc8-5bb0-bcf8-25a599b9f151")
+		(property "Reference" "R407"
+			(at 247.65 81.28 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220"
+			(at 247.65 86.36 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 247.65 85.598 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+			(at 247.65 83.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor 220 1% 1/16 W 0402 thick film"
+			(at 247.65 83.82 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 247.65 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0402FR-07220RL"
+			(at 247.65 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C112291"
+			(at 247.65 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b7fe48b6-3416-56ab-9508-6e5a75f0f7dd")
+		)
+		(pin "2"
+			(uuid "c937f318-063d-515e-ad2b-e20958da889a")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "R407")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 243.84 83.82)
+			(xy 241.3 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9b81a0fc-7343-5238-871f-9e2723ecef24")
+	)
+	(wire
+		(pts
+			(xy 251.46 83.82)
+			(xy 254 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd8c51cd-5b5b-5137-9a03-6892b9f092e2")
+	)
+	(wire
+		(pts
+			(xy 254 83.82)
+			(xy 294.64 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5624b3ca-8a17-5c44-a4c4-44a74b842c66")
+	)
+	(wire
+		(pts
+			(xy 294.64 83.82)
+			(xy 294.64 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4be8e69c-069c-512d-9bd4-2f11773e342d")
+	)
+	(wire
+		(pts
+			(xy 294.64 88.9)
+			(xy 299.72 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "322aa1c0-cdab-5cd6-8637-65c24e7cc94d")
+	)
+	(label "SIG7"
+		(at 294.64 83.82 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "248db857-fa62-5dec-b777-7456d554ff68")
+	)
+	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 273.05 91.44 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "f8ed59d2-34ba-5c05-8e60-e100507a4b84")
+		(property "Reference" "F407"
+			(at 273.05 95.25 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MF-MSMF110/16X"
+			(at 273.05 97.79 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
+			(at 278.13 90.17 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
+			(at 273.05 91.44 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"
+			(at 273.05 91.44 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Bourns"
+			(at 273.05 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MF-MSMF110/16X-2"
+			(at 273.05 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 273.05 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "43194704-da12-57da-90f6-99f65c143bde")
+		)
+		(pin "2"
+			(uuid "20c471ab-e54e-5373-8efa-6d0e0e422da1")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "F407")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 269.24 91.44)
+			(xy 266.7 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1e7e1d3-d4d6-53d9-b88e-1a42bd73409d")
+	)
+	(wire
+		(pts
+			(xy 276.86 91.44)
+			(xy 279.4 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76ff2033-45a5-504e-93de-04331ff4ba77")
+	)
+	(wire
+		(pts
+			(xy 215.9 91.44)
+			(xy 266.7 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8d43837-6ce1-549e-9b55-c4644e8c47b1")
+	)
+	(wire
+		(pts
+			(xy 279.4 91.44)
+			(xy 299.72 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93cdfbc7-09fb-52cd-9ee6-76c152638ca0")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 307.34 91.44 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "21b7e62f-0a9c-51b9-8c10-23b16df4295f")
+		(property "Reference" "J407"
+			(at 309.88 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SM03B-GHS-TB"
+			(at 309.88 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal"
+			(at 307.34 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
+			(at 307.34 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "JST GH 1.25 mm 3-pin side-entry SMD header"
+			(at 307.34 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 307.34 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SM03B-GHS-TB"
+			(at 307.34 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C514175"
+			(at 307.34 91.44 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "09dd2142-9dfc-5444-a65f-1c5b4b5e4e1c")
+		)
+		(pin "2"
+			(uuid "e6e2f820-06d4-5d95-bae1-f35b8c2ca632")
+		)
+		(pin "3"
+			(uuid "fcddb52a-2e26-5080-a3f6-290d63e8dc59")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "J407")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 302.26 88.9)
+			(xy 299.72 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b94f95f9-266b-551e-8b32-5a9643b04923")
+	)
+	(wire
+		(pts
+			(xy 302.26 91.44)
+			(xy 299.72 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f0ba6eec-382e-5807-869d-9ef5c5673940")
+	)
+	(wire
+		(pts
+			(xy 302.26 93.98)
+			(xy 299.72 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fbbc83db-92af-5b4d-9c2e-96feb7e2732b")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 299.72 93.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7106dd8d-ce6c-5646-bfe8-854f253e49f5")
+		(property "Reference" "#PWR105"
+			(at 299.72 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 299.72 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 299.72 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 299.72 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b6957b16-110a-514c-9efe-065938e945c4")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "#PWR105")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(hierarchical_label "PWM8"
+		(shape input)
+		(at 241.3 104.14 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "39e0bcf1-e798-5410-9626-5f2b6f1d05cf")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 247.65 104.14 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "63b13e68-2968-59cb-809b-65fdd017ebd6")
+		(property "Reference" "R408"
+			(at 247.65 101.6 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "220"
+			(at 247.65 106.68 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 247.65 105.918 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+			(at 247.65 104.14 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor 220 1% 1/16 W 0402 thick film"
+			(at 247.65 104.14 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 247.65 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0402FR-07220RL"
+			(at 247.65 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C112291"
+			(at 247.65 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "c5c0a0c1-996b-5f61-b1ea-456647893945")
+		)
+		(pin "2"
+			(uuid "b3a2f71d-947a-5026-b701-37f138848431")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "R408")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 243.84 104.14)
+			(xy 241.3 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30526e92-e1d9-5f08-9e4f-6fc0ad9b1544")
+	)
+	(wire
+		(pts
+			(xy 251.46 104.14)
+			(xy 254 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba1b7860-6769-5c68-8c12-d17cdc2252ed")
+	)
+	(wire
+		(pts
+			(xy 254 104.14)
+			(xy 294.64 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d761cee-4d80-525c-95ec-c1045bf00046")
+	)
+	(wire
+		(pts
+			(xy 294.64 104.14)
+			(xy 294.64 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "77263fa4-5836-5b00-8cc4-0697421fb92d")
+	)
+	(wire
+		(pts
+			(xy 294.64 109.22)
+			(xy 299.72 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b93e037-8857-522b-b4be-2ab2316110e5")
+	)
+	(label "SIG8"
+		(at 294.64 104.14 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cc8a014e-2a52-5de5-9ba7-63a8100ac2f2")
+	)
+	(symbol
+		(lib_id "Device:Polyfuse")
+		(at 273.05 111.76 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "30fd87c1-473b-5fa5-a80e-2d48d21a7785")
+		(property "Reference" "F408"
+			(at 273.05 115.57 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MF-MSMF110/16X"
+			(at 273.05 118.11 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Fuse:Fuse_1812_4532Metric"
+			(at 278.13 110.49 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
+			(at 273.05 111.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"
+			(at 273.05 111.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Bourns"
+			(at 273.05 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "MF-MSMF110/16X-2"
+			(at 273.05 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 273.05 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8df93c4a-71cd-51f8-9050-4cd32eddabcd")
+		)
+		(pin "2"
+			(uuid "19cfcbe3-b5fc-5aa1-9936-4b9fc12a4966")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "F408")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 269.24 111.76)
+			(xy 266.7 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b8b659b5-6115-5a3d-9230-28b17ed5acec")
+	)
+	(wire
+		(pts
+			(xy 276.86 111.76)
+			(xy 279.4 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "59ec6b8a-d9a6-5932-8907-ce71e34fe564")
+	)
+	(wire
+		(pts
+			(xy 215.9 111.76)
+			(xy 266.7 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7d1ae6b3-d35d-5be8-bb6e-834e1d09bd04")
+	)
+	(wire
+		(pts
+			(xy 279.4 111.76)
+			(xy 299.72 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91194b22-dd08-5cb7-b67d-4ec0ee74d8ff")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 307.34 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "67edc2b9-ea2d-5c80-a981-f61912c72acf")
+		(property "Reference" "J408"
+			(at 309.88 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SM03B-GHS-TB"
+			(at 309.88 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_GH_SM03B-GHS-TB_1x03-1MP_P1.25mm_Horizontal"
+			(at 307.34 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
+			(at 307.34 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "JST GH 1.25 mm 3-pin side-entry SMD header"
+			(at 307.34 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 307.34 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SM03B-GHS-TB"
+			(at 307.34 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C514175"
+			(at 307.34 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e3fadf7d-a224-53da-a1ff-72bf87c602a5")
+		)
+		(pin "2"
+			(uuid "89f44d31-d03e-53aa-80bc-0bdec16c686d")
+		)
+		(pin "3"
+			(uuid "de68c3b9-d8d1-57e3-b2ee-08f3afdceba0")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "J408")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 302.26 109.22)
+			(xy 299.72 109.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "627fca82-8693-5690-81df-9fbac91702bd")
+	)
+	(wire
+		(pts
+			(xy 302.26 111.76)
+			(xy 299.72 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd1aecab-1ec1-5420-934b-508ee65ba117")
+	)
+	(wire
+		(pts
+			(xy 302.26 114.3)
+			(xy 299.72 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ed44213e-9c78-5ffe-b404-5dc1611432c3")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 299.72 114.3 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "51798d11-48cb-5f4e-89dd-3e93f962461b")
+		(property "Reference" "#PWR106"
+			(at 299.72 120.65 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 299.72 118.11 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Footprint" ""
+			(at 299.72 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 299.72 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 299.72 114.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "71ea3321-7171-52c2-a479-c75bbdb0d2b7")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "#PWR106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Zener")
+		(at 215.9 127 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "19978a99-f1f1-5763-a298-bc30b61d7645")
+		(property "Reference" "D402"
+			(at 218.44 125.73 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SMF9.0A"
+			(at 218.44 128.27 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-123F"
+			(at 215.9 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=7EB8A5B6-BDD0-4561-8F19-0C3CC6F9B2AF&filename=TVS-SMF-1103"
+			(at 215.9 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "TVS diode unidirectional 200 W SOD-123FL, Vrwm 9.0 V, Vbr 10.0 V min, Vc 15.4 V @ 13 A, IEC 61000-4-2 30 kV contact"
+			(at 215.9 127 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Littelfuse"
+			(at 215.9 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "SMF9.0A"
+			(at 215.9 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C1973343"
+			(at 215.9 127 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "732db6e1-580e-59f6-bab3-046df63f6e4e")
+		)
+		(pin "2"
+			(uuid "03603cfa-2e61-58af-805e-ec93886de166")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "D402")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 215.9 123.19)
+			(xy 215.9 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e363ec8f-0f28-5b5f-ac1b-3436df656ff7")
+	)
+	(wire
+		(pts
+			(xy 215.9 130.81)
+			(xy 215.9 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5d2af718-ee80-5c62-9f6d-1b3c2264e322")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 215.9 134.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4b4749bb-6c2a-5c94-980c-f3d91bd250bd")
+		(property "Reference" "#PWR107"
+			(at 215.9 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 215.9 138.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 215.9 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 215.9 134.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "cb9b69d5-6e9b-5281-9b02-fee051c355ce")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "#PWR107")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Power_Protection:TPD4E05U06DQA")
+		(at 261.62 160.02 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
 		(uuid "36c70bbe-1046-57ed-b619-c5025260e749")
 		(property "Reference" "U402"
-			(at 90.805 109.22 0)
+			(at 260.985 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6545,7 +6719,7 @@
 			)
 		)
 		(property "Value" "TPD4E05U06DQAR"
-			(at 93.345 128.27 0)
+			(at 265.43 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6554,7 +6728,7 @@
 			)
 		)
 		(property "Footprint" "Package_SON:USON-10_2.5x1.0mm_P0.5mm"
-			(at 93.345 130.175 0)
+			(at 263.525 172.085 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6564,7 +6738,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf"
-			(at 93.345 132.08 0)
+			(at 263.525 173.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6574,7 +6748,7 @@
 			)
 		)
 		(property "Description" "4-ch ESD protection 5.5 V, IEC 61000-4-2 +-12 kV contact, USON-10"
-			(at 91.44 118.11 0)
+			(at 261.62 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6583,7 +6757,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 91.44 118.11 0)
+			(at 261.62 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6592,7 +6766,7 @@
 			)
 		)
 		(property "MPN" "TPD4E05U06DQAR"
-			(at 91.44 118.11 0)
+			(at 261.62 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6601,7 +6775,7 @@
 			)
 		)
 		(property "LCSC" "C138714"
-			(at 91.44 118.11 0)
+			(at 261.62 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6649,22 +6823,144 @@
 		)
 	)
 	(no_connect
-		(at 78.74 110.49)
-		(uuid "d2236aca-3099-54fb-b725-f51ca7b065b9")
+		(at 248.92 152.4)
+		(uuid "0809fac7-5747-557c-8543-a43b9b690005")
 	)
 	(wire
 		(pts
-			(xy 78.74 115.57)
-			(xy 76.2 115.57)
+			(xy 248.92 157.48)
+			(xy 246.38 157.48)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "9a9177e3-2b34-57e0-b52f-ec757d660485")
+		(uuid "3dc09b50-d520-507a-879e-0b344cbb732c")
+	)
+	(wire
+		(pts
+			(xy 248.92 162.56)
+			(xy 246.38 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f28ba7ac-5539-51d1-8616-39679c2a83e4")
+	)
+	(no_connect
+		(at 248.92 167.64)
+		(uuid "75fb36b7-892d-5be4-9e84-ae4123b75a46")
+	)
+	(wire
+		(pts
+			(xy 261.62 172.72)
+			(xy 261.62 176.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff855560-e670-5b91-a793-8ebd0909b154")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 261.62 176.53 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "a9e99415-2a25-5675-88ef-0329513a26b5")
+		(property "Reference" "#PWR108"
+			(at 261.62 182.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 261.62 180.34 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 261.62 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 261.62 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 261.62 176.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "0066d5e9-d216-5a3a-bd32-fa784fd7725e")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
+					(reference "#PWR108")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(no_connect
+		(at 274.32 152.4)
+		(uuid "bbfcaeef-aa9f-574c-bd6e-89a7b1296bf8")
+	)
+	(wire
+		(pts
+			(xy 274.32 157.48)
+			(xy 276.86 157.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31600363-d26d-5f17-b598-9fd98de188b9")
+	)
+	(wire
+		(pts
+			(xy 274.32 162.56)
+			(xy 276.86 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af56a73c-d4fd-5d5d-a382-2a28ea7fd7e9")
+	)
+	(no_connect
+		(at 274.32 167.64)
+		(uuid "c8eba7b0-0cfd-5cb9-8de9-14f1f386d893")
 	)
 	(label "SIG5"
-		(at 76.2 115.57 180)
+		(at 246.38 157.48 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6672,21 +6968,10 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "575156c6-a4d2-5a1f-92cd-17e813fe2cff")
-	)
-	(wire
-		(pts
-			(xy 78.74 120.65)
-			(xy 76.2 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e8a2764f-25c1-525c-a69a-dbc244a524f7")
+		(uuid "e5d3fef3-fd3d-5530-a4e6-63a0f9549f85")
 	)
 	(label "SIG6"
-		(at 76.2 120.65 180)
+		(at 246.38 162.56 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6694,106 +6979,10 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a54c2ea3-f8d9-5ed4-9c7d-0d949237575b")
-	)
-	(no_connect
-		(at 78.74 125.73)
-		(uuid "aeb52229-dffe-5d7f-a2b4-aa1952fb2116")
-	)
-	(wire
-		(pts
-			(xy 91.44 130.81)
-			(xy 91.44 134.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5635f084-c9a2-5b59-b3f2-bdd17dc6a764")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 91.44 134.62 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "46df0b29-0dd0-5687-be46-8c2ab1632b51")
-		(property "Reference" "#PWR141"
-			(at 91.44 140.97 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 91.44 138.43 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 91.44 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 91.44 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 91.44 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "7840292d-7ae6-58f5-884c-2fe866f8f13d")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR141")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(no_connect
-		(at 104.14 110.49)
-		(uuid "c709aac0-b9cc-5886-ba9a-95f651b2f668")
-	)
-	(wire
-		(pts
-			(xy 104.14 115.57)
-			(xy 106.68 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d31c7635-ccb8-5408-9b42-0c5668172d58")
+		(uuid "2dec5e72-d2f9-53f9-a61e-0b9e843f526e")
 	)
 	(label "SIG7"
-		(at 106.68 115.57 0)
+		(at 276.86 157.48 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6801,21 +6990,10 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b164604e-6ade-5a2f-aa31-2b564ec1c2df")
-	)
-	(wire
-		(pts
-			(xy 104.14 120.65)
-			(xy 106.68 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be0336a9-f1c8-58d3-a05b-e763f4dbef63")
+		(uuid "f7676b5f-f265-5b0f-9257-ff4957cc9daa")
 	)
 	(label "SIG8"
-		(at 106.68 120.65 0)
+		(at 276.86 162.56 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6823,520 +7001,188 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6deed4a4-606e-5900-aa97-a02db42544a8")
+		(uuid "e205806f-24ff-5a1a-88c1-0e5b6cb6ad44")
 	)
-	(no_connect
-		(at 104.14 125.73)
-		(uuid "3e05b598-ef1d-5592-8aa0-b2f4f88f4b32")
-	)
-	(symbol
-		(lib_id "Device:D_Zener")
-		(at 127 113.03 0)
-		(unit 1)
+	(text "Signal ESD U402 (IEC 61000-4-2 +-12 kV) for CH5-CH8"
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "c8d6270b-0838-5985-a0da-64e5b4e3b325")
-		(property "Reference" "D401"
-			(at 127 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
+		(at 210.82 142.24 0)
+		(effects
+			(font
+				(size 1.5 1.5)
+				(bold yes)
 			)
+			(justify left top)
 		)
-		(property "Value" "SMF9.0A"
-			(at 127 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-123F"
-			(at 127 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=7EB8A5B6-BDD0-4561-8F19-0C3CC6F9B2AF&filename=TVS-SMF-1103"
-			(at 127 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "TVS diode unidirectional 200 W SOD-123FL, Vrwm 9.0 V, Vbr 10.0 V min, Vc 15.4 V @ 13 A, IEC 61000-4-2 30 kV contact"
-			(at 127 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Littelfuse"
-			(at 127 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "SMF9.0A"
-			(at 127 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C1973343"
-			(at 127 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "acea2a4c-94ab-5510-86f3-65d00e90d4c3")
-		)
-		(pin "2"
-			(uuid "a26597e1-e6d7-50a0-a386-2fc9953e01fd")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "D401")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 123.19 113.03)
-			(xy 120.65 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "811f3370-0450-502d-baf0-fd758f4848fe")
-	)
-	(symbol
-		(lib_id "RocketX:SERVO_A")
-		(at 120.65 113.03 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "25474a20-de3f-53d1-a627-44395c55f419")
-		(property "Reference" "#PWR142"
-			(at 124.46 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "SERVO_A"
-			(at 117.094 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 120.65 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 120.65 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"SERVO_A\""
-			(at 120.65 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "5b1a957d-2b88-58a5-b9d4-963e087076cc")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR142")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 130.81 113.03)
-			(xy 133.35 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7b9006cd-0712-5111-bf0b-8af0604e7853")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 133.35 113.03 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "51b7aea0-b928-5a35-b468-1a26f8e5a941")
-		(property "Reference" "#PWR143"
-			(at 139.7 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 137.16 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 133.35 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 133.35 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 133.35 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "4419c434-3c5d-5504-9948-e3e37ae59b7a")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR143")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:D_Zener")
-		(at 147.32 113.03 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "19978a99-f1f1-5763-a298-bc30b61d7645")
-		(property "Reference" "D402"
-			(at 147.32 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SMF9.0A"
-			(at 147.32 115.57 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Diode_SMD:D_SOD-123F"
-			(at 147.32 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=7EB8A5B6-BDD0-4561-8F19-0C3CC6F9B2AF&filename=TVS-SMF-1103"
-			(at 147.32 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "TVS diode unidirectional 200 W SOD-123FL, Vrwm 9.0 V, Vbr 10.0 V min, Vc 15.4 V @ 13 A, IEC 61000-4-2 30 kV contact"
-			(at 147.32 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Littelfuse"
-			(at 147.32 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "SMF9.0A"
-			(at 147.32 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C1973343"
-			(at 147.32 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "732db6e1-580e-59f6-bab3-046df63f6e4e")
-		)
-		(pin "2"
-			(uuid "03603cfa-2e61-58af-805e-ec93886de166")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "D402")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 143.51 113.03)
-			(xy 140.97 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5d132386-50e7-5e40-9132-e520664951ab")
-	)
-	(symbol
-		(lib_id "RocketX:SERVO_B")
-		(at 140.97 113.03 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "39143c31-6b0e-5927-bcb1-14ff2f8991fd")
-		(property "Reference" "#PWR144"
-			(at 144.78 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "SERVO_B"
-			(at 137.414 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 140.97 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 140.97 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"SERVO_B\""
-			(at 140.97 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "1ac52a9c-4ec9-50ff-b039-57c0af1f2c7a")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR144")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 151.13 113.03)
-			(xy 153.67 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0b5a7655-85ab-57a2-967d-7844f3c138f6")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 153.67 113.03 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d6ac1d57-8255-5eef-bec7-48f301be41cd")
-		(property "Reference" "#PWR145"
-			(at 160.02 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 157.48 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 153.67 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 153.67 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 153.67 113.03 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "db5b05ef-0e66-5f15-9332-68075d7e3a92")
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/64436caa-48d6-5c1c-8321-79003816434d"
-					(reference "#PWR145")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "5569c89d-b061-5325-8706-1791684e1215")
 	)
 	(text "DESIGN NOTES\n- Each V+ pin through Bourns MF-MSMF110/16X-2 (1.1 A hold, 2.2 A trip, 16 V; plain MF-MSMF110 is only 6 V).\n- 220R series on every PWM signal; TPD4E05U06 (IEC 61000-4-2 +-12 kV contact) on every SIG pin.\n- V+ pins: protected by the rail TVS SMF9.0A (Vrwm 9 V, 6 V rail option OK) behind the low-ohm PTC.\n  GND pins are the reference (no TVS). Place D401/D402 at the connector row.\n- With the HV option (VBAT on SERVO_B) replace D402 with SMF15A.\n- Teensy 4.1 PWM outputs are 3.3 V; most servos accept 3.3 V logic."
 		(exclude_from_sim no)
-		(at 281.94 96.52 0)
+		(at 281.94 185.42 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "3c0cf912-4ac5-5e19-832b-c683db4c15d2")
+		(uuid "84d3b6e5-3b99-5649-8dbc-512e287f4ca8")
+	)
+	(wire
+		(pts
+			(xy 25.4 38.1)
+			(xy 25.4 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c3e25f07-b02b-5700-a62d-e6de1dcfc634")
+	)
+	(wire
+		(pts
+			(xy 25.4 50.8)
+			(xy 25.4 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "608fcbee-6c15-5135-ad68-92a1c3dd3dc7")
+	)
+	(wire
+		(pts
+			(xy 215.9 38.1)
+			(xy 215.9 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "917bd4d9-9781-5de2-97a2-97543cd717c9")
+	)
+	(wire
+		(pts
+			(xy 215.9 91.44)
+			(xy 215.9 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76847668-5081-5287-9b40-f9ede828d89c")
+	)
+	(wire
+		(pts
+			(xy 215.9 111.76)
+			(xy 215.9 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6a5e060-93c0-5c9c-b701-1e088066d561")
+	)
+	(wire
+		(pts
+			(xy 25.4 111.76)
+			(xy 25.4 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b146239a-9ff0-5185-b42c-979dd962c9c0")
+	)
+	(wire
+		(pts
+			(xy 215.9 50.8)
+			(xy 215.9 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19f24c88-b021-5fb4-a700-65465224a97b")
+	)
+	(wire
+		(pts
+			(xy 215.9 71.12)
+			(xy 215.9 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d2e2999-2206-5b15-a29f-d6e7b21feb15")
+	)
+	(wire
+		(pts
+			(xy 25.4 71.12)
+			(xy 25.4 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e3d8f137-139a-5a1e-851a-192757f59ced")
+	)
+	(wire
+		(pts
+			(xy 25.4 91.44)
+			(xy 25.4 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "16d45864-b5ec-58ab-bf0b-10739cb0a69b")
+	)
+	(junction
+		(at 25.4 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7ff22945-8c94-5147-b774-ec4c7abc1e4e")
+	)
+	(junction
+		(at 25.4 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c1da941c-9cc0-551f-a0d1-afeb7524b53e")
+	)
+	(junction
+		(at 25.4 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0fdcb429-7d6b-557e-88e4-cb039e8cd16d")
+	)
+	(junction
+		(at 25.4 111.76)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f8ce83d2-43e6-5fb4-9c84-68a361c8d274")
+	)
+	(junction
+		(at 215.9 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "de53a473-355a-5e0e-a56a-26153330323b")
+	)
+	(junction
+		(at 215.9 71.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c8e3dcfc-b33c-5f9d-b477-42022c3e4c5d")
+	)
+	(junction
+		(at 215.9 91.44)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "69fea03f-6a17-5745-b128-d19b4e32b309")
+	)
+	(junction
+		(at 215.9 111.76)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e9c3a9c1-faad-5f91-baeb-4d9b750b5104")
 	)
 	(embedded_fonts no)
 )

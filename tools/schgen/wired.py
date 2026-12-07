@@ -47,8 +47,22 @@ class W:
 
     # ---------- parts ----------
     def part(self, ref, part, x, y, conns, **kw):
-        """Place any part; nets are wire-only unless power/GND/^hlabel/NC ('=NET' forces a normal label)."""
-        self.s.place(ref, part, snap(x), snap(y), {k: _term(v) for k, v in conns.items()}, **kw)
+        """Place any part. Nets are wire-only (caller draws the wire) unless: '^hlabel' / 'NC' / '=NET' (label),
+        or a power net on a pin that points up (GND: down) - those get their symbol directly at the stub end."""
+        import math
+        rot, mirror, unit = kw.get("rot", 0), kw.get("mirror"), kw.get("unit", 1)
+        pins = lib.pins(part["lib_id"], unit)
+        c = {}
+        for k, v in conns.items():
+            if v in POWER:
+                out = (pins[k][2] + 180 + rot) % 360
+                if mirror == "y":
+                    out = (180 - out) % 360
+                ok = (v == "GND" and out == 270) or (v != "GND" and out == 90)
+                c[k] = v if ok else "~" + v
+            else:
+                c[k] = _term(v)
+        self.s.place(ref, part, snap(x), snap(y), c, **kw)
         return dict(self.s.ends)
 
     def _two(self, part, rot):
@@ -72,8 +86,9 @@ class W:
             self.s.move_field(ref, "Value", x + side * 2.54, yc + 1.27, just)
         return (x, snap(ytop)), (x, snap(ytop + 15.24))
 
-    def h(self, ref, part, xleft, y, left, right, **kw):
-        """Horizontal 2-pin part whose LEFT stub end is at (xleft, y). Returns (left_end, right_end)."""
+    def h(self, ref, part, xleft, y, left, right, fields="split", **kw):
+        """Horizontal 2-pin part whose LEFT stub end is at (xleft, y). Returns (left_end, right_end).
+        fields: 'split' (ref above, value below), 'above' or 'below' (both on one side)."""
         rot = kw.pop("rot", None)
         if rot is None:
             rot = 90 if part["lib_id"] in ("Device:R", "Device:C", "Device:L", "Device:Fuse", "Device:Polyfuse") else 0
@@ -81,8 +96,10 @@ class W:
         (n_l, (lx, ly)), (n_r, (rx, ry)) = sorted(pos.items(), key=lambda kv: kv[1][0])
         xc = snap(xleft - lx + 2.54)
         self.part(ref, part, xc, y, {n_l: left, n_r: right}, rot=rot, **kw)
-        self.s.move_field(ref, "Reference", xc, y - 2.54)
-        self.s.move_field(ref, "Value", xc, y + 2.54 if rot != 0 else y + 3.81)
+        d = 2.54 if rot != 0 else 3.81
+        ry, vy = {"split": (y - d, y + d), "above": (y - d - 2.54, y - d), "below": (y + d, y + d + 2.54)}[fields]
+        self.s.move_field(ref, "Reference", xc, ry)
+        self.s.move_field(ref, "Value", xc, vy)
         return (snap(xleft), snap(y)), (snap(xc + rx + 2.54), snap(y))
 
     def cap_down(self, ref, part, x, y, net, gnd="GND", **kw):
@@ -92,3 +109,23 @@ class W:
     def pullup(self, ref, part, x, y, rail, net, **kw):
         """Part from a power rail (symbol pointing up) down to the node at (x, y)."""
         return self.v(ref, part, x, y - 15.24, rail, net, **kw)
+
+    def caps(self, x, y, items, net, pitch=10.16, **kw):
+        """Hang several parts from a horizontal rail node row starting at x (to the right). Returns next free x."""
+        top = net if net.startswith("~") else "~" + net
+        for ref, part in items:
+            self.v(ref, part, x, y, top, "GND", **kw)
+            x += pitch
+        return x
+
+    def hcap_gnd(self, ref, part, x, y, net, right=True):
+        """Decoupling cap drawn horizontally from the node (x, y) to a GND symbol (pointing down, no text)."""
+        if right:
+            l, r = self.h(ref, part, x + 5.08, y, net, "~GND", fields="above")
+            self.path((x, y), l)
+            self.gnd(*r, text=False)
+        else:
+            l, r = self.h(ref, part, x - 17.78, y, "~GND", net, fields="above", rot=270)
+            self.path(r, (x, y))
+            self.gnd(*l, text=False)
+        return l, r
