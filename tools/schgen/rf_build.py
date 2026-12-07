@@ -116,6 +116,7 @@ def gnss():
     s.drop_texts(keep=("DESIGN NOTES", "RF_IN:"))
     s.box(15.24, 15.24, 248.92, 152.4, "GNSS u-blox MAX-M10S-00B (UART to core Serial1, TIMEPULSE = PPS) on +3V3_SENS")
     s.notes_box(254, 15.24, 403.86, 152.4, "Design notes")
+    s.text("option to switch between" + chr(10) + "passive / active antenna", 235.46, 99.82)  # Ben's note
     return s
 
 

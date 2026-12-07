@@ -93,7 +93,8 @@
 				)
 				(polyline
 					(pts
-						(xy -7.62 2.54) (xy -6.35 2.54)
+						(xy -7.62 2.54)
+						(xy -6.35 2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -105,7 +106,8 @@
 				)
 				(polyline
 					(pts
-						(xy -7.62 -2.54) (xy -6.35 -2.54)
+						(xy -7.62 -2.54)
+						(xy -6.35 -2.54)
 					)
 					(stroke
 						(width 0.254)
@@ -141,7 +143,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 5.08) (xy -7.62 5.08)
+						(xy 0 5.08)
+						(xy -7.62 5.08)
 					)
 					(stroke
 						(width 0.254)
@@ -153,7 +156,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 -5.08) (xy -7.62 -5.08)
+						(xy 0 -5.08)
+						(xy -7.62 -5.08)
 					)
 					(stroke
 						(width 0.254)
@@ -441,7 +445,8 @@
 			(symbol "C_0_1"
 				(polyline
 					(pts
-						(xy -2.032 0.762) (xy 2.032 0.762)
+						(xy -2.032 0.762)
+						(xy 2.032 0.762)
 					)
 					(stroke
 						(width 0.508)
@@ -453,7 +458,8 @@
 				)
 				(polyline
 					(pts
-						(xy -2.032 -0.762) (xy 2.032 -0.762)
+						(xy -2.032 -0.762)
+						(xy 2.032 -0.762)
 					)
 					(stroke
 						(width 0.508)
@@ -696,7 +702,8 @@
 			(symbol "+3V3_RF_0_1"
 				(polyline
 					(pts
-						(xy -0.762 1.27) (xy 0 2.54)
+						(xy -0.762 1.27)
+						(xy 0 2.54)
 					)
 					(stroke
 						(width 0)
@@ -708,7 +715,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 2.54) (xy 0.762 1.27)
+						(xy 0 2.54)
+						(xy 0.762 1.27)
 					)
 					(stroke
 						(width 0)
@@ -720,7 +728,8 @@
 				)
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 2.54)
+						(xy 0 0)
+						(xy 0 2.54)
 					)
 					(stroke
 						(width 0)
@@ -842,6 +851,7 @@
 					)
 				)
 			)
+			(symbol "BOM_ITEM_1_1")
 			(embedded_fonts no)
 		)
 		(symbol "RocketX:E28-2G4M20S"
@@ -1069,99 +1079,6 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 0 20.32 270)
-					(length 2.54)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -20.32 90)
-					(length 2.54)
-					(hide yes)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -20.32 90)
-					(length 2.54)
-					(hide yes)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "16"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -20.32 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -20.32 90)
-					(length 2.54)
-					(hide yes)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin output line
 					(at 12.7 10.16 180)
 					(length 2.54)
@@ -1227,6 +1144,99 @@
 						)
 					)
 					(number "15"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 20.32 270)
+					(length 2.54)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -20.32 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -20.32 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -20.32 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -20.32 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "16"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1305,7 +1315,12 @@
 			(symbol "GND_0_1"
 				(polyline
 					(pts
-						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+						(xy 0 0)
+						(xy 0 -1.27)
+						(xy 1.27 -1.27)
+						(xy 0 -2.54)
+						(xy -1.27 -1.27)
+						(xy 0 -1.27)
 					)
 					(stroke
 						(width 0)
@@ -1339,1427 +1354,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(rectangle
-		(start 254 15.24)
-		(end 403.86 147.32)
-		(stroke
-			(width 0.5)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid 22c0311d-75ad-5df8-8e0c-f70d41f9c836)
-	)
-	(rectangle
-		(start 15.24 15.24)
-		(end 248.92 147.32)
-		(stroke
-			(width 0.5)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(uuid f5280c06-0798-5135-9536-7f8a11d07cd2)
-	)
-	(text "Radio E28-2G4M20S on +3V3_RF (bottom), DIO1 = IRQ, PA/LNA: TX_EN = TXEN, RX_EN = NOR(TXEN, RFOFF)"
-		(exclude_from_sim no)
-		(at 17.78 17.78 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "0bff39ed-3442-5175-8a5c-d3c32e85f0ec")
-	)
-	(text "Design notes"
-		(exclude_from_sim no)
-		(at 256.54 17.78 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "8b5fc171-085e-5bb4-9605-202b47e4fde1")
-	)
-	(text "- TX_EN (pin 9) and RX_EN (pin 8) are host-driven, active-high PA / LNA enables. The SX128x has no automatic\n  RF-switch DIO (unlike SX126x DIO2), so the MCU must drive them (as ExpressLRS E28 targets do).\n- Teensy had no free pin: pin 17 was freed by moving the BMI088 gyro INT3 to the TCA9535 (core board).\n  One fast GPIO (TXEN) switches TX/RX through the NOR gate; RFOFF (TCA9535 P14, slow) turns both amps off.\n- Supply 1.8-3.6 V (>= 3.3 V for full power), 140 mA TX bursts: 22 uF + 10 uF + 100 nF at pin 1. Ebyte gives no values.\n  Set SX1281 output to about -2 dBm for 20 dBm at the module output (Ebyte recommendation).\n- NRESET has a 50k internal pull-up (+10k pull-up on the core board). DIO2/DIO3 unused.\n- Antenna: Molex 1461530100 2.4 GHz flex antenna (100 mm U.FL lead) plugged into the module IPEX, stuck to the\n  bay wall. No ESD footprint is possible in that path (connector on the module); handle the antenna with ESD care.\n- Module on the BOTTOM side; keep copper away from under its antenna end; module is 26.5 x 15 mm.\n- E28 land pattern built from the manual drawing (pitch 1.27 mm): verify against Ebyte's drawing before layout."
-		(exclude_from_sim no)
-		(at 256.54 25.4 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "91cf085d-263d-5d6e-bcb1-670621094e0a")
-	)
-	(text "SWITCH TRUTH TABLE\nTXEN RFOFF | TX_EN RX_EN | mode\n  1    0   |   1     0   | TX (PA on)\n  0    0   |   0     1   | RX (LNA on)\n  x    1   |   x     0   | off (TXEN low: both off)\nboot: TXEN 100k pull-down, RFOFF 10k pull-up -> both off"
-		(exclude_from_sim no)
-		(at 152.4 124.46 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "b1d83a86-70d4-52ea-95f4-037a3e4fe136")
-	)
-	(junction
-		(at 48.26 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "16d312de-257b-5306-9eb5-97a90a62346d")
-	)
-	(junction
-		(at 129.54 39.37)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3013e7fa-266a-5825-bbaa-366bcad460ad")
-	)
-	(junction
-		(at 109.22 39.37)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "61d9c4a1-6972-5df0-8100-3df246a4be8e")
-	)
-	(junction
-		(at 68.58 81.28)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c09e1eae-c00c-5d7e-8727-e9e33a16f1ea")
-	)
-	(junction
-		(at 119.38 39.37)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c4de33ca-3b3a-5089-80ba-ca99c7ebc252")
-	)
-	(junction
-		(at 111.76 116.84)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e3ec042c-b62d-5318-872c-b82e62d7293c")
-	)
-	(junction
-		(at 58.42 119.38)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e4f072ba-e83f-5113-96f6-387c7ac42dc0")
-	)
-	(no_connect
-		(at 152.4 73.66)
-		(uuid "8122360b-0516-59a9-a308-5d85a7a0bb09")
-	)
-	(no_connect
-		(at 152.4 71.12)
-		(uuid "f1b2fce4-7440-5650-8ac7-b5c49b32753a")
-	)
-	(wire
-		(pts
-			(xy 58.42 119.38) (xy 53.34 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06ca087d-1e5e-5aea-b159-a98c6b12b336")
-	)
-	(wire
-		(pts
-			(xy 104.14 116.84) (xy 111.76 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "08669483-bf07-57c4-b210-7db35867d805")
-	)
-	(wire
-		(pts
-			(xy 48.26 85.09) (xy 48.26 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "168bc852-c413-5b3f-b2a3-7f8b0ca75625")
-	)
-	(wire
-		(pts
-			(xy 139.7 39.37) (xy 139.7 55.88)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "249e3ce8-c0af-5653-b4f0-18deb4d60e72")
-	)
-	(wire
-		(pts
-			(xy 129.54 43.18) (xy 129.54 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "259a57ee-0693-5a54-9059-87f261828343")
-	)
-	(wire
-		(pts
-			(xy 139.7 96.52) (xy 139.7 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e2073d5-a6c1-5900-8723-089a3083e39d")
-	)
-	(wire
-		(pts
-			(xy 109.22 39.37) (xy 101.6 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e3f09d1-2bc1-5e09-b34a-1ac1c880e6b0")
-	)
-	(wire
-		(pts
-			(xy 119.38 116.84) (xy 119.38 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3588d971-a17b-564c-a3ea-99a885a03af2")
-	)
-	(wire
-		(pts
-			(xy 119.38 83.82) (xy 127 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3c89e92f-b249-5943-af9d-6efd7784f846")
-	)
-	(wire
-		(pts
-			(xy 58.42 107.95) (xy 58.42 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3cc92437-af4c-5614-b152-8335e7a12505")
-	)
-	(wire
-		(pts
-			(xy 91.44 90.17) (xy 83.82 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "46cba63a-13a9-579c-8b26-ce208be77965")
-	)
-	(wire
-		(pts
-			(xy 119.38 43.18) (xy 119.38 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "48890597-77bd-5f29-b474-a8848173a6f9")
-	)
-	(wire
-		(pts
-			(xy 127 71.12) (xy 124.46 71.12)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4c5d0c54-7857-538a-8ce3-0fc100cfb250")
-	)
-	(wire
-		(pts
-			(xy 83.82 101.6) (xy 83.82 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4cd6e96b-e062-5936-b160-aa7677231d49")
-	)
-	(wire
-		(pts
-			(xy 127 68.58) (xy 124.46 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "58adf849-6d04-5b4f-a4e3-6ae111281067")
-	)
-	(wire
-		(pts
-			(xy 91.44 127) (xy 91.44 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5ea7c479-977a-5bcc-a195-f61e1567163f")
-	)
-	(wire
-		(pts
-			(xy 109.22 43.18) (xy 109.22 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "73e4cc45-c632-56df-a84e-85172392c8fc")
-	)
-	(wire
-		(pts
-			(xy 68.58 81.28) (xy 127 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "74b604bf-e42a-5f63-b2c9-5c448f99d3b9")
-	)
-	(wire
-		(pts
-			(xy 129.54 50.8) (xy 129.54 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7c78523f-d693-5b36-9925-87bd65d30342")
-	)
-	(wire
-		(pts
-			(xy 109.22 50.8) (xy 109.22 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "84f9e3f9-cbba-5f06-bf6b-b5e497e7d569")
-	)
-	(wire
-		(pts
-			(xy 58.42 115.57) (xy 58.42 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8526a842-e0c4-569f-b92e-56c598a876d7")
-	)
-	(wire
-		(pts
-			(xy 48.26 92.71) (xy 48.26 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "85a4eccd-151d-5ac0-b4d7-14a9985fc336")
-	)
-	(wire
-		(pts
-			(xy 139.7 39.37) (xy 129.54 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8fbaf081-f16c-57c6-91e6-84037e8da13f")
-	)
-	(wire
-		(pts
-			(xy 127 66.04) (xy 124.46 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "905c6652-bc2f-5fbd-a174-372bd87f2f3b")
-	)
-	(wire
-		(pts
-			(xy 68.58 81.28) (xy 48.26 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9a87b58b-228f-52a5-89c1-288bae46d888")
-	)
-	(wire
-		(pts
-			(xy 111.76 113.03) (xy 111.76 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9dc121d5-72c2-53d7-8e78-73bfc9b24140")
-	)
-	(wire
-		(pts
-			(xy 83.82 93.98) (xy 83.82 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a1f37eb8-f9b6-57df-98a1-6f12a2c2d540")
-	)
-	(wire
-		(pts
-			(xy 119.38 39.37) (xy 109.22 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aba06d6c-7265-5859-ba4f-7e9373ba83ff")
-	)
-	(wire
-		(pts
-			(xy 68.58 114.3) (xy 76.2 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ae05ddcd-6448-557f-9578-84e9110ff580")
-	)
-	(wire
-		(pts
-			(xy 58.42 119.38) (xy 76.2 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b2808cfe-7073-5ceb-ae8f-3596b7a46658")
-	)
-	(wire
-		(pts
-			(xy 127 73.66) (xy 124.46 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b4007edb-4b87-51e8-9c10-a36e014b80ca")
-	)
-	(wire
-		(pts
-			(xy 129.54 39.37) (xy 119.38 39.37)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b6328ed0-e8f8-5098-8e0a-6fed58129d12")
-	)
-	(wire
-		(pts
-			(xy 91.44 90.17) (xy 91.44 106.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bd3edbc1-0445-591d-9acb-3e7322ee4445")
-	)
-	(wire
-		(pts
-			(xy 152.4 68.58) (xy 154.94 68.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c648a5fa-2047-5f71-81ab-b601f45e011a")
-	)
-	(wire
-		(pts
-			(xy 68.58 81.28) (xy 68.58 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d778f7fb-db09-5bd7-8125-0dfbc171f40a")
-	)
-	(wire
-		(pts
-			(xy 119.38 50.8) (xy 119.38 54.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e5614a0d-6180-50b2-a0e1-c888d710abc3")
-	)
-	(wire
-		(pts
-			(xy 127 78.74) (xy 124.46 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e9af3382-26a2-5451-91ea-a3dcb7512140")
-	)
-	(wire
-		(pts
-			(xy 48.26 81.28) (xy 38.1 81.28)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ec87d09a-022e-51c7-a2ea-9fd99153f059")
-	)
-	(wire
-		(pts
-			(xy 111.76 116.84) (xy 119.38 116.84)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f6debbc8-8a7e-543a-b3c4-dd2105c01f64")
-	)
-	(wire
-		(pts
-			(xy 152.4 66.04) (xy 154.94 66.04)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f6f9adc5-af0e-5612-b624-74358a4c6540")
-	)
-	(hierarchical_label "RADIO_MOSI"
-		(shape passive)
-		(at 124.46 71.12 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "1842b524-0023-5fc9-b8ac-6d3a8ed958b2")
-	)
-	(hierarchical_label "RADIO_IRQ"
-		(shape passive)
-		(at 154.94 68.58 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "21a4f4b8-9509-56e0-aa19-b02ac8add068")
-	)
-	(hierarchical_label "RADIO_NSS"
-		(shape passive)
-		(at 124.46 66.04 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "2f4d90a0-c581-569f-b11a-2fa58cf9439d")
-	)
-	(hierarchical_label "RADIO_SCK"
-		(shape passive)
-		(at 124.46 68.58 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4f4573ea-dd09-5fd7-b605-1176a8bc6129")
-	)
-	(hierarchical_label "RADIO_MISO"
-		(shape passive)
-		(at 124.46 73.66 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "77ef5f6e-4c99-5c4c-ac47-a5fbed6227da")
-	)
-	(hierarchical_label "RADIO_RST"
-		(shape passive)
-		(at 124.46 78.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "91de1259-9451-5bd7-8144-32832bc2a862")
-	)
-	(hierarchical_label "RADIO_TXEN"
-		(shape input)
-		(at 38.1 81.28 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "bcdda690-20c9-5f13-987a-2118b4869b38")
-	)
-	(hierarchical_label "RADIO_RFOFF"
-		(shape input)
-		(at 53.34 119.38 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "cc34c82d-2444-519e-be03-8ebb47eb4509")
-	)
-	(hierarchical_label "RADIO_BUSY"
-		(shape passive)
-		(at 154.94 66.04 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "dd005e77-e865-5833-85f8-8fc5d5b8d45f")
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 119.38 54.61 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "030c21cf-b520-58bd-a814-99aad4f4b802")
-		(property "Reference" "#PWR013"
-			(at 119.38 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 119.38 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 119.38 54.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 119.38 54.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 119.38 54.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "12780656-d652-5de6-85bd-12602a5b55a8")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "#PWR013")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RocketX:BOM_ITEM")
-		(at 190.5 45.72 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board no)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "085fac4e-1b0a-5eb7-8790-28189d483bed")
-		(property "Reference" "AE201"
-			(at 184.15 44.45 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Value" "1461530100"
-			(at 184.15 41.91 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Footprint" ""
-			(at 190.5 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/1461530100"
-			(at 190.5 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "2.4/5 GHz flexible PCB antenna, adhesive, 100 mm 1.13 mm coax with MHF1/U.FL plug; mount on the bay wall, plug into the E28 IPEX connector"
-			(at 190.5 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Molex"
-			(at 190.5 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "1461530100"
-			(at 190.5 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C152350"
-			(at 190.5 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "AE201")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 111.76 113.03 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "0ce262a7-6b88-5e0e-b95e-9a8661bc360f")
-		(property "Reference" "TP201"
-			(at 113.03 109.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "RXEN"
-			(at 113.03 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 116.84 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 116.84 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 111.76 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "N/A (PCB copper)"
-			(at 111.76 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "N/A"
-			(at 111.76 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" ""
-			(at 111.76 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "563d40b5-5bdd-5327-a5a4-1bc8675ef53e")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "TP201")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RocketX:+3V3_RF")
-		(at 91.44 90.17 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1ca4a68e-736a-5798-a8b8-77ec3e412054")
-		(property "Reference" "#PWR016"
-			(at 91.44 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3_RF"
-			(at 91.44 86.614 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 91.44 90.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 91.44 90.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3_RF\""
-			(at 91.44 90.17 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "d2a1ac52-f72c-5b80-b5f9-ddfab21941cf")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "#PWR016")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 109.22 54.61 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "37ee4611-ca8a-5172-ae0c-85af73b6dfa3")
-		(property "Reference" "#PWR014"
-			(at 109.22 60.96 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 109.22 58.42 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 109.22 54.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 109.22 54.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 109.22 54.61 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "226dde04-5104-5319-a196-0ead805bc497")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "#PWR014")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 83.82 97.79 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "484dcd41-3d15-5a7d-8930-df5baf579331")
-		(property "Reference" "C204"
-			(at 81.28 96.52 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "100n"
-			(at 81.28 99.06 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 84.7852 101.6 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H104KE14-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 83.82 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "MLCC 100 nF 50 V X7R 0402"
-			(at 83.82 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 83.82 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "GRM155R71H104KE14D"
-			(at 83.82 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C77020"
-			(at 83.82 97.79 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "6ded1a5d-c042-5f71-8a5d-1ee591dd0a7b")
-		)
-		(pin "2"
-			(uuid "6ff51e7c-14d1-527b-828a-41a5ef97ace0")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "C204")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 129.54 46.99 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "7605167c-803f-59f3-ae51-9ad59cc7a0aa")
-		(property "Reference" "C203"
-			(at 132.08 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100n"
-			(at 132.08 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 130.5052 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H104KE14-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 129.54 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "MLCC 100 nF 50 V X7R 0402"
-			(at 129.54 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Murata"
-			(at 129.54 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "GRM155R71H104KE14D"
-			(at 129.54 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C77020"
-			(at 129.54 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "bd10dfa5-c93b-583f-8a89-ed14aefb8c34")
-		)
-		(pin "2"
-			(uuid "7e6143b5-785d-5298-a963-aeddc9422809")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "C203")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 139.7 100.33 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "79605c9d-e3cd-5566-94e5-a240ef9000cb")
-		(property "Reference" "#PWR010"
-			(at 139.7 106.68 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 139.7 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 139.7 100.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 139.7 100.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 139.7 100.33 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "2c7cd823-5554-5f1b-9fb3-9e15ae539b71")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "#PWR010")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 58.42 111.76 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "87415027-0c23-562d-b746-d6bb946da982")
-		(property "Reference" "R202"
-			(at 60.96 110.49 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 60.96 113.03 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 56.642 111.76 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 58.42 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor 10k 1% 1/16 W 0402 thick film"
-			(at 58.42 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 58.42 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "RC0402FR-0710KL"
-			(at 58.42 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" "C60490"
-			(at 58.42 111.76 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "e5fc5997-54c4-5350-9baa-5e132fa15768")
-		)
-		(pin "2"
-			(uuid "84563e73-bda8-5ce5-84ec-2bab31fdc645")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "R202")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "RocketX:+3V3_RF")
-		(at 101.6 39.37 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "91aba036-e983-5d14-a185-b5a3a117ea18")
-		(property "Reference" "#PWR011"
-			(at 101.6 43.18 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "+3V3_RF"
-			(at 101.6 35.814 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 101.6 39.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 101.6 39.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3_RF\""
-			(at 101.6 39.37 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "94e9445e-059a-5cee-8de4-5be904e938dd")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "#PWR011")
-					(unit 1)
-				)
-			)
-		)
-	)
 	(symbol
 		(lib_id "RocketX:E28-2G4M20S")
 		(at 139.7 76.2 0)
@@ -2768,6 +1362,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(fields_autoplaced no)
 		(uuid "949bcebe-cf30-59c8-a7ae-e1ba09a5bff7")
 		(property "Reference" "U201"
 			(at 154.94 57.15 0)
@@ -2898,18 +1493,231 @@
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 127 66.04)
+			(xy 124.46 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "905c6652-bc2f-5fbd-a174-372bd87f2f3b")
+	)
+	(hierarchical_label "RADIO_NSS"
+		(shape passive)
+		(at 124.46 66.04 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "2f4d90a0-c581-569f-b11a-2fa58cf9439d")
+	)
+	(wire
+		(pts
+			(xy 127 68.58)
+			(xy 124.46 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58adf849-6d04-5b4f-a4e3-6ae111281067")
+	)
+	(hierarchical_label "RADIO_SCK"
+		(shape passive)
+		(at 124.46 68.58 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4f4573ea-dd09-5fd7-b605-1176a8bc6129")
+	)
+	(wire
+		(pts
+			(xy 127 71.12)
+			(xy 124.46 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4c5d0c54-7857-538a-8ce3-0fc100cfb250")
+	)
+	(hierarchical_label "RADIO_MOSI"
+		(shape passive)
+		(at 124.46 71.12 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1842b524-0023-5fc9-b8ac-6d3a8ed958b2")
+	)
+	(wire
+		(pts
+			(xy 127 73.66)
+			(xy 124.46 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4007edb-4b87-51e8-9c10-a36e014b80ca")
+	)
+	(hierarchical_label "RADIO_MISO"
+		(shape passive)
+		(at 124.46 73.66 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "77ef5f6e-4c99-5c4c-ac47-a5fbed6227da")
+	)
+	(wire
+		(pts
+			(xy 127 78.74)
+			(xy 124.46 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e9af3382-26a2-5451-91ea-a3dcb7512140")
+	)
+	(hierarchical_label "RADIO_RST"
+		(shape passive)
+		(at 124.46 78.74 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "91de1259-9451-5bd7-8144-32832bc2a862")
+	)
+	(wire
+		(pts
+			(xy 127 81.28)
+			(xy 124.46 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "62581a83-9a4d-556d-a80b-1815fd791231")
+	)
+	(wire
+		(pts
+			(xy 127 83.82)
+			(xy 124.46 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af0f82c1-4457-5000-84bd-fa03a68f7c3d")
+	)
+	(wire
+		(pts
+			(xy 152.4 66.04)
+			(xy 154.94 66.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6f9adc5-af0e-5612-b624-74358a4c6540")
+	)
+	(hierarchical_label "RADIO_BUSY"
+		(shape passive)
+		(at 154.94 66.04 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "dd005e77-e865-5833-85f8-8fc5d5b8d45f")
+	)
+	(wire
+		(pts
+			(xy 152.4 68.58)
+			(xy 154.94 68.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c648a5fa-2047-5f71-81ab-b601f45e011a")
+	)
+	(hierarchical_label "RADIO_IRQ"
+		(shape passive)
+		(at 154.94 68.58 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "21a4f4b8-9509-56e0-aa19-b02ac8add068")
+	)
+	(no_connect
+		(at 152.4 71.12)
+		(uuid "f1b2fce4-7440-5650-8ac7-b5c49b32753a")
+	)
+	(no_connect
+		(at 152.4 73.66)
+		(uuid "8122360b-0516-59a9-a308-5d85a7a0bb09")
+	)
+	(wire
+		(pts
+			(xy 139.7 55.88)
+			(xy 139.7 52.07)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "249e3ce8-c0af-5653-b4f0-18deb4d60e72")
+	)
+	(wire
+		(pts
+			(xy 139.7 96.52)
+			(xy 139.7 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e2073d5-a6c1-5900-8723-089a3083e39d")
+	)
 	(symbol
 		(lib_id "power:GND")
-		(at 48.26 96.52 0)
+		(at 139.7 100.33 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "9b569dbd-8a1d-5705-8f25-e2ae1a7604a9")
-		(property "Reference" "#PWR018"
-			(at 48.26 102.87 0)
+		(uuid "79605c9d-e3cd-5566-94e5-a240ef9000cb")
+		(property "Reference" "#PWR010"
+			(at 139.7 106.68 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2918,7 +1726,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 48.26 100.33 0)
+			(at 139.7 104.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2926,7 +1734,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 48.26 96.52 0)
+			(at 139.7 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2935,7 +1743,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 48.26 96.52 0)
+			(at 139.7 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2944,7 +1752,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 48.26 96.52 0)
+			(at 139.7 100.33 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -2953,12 +1761,318 @@
 			)
 		)
 		(pin "1"
-			(uuid "61619ccb-40b6-52fa-b510-ac3f17255e15")
+			(uuid "2c7cd823-5554-5f1b-9fb3-9e15ae539b71")
 		)
 		(instances
 			(project "rf"
 				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "#PWR018")
+					(reference "#PWR010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 139.7 52.07)
+			(xy 139.7 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64c0c69c-ddf1-51ae-9014-abf3de44e9d2")
+	)
+	(wire
+		(pts
+			(xy 139.7 39.37)
+			(xy 129.54 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fbaf081-f16c-57c6-91e6-84037e8da13f")
+	)
+	(wire
+		(pts
+			(xy 129.54 39.37)
+			(xy 119.38 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6328ed0-e8f8-5098-8e0a-6fed58129d12")
+	)
+	(wire
+		(pts
+			(xy 119.38 39.37)
+			(xy 109.22 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aba06d6c-7265-5859-ba4f-7e9373ba83ff")
+	)
+	(wire
+		(pts
+			(xy 109.22 39.37)
+			(xy 101.6 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e3f09d1-2bc1-5e09-b34a-1ac1c880e6b0")
+	)
+	(symbol
+		(lib_id "RocketX:+3V3_RF")
+		(at 101.6 39.37 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "91aba036-e983-5d14-a185-b5a3a117ea18")
+		(property "Reference" "#PWR011"
+			(at 101.6 43.18 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3_RF"
+			(at 101.6 35.814 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 101.6 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 101.6 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3_RF\""
+			(at 101.6 39.37 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "94e9445e-059a-5cee-8de4-5be904e938dd")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
+					(reference "#PWR011")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 129.54 46.99 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "7605167c-803f-59f3-ae51-9ad59cc7a0aa")
+		(property "Reference" "C203"
+			(at 132.08 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 132.08 48.26 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 130.5052 50.8 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H104KE14-01A-EN_PDF_CERAMICCAPACITORSMD"
+			(at 129.54 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "MLCC 100 nF 50 V X7R 0402"
+			(at 129.54 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 129.54 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM155R71H104KE14D"
+			(at 129.54 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C77020"
+			(at 129.54 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bd10dfa5-c93b-583f-8a89-ed14aefb8c34")
+		)
+		(pin "2"
+			(uuid "7e6143b5-785d-5298-a963-aeddc9422809")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
+					(reference "C203")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 129.54 43.18)
+			(xy 129.54 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "259a57ee-0693-5a54-9059-87f261828343")
+	)
+	(wire
+		(pts
+			(xy 129.54 50.8)
+			(xy 129.54 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c78523f-d693-5b36-9925-87bd65d30342")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 129.54 54.61 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fe5fcc24-12ed-543e-9f73-9908850ad8fc")
+		(property "Reference" "#PWR012"
+			(at 129.54 60.96 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 129.54 58.42 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 129.54 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 129.54 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 129.54 54.61 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "1301e882-3c02-5049-bc9e-83d6ee9fe33c")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -2972,6 +2086,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(fields_autoplaced no)
 		(uuid "ac3d333b-6444-55c1-80b1-171e025c0f91")
 		(property "Reference" "C202"
 			(at 121.92 45.72 0)
@@ -3060,84 +2175,40 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "RocketX:+3V3_RF")
-		(at 58.42 104.14 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "b7d72a6c-3d6b-5a53-a94e-1317ca5c6529")
-		(property "Reference" "#PWR019"
-			(at 58.42 107.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
+	(wire
+		(pts
+			(xy 119.38 43.18)
+			(xy 119.38 39.37)
 		)
-		(property "Value" "+3V3_RF"
-			(at 58.42 100.584 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Footprint" ""
-			(at 58.42 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
+		(uuid "48890597-77bd-5f29-b474-a8848173a6f9")
+	)
+	(wire
+		(pts
+			(xy 119.38 50.8)
+			(xy 119.38 54.61)
 		)
-		(property "Datasheet" ""
-			(at 58.42 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3_RF\""
-			(at 58.42 104.14 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "b85ac6d6-b874-5555-bbbc-4209eed2ddc4")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "#PWR019")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "e5614a0d-6180-50b2-a0e1-c888d710abc3")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 91.44 130.81 0)
+		(at 119.38 54.61 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "b9ab89fc-da13-53bf-a9d6-d68012e548ad")
-		(property "Reference" "#PWR015"
-			(at 91.44 137.16 0)
+		(uuid "030c21cf-b520-58bd-a814-99aad4f4b802")
+		(property "Reference" "#PWR013"
+			(at 119.38 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3146,7 +2217,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 91.44 134.62 0)
+			(at 119.38 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3154,7 +2225,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 91.44 130.81 0)
+			(at 119.38 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3163,7 +2234,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 91.44 130.81 0)
+			(at 119.38 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3172,7 +2243,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 91.44 130.81 0)
+			(at 119.38 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3181,55 +2252,47 @@
 			)
 		)
 		(pin "1"
-			(uuid "ca45a825-f0af-5677-86de-4862eedd332b")
+			(uuid "12780656-d652-5de6-85bd-12602a5b55a8")
 		)
 		(instances
 			(project "rf"
 				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "#PWR015")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 48.26 88.9 0)
+		(lib_id "Device:C")
+		(at 109.22 46.99 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "d1bb0de0-ea83-589c-b8a2-b64a8e0b78f7")
-		(property "Reference" "R201"
-			(at 45.72 87.63 0)
+		(fields_autoplaced no)
+		(uuid "e9312843-e311-5bd8-9835-e46e13be719d")
+		(property "Reference" "C201"
+			(at 111.76 45.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(property "Value" "100k"
-			(at 45.72 90.17 0)
+		(property "Value" "22u"
+			(at 111.76 48.26 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify right)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 46.482 88.9 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 48.26 88.9 0)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+			(at 110.1852 50.8 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3237,8 +2300,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100k 1% 1/16 W 0402 thick film"
-			(at 48.26 88.9 0)
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61C226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
+			(at 109.22 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3246,8 +2309,8 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
-			(at 48.26 88.9 0)
+		(property "Description" "MLCC 22 uF 16 V X5R 0805"
+			(at 109.22 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3255,8 +2318,8 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
-			(at 48.26 88.9 0)
+		(property "Manufacturer" "Murata"
+			(at 109.22 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3264,8 +2327,17 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C60491"
-			(at 48.26 88.9 0)
+		(property "MPN" "GRM21BR61C226ME44L"
+			(at 109.22 46.99 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C86817"
+			(at 109.22 46.99 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3274,32 +2346,54 @@
 			)
 		)
 		(pin "1"
-			(uuid "bd38e6c6-79e6-5467-9f2b-bd519b687daa")
+			(uuid "c14b36b7-8458-5434-af8d-7be1f8e53402")
 		)
 		(pin "2"
-			(uuid "1b15301b-b2e9-56f7-99be-da5f670d29e9")
+			(uuid "f3adfb97-8a02-5f87-8b9d-ab3c2c1d8822")
 		)
 		(instances
 			(project "rf"
 				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "R201")
+					(reference "C201")
 					(unit 1)
 				)
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 109.22 43.18)
+			(xy 109.22 39.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73e4cc45-c632-56df-a84e-85172392c8fc")
+	)
+	(wire
+		(pts
+			(xy 109.22 50.8)
+			(xy 109.22 54.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84f9e3f9-cbba-5f06-bf6b-b5e497e7d569")
+	)
 	(symbol
 		(lib_id "power:GND")
-		(at 83.82 105.41 0)
+		(at 109.22 54.61 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "d56c6061-c67e-5aab-9720-a41639f2f6f5")
-		(property "Reference" "#PWR017"
-			(at 83.82 111.76 0)
+		(uuid "37ee4611-ca8a-5172-ae0c-85af73b6dfa3")
+		(property "Reference" "#PWR014"
+			(at 109.22 60.96 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3308,7 +2402,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 83.82 109.22 0)
+			(at 109.22 58.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3316,7 +2410,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 83.82 105.41 0)
+			(at 109.22 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3325,7 +2419,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 105.41 0)
+			(at 109.22 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3334,7 +2428,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 83.82 105.41 0)
+			(at 109.22 54.61 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3343,12 +2437,103 @@
 			)
 		)
 		(pin "1"
-			(uuid "2abb272a-e064-5d51-853f-b2f22fa5607d")
+			(uuid "226dde04-5104-5319-a196-0ead805bc497")
 		)
 		(instances
 			(project "rf"
 				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "#PWR017")
+					(reference "#PWR014")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "RocketX:BOM_ITEM")
+		(at 190.5 45.72 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board no)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "085fac4e-1b0a-5eb7-8790-28189d483bed")
+		(property "Reference" "AE201"
+			(at 184.15 44.45 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Value" "1461530100"
+			(at 184.15 41.91 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Footprint" ""
+			(at 190.5 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.molex.com/en-us/products/part-detail/1461530100"
+			(at 190.5 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "2.4/5 GHz flexible PCB antenna, adhesive, 100 mm 1.13 mm coax with MHF1/U.FL plug; mount on the bay wall, plug into the E28 IPEX connector"
+			(at 190.5 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Molex"
+			(at 190.5 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "1461530100"
+			(at 190.5 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C152350"
+			(at 190.5 45.72 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
+					(reference "AE201")
 					(unit 1)
 				)
 			)
@@ -3362,6 +2547,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
+		(fields_autoplaced no)
 		(uuid "e7e80cb1-bfa5-5caf-b8c1-9bf117c4950f")
 		(property "Reference" "U202"
 			(at 95.25 125.73 0)
@@ -3459,114 +2645,62 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "Device:C")
-		(at 109.22 46.99 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e9312843-e311-5bd8-9835-e46e13be719d")
-		(property "Reference" "C201"
-			(at 111.76 45.72 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+	(wire
+		(pts
+			(xy 76.2 114.3)
+			(xy 73.66 114.3)
 		)
-		(property "Value" "22u"
-			(at 111.76 48.26 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 110.1852 50.8 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
+		(uuid "a10da4d3-ab61-5b6d-beec-1e1cd3e44644")
+	)
+	(wire
+		(pts
+			(xy 76.2 119.38)
+			(xy 73.66 119.38)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61C226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 109.22 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "Description" "MLCC 22 uF 16 V X5R 0805"
-			(at 109.22 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
+		(uuid "43be0941-f85c-5456-b8b4-d966bdea6035")
+	)
+	(wire
+		(pts
+			(xy 91.44 106.68)
+			(xy 91.44 102.87)
 		)
-		(property "Manufacturer" "Murata"
-			(at 109.22 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(property "MPN" "GRM21BR61C226ME44L"
-			(at 109.22 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
+		(uuid "bd3edbc1-0445-591d-9acb-3e7322ee4445")
+	)
+	(wire
+		(pts
+			(xy 91.44 127)
+			(xy 91.44 130.81)
 		)
-		(property "LCSC" "C86817"
-			(at 109.22 46.99 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(pin "1"
-			(uuid "c14b36b7-8458-5434-af8d-7be1f8e53402")
-		)
-		(pin "2"
-			(uuid "f3adfb97-8a02-5f87-8b9d-ab3c2c1d8822")
-		)
-		(instances
-			(project "rf"
-				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "C201")
-					(unit 1)
-				)
-			)
-		)
+		(uuid "5ea7c479-977a-5bcc-a195-f61e1567163f")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 129.54 54.61 0)
+		(at 91.44 130.81 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "fe5fcc24-12ed-543e-9f73-9908850ad8fc")
-		(property "Reference" "#PWR012"
-			(at 129.54 60.96 0)
+		(uuid "b9ab89fc-da13-53bf-a9d6-d68012e548ad")
+		(property "Reference" "#PWR015"
+			(at 91.44 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3575,7 +2709,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 129.54 58.42 0)
+			(at 91.44 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3583,7 +2717,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 129.54 54.61 0)
+			(at 91.44 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3592,7 +2726,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 54.61 0)
+			(at 91.44 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3601,7 +2735,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 129.54 54.61 0)
+			(at 91.44 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3610,15 +2744,1032 @@
 			)
 		)
 		(pin "1"
-			(uuid "1301e882-3c02-5049-bc9e-83d6ee9fe33c")
+			(uuid "ca45a825-f0af-5677-86de-4862eedd332b")
 		)
 		(instances
 			(project "rf"
 				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
-					(reference "#PWR012")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
 		)
 	)
+	(wire
+		(pts
+			(xy 104.14 116.84)
+			(xy 106.68 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08669483-bf07-57c4-b210-7db35867d805")
+	)
+	(wire
+		(pts
+			(xy 106.68 116.84)
+			(xy 111.76 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e62fa0ff-650c-55b7-b993-61068cc5b845")
+	)
+	(wire
+		(pts
+			(xy 111.76 116.84)
+			(xy 119.38 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f6debbc8-8a7e-543a-b3c4-dd2105c01f64")
+	)
+	(wire
+		(pts
+			(xy 119.38 116.84)
+			(xy 119.38 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3588d971-a17b-564c-a3ea-99a885a03af2")
+	)
+	(wire
+		(pts
+			(xy 119.38 83.82)
+			(xy 124.46 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c89e92f-b249-5943-af9d-6efd7784f846")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 111.76 113.03 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "0ce262a7-6b88-5e0e-b95e-9a8661bc360f")
+		(property "Reference" "TP201"
+			(at 113.03 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "RXEN"
+			(at 113.03 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 116.84 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 116.84 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
+			(at 111.76 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "N/A (PCB copper)"
+			(at 111.76 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "N/A"
+			(at 111.76 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 111.76 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "563d40b5-5bdd-5327-a5a4-1bc8675ef53e")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
+					(reference "TP201")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 111.76 113.03)
+			(xy 111.76 116.84)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9dc121d5-72c2-53d7-8e78-73bfc9b24140")
+	)
+	(wire
+		(pts
+			(xy 91.44 102.87)
+			(xy 91.44 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f43b9e8a-420f-58d5-b8ef-3fad76acfce7")
+	)
+	(symbol
+		(lib_id "RocketX:+3V3_RF")
+		(at 91.44 90.17 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1ca4a68e-736a-5798-a8b8-77ec3e412054")
+		(property "Reference" "#PWR016"
+			(at 91.44 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3_RF"
+			(at 91.44 86.614 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 91.44 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 91.44 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3_RF\""
+			(at 91.44 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "d2a1ac52-f72c-5b80-b5f9-ddfab21941cf")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
+					(reference "#PWR016")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 91.44 90.17)
+			(xy 83.82 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46cba63a-13a9-579c-8b26-ce208be77965")
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 83.82 97.79 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "484dcd41-3d15-5a7d-8930-df5baf579331")
+		(property "Reference" "C204"
+			(at 81.28 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100n"
+			(at 81.28 99.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 84.7852 101.6 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H104KE14-01A-EN_PDF_CERAMICCAPACITORSMD"
+			(at 83.82 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "MLCC 100 nF 50 V X7R 0402"
+			(at 83.82 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Murata"
+			(at 83.82 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "GRM155R71H104KE14D"
+			(at 83.82 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C77020"
+			(at 83.82 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6ded1a5d-c042-5f71-8a5d-1ee591dd0a7b")
+		)
+		(pin "2"
+			(uuid "6ff51e7c-14d1-527b-828a-41a5ef97ace0")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
+					(reference "C204")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 83.82 93.98)
+			(xy 83.82 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a1f37eb8-f9b6-57df-98a1-6f12a2c2d540")
+	)
+	(wire
+		(pts
+			(xy 83.82 101.6)
+			(xy 83.82 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4cd6e96b-e062-5936-b160-aa7677231d49")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 83.82 105.41 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d56c6061-c67e-5aab-9720-a41639f2f6f5")
+		(property "Reference" "#PWR017"
+			(at 83.82 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 83.82 109.22 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 83.82 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 83.82 105.41 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2abb272a-e064-5d51-853f-b2f22fa5607d")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
+					(reference "#PWR017")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 124.46 81.28)
+			(xy 68.58 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "74b604bf-e42a-5f63-b2c9-5c448f99d3b9")
+	)
+	(wire
+		(pts
+			(xy 68.58 81.28)
+			(xy 68.58 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d778f7fb-db09-5bd7-8125-0dfbc171f40a")
+	)
+	(wire
+		(pts
+			(xy 68.58 114.3)
+			(xy 73.66 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae05ddcd-6448-557f-9578-84e9110ff580")
+	)
+	(hierarchical_label "RADIO_TXEN"
+		(shape input)
+		(at 38.1 81.28 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "bcdda690-20c9-5f13-987a-2118b4869b38")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 48.26 88.9 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "d1bb0de0-ea83-589c-b8a2-b64a8e0b78f7")
+		(property "Reference" "R201"
+			(at 45.72 87.63 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "100k"
+			(at 45.72 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 46.482 88.9 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+			(at 48.26 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor 100k 1% 1/16 W 0402 thick film"
+			(at 48.26 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 48.26 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0402FR-07100KL"
+			(at 48.26 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C60491"
+			(at 48.26 88.9 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "bd38e6c6-79e6-5467-9f2b-bd519b687daa")
+		)
+		(pin "2"
+			(uuid "1b15301b-b2e9-56f7-99be-da5f670d29e9")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
+					(reference "R201")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 48.26 85.09)
+			(xy 48.26 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "168bc852-c413-5b3f-b2a3-7f8b0ca75625")
+	)
+	(wire
+		(pts
+			(xy 48.26 92.71)
+			(xy 48.26 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85a4eccd-151d-5ac0-b4d7-14a9985fc336")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 48.26 96.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "9b569dbd-8a1d-5705-8f25-e2ae1a7604a9")
+		(property "Reference" "#PWR018"
+			(at 48.26 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 48.26 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 48.26 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 48.26 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 48.26 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "61619ccb-40b6-52fa-b510-ac3f17255e15")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
+					(reference "#PWR018")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 63.5 111.76 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "87415027-0c23-562d-b746-d6bb946da982")
+		(property "Reference" "R202"
+			(at 66.04 110.49 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 66.04 113.03 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 61.722 111.76 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+			(at 63.5 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor 10k 1% 1/16 W 0402 thick film"
+			(at 63.5 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 63.5 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "RC0402FR-0710KL"
+			(at 63.5 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C60490"
+			(at 63.5 111.76 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e5fc5997-54c4-5350-9baa-5e132fa15768")
+		)
+		(pin "2"
+			(uuid "84563e73-bda8-5ce5-84ec-2bab31fdc645")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
+					(reference "R202")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 63.5 107.95)
+			(xy 63.5 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3cc92437-af4c-5614-b152-8335e7a12505")
+	)
+	(symbol
+		(lib_id "RocketX:+3V3_RF")
+		(at 63.5 104.14 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "b7d72a6c-3d6b-5a53-a94e-1317ca5c6529")
+		(property "Reference" "#PWR019"
+			(at 63.5 107.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+3V3_RF"
+			(at 63.5 100.584 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 63.5 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 63.5 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3_RF\""
+			(at 63.5 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "b85ac6d6-b874-5555-bbbc-4209eed2ddc4")
+		)
+		(instances
+			(project "rf"
+				(path "/76de94bb-6fcc-55ca-b3d1-158a89c8ee60/947d7f6b-1309-535f-a684-0c18a35ee373"
+					(reference "#PWR019")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 63.5 115.57)
+			(xy 63.5 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8526a842-e0c4-569f-b92e-56c598a876d7")
+	)
+	(hierarchical_label "RADIO_RFOFF"
+		(shape input)
+		(at 58.42 119.38 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "cc34c82d-2444-519e-be03-8ebb47eb4509")
+	)
+	(text "SWITCH TRUTH TABLE\nTXEN RFOFF | TX_EN RX_EN | mode\n  1    0   |   1     0   | TX (PA on)\n  0    0   |   0     1   | RX (LNA on)\n  x    1   |   x     0   | off (TXEN low: both off)\nboot: TXEN 100k pull-down, RFOFF 10k pull-up -> both off"
+		(exclude_from_sim no)
+		(at 152.4 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "b1d83a86-70d4-52ea-95f4-037a3e4fe136")
+	)
+	(rectangle
+		(start 15.24 15.24)
+		(end 248.92 147.32)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f5280c06-0798-5135-9536-7f8a11d07cd2")
+	)
+	(text "Radio E28-2G4M20S on +3V3_RF (bottom), DIO1 = IRQ, PA/LNA: TX_EN = TXEN, RX_EN = NOR(TXEN, RFOFF)"
+		(exclude_from_sim no)
+		(at 17.78 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "0bff39ed-3442-5175-8a5c-d3c32e85f0ec")
+	)
+	(text "- TX_EN (pin 9) and RX_EN (pin 8) are host-driven, active-high PA / LNA enables. The SX128x has no automatic\n  RF-switch DIO (unlike SX126x DIO2), so the MCU must drive them (as ExpressLRS E28 targets do).\n- Teensy had no free pin: pin 17 was freed by moving the BMI088 gyro INT3 to the TCA9535 (core board).\n  One fast GPIO (TXEN) switches TX/RX through the NOR gate; RFOFF (TCA9535 P14, slow) turns both amps off.\n- Supply 1.8-3.6 V (>= 3.3 V for full power), 140 mA TX bursts: 22 uF + 10 uF + 100 nF at pin 1. Ebyte gives no values.\n  Set SX1281 output to about -2 dBm for 20 dBm at the module output (Ebyte recommendation).\n- NRESET has a 50k internal pull-up (+10k pull-up on the core board). DIO2/DIO3 unused.\n- Antenna: Molex 1461530100 2.4 GHz flex antenna (100 mm U.FL lead) plugged into the module IPEX, stuck to the\n  bay wall. No ESD footprint is possible in that path (connector on the module); handle the antenna with ESD care.\n- Module on the BOTTOM side; keep copper away from under its antenna end; module is 26.5 x 15 mm.\n- E28 land pattern built from the manual drawing (pitch 1.27 mm): verify against Ebyte's drawing before layout."
+		(exclude_from_sim no)
+		(at 256.54 25.4 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "91cf085d-263d-5d6e-bcb1-670621094e0a")
+	)
+	(rectangle
+		(start 254 15.24)
+		(end 403.86 147.32)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "22c0311d-75ad-5df8-8e0c-f70d41f9c836")
+	)
+	(text "Design notes"
+		(exclude_from_sim no)
+		(at 256.54 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "8b5fc171-085e-5bb4-9605-202b47e4fde1")
+	)
+	(wire
+		(pts
+			(xy 68.58 81.28)
+			(xy 48.26 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9a87b58b-228f-52a5-89c1-288bae46d888")
+	)
+	(wire
+		(pts
+			(xy 48.26 81.28)
+			(xy 38.1 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ec87d09a-022e-51c7-a2ea-9fd99153f059")
+	)
+	(wire
+		(pts
+			(xy 73.66 119.38)
+			(xy 63.5 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b2808cfe-7073-5ceb-ae8f-3596b7a46658")
+	)
+	(wire
+		(pts
+			(xy 63.5 119.38)
+			(xy 58.42 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06ca087d-1e5e-5aea-b159-a98c6b12b336")
+	)
+	(junction
+		(at 48.26 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "16d312de-257b-5306-9eb5-97a90a62346d")
+	)
+	(junction
+		(at 63.5 119.38)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e4f072ba-e83f-5113-96f6-387c7ac42dc0")
+	)
+	(junction
+		(at 68.58 81.28)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c09e1eae-c00c-5d7e-8727-e9e33a16f1ea")
+	)
+	(junction
+		(at 109.22 39.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "61d9c4a1-6972-5df0-8100-3df246a4be8e")
+	)
+	(junction
+		(at 111.76 116.84)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e3ec042c-b62d-5318-872c-b82e62d7293c")
+	)
+	(junction
+		(at 119.38 39.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c4de33ca-3b3a-5089-80ba-ca99c7ebc252")
+	)
+	(junction
+		(at 129.54 39.37)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3013e7fa-266a-5825-bbaa-366bcad460ad")
+	)
+	(embedded_fonts no)
 )
