@@ -19,3 +19,6 @@ rf/*-backups/
 rf/*.kicad_prl
 rf/fp-info-cache
 rf/_autosave-*
+power_io/output/netcmp.net
+core/output/netcmp.net
+rf/output/netcmp.net

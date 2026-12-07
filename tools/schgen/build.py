@@ -6,6 +6,7 @@ import sch
 import symgen
 import fpgen
 from sch import Sheet, Flow
+from wired import W
 import parts as P
 
 OUT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "power_io"))
@@ -21,96 +22,156 @@ from libdefs import custom_symbols
 
 
 # ------------------------------------------------------------------ sheet 1
+def efuse(w, R, x0, ins, refs, vin, out_x_extra, rails):
+    """TPS25947 eFuse block on a horizontal input rail at y=R, wired: input caps/TVS hang from the rail,
+    UVLO/OVLO divider as a vertical stack to the left of the IC, DVDT/ITIMER/ILM parts below their pins.
+    ins: list of (ref, part, kw) hanging from the rail between x0 and the divider (10.16 mm pitch).
+    refs: dict u, rtop, rmid, rbot, rilm, citmr, cdvdt. Returns (U OUT stub end, last x)."""
+    x = x0
+    for ref, part, kw in ins:
+        w.v(ref, part, x, R, vin, "GND", **kw)
+        x += 12.7
+    xd = x + 5.08                                   # divider column
+    XU = xd + 33.02
+    xin = XU - 19.05
+    w.v(refs["rtop"][0], refs["rtop"][1], xd, R, vin, refs["en"], label_side="left")
+    w.v(refs["rmid"][0], refs["rmid"][1], xd, R + 15.24, refs["en"], refs["ov"], label_side="left")
+    w.v(refs["rbot"][0], refs["rbot"][1], xd, R + 30.48, refs["ov"], "GND", label_side="left")
+    w.part(refs["u"], refs["upart"], XU, R + 7.62,
+           {"5": vin, "6": refs["out"], "1": refs["en"], "2": refs["ov"], "4": "NC", "3": "NC",
+            "7": refs["dvdt"], "10": refs["itmr"], "9": refs["ilm"], "8": "GND"})
+    w.path((xd, R + 15.24), (xd + 5.08, R + 15.24), (xd + 5.08, R + 5.08), (xin, R + 5.08))     # EN/UVLO
+    w.path((xd, R + 30.48), (xd + 7.62, R + 30.48), (xd + 7.62, R + 7.62), (xin, R + 7.62))     # OVLO
+    J = R + 31.75                                   # jog row under the IC
+    yb = R + 24.13                                  # bottom pin stub ends
+    w.path((XU - 7.62, yb), (XU - 7.62, J), (XU - 15.24, J))                                    # DVDT
+    w.v(refs["cdvdt"][0], refs["cdvdt"][1], XU - 15.24, J, refs["dvdt"], "GND")
+    w.path((XU - 2.54, yb), (XU - 2.54, J))                                                     # ITIMER
+    w.v(refs["citmr"][0], refs["citmr"][1], XU - 2.54, J, refs["itmr"], "GND")
+    w.path((XU + 2.54, yb), (XU + 2.54, J), (XU + 15.24, J))                                    # ILM
+    w.v(refs["rilm"][0], refs["rilm"][1], XU + 15.24, J, refs["ilm"], "GND")
+    return (XU + 19.05, R), xin
+
+
 def power_input():
     s = Sheet("power_input", "Power input: battery + pad eFuses, ORing, INA228, VBAT_SENSE", page=2,
               comments=(BOARD, "Sheet 1/6: power_input"))
-    f = Flow(s, 20, 25, 570 if s.paper == "A2" else 400)
-    f.heading("Battery input (XT30) - TVS - eFuse U101 (I_LIM 5.5 A) - shunt R101 - VBAT_PROT")
-    # visible power chain (real wires): XT30 -> TVS -> C101/C102 -> eFuse IN; eFuse OUT -> shunt -> VBAT_PROT
-    R = sch.snap(f.y + 10.16)                       # y of the VBAT rail
-    XD, XC1, XC2, XU, XR = 48.26, 63.5, 78.74, 116.84, 157.48
-    s.place("J101", P.XT30(), 30.48, R + 2.54, {"1": "~GND", "2": "~VBAT_IN"}, rot=180)
-    j = dict(s.ends)
-    s.place("D101", P.TVS("SMF15CA"), XD, R + 7.62, {"1": "~VBAT_IN", "2": "GND"}, rot=270)
-    s.move_field("D101", "Reference", XD + 2.54, R + 6.35, "left")
-    s.move_field("D101", "Value", XD + 2.54, R + 8.89, "left")
-    s.place("C101", P.C("1u25"), XC1, R + 7.62, {"1": "~VBAT_IN", "2": "GND"})
-    s.place("C102", P.C("1u25"), XC2, R + 7.62, {"1": "~VBAT_IN", "2": "GND"})
-    s.place("U101", P.TPS25947(), XU, R + 7.62, {"5": "~VBAT_IN", "6": "~VBAT_EFUSE", "1": "BAT_EN", "2": "BAT_OV",
-                                                 "4": "NC", "3": "NC", "7": "BAT_DVDT", "10": "BAT_ITMR",
-                                                 "9": "BAT_ILM", "8": "GND"})
-    s.place("R101", P.SHUNT(), XR, R, {"1": "~VBAT_EFUSE", "2": "~VBAT_PROT"}, rot=90)
-    s.move_field("R101", "Reference", XR, R - 2.54)
-    s.move_field("R101", "Value", XR, R + 2.54)
-    gx, gy = j["1"]                                  # J101 pin 1 (GND, '-'): short wire down to a GND symbol
-    s.wire(gx, gy, gx + 2.54, gy)
-    s.wire(gx + 2.54, gy, gx + 2.54, gy + 2.54)
-    s.power("GND", gx + 2.54, gy + 2.54, 270)
-    xs = [j["2"][0], XD, XC1, XC2, XU - 19.05]       # VBAT_IN: J101 pin 2 (+) -> D101 -> C101 -> C102 -> U101 IN
-    for a, b in zip(xs, xs[1:]):
-        s.wire(a, R, b, R)
-    s.wire(XU + 19.05, R, XR - 6.35, R)              # VBAT_EFUSE: U101 OUT -> shunt
-    s.wire(XR + 6.35, R, XR + 8.89, R)               # VBAT_PROT: shunt -> rail symbol
-    s.power("VBAT_PROT", XR + 8.89, R, 90)
-    for x in (XD, XC1, XC2):
-        s.junction(x, R)
-    s.label("VBAT_IN", XD + 2.54, R, 0)
-    s.label("VBAT_EFUSE", XU + 21.59, R, 0)
-    for n in ("VBAT_IN", "VBAT_EFUSE"):
-        s.local_nets[n] = s.local_nets.get(n, 0) + 1
-    f.rows.append((f.y, R + 36, 180))
-    f.y, f.x, f.rowh = R + 38, f.x0, 0
-    f.place("R102", P.R("1M"), {"1": "VBAT_IN", "2": "BAT_EN"})
-    f.place("R103", P.R("169k"), {"1": "BAT_EN", "2": "BAT_OV"})
-    f.place("R104", P.R("107k"), {"1": "BAT_OV", "2": "GND"})
-    f.place("R105", P.R("604"), {"1": "BAT_ILM", "2": "GND"})
-    f.place("C103", P.C("2n2"), {"1": "BAT_ITMR", "2": "GND"})
-    f.place("C104", P.C("1n"), {"1": "BAT_DVDT", "2": "GND"})
-    f.newline()
-    f.heading("Battery current / voltage monitor (INA228, I2C address 0x40)")
-    f.place("U103", P.INA228(), {"10": "VBAT_EFUSE", "9": "~VBAT_PROT", "8": "VBAT_EFUSE", "6": "+3V3_EXP", "7": "GND",
-                                  "1": "GND", "2": "GND", "4": "^I2C_SDA", "5": "^I2C_SCL", "3": "^INA_ALERT"})
-    px, py = s.ends["9"]                             # IN- -> VBAT_PROT symbol pointing down (keeps the text off the pins)
-    s.wire(px, py, px - 2.54, py)
-    s.wire(px - 2.54, py, px - 2.54, py + 2.54)
-    s.power("VBAT_PROT", px - 2.54, py + 2.54, 270)
-    f.place("C111", P.C("100n"), {"1": "+3V3_EXP", "2": "GND"})
-    f.place("R115", P.R("10k"), {"1": "+3V3_EXP", "2": "^INA_ALERT"})
-    f.skip(10)
-    f.heading("VBAT_SENSE (VBAT_PROT / 5.52, 3.08 V at 17 V) + RC filter")
-    f.place("R112", P.R("100k"), {"1": "VBAT_PROT", "2": "VSNS_DIV"})
-    f.place("R113", P.R("22.1k"), {"1": "VSNS_DIV", "2": "GND"})
-    f.place("R114", P.R("1k"), {"1": "VSNS_DIV", "2": "^VBAT_SENSE"})
-    f.place("C110", P.C("100n"), {"1": "^VBAT_SENSE", "2": "GND"})
-    f.newline()
-    f.heading("Pad / umbilical input (JST GH 6p) - eFuse U102 (I_LIM 2.0 A), UART with 100R + ESD")
-    f.place("J102", P.CONN("SM06B-GHS-TB", 6), {"1": "PAD_V_IN", "2": "PAD_V_IN", "3": "GND", "4": "GND",
-                                                 "5": "UMB_TX_C", "6": "UMB_RX_C"})
-    f.place("D102", P.TVS("SMF15CA"), {"1": "PAD_V_IN", "2": "GND"})
-    f.place("C105", P.C("1u25"), {"1": "PAD_V_IN", "2": "GND"})
-    f.place("U102", P.TPS25947(), {"5": "PAD_V_IN", "6": "VBAT_PROT", "1": "PAD_EN", "2": "PAD_OV", "4": "NC", "3": "NC",
-                                    "7": "PAD_DVDT", "10": "PAD_ITMR", "9": "PAD_ILM", "8": "GND"})
-    f.place("R106", P.R("1M"), {"1": "PAD_V_IN", "2": "PAD_EN"})
-    f.place("R107", P.R("169k"), {"1": "PAD_EN", "2": "PAD_OV"})
-    f.place("R108", P.R("107k"), {"1": "PAD_OV", "2": "GND"})
-    f.place("R109", P.R("1.65k"), {"1": "PAD_ILM", "2": "GND"})
-    f.place("C106", P.C("2n2"), {"1": "PAD_ITMR", "2": "GND"})
-    f.place("C107", P.C("1n"), {"1": "PAD_DVDT", "2": "GND"})
-    f.newline()
-    f.place("R110", P.R("100"), {"1": "^UART_TX", "2": "UMB_TX_C"})
-    f.place("R111", P.R("100"), {"1": "UMB_RX_C", "2": "^UART_RX"})
-    f.place("U104", P.TPD4E05U06(), {"1": "UMB_TX_C", "2": "UMB_RX_C", "4": "NC", "5": "NC", "3": "GND", "8": "GND",
-                                      "6": "NC", "7": "NC", "9": "NC", "10": "NC"})
-    f.place("C108", P.C("10u25"), {"1": "VBAT_PROT", "2": "GND"})
-    f.place("C109", P.C("10u25"), {"1": "VBAT_PROT", "2": "GND"})
-    f.newline()
-    s.pwr_flag("VBAT_IN", 30, f.y + 5)
-    s.pwr_flag("VBAT_EFUSE", 90, f.y + 5)
-    s.pwr_flag("VBAT_PROT", 120, f.y + 5)
-    s.pwr_flag("GND", 150, f.y + 5)
-    s.pwr_flag("PAD_V_IN", 60, f.y + 5)
-    f.rows.append((f.y, f.y + 12, 180))
-    f.y += 15
+    w = W(s)
+    f = Flow(s, 20, 25, 400)
+    # ---------------- battery: XT30 -> TVS -> caps -> eFuse U101 -> shunt R101 -> VBAT_PROT, INA228 on the shunt
+    f.heading("Battery input (XT30) - TVS - eFuse U101 (I_LIM 5.5 A) - shunt R101 - VBAT_PROT, INA228 monitor (0x40)")
+    R = 83.82
+    j = w.part("J101", P.XT30(), 30.48, R + 2.54, {"1": "~GND", "2": "VBAT_IN"}, rot=180)
+    w.path(j["1"], (40.64, R + 2.54), (40.64, R + 5.08))
+    w.gnd(40.64, R + 5.08)
+    w.path(j["2"], (45.72, R))
+    out, xin = efuse(w, R, 45.72,
+                     [("D101", P.TVS("SMF15CA"), {"rot": 270}), ("C101", P.C("1u25"), {}), ("C102", P.C("1u25"), {})],
+                     {"u": "U101", "upart": P.TPS25947(), "rtop": ("R102", P.R("1M")), "rmid": ("R103", P.R("169k")),
+                      "rbot": ("R104", P.R("107k")), "rilm": ("R105", P.R("604")), "citmr": ("C103", P.C("2n2")),
+                      "cdvdt": ("C104", P.C("1n")), "en": "BAT_EN", "ov": "BAT_OV", "dvdt": "BAT_DVDT",
+                      "itmr": "BAT_ITMR", "ilm": "BAT_ILM", "out": "VBAT_EFUSE"}, "VBAT_IN", 0, None)
+    w.path((45.72, R), (xin, R))
+    w.label("VBAT_IN", 46.99, R)
+    xa, xs0 = out[0] + 15.24, out[0] + 17.78          # Kelvin node (eFuse side), shunt left end
+    rl, rr = w.h("R101", P.SHUNT(), xs0, R, "VBAT_EFUSE", "~VBAT_PROT")
+    xb = rr[0] + 3.81                                 # Kelvin node (VBAT_PROT side)
+    w.path(out, rl)
+    w.label("VBAT_EFUSE", out[0] + 1.27, R)
+    # bulk caps on VBAT_PROT, rail symbol (up) at the right end
+    xc1, xc2, xp = xb + 7.62, xb + 17.78, xb + 35.56
+    w.path(rr, (xp, R))
+    w.v("C108", P.C("10u25"), xc1, R, "~VBAT_PROT", "GND")
+    w.v("C109", P.C("10u25"), xc2, R, "~VBAT_PROT", "GND")
+    w.pwr("VBAT_PROT", xp, R)
+    # INA228 above the rail: Vbus/Vin+ from the eFuse-side node, Vin- from the VBAT_PROT-side node
+    XI = xb + 25.4
+    YI = R - 25.4
+    e = w.part("U103", P.INA228(), XI, YI, {"10": "VBAT_EFUSE", "9": "~VBAT_PROT", "8": "VBAT_EFUSE", "6": "~+3V3_EXP",
+                                             "7": "GND", "1": "~GND", "2": "~GND", "4": "^I2C_SDA", "5": "^I2C_SCL",
+                                             "3": "~^INA_ALERT"})
+    w.path((xa, R), (xa, e["8"][1]), e["8"])
+    w.path((xa, e["10"][1]), e["10"])
+    w.path((xb, R), (xb, e["9"][1]), e["9"])
+    s.move_field("U103", "Reference", XI + 2.54, YI - 13.97, "left")
+    s.move_field("U103", "Value", XI + 2.54, YI + 13.97, "left")
+    # VS: rail up, decoupling cap horizontal to a GND symbol
+    vs = e["6"]
+    w.path(vs, (vs[0], vs[1] - 2.54))
+    w.pwr("+3V3_EXP", vs[0], vs[1] - 2.54)
+    cl, cr = w.h("C111", P.C("100n"), vs[0] + 2.54, vs[1] - 2.54, "~+3V3_EXP", "~GND")
+    w.path((vs[0], vs[1] - 2.54), cl)
+    w.gnd(*cr, text=False)
+    # A1/A0 to GND (address 0x40)
+    a1, a0 = e["1"], e["2"]
+    w.path(a1, (a1[0] + 2.54, a1[1]), (a0[0] + 2.54, a0[1]), a0)
+    w.gnd(a0[0] + 2.54, a0[1], text=False)
+    # ALERT: pull-up to +3V3_EXP, then to the stack
+    al = e["3"]
+    xn = al[0] + 17.78
+    w.path(al, (xn, al[1]), (xn + 2.54, al[1]))
+    w.pullup("R115", P.R("10k"), xn, al[1], "+3V3_EXP", "~^INA_ALERT")
+    w.hlabel("INA_ALERT", xn + 2.54, al[1])
+    # ---------------- VBAT_SENSE divider + RC filter (to the right of the INA228)
+    xv, yv = XI + 60.96, YI - 22.86
+    s.text("VBAT_SENSE (VBAT_PROT / 5.52, 3.08 V at 17 V) + RC filter", xv - 7.62, yv - 12.7, 1.524, True)
+    w.v("R112", P.R("100k"), xv, yv, "VBAT_PROT", "VSNS_DIV")
+    w.v("R113", P.R("22.1k"), xv, yv + 15.24, "VSNS_DIV", "GND")
+    rl2, rr2 = w.h("R114", P.R("1k"), xv + 2.54, yv + 15.24, "VSNS_DIV", "~^VBAT_SENSE")
+    w.path((xv, yv + 15.24), rl2)
+    w.path(rr2, (rr2[0] + 7.62, yv + 15.24))
+    w.v("C110", P.C("100n"), rr2[0] + 2.54, yv + 15.24, "~^VBAT_SENSE", "GND")
+    w.hlabel("VBAT_SENSE", rr2[0] + 7.62, yv + 15.24, "passive")
+    # ---------------- pad / umbilical input
+    y0 = R + 60.96
+    s.text("Pad / umbilical input (JST GH 6p) - TVS - eFuse U102 (I_LIM 2.0 A) - VBAT_PROT; UART with ESD + 100R",
+           20, y0, 2.0, True)
+    R2 = y0 + 17.78
+    jp = w.part("J102", P.CONN("SM06B-GHS-TB", 6), 30.48, R2 + 5.08,
+                {"1": "PAD_V_IN", "2": "PAD_V_IN", "3": "~GND", "4": "~GND", "5": "UMB_TX_C", "6": "UMB_RX_C"},
+                mirror="y")
+    s.move_field("J102", "Reference", 33.02, R2 - 3.81, "right")
+    s.move_field("J102", "Value", 33.02, R2 + 16.51, "right")
+    w.path(jp["2"], jp["1"], (55.88, R2))
+    w.path(jp["4"], jp["3"], (40.64, jp["3"][1]))
+    w.gnd(40.64, jp["3"][1], text=False)
+    out2, xin2 = efuse(w, R2, 58.42,
+                       [("D102", P.TVS("SMF15CA"), {"rot": 270}), ("C105", P.C("1u25"), {})],
+                       {"u": "U102", "upart": P.TPS25947(), "rtop": ("R106", P.R("1M")), "rmid": ("R107", P.R("169k")),
+                        "rbot": ("R108", P.R("107k")), "rilm": ("R109", P.R("1.65k")), "citmr": ("C106", P.C("2n2")),
+                        "cdvdt": ("C107", P.C("1n")), "en": "PAD_EN", "ov": "PAD_OV", "dvdt": "PAD_DVDT",
+                        "itmr": "PAD_ITMR", "ilm": "PAD_ILM", "out": "~VBAT_PROT"}, "PAD_V_IN", 0, None)
+    w.path((55.88, R2), (xin2, R2))
+    w.label("PAD_V_IN", 44.45, R2)
+    w.path(out2, (out2[0] + 5.08, R2))
+    w.pwr("VBAT_PROT", out2[0] + 5.08, R2)
+    # UART: lanes drop below the eFuse block into the ESD array (connector side), 100R series to the stack
+    yT = R2 + 71.12
+    yR, YU, XE = yT + 5.08, yT + 2.54, 78.74
+    w.path(jp["5"], (48.26, jp["5"][1]), (48.26, yT))
+    w.path(jp["6"], (45.72, jp["6"][1]), (45.72, yR))
+    ue = w.part("U104", P.TPD4E05U06(), XE, YU,
+                {"1": "UMB_TX_C", "2": "UMB_RX_C", "4": "NC", "5": "NC", "3": "~GND", "8": "~GND",
+                 "6": "NC", "7": "NC", "9": "NC", "10": "NC"})
+    s.move_field("U104", "Reference", XE + 15.24, YU + 12.7, "left")
+    s.move_field("U104", "Value", XE + 15.24, YU + 15.24, "left")
+    w.path((48.26, yT), ue["1"])
+    w.path((45.72, yR), ue["2"])
+    w.gnd(*ue["3"])
+    yt2, yr2 = YU - 17.78, YU + 24.13
+    t1, t2 = w.h("R110", P.R("100"), XE + 2.54, yt2, "UMB_TX_C", "~^UART_TX", rot=270)
+    r1, r2 = w.h("R111", P.R("100"), XE + 5.08, yr2, "UMB_RX_C", "~^UART_RX")
+    w.path((53.34, yT), (53.34, yt2), t1)
+    w.path((50.8, yR), (50.8, yr2), r1)
+    w.hlabel("UART_TX", t2[0], yt2)
+    w.hlabel("UART_RX", r2[0], yr2)
+    # ---------------- PWR_FLAGs
+    yf = 241.3
+    s.text("Power flags", 180.34, yf - 7.62, 1.27)
+    for i, n in enumerate(("VBAT_IN", "VBAT_EFUSE", "VBAT_PROT", "GND", "PAD_V_IN")):
+        s.pwr_flag(n, 190.5 + 30.48 * i, yf, gap=12.7)
+    f.rows += [(25, R + 53, 300), (y0, yR + 40, 170), (yf - 10, yf + 5, 320)]
+    f.y = yR + 42
     f.notes(
         "DESIGN NOTES\n"
         "- U101/U102 = TPS259470ARPWR (auto-retry 110 ms, adjustable OVLO, active current limit, FLT/AUXOFF).\n"

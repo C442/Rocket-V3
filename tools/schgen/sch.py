@@ -102,8 +102,8 @@ class Sheet:
         raise KeyError(ref)
 
     def junction(self, x, y):
-        self.items.append(["junction", ["at", x, y], ["diameter", 0], ["color", 0, 0, 0, 0],
-                           ["uuid", uid(self.name, "j", x, y)]])
+        """Explicit junction (render() also adds one wherever >= 3 wire ends meet or a wire ends on another wire)."""
+        self.wire_pts.add((round(x, 4), round(y, 4)))
 
     def noconn(self, x, y):
         self.items.append(["no_connect", ["at", x, y], ["uuid", uid(self.name, "nc", x, y)]])
@@ -164,14 +164,18 @@ class Sheet:
         self.items.append(s)
         return s
 
-    def power(self, net, x, y, direction):
+    def power(self, net, x, y, direction, hide_value=False):
         """Place power symbol whose pin is at (x,y); direction = outward screen angle (0,90,180,270)."""
         lib_id = POWER[net]
         base = 270 if net == "GND" else 90
         rot = (direction - base) % 360
         _counters["#PWR"] += 1
         ref = "#PWR%03d" % _counters["#PWR"]
-        self._symbol(lib_id, ref, x, y, rot, 1, {"Reference": ref, "Value": net}, in_bom=False, hide_ref=True)
+        sym = self._symbol(lib_id, ref, x, y, rot, 1, {"Reference": ref, "Value": net}, in_bom=False, hide_ref=True)
+        if hide_value:
+            for p in sym:
+                if isinstance(p, list) and p and p[0] == "property" and p[1] == Q("Value"):
+                    p[4] = fnt(hide=True)
 
     def pwr_flag(self, net, x, y, gap=5.08):
         """PWR_FLAG on a global power net, drawn at (x,y)."""
@@ -187,7 +191,7 @@ class Sheet:
         self._symbol("power:PWR_FLAG", ref, x + gap, y, 0, 1, {"Reference": ref, "Value": "PWR_FLAG"}, in_bom=False, hide_ref=True)
         self.intent.append(("#FLG", ref, self.netkey(net)))
 
-    def place(self, ref, part, x, y, conns, unit=1, dnp=False, stub=2.54, value=None, rot=0, extra=None):
+    def place(self, ref, part, x, y, conns, unit=1, dnp=False, stub=2.54, value=None, rot=0, extra=None, mirror=None):
         """Place a part. conns: {pin_number: net}. Every pin must be assigned (or 'NC')."""
         lib_id = part["lib_id"]
         x, y = snap(x), snap(y)
@@ -200,7 +204,7 @@ class Sheet:
         assert key not in _all_refs, "duplicate ref %s" % (key,)
         _all_refs[key] = self.name
         self._symbol(lib_id, ref, x, y, rot, unit, props, dnp=dnp, in_bom=part.get("in_bom", True),
-                     on_board=part.get("on_board", True))
+                     on_board=part.get("on_board", True), mirror=mirror)
         if unit == min(lib.units(lib_id)) or unit == 1:
             self.parts.append((ref, part, dnp, value or part["value"]))
         pins = lib.pins(lib_id, unit)
@@ -216,6 +220,8 @@ class Sheet:
             if wired:
                 net = net[1:]
             ox, oy = lib.xform(px, py, rot)
+            if mirror == "y":
+                ox = -ox
             ex, ey = round(x + ox, 4), round(y + oy, 4)
             if (ex, ey) in done:
                 assert done[(ex, ey)] == net, "%s pin %s stacked with different net" % (ref, num)
@@ -227,6 +233,8 @@ class Sheet:
                 self.intent.append((ref, num, ("NC", ref, num)))
                 continue
             out = (pang + 180 + rot) % 360
+            if mirror == "y":
+                out = (180 - out) % 360
             dx, dy = round(math.cos(math.radians(out)), 4), round(-math.sin(math.radians(out)), 4)
             st = stub if out in (0, 180) else stub + 1.27
             sx, sy = round(ex + dx * st, 4), round(ey + dy * st, 4)
@@ -287,7 +295,42 @@ class Sheet:
         return h
 
     # ---------- output ----------
+    def _junctions(self):
+        """Split wires where another wire ends on them (T joints) and add junction dots where >= 3 wire ends meet."""
+        def pts(w):
+            a, b = w[1][1], w[1][2]
+            return (round(a[1], 4), round(a[2], 4)), (round(b[1], 4), round(b[2], 4))
+        changed = True
+        while changed:
+            changed = False
+            wires = [it for it in self.items if it[0] == "wire"]
+            ends = set(p for w in wires for p in pts(w))
+            for w in wires:
+                (x1, y1), (x2, y2) = pts(w)
+                for (px, py) in ends:
+                    inside = ((x1 == x2 == px and min(y1, y2) < py < max(y1, y2)) or
+                              (y1 == y2 == py and min(x1, x2) < px < max(x1, x2)))
+                    if inside:
+                        self.items.remove(w)
+                        self.wire(x1, y1, px, py)
+                        self.wire(px, py, x2, y2)
+                        changed = True
+                        break
+                if changed:
+                    break
+        cnt = {}
+        for w in (it for it in self.items if it[0] == "wire"):
+            for p in pts(w):
+                cnt[p] = cnt.get(p, 0) + 1
+        for p in sorted(set(p for p, n in cnt.items() if n >= 3) | self.wire_pts):
+            self.items.append(["junction", ["at", p[0], p[1]], ["diameter", 0], ["color", 0, 0, 0, 0],
+                               ["uuid", uid(self.name, "j", p[0], p[1])]])
+
     def render(self, root_uuid, date="2026-12-06", rev="A", company="RocketX", is_root=False):
+        self._junctions()
+        ys = [float(p[2]) for it in self.items if it[0] in ("symbol", "label", "hierarchical_label", "text")
+              for p in it[1:] if isinstance(p, list) and p and p[0] == "at"]
+        self.max_y = max([self.max_y] + ys)
         if self.max_y > 268 and self.paper == "A3":
             self.paper = "A2"
         tb = ["title_block", ["title", Q(self.title)], ["date", Q(date)], ["rev", Q(rev)], ["company", Q(company)]]
