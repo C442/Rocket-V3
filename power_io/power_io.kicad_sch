@@ -97,169 +97,10 @@
 			(embedded_fonts no)
 		)
 	)
-	(text_box "BOARD NOTES - RocketX Avionics Power/IO board rev A\n- Outline: round, Ø70 mm (3-board stack in 3-inch / 76 mm ID non-conductive airframe)\n- Stack-up: 4 layers, 2 oz copper (outer), GND plane on L2\n- Mounting: 4x M2.5 holes (H1-H4, NPTH 2.7 mm) on Ø60 mm bolt circle, 90° spacing\n- Input: 2S-3S LiPo 6.0-12.6 V (XT30) and pad/umbilical supply (JST GH 6p), eFuse ORed\n\nRAILS\n  VBAT_PROT  6.0-12.6 V  eFuse ORed battery (5.5 A) / pad (2 A), UV on 5.54 V / off 5.03 V, OV 14.36 V\n  +5V_LOGIC  5.0 V 1 A   TPS62163 -> core stack, CAN, expansion\n  +3V3_EXP   3.3 V 0.5 A TLV75533 -> expansion port + local 3.3 V logic\n  SERVO_A    6.0 V 3 A     TPS62130 -> CH1-4, enable = SERVO_EN_A AND ARM\n  SERVO_B    6.0 V 3 A     TPS62130 -> CH5-8, enable = SERVO_EN_B AND ARM\n\nPROTECTION: every external connector: PTC on power pins (battery/pad: eFuse), TVS/ESD on every\nnon-GND pin (>= +-8 kV contact), series R on signals. Parts on VBAT nets rated >= 17 V.\nSheet pins on this page connect by label name; global rails use power symbols."
-		(exclude_from_sim no)
-		(at 20 205 0)
-		(size 205 72)
-		(margins 1.5 1.5 1.5 1.5)
-		(stroke
-			(width 0.2)
-			(type solid)
-		)
-		(fill
-			(type none)
-		)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "abe034da-1e2a-5baf-b64a-f4a297fdfe13")
-	)
 	(wire
 		(pts
-			(xy 180.34 92.71) (xy 175.26 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "019db35c-ec19-527c-a4b2-30ca419b40d9")
-	)
-	(wire
-		(pts
-			(xy 304.8 125.73) (xy 299.72 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "07ffec3d-849e-5854-b91f-75a6e89e8dbc")
-	)
-	(wire
-		(pts
-			(xy 304.8 118.11) (xy 299.72 118.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "08661eb3-b24f-5561-9f23-3bfe1497d5e8")
-	)
-	(wire
-		(pts
-			(xy 304.8 33.02) (xy 299.72 33.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "131c4d66-43cd-568f-87f8-dc5e5b8f2d23")
-	)
-	(wire
-		(pts
-			(xy 304.8 123.19) (xy 299.72 123.19)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1956497e-9661-5109-b649-f4b642527f0b")
-	)
-	(wire
-		(pts
-			(xy 180.34 77.47) (xy 175.26 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "195fcd91-91e7-5071-9b18-eee333125e5a")
-	)
-	(wire
-		(pts
-			(xy 54.61 80.01) (xy 49.53 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1b907195-e10c-5040-a39d-729103de5797")
-	)
-	(wire
-		(pts
-			(xy 180.34 85.09) (xy 175.26 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1d151b59-bb35-5ab9-9f37-d90077f73bc7")
-	)
-	(wire
-		(pts
-			(xy 180.34 87.63) (xy 175.26 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "226553e0-7a2f-5900-8c8d-34180335ec4c")
-	)
-	(wire
-		(pts
-			(xy 54.61 85.09) (xy 49.53 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "24a7a3b9-6966-5aa7-8c84-c09de1c20360")
-	)
-	(wire
-		(pts
-			(xy 304.8 100.33) (xy 299.72 100.33)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2576a39c-ed19-579d-9296-2cc8a41dae93")
-	)
-	(wire
-		(pts
-			(xy 304.8 107.95) (xy 299.72 107.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2766670c-e993-5e95-ad3f-247ddbdc846d")
-	)
-	(wire
-		(pts
-			(xy 304.8 77.47) (xy 299.72 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "278bad10-2993-5972-9783-4c72f8c553e5")
-	)
-	(wire
-		(pts
-			(xy 54.61 38.1) (xy 49.53 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "27f2021f-aed4-50fb-acae-e8b7d9b08b0b")
-	)
-	(wire
-		(pts
-			(xy 54.61 33.02) (xy 49.53 33.02)
+			(xy 54.61 33.02)
+			(xy 49.53 33.02)
 		)
 		(stroke
 			(width 0)
@@ -267,628 +108,9 @@
 		)
 		(uuid "2eadd0a9-f20a-5110-bf92-861a70e8fd3b")
 	)
-	(wire
-		(pts
-			(xy 304.8 85.09) (xy 299.72 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "308f5fd5-bfc9-5775-b4f6-83b66d1d2cc0")
-	)
-	(wire
-		(pts
-			(xy 304.8 80.01) (xy 299.72 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "31e95b0b-fa4f-5a52-ac61-652c0d60a98d")
-	)
-	(wire
-		(pts
-			(xy 304.8 72.39) (xy 299.72 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "45a06ca4-c50d-55ab-a53b-309a8f4c8c59")
-	)
-	(wire
-		(pts
-			(xy 304.8 74.93) (xy 299.72 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4ed81f56-4a18-548d-9a01-7c8ec1ac2d69")
-	)
-	(wire
-		(pts
-			(xy 304.8 133.35) (xy 299.72 133.35)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "54d52843-2e68-5cad-94ff-0bb36c93f80e")
-	)
-	(wire
-		(pts
-			(xy 304.8 40.64) (xy 299.72 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "58ce79d7-2129-5603-9f2b-f8d4a20edee4")
-	)
-	(wire
-		(pts
-			(xy 304.8 97.79) (xy 299.72 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "591439b3-c944-5b48-ab63-40aee67d80a9")
-	)
-	(wire
-		(pts
-			(xy 180.34 72.39) (xy 175.26 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5db4d971-e9ea-56a0-b47b-765c4e4e086a")
-	)
-	(wire
-		(pts
-			(xy 54.61 40.64) (xy 49.53 40.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "62f1f879-e5bb-5ef0-98fb-075bc3d723ca")
-	)
-	(wire
-		(pts
-			(xy 304.8 110.49) (xy 299.72 110.49)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "69e7c062-4c44-5662-bef9-3e2b4367ee78")
-	)
-	(wire
-		(pts
-			(xy 180.34 97.79) (xy 175.26 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "72851e68-fa56-5567-b132-3d537eac7c20")
-	)
-	(wire
-		(pts
-			(xy 304.8 90.17) (xy 299.72 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "73d67976-4043-5326-a3e2-305dd785efe5")
-	)
-	(wire
-		(pts
-			(xy 54.61 72.39) (xy 49.53 72.39)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "770a4a19-1336-5f27-a518-ce8dff257b7d")
-	)
-	(wire
-		(pts
-			(xy 54.61 90.17) (xy 49.53 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "787a463b-da64-54b4-b27b-acaf9be0cde6")
-	)
-	(wire
-		(pts
-			(xy 54.61 82.55) (xy 49.53 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8cd9606b-3b48-5311-9623-73322dd48fa9")
-	)
-	(wire
-		(pts
-			(xy 180.34 80.01) (xy 175.26 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8ecb0803-16c3-5c49-a4ea-d0999f9fca73")
-	)
-	(wire
-		(pts
-			(xy 180.34 82.55) (xy 175.26 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "957af0fd-c32c-5cfe-8223-d1b4c7ac2a88")
-	)
-	(wire
-		(pts
-			(xy 54.61 45.72) (xy 49.53 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9acd287d-0f3d-58e5-8864-f40394b15cc7")
-	)
-	(wire
-		(pts
-			(xy 304.8 35.56) (xy 299.72 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a3b4ed31-be61-50e6-9b57-9c3cdd121371")
-	)
-	(wire
-		(pts
-			(xy 304.8 120.65) (xy 299.72 120.65)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a5f202ab-fd5e-51f6-b7cb-731b7b8a1a94")
-	)
-	(wire
-		(pts
-			(xy 180.34 90.17) (xy 175.26 90.17)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ab3035fc-15d2-5f22-9825-a4f6fadc8701")
-	)
-	(wire
-		(pts
-			(xy 180.34 74.93) (xy 175.26 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ace997e1-7830-553c-aea4-241c324e86a2")
-	)
-	(wire
-		(pts
-			(xy 54.61 35.56) (xy 49.53 35.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ae1421b2-7fbc-518c-bf7c-f761ed7d76d6")
-	)
-	(wire
-		(pts
-			(xy 304.8 102.87) (xy 299.72 102.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aea7c14c-08c5-50f6-917d-5bacb43c9791")
-	)
-	(wire
-		(pts
-			(xy 54.61 74.93) (xy 49.53 74.93)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b3998772-a9c4-59a2-b2dc-a687a750e9de")
-	)
-	(wire
-		(pts
-			(xy 180.34 95.25) (xy 175.26 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b4cd4c1e-4956-52cf-b813-a1257e6176c7")
-	)
-	(wire
-		(pts
-			(xy 304.8 113.03) (xy 299.72 113.03)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b5a730d8-6b0f-527c-ba49-77909c5ac28c")
-	)
-	(wire
-		(pts
-			(xy 54.61 43.18) (xy 49.53 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bf573d06-cbba-55e7-915a-e325b33bb144")
-	)
-	(wire
-		(pts
-			(xy 304.8 87.63) (xy 299.72 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c38a55ba-035e-54c3-8df5-b0baa446d792")
-	)
-	(wire
-		(pts
-			(xy 304.8 38.1) (xy 299.72 38.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c5c481ed-2ee3-5dbe-8f40-427dc05a1c1d")
-	)
-	(wire
-		(pts
-			(xy 304.8 128.27) (xy 299.72 128.27)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c854fd72-51d4-5cd3-ae12-6101bf9bc61b")
-	)
-	(wire
-		(pts
-			(xy 304.8 82.55) (xy 299.72 82.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cdc45b17-4a8b-571a-88e9-b5deed260c19")
-	)
-	(wire
-		(pts
-			(xy 304.8 105.41) (xy 299.72 105.41)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d2d97d56-ef8b-5c37-aa3e-701e16fbfbf8")
-	)
-	(wire
-		(pts
-			(xy 54.61 77.47) (xy 49.53 77.47)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d740fec8-ac48-5599-964e-e6709574b785")
-	)
-	(wire
-		(pts
-			(xy 54.61 87.63) (xy 49.53 87.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d745a880-490c-5fbb-84f5-07f5ada7af6f")
-	)
-	(wire
-		(pts
-			(xy 304.8 95.25) (xy 299.72 95.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "df293fbb-b5cc-5abe-8348-247165aaacc6")
-	)
-	(wire
-		(pts
-			(xy 304.8 130.81) (xy 299.72 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eafbf80c-d99b-5012-ab92-065905c68b0f")
-	)
-	(wire
-		(pts
-			(xy 304.8 92.71) (xy 299.72 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ebc1880f-bb51-5555-97a2-9818659fafa9")
-	)
-	(wire
-		(pts
-			(xy 304.8 115.57) (xy 299.72 115.57)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f339f5c1-412e-58b2-95ca-721e1bebecd4")
-	)
-	(label "EXP_SPI_SCK"
-		(at 175.26 87.63 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "00c4f526-1a9e-5d50-b614-3493420280da")
-	)
-	(label "PWM7"
-		(at 49.53 87.63 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1344d709-adfc-54e5-a1f7-bbd143c394a5")
-	)
-	(label "EXP_SPI_MISO"
-		(at 299.72 85.09 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "189d1e2e-f2bb-5754-b3bc-b1b48f78bf2d")
-	)
-	(label "PWM4"
-		(at 299.72 110.49 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1bf91016-f3f6-5d19-8338-eb35d5ebf44d")
-	)
-	(label "EXP_SPI_MOSI"
-		(at 299.72 87.63 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "27bbd3d6-aa98-5c5a-bc73-475d072cd74e")
-	)
-	(label "EXP_SPI_MOSI"
-		(at 175.26 85.09 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "288030c8-5c71-5b36-827c-b425055e8b59")
-	)
-	(label "PWM2"
-		(at 49.53 74.93 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "32dbf2c7-989d-5426-8131-0cb928875812")
-	)
-	(label "UART_TX"
-		(at 175.26 97.79 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3390a05e-38e8-5f9c-8d88-d4f2b5c747da")
-	)
-	(label "INA_ALERT"
-		(at 299.72 97.79 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3ea4f4dd-e8c5-543b-9db6-b827b3974a1c")
-	)
-	(label "ARM_STATUS"
-		(at 299.72 33.02 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "43830da6-2d77-5300-9bd6-2b10d6519a15")
-	)
-	(label "I2C_SCL"
-		(at 175.26 90.17 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "48447196-1f6c-5d07-b343-f2dd055ee24b")
-	)
-	(label "PWM8"
-		(at 49.53 90.17 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4b8bd345-77f5-5ac7-a191-9fb61021f071")
-	)
-	(label "SERVO_EN_B"
-		(at 299.72 40.64 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "4c2d79fc-1868-5bea-ac24-0d9b2e8eefeb")
-	)
-	(label "SERVO_EN_A"
-		(at 299.72 38.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "55aab417-026c-5b87-82a3-01a6e6242dba")
-	)
-	(label "INA_ALERT"
-		(at 49.53 38.1 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "57e2dc0b-7553-5209-9b15-a3471598b23c")
-	)
-	(label "UART_RX"
-		(at 299.72 128.27 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "5e692906-c562-5e47-8d9b-2981d43e3690")
-	)
-	(label "PWM8"
-		(at 299.72 120.65 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "61b50d6b-852c-59e5-b9be-d5481f1e07a9")
-	)
-	(label "EXP_INT"
-		(at 175.26 77.47 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "64c861d0-2edb-5898-af87-ced6d9d7680e")
-	)
-	(label "EXP_SPI_SCK"
-		(at 299.72 90.17 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "651f1743-0247-5b4b-9a2c-4df3cef71961")
-	)
-	(label "UART_TX"
-		(at 49.53 43.18 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6521ad29-8390-599f-a35c-258da62747bc")
-	)
-	(label "EXP_INT"
-		(at 299.72 80.01 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "683d24cf-a387-5cab-a307-b7dfe6b8a060")
-	)
-	(label "PWM7"
-		(at 299.72 118.11 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6ae2c639-c10c-5eb5-9bf6-e87d46bd6c9e")
-	)
-	(label "PG_SERVO"
-		(at 299.72 35.56 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6d4c61fe-b142-530e-b9f3-2145fe366b15")
-	)
 	(label "I2C_SCL"
 		(at 49.53 33.02 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -897,48 +119,20 @@
 		)
 		(uuid "725a7eae-1f30-53dd-8f95-a0eba7236fa5")
 	)
-	(label "VBAT_SENSE"
-		(at 49.53 45.72 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 54.61 35.56)
+			(xy 49.53 35.56)
 		)
-		(uuid "751e6a8a-eb2c-56a3-ba41-ea0cc4ef7489")
-	)
-	(label "PWM1"
-		(at 299.72 102.87 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(uuid "75c39449-7010-5e5e-83d3-181b411e7f9b")
-	)
-	(label "VBAT_SENSE"
-		(at 299.72 133.35 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7e03ee80-8bbf-56aa-924a-9c30f8434ea5")
-	)
-	(label "PG_SERVO"
-		(at 299.72 100.33 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7ecc30d5-2781-56ab-96e9-44545094a796")
+		(uuid "ae1421b2-7fbc-518c-bf7c-f761ed7d76d6")
 	)
 	(label "I2C_SDA"
 		(at 49.53 35.56 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -947,178 +141,42 @@
 		)
 		(uuid "80934792-0560-5caa-88cc-cbbd3d1809bf")
 	)
-	(label "PWM4"
-		(at 49.53 80.01 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 54.61 38.1)
+			(xy 49.53 38.1)
 		)
-		(uuid "81b238b0-d1a3-5361-a8cc-2ef57ad52c74")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "27f2021f-aed4-50fb-acae-e8b7d9b08b0b")
 	)
-	(label "UART_RX"
-		(at 175.26 95.25 180)
+	(label "INA_ALERT"
+		(at 49.53 38.1 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "821a58b3-94a8-51f8-b095-c70a47520253")
+		(uuid "57e2dc0b-7553-5209-9b15-a3471598b23c")
 	)
-	(label "I2C_SDA"
-		(at 175.26 92.71 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 54.61 40.64)
+			(xy 49.53 40.64)
 		)
-		(uuid "8a614c5e-123e-59da-b4aa-bd88c3079bdd")
-	)
-	(label "PWM2"
-		(at 299.72 105.41 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+		(stroke
+			(width 0)
+			(type default)
 		)
-		(uuid "8c0e370f-edbe-54eb-8b81-8f1bbe136175")
-	)
-	(label "CAN_TX"
-		(at 175.26 74.93 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8ecfa1be-57c2-5a7c-925e-544026579b15")
-	)
-	(label "SERVO_EN_B"
-		(at 299.72 125.73 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "8f018bbf-ec4d-5436-8065-c0d7910f8e53")
-	)
-	(label "EXP_SPI_CS"
-		(at 175.26 80.01 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9100e4a8-2bc1-5779-86b2-af7ee935c28f")
-	)
-	(label "PWM5"
-		(at 49.53 82.55 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "9610039e-b409-5ff4-b6e7-2e1b4320b9a2")
-	)
-	(label "PWM6"
-		(at 49.53 85.09 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a3bf3d12-40a7-5c42-8fd5-bf34af0dd7f4")
-	)
-	(label "PWM6"
-		(at 299.72 115.57 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a67ed53d-b757-585b-9b66-df432bbd4b19")
-	)
-	(label "EXP_SPI_MISO"
-		(at 175.26 82.55 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ad2d80bc-f374-5b01-9ee7-a1ea03b144a3")
-	)
-	(label "UART_TX"
-		(at 299.72 130.81 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b109e759-461d-5fdd-bbc0-4c07bffd85c7")
-	)
-	(label "I2C_SDA"
-		(at 299.72 95.25 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b26684c9-841e-578d-a7f4-1dcc1e4930e6")
-	)
-	(label "CAN_RX"
-		(at 299.72 74.93 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "ba457199-e69a-5d55-93ce-fa4ec12f6c75")
-	)
-	(label "PWM3"
-		(at 299.72 107.95 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bacd6a05-de54-5210-b976-b3a2cd71f1fe")
-	)
-	(label "I2C_SCL"
-		(at 299.72 92.71 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c305057c-edc7-575c-8584-aca7e05eb2cd")
-	)
-	(label "PWM1"
-		(at 49.53 72.39 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "c876c3af-096d-573c-ad09-520429091df8")
+		(uuid "62f1f879-e5bb-5ef0-98fb-075bc3d723ca")
 	)
 	(label "UART_RX"
 		(at 49.53 40.64 180)
+		(fields_autoplaced yes)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1127,513 +185,49 @@
 		)
 		(uuid "cd7af6ad-5a14-5133-8e46-a92943b3e224")
 	)
-	(label "ARM_STATUS"
-		(at 299.72 72.39 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
+	(wire
+		(pts
+			(xy 54.61 43.18)
+			(xy 49.53 43.18)
 		)
-		(uuid "d1b6ed29-525a-5a36-b5dc-32ff6aad5785")
-	)
-	(label "SERVO_EN_A"
-		(at 299.72 123.19 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "d90a63cd-9214-5025-892d-4be4f3ac9e3f")
-	)
-	(label "CAN_TX"
-		(at 299.72 77.47 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "e26a16d5-ec6b-5b93-9fc9-1283e1c7fdeb")
-	)
-	(label "CAN_RX"
-		(at 175.26 72.39 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f28fa544-2eb4-5d11-98db-f0fe8f9a742e")
-	)
-	(label "PWM5"
-		(at 299.72 113.03 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f43f4e64-f588-56c7-8418-a29d20ba8ddd")
-	)
-	(label "PWM3"
-		(at 49.53 77.47 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f49a5a39-7f8c-5168-8771-d123fba221b7")
-	)
-	(label "EXP_SPI_CS"
-		(at 299.72 82.55 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "f5555267-13a2-5449-922a-114372706c13")
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 289.56 234.95 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "889e3cc2-c086-5bee-86c5-d5d41430650a")
-		(property "Reference" "H3"
-			(at 289.56 229.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "M2.5"
-			(at 289.56 231.775 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
-			(at 289.56 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 289.56 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)"
-			(at 289.56 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "N/A (PCB feature)"
-			(at 289.56 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "N/A"
-			(at 289.56 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" ""
-			(at 289.56 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
-					(reference "H3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 309.88 234.95 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "d3f1b2f6-f58a-5213-b158-69afe398899a")
-		(property "Reference" "H4"
-			(at 309.88 229.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "M2.5"
-			(at 309.88 231.775 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
-			(at 309.88 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 309.88 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)"
-			(at 309.88 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "N/A (PCB feature)"
-			(at 309.88 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "N/A"
-			(at 309.88 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" ""
-			(at 309.88 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
-					(reference "H4")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 270.51 234.95 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "ea5122b9-bf42-5d76-b737-7a10798405a2")
-		(property "Reference" "H2"
-			(at 270.51 229.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "M2.5"
-			(at 270.51 231.775 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
-			(at 270.51 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 270.51 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)"
-			(at 270.51 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "N/A (PCB feature)"
-			(at 270.51 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "N/A"
-			(at 270.51 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" ""
-			(at 270.51 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
-					(reference "H2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 250.19 234.95 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f0b54506-e928-5f12-a905-d7972c5a1b3c")
-		(property "Reference" "H1"
-			(at 250.19 229.87 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "M2.5"
-			(at 250.19 231.775 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
-			(at 250.19 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 250.19 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)"
-			(at 250.19 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Manufacturer" "N/A (PCB feature)"
-			(at 250.19 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MPN" "N/A"
-			(at 250.19 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "LCSC" ""
-			(at 250.19 234.95 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
-					(reference "H1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(sheet
-		(at 304.8 30.48)
-		(size 49.53 12.7)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
 		(stroke
-			(width 0.1524)
-			(type solid)
+			(width 0)
+			(type default)
 		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "36ca2d39-ecec-5764-9eec-e8e56ecb85c0")
-		(property "Sheetname" "servo_power"
-			(at 304.8 29.78 0)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left bottom)
+		(uuid "bf573d06-cbba-55e7-915a-e325b33bb144")
+	)
+	(label "UART_TX"
+		(at 49.53 43.18 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(property "Sheetfile" "servo_power.kicad_sch"
-			(at 304.8 43.78 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
+		(uuid "6521ad29-8390-599f-a35c-258da62747bc")
+	)
+	(wire
+		(pts
+			(xy 54.61 45.72)
+			(xy 49.53 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9acd287d-0f3d-58e5-8864-f40394b15cc7")
+	)
+	(label "VBAT_SENSE"
+		(at 49.53 45.72 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(pin "ARM_STATUS" passive
-			(at 304.8 33.02 180)
-			(uuid "bb046991-9407-5113-817f-02a154fc61cf")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "PG_SERVO" passive
-			(at 304.8 35.56 180)
-			(uuid "5c3a401e-856d-58d0-bd38-7b8dbbe4a7b9")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "SERVO_EN_A" passive
-			(at 304.8 38.1 180)
-			(uuid "47295b73-c4ea-54c2-8a9a-f462ddd10a4c")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "SERVO_EN_B" passive
-			(at 304.8 40.64 180)
-			(uuid "543d686f-23c9-5095-b415-d36556cc2eb6")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
-					(page "4")
-				)
-			)
-		)
+		(uuid "751e6a8a-eb2c-56a3-ba41-ea0cc4ef7489")
 	)
 	(sheet
 		(at 54.61 30.48)
@@ -1648,7 +242,7 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "44a07cad-8b82-5a4d-a57b-aacb85a3f346")
 		(property "Sheetname" "power_input"
@@ -1738,6 +332,758 @@
 		)
 	)
 	(sheet
+		(at 180.34 30.48)
+		(size 49.53 10.16)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "b0663f59-e3a7-52bb-90ce-f3565d653da8")
+		(property "Sheetname" "logic_power"
+			(at 180.34 29.78 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "logic_power.kicad_sch"
+			(at 180.34 41.24 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
+					(page "3")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 304.8 33.02)
+			(xy 299.72 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "131c4d66-43cd-568f-87f8-dc5e5b8f2d23")
+	)
+	(label "ARM_STATUS"
+		(at 299.72 33.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "43830da6-2d77-5300-9bd6-2b10d6519a15")
+	)
+	(wire
+		(pts
+			(xy 304.8 35.56)
+			(xy 299.72 35.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3b4ed31-be61-50e6-9b57-9c3cdd121371")
+	)
+	(label "PG_SERVO"
+		(at 299.72 35.56 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6d4c61fe-b142-530e-b9f3-2145fe366b15")
+	)
+	(wire
+		(pts
+			(xy 304.8 38.1)
+			(xy 299.72 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c5c481ed-2ee3-5dbe-8f40-427dc05a1c1d")
+	)
+	(label "SERVO_EN_A"
+		(at 299.72 38.1 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "55aab417-026c-5b87-82a3-01a6e6242dba")
+	)
+	(wire
+		(pts
+			(xy 304.8 40.64)
+			(xy 299.72 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "58ce79d7-2129-5603-9f2b-f8d4a20edee4")
+	)
+	(label "SERVO_EN_B"
+		(at 299.72 40.64 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4c2d79fc-1868-5bea-ac24-0d9b2e8eefeb")
+	)
+	(sheet
+		(at 304.8 30.48)
+		(size 49.53 12.7)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "36ca2d39-ecec-5764-9eec-e8e56ecb85c0")
+		(property "Sheetname" "servo_power"
+			(at 304.8 29.78 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "servo_power.kicad_sch"
+			(at 304.8 43.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "ARM_STATUS" passive
+			(at 304.8 33.02 180)
+			(uuid "bb046991-9407-5113-817f-02a154fc61cf")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PG_SERVO" passive
+			(at 304.8 35.56 180)
+			(uuid "5c3a401e-856d-58d0-bd38-7b8dbbe4a7b9")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SERVO_EN_A" passive
+			(at 304.8 38.1 180)
+			(uuid "47295b73-c4ea-54c2-8a9a-f462ddd10a4c")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "SERVO_EN_B" passive
+			(at 304.8 40.64 180)
+			(uuid "543d686f-23c9-5095-b415-d36556cc2eb6")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
+					(page "4")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 54.61 72.39)
+			(xy 49.53 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "770a4a19-1336-5f27-a518-ce8dff257b7d")
+	)
+	(label "PWM1"
+		(at 49.53 72.39 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c876c3af-096d-573c-ad09-520429091df8")
+	)
+	(wire
+		(pts
+			(xy 54.61 74.93)
+			(xy 49.53 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b3998772-a9c4-59a2-b2dc-a687a750e9de")
+	)
+	(label "PWM2"
+		(at 49.53 74.93 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "32dbf2c7-989d-5426-8131-0cb928875812")
+	)
+	(wire
+		(pts
+			(xy 54.61 77.47)
+			(xy 49.53 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d740fec8-ac48-5599-964e-e6709574b785")
+	)
+	(label "PWM3"
+		(at 49.53 77.47 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f49a5a39-7f8c-5168-8771-d123fba221b7")
+	)
+	(wire
+		(pts
+			(xy 54.61 80.01)
+			(xy 49.53 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b907195-e10c-5040-a39d-729103de5797")
+	)
+	(label "PWM4"
+		(at 49.53 80.01 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "81b238b0-d1a3-5361-a8cc-2ef57ad52c74")
+	)
+	(wire
+		(pts
+			(xy 54.61 82.55)
+			(xy 49.53 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8cd9606b-3b48-5311-9623-73322dd48fa9")
+	)
+	(label "PWM5"
+		(at 49.53 82.55 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9610039e-b409-5ff4-b6e7-2e1b4320b9a2")
+	)
+	(wire
+		(pts
+			(xy 54.61 85.09)
+			(xy 49.53 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24a7a3b9-6966-5aa7-8c84-c09de1c20360")
+	)
+	(label "PWM6"
+		(at 49.53 85.09 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a3bf3d12-40a7-5c42-8fd5-bf34af0dd7f4")
+	)
+	(wire
+		(pts
+			(xy 54.61 87.63)
+			(xy 49.53 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d745a880-490c-5fbb-84f5-07f5ada7af6f")
+	)
+	(label "PWM7"
+		(at 49.53 87.63 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1344d709-adfc-54e5-a1f7-bbd143c394a5")
+	)
+	(wire
+		(pts
+			(xy 54.61 90.17)
+			(xy 49.53 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "787a463b-da64-54b4-b27b-acaf9be0cde6")
+	)
+	(label "PWM8"
+		(at 49.53 90.17 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4b8bd345-77f5-5ac7-a191-9fb61021f071")
+	)
+	(sheet
+		(at 54.61 69.85)
+		(size 49.53 22.86)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "64436caa-48d6-5c1c-8321-79003816434d")
+		(property "Sheetname" "servo_outputs"
+			(at 54.61 69.15 0)
+			(effects
+				(font
+					(size 1.524 1.524)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "servo_outputs.kicad_sch"
+			(at 54.61 93.31 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(pin "PWM1" passive
+			(at 54.61 72.39 180)
+			(uuid "7086b3a6-489b-5af6-b724-24fa7765acf1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PWM2" passive
+			(at 54.61 74.93 180)
+			(uuid "87c5e745-7dc2-5608-b21e-712fcbb9a0a8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PWM3" passive
+			(at 54.61 77.47 180)
+			(uuid "097e62f7-12eb-5966-bc71-caa92f13d41b")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PWM4" passive
+			(at 54.61 80.01 180)
+			(uuid "5a725ebc-12ac-5dd8-8916-7df589b0b1f3")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PWM5" passive
+			(at 54.61 82.55 180)
+			(uuid "3173e766-d8a5-5630-95b8-03485bd6ff85")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PWM6" passive
+			(at 54.61 85.09 180)
+			(uuid "d5d95002-acd7-5ab7-8a46-3e7ff0312e20")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PWM7" passive
+			(at 54.61 87.63 180)
+			(uuid "3e1e0272-7073-50f5-8cca-ed9bcd20f911")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "PWM8" passive
+			(at 54.61 90.17 180)
+			(uuid "260c07a6-5314-5f27-8345-86ef1be745d1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
+					(page "5")
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 180.34 72.39)
+			(xy 175.26 72.39)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5db4d971-e9ea-56a0-b47b-765c4e4e086a")
+	)
+	(label "CAN_RX"
+		(at 175.26 72.39 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f28fa544-2eb4-5d11-98db-f0fe8f9a742e")
+	)
+	(wire
+		(pts
+			(xy 180.34 74.93)
+			(xy 175.26 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ace997e1-7830-553c-aea4-241c324e86a2")
+	)
+	(label "CAN_TX"
+		(at 175.26 74.93 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8ecfa1be-57c2-5a7c-925e-544026579b15")
+	)
+	(wire
+		(pts
+			(xy 180.34 77.47)
+			(xy 175.26 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "195fcd91-91e7-5071-9b18-eee333125e5a")
+	)
+	(label "EXP_INT"
+		(at 175.26 77.47 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "64c861d0-2edb-5898-af87-ced6d9d7680e")
+	)
+	(wire
+		(pts
+			(xy 180.34 80.01)
+			(xy 175.26 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8ecb0803-16c3-5c49-a4ea-d0999f9fca73")
+	)
+	(label "EXP_SPI_CS"
+		(at 175.26 80.01 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "9100e4a8-2bc1-5779-86b2-af7ee935c28f")
+	)
+	(wire
+		(pts
+			(xy 180.34 82.55)
+			(xy 175.26 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "957af0fd-c32c-5cfe-8223-d1b4c7ac2a88")
+	)
+	(label "EXP_SPI_MISO"
+		(at 175.26 82.55 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ad2d80bc-f374-5b01-9ee7-a1ea03b144a3")
+	)
+	(wire
+		(pts
+			(xy 180.34 85.09)
+			(xy 175.26 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1d151b59-bb35-5ab9-9f37-d90077f73bc7")
+	)
+	(label "EXP_SPI_MOSI"
+		(at 175.26 85.09 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "288030c8-5c71-5b36-827c-b425055e8b59")
+	)
+	(wire
+		(pts
+			(xy 180.34 87.63)
+			(xy 175.26 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "226553e0-7a2f-5900-8c8d-34180335ec4c")
+	)
+	(label "EXP_SPI_SCK"
+		(at 175.26 87.63 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "00c4f526-1a9e-5d50-b614-3493420280da")
+	)
+	(wire
+		(pts
+			(xy 180.34 90.17)
+			(xy 175.26 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab3035fc-15d2-5f22-9825-a4f6fadc8701")
+	)
+	(label "I2C_SCL"
+		(at 175.26 90.17 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "48447196-1f6c-5d07-b343-f2dd055ee24b")
+	)
+	(wire
+		(pts
+			(xy 180.34 92.71)
+			(xy 175.26 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "019db35c-ec19-527c-a4b2-30ca419b40d9")
+	)
+	(label "I2C_SDA"
+		(at 175.26 92.71 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8a614c5e-123e-59da-b4aa-bd88c3079bdd")
+	)
+	(wire
+		(pts
+			(xy 180.34 95.25)
+			(xy 175.26 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4cd4c1e-4956-52cf-b813-a1257e6176c7")
+	)
+	(label "UART_RX"
+		(at 175.26 95.25 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "821a58b3-94a8-51f8-b095-c70a47520253")
+	)
+	(wire
+		(pts
+			(xy 180.34 97.79)
+			(xy 175.26 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "72851e68-fa56-5567-b132-3d537eac7c20")
+	)
+	(label "UART_TX"
+		(at 175.26 97.79 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3390a05e-38e8-5f9c-8d88-d4f2b5c747da")
+	)
+	(sheet
 		(at 180.34 69.85)
 		(size 49.53 30.48)
 		(exclude_from_sim no)
@@ -1750,7 +1096,7 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "5c4bd815-0760-5c66-bbcb-2739808728c9")
 		(property "Sheetname" "can_expansion"
@@ -1889,169 +1235,555 @@
 			)
 		)
 	)
-	(sheet
-		(at 54.61 69.85)
-		(size 49.53 22.86)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
+	(wire
+		(pts
+			(xy 304.8 72.39)
+			(xy 299.72 72.39)
+		)
 		(stroke
-			(width 0.1524)
-			(type solid)
+			(width 0)
+			(type default)
 		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "64436caa-48d6-5c1c-8321-79003816434d")
-		(property "Sheetname" "servo_outputs"
-			(at 54.61 69.15 0)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "servo_outputs.kicad_sch"
-			(at 54.61 93.31 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(pin "PWM1" passive
-			(at 54.61 72.39 180)
-			(uuid "7086b3a6-489b-5af6-b724-24fa7765acf1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "PWM2" passive
-			(at 54.61 74.93 180)
-			(uuid "87c5e745-7dc2-5608-b21e-712fcbb9a0a8")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "PWM3" passive
-			(at 54.61 77.47 180)
-			(uuid "097e62f7-12eb-5966-bc71-caa92f13d41b")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "PWM4" passive
-			(at 54.61 80.01 180)
-			(uuid "5a725ebc-12ac-5dd8-8916-7df589b0b1f3")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "PWM5" passive
-			(at 54.61 82.55 180)
-			(uuid "3173e766-d8a5-5630-95b8-03485bd6ff85")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "PWM6" passive
-			(at 54.61 85.09 180)
-			(uuid "d5d95002-acd7-5ab7-8a46-3e7ff0312e20")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "PWM7" passive
-			(at 54.61 87.63 180)
-			(uuid "3e1e0272-7073-50f5-8cca-ed9bcd20f911")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "PWM8" passive
-			(at 54.61 90.17 180)
-			(uuid "260c07a6-5314-5f27-8345-86ef1be745d1")
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
-					(page "5")
-				)
-			)
-		)
+		(uuid "45a06ca4-c50d-55ab-a53b-309a8f4c8c59")
 	)
-	(sheet
-		(at 180.34 30.48)
-		(size 49.53 10.16)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
+	(label "ARM_STATUS"
+		(at 299.72 72.39 180)
 		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d1b6ed29-525a-5a36-b5dc-32ff6aad5785")
+	)
+	(wire
+		(pts
+			(xy 304.8 74.93)
+			(xy 299.72 74.93)
+		)
 		(stroke
-			(width 0.1524)
-			(type solid)
+			(width 0)
+			(type default)
 		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "b0663f59-e3a7-52bb-90ce-f3565d653da8")
-		(property "Sheetname" "logic_power"
-			(at 180.34 29.78 0)
-			(effects
-				(font
-					(size 1.524 1.524)
-				)
-				(justify left bottom)
+		(uuid "4ed81f56-4a18-548d-9a01-7c8ec1ac2d69")
+	)
+	(label "CAN_RX"
+		(at 299.72 74.93 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(property "Sheetfile" "logic_power.kicad_sch"
-			(at 180.34 41.24 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
+		(uuid "ba457199-e69a-5d55-93ce-fa4ec12f6c75")
+	)
+	(wire
+		(pts
+			(xy 304.8 77.47)
+			(xy 299.72 77.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "278bad10-2993-5972-9783-4c72f8c553e5")
+	)
+	(label "CAN_TX"
+		(at 299.72 77.47 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
-		(instances
-			(project "power_io"
-				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
-					(page "3")
-				)
+		(uuid "e26a16d5-ec6b-5b93-9fc9-1283e1c7fdeb")
+	)
+	(wire
+		(pts
+			(xy 304.8 80.01)
+			(xy 299.72 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31e95b0b-fa4f-5a52-ac61-652c0d60a98d")
+	)
+	(label "EXP_INT"
+		(at 299.72 80.01 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
 			)
+			(justify right bottom)
 		)
+		(uuid "683d24cf-a387-5cab-a307-b7dfe6b8a060")
+	)
+	(wire
+		(pts
+			(xy 304.8 82.55)
+			(xy 299.72 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cdc45b17-4a8b-571a-88e9-b5deed260c19")
+	)
+	(label "EXP_SPI_CS"
+		(at 299.72 82.55 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f5555267-13a2-5449-922a-114372706c13")
+	)
+	(wire
+		(pts
+			(xy 304.8 85.09)
+			(xy 299.72 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "308f5fd5-bfc9-5775-b4f6-83b66d1d2cc0")
+	)
+	(label "EXP_SPI_MISO"
+		(at 299.72 85.09 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "189d1e2e-f2bb-5754-b3bc-b1b48f78bf2d")
+	)
+	(wire
+		(pts
+			(xy 304.8 87.63)
+			(xy 299.72 87.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c38a55ba-035e-54c3-8df5-b0baa446d792")
+	)
+	(label "EXP_SPI_MOSI"
+		(at 299.72 87.63 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "27bbd3d6-aa98-5c5a-bc73-475d072cd74e")
+	)
+	(wire
+		(pts
+			(xy 304.8 90.17)
+			(xy 299.72 90.17)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "73d67976-4043-5326-a3e2-305dd785efe5")
+	)
+	(label "EXP_SPI_SCK"
+		(at 299.72 90.17 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "651f1743-0247-5b4b-9a2c-4df3cef71961")
+	)
+	(wire
+		(pts
+			(xy 304.8 92.71)
+			(xy 299.72 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ebc1880f-bb51-5555-97a2-9818659fafa9")
+	)
+	(label "I2C_SCL"
+		(at 299.72 92.71 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c305057c-edc7-575c-8584-aca7e05eb2cd")
+	)
+	(wire
+		(pts
+			(xy 304.8 95.25)
+			(xy 299.72 95.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "df293fbb-b5cc-5abe-8348-247165aaacc6")
+	)
+	(label "I2C_SDA"
+		(at 299.72 95.25 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b26684c9-841e-578d-a7f4-1dcc1e4930e6")
+	)
+	(wire
+		(pts
+			(xy 304.8 97.79)
+			(xy 299.72 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "591439b3-c944-5b48-ab63-40aee67d80a9")
+	)
+	(label "INA_ALERT"
+		(at 299.72 97.79 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3ea4f4dd-e8c5-543b-9db6-b827b3974a1c")
+	)
+	(wire
+		(pts
+			(xy 304.8 100.33)
+			(xy 299.72 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2576a39c-ed19-579d-9296-2cc8a41dae93")
+	)
+	(label "PG_SERVO"
+		(at 299.72 100.33 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7ecc30d5-2781-56ab-96e9-44545094a796")
+	)
+	(wire
+		(pts
+			(xy 304.8 102.87)
+			(xy 299.72 102.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aea7c14c-08c5-50f6-917d-5bacb43c9791")
+	)
+	(label "PWM1"
+		(at 299.72 102.87 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "75c39449-7010-5e5e-83d3-181b411e7f9b")
+	)
+	(wire
+		(pts
+			(xy 304.8 105.41)
+			(xy 299.72 105.41)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d2d97d56-ef8b-5c37-aa3e-701e16fbfbf8")
+	)
+	(label "PWM2"
+		(at 299.72 105.41 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8c0e370f-edbe-54eb-8b81-8f1bbe136175")
+	)
+	(wire
+		(pts
+			(xy 304.8 107.95)
+			(xy 299.72 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2766670c-e993-5e95-ad3f-247ddbdc846d")
+	)
+	(label "PWM3"
+		(at 299.72 107.95 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "bacd6a05-de54-5210-b976-b3a2cd71f1fe")
+	)
+	(wire
+		(pts
+			(xy 304.8 110.49)
+			(xy 299.72 110.49)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "69e7c062-4c44-5662-bef9-3e2b4367ee78")
+	)
+	(label "PWM4"
+		(at 299.72 110.49 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1bf91016-f3f6-5d19-8338-eb35d5ebf44d")
+	)
+	(wire
+		(pts
+			(xy 304.8 113.03)
+			(xy 299.72 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5a730d8-6b0f-527c-ba49-77909c5ac28c")
+	)
+	(label "PWM5"
+		(at 299.72 113.03 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f43f4e64-f588-56c7-8418-a29d20ba8ddd")
+	)
+	(wire
+		(pts
+			(xy 304.8 115.57)
+			(xy 299.72 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f339f5c1-412e-58b2-95ca-721e1bebecd4")
+	)
+	(label "PWM6"
+		(at 299.72 115.57 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a67ed53d-b757-585b-9b66-df432bbd4b19")
+	)
+	(wire
+		(pts
+			(xy 304.8 118.11)
+			(xy 299.72 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "08661eb3-b24f-5561-9f23-3bfe1497d5e8")
+	)
+	(label "PWM7"
+		(at 299.72 118.11 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6ae2c639-c10c-5eb5-9bf6-e87d46bd6c9e")
+	)
+	(wire
+		(pts
+			(xy 304.8 120.65)
+			(xy 299.72 120.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a5f202ab-fd5e-51f6-b7cb-731b7b8a1a94")
+	)
+	(label "PWM8"
+		(at 299.72 120.65 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "61b50d6b-852c-59e5-b9be-d5481f1e07a9")
+	)
+	(wire
+		(pts
+			(xy 304.8 123.19)
+			(xy 299.72 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1956497e-9661-5109-b649-f4b642527f0b")
+	)
+	(label "SERVO_EN_A"
+		(at 299.72 123.19 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "d90a63cd-9214-5025-892d-4be4f3ac9e3f")
+	)
+	(wire
+		(pts
+			(xy 304.8 125.73)
+			(xy 299.72 125.73)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "07ffec3d-849e-5854-b91f-75a6e89e8dbc")
+	)
+	(label "SERVO_EN_B"
+		(at 299.72 125.73 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "8f018bbf-ec4d-5436-8065-c0d7910f8e53")
+	)
+	(wire
+		(pts
+			(xy 304.8 128.27)
+			(xy 299.72 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c854fd72-51d4-5cd3-ae12-6101bf9bc61b")
+	)
+	(label "UART_RX"
+		(at 299.72 128.27 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5e692906-c562-5e47-8d9b-2981d43e3690")
+	)
+	(wire
+		(pts
+			(xy 304.8 130.81)
+			(xy 299.72 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "eafbf80c-d99b-5012-ab92-065905c68b0f")
+	)
+	(label "UART_TX"
+		(at 299.72 130.81 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b109e759-461d-5fdd-bbc0-4c07bffd85c7")
+	)
+	(wire
+		(pts
+			(xy 304.8 133.35)
+			(xy 299.72 133.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "54d52843-2e68-5cad-94ff-0bb36c93f80e")
+	)
+	(label "VBAT_SENSE"
+		(at 299.72 133.35 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "7e03ee80-8bbf-56aa-924a-9c30f8434ea5")
 	)
 	(sheet
 		(at 304.8 69.85)
@@ -2066,7 +1798,7 @@
 			(type solid)
 		)
 		(fill
-			(color 0 0 0 0.0000)
+			(color 0 0 0 0)
 		)
 		(uuid "d07bb92f-5909-56e8-a214-6d3969f03c19")
 		(property "Sheetname" "stack_interface"
@@ -2344,6 +2076,382 @@
 				)
 			)
 		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 250.19 234.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f0b54506-e928-5f12-a905-d7972c5a1b3c")
+		(property "Reference" "H1"
+			(at 250.19 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 250.19 231.775 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 250.19 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 250.19 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)"
+			(at 250.19 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "N/A (PCB feature)"
+			(at 250.19 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "N/A"
+			(at 250.19 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 250.19 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
+					(reference "H1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 270.51 234.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "ea5122b9-bf42-5d76-b737-7a10798405a2")
+		(property "Reference" "H2"
+			(at 270.51 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 270.51 231.775 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 270.51 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 270.51 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)"
+			(at 270.51 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "N/A (PCB feature)"
+			(at 270.51 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "N/A"
+			(at 270.51 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 270.51 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
+					(reference "H2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 289.56 234.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "889e3cc2-c086-5bee-86c5-d5d41430650a")
+		(property "Reference" "H3"
+			(at 289.56 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 289.56 231.775 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 289.56 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 289.56 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)"
+			(at 289.56 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "N/A (PCB feature)"
+			(at 289.56 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "N/A"
+			(at 289.56 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 289.56 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
+					(reference "H3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Mechanical:MountingHole")
+		(at 309.88 234.95 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d3f1b2f6-f58a-5213-b158-69afe398899a")
+		(property "Reference" "H4"
+			(at 309.88 229.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "M2.5"
+			(at 309.88 231.775 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5"
+			(at 309.88 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 309.88 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)"
+			(at 309.88 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "N/A (PCB feature)"
+			(at 309.88 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "N/A"
+			(at 309.88 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" ""
+			(at 309.88 234.95 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382"
+					(reference "H4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text_box "BOARD NOTES - RocketX Avionics Power/IO board rev A\n- Outline: round, Ø70 mm (3-board stack in 3-inch / 76 mm ID non-conductive airframe)\n- Stack-up: 4 layers, 2 oz copper (outer), GND plane on L2\n- Mounting: 4x M2.5 holes (H1-H4, NPTH 2.7 mm) on Ø60 mm bolt circle, 90° spacing\n- Input: 2S-3S LiPo 6.0-12.6 V (XT30) and pad/umbilical supply (JST GH 6p), eFuse ORed\n\nRAILS\n  VBAT_PROT  6.0-12.6 V  eFuse ORed battery (5.5 A) / pad (2 A), UV on 5.54 V / off 5.03 V, OV 14.36 V\n  +5V_LOGIC  5.0 V 1 A   TPS62163 -> core stack, CAN, expansion\n  +3V3_EXP   3.3 V 0.5 A TLV75533 -> expansion port + local 3.3 V logic\n  SERVO_A    6.0 V 3 A     TPS62130 -> CH1-4, enable = SERVO_EN_A AND ARM\n  SERVO_B    6.0 V 3 A     TPS62130 -> CH5-8, enable = SERVO_EN_B AND ARM\n\nPROTECTION: every external connector: PTC on power pins (battery/pad: eFuse), TVS/ESD on every\nnon-GND pin (>= +-8 kV contact), series R on signals. Parts on VBAT nets rated >= 17 V.\nSheet pins on this page connect by label name; global rails use power symbols."
+		(exclude_from_sim no)
+		(at 20 205 0)
+		(size 205 72)
+		(margins 1.5 1.5 1.5 1.5)
+		(stroke
+			(width 0.2)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "abe034da-1e2a-5baf-b64a-f4a297fdfe13")
 	)
 	(sheet_instances
 		(path "/"

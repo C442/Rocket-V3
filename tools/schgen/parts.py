@@ -11,6 +11,12 @@ LITTELFUSE_SMF = "https://www.littelfuse.com/media?resourcetype=datasheets&itemi
 LCSC = {
     "5019": "C238131",
     "BM15B-GHS-TBT": "C20089180",
+    "BM02B-GHS-TBT": "C161690",
+    "BM03B-GHS-TBT": "C161691",
+    "BM04B-GHS-TBT": "C161692",
+    "BM06B-GHS-TBT": "C189892",
+    "BM14B-GHS-TBT": "C265384",
+    "XT30UPB-M": "C428721",
     "SM02B-GHS-TB": "C189893",
     "SM03B-GHS-TB": "C514175",
     "SM04B-GHS-TB": "C20584968",
@@ -227,9 +233,9 @@ def CONN(mpn, n):
 
 
 def XT30():
-    return _fin(P("Connector_Generic:Conn_01x02", "XT30PW-M", "Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal",
-                  "https://www.tme.eu/Document/6eb2005a51a52592b3f19e8a450c54c8/XT30PW-M.pdf",
-                  "XT30 male right-angle PCB battery connector (pad 1 = -, pad 2 = +)", "Changzhou Amass", "XT30PW-M"))
+    return _fin(P("Connector_Generic:Conn_01x02", "XT30UPB-M", "Connector_AMASS:AMASS_XT30UPB-M_1x02_P5.0mm_Vertical",
+                  "https://www.lcsc.com/datasheet/C428721.pdf",
+                  "XT30 male vertical PCB battery connector, THT (pad 1 = -, pad 2 = +)", "Changzhou Amass", "XT30UPB-M"))
 
 
 # ---------------- ICs ----------------

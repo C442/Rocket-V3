@@ -129,7 +129,7 @@ def power_input():
     s.text("Pad / umbilical input (JST GH 6p) - TVS - eFuse U102 (I_LIM 2.0 A) - VBAT_PROT; UART with ESD + 100R",
            20, y0, 2.0, True)
     R2 = y0 + 17.78
-    jp = w.part("J102", P.CONN("SM06B-GHS-TB", 6), 30.48, R2 + 5.08,
+    jp = w.part("J102", P.CONN("BM06B-GHS-TBT", 6), 30.48, R2 + 5.08,
                 {"1": "PAD_V_IN", "2": "PAD_V_IN", "3": "~GND", "4": "~GND", "5": "UMB_TX_C", "6": "UMB_RX_C"},
                 mirror="y")
     s.move_field("J102", "Reference", 33.02, R2 - 3.81, "right")
@@ -204,7 +204,7 @@ def power_input():
         "  Shunt 10 mOhm: 0.30 W at 5.5 A (WSLP1206 rated 1 W).\n"
         "- UMB UART shares the stack UART_TX/UART_RX with the expansion port (no free stack pins);\n"
         "  expansion RX series resistor R505 is DNP by default (see can_expansion).\n"
-        "- XT30PW-M: KiCad footprint marks pad 1 '-' / pad 2 '+'; Amass drawing has no polarity mark -> verify on part.")
+        "- XT30UPB-M (vertical THT, faces aft from the bottom side): KiCad footprint marks pad 1 '-' / pad 2 '+' -> verify on part.")
     # ---------------- Ben's block layout
     s.drop_texts(keep=("DESIGN NOTES",))
     s.move((255, 30, 300, 70, 53.34, 24.13),          # VBAT_SENSE
@@ -372,7 +372,7 @@ def servo_power():
     y0 = 93.98
     ya = y0 + 25.4
     xj = x0r + 7.62
-    j = w.part("J301", P.CONN("SM02B-GHS-TB", 2), xj + 2.54, ya - 5.08, {"1": "GND", "2": "~ARM_SENSE"}, rot=90)
+    j = w.part("J301", P.CONN("BM02B-GHS-TBT", 2), xj + 2.54, ya - 5.08, {"1": "GND", "2": "~ARM_SENSE"}, rot=90)
     s.move_field("J301", "Reference", xj - 3.81, ya - 7.62, "right")
     s.move_field("J301", "Value", xj - 3.81, ya - 5.08, "right")
     sen = j["2"]
@@ -446,7 +446,7 @@ def servo_outputs():
             s.move_field("F%d" % (400 + ch), "Value", xb + 57.15, yc + 6.35)
             w.path((xb, yc), fl)
             w.path(fr, (xj, yc))
-            j = w.part("J%d" % (400 + ch), P.CONN("SM03B-GHS-TB", 3), xj + 7.62, yc,
+            j = w.part("J%d" % (400 + ch), P.CONN("BM03B-GHS-TBT", 3), xj + 7.62, yc,
                        {"1": "~SIG%d" % ch, "2": "~VS%d" % ch, "3": "~GND"})
             w.gnd(xj, yc + 2.54, text=False)
             s.move_field("J%d" % (400 + ch), "Reference", xj + 10.16, yc - 1.27, "left")
@@ -539,7 +539,7 @@ def can_expansion():
     w.path((xb, yl), (xb, e["2"][1]), e["2"])
     # connector, pins down: CANH shallowest, CANL, GND, +5V deepest
     xj1 = xb + 33.02
-    j = w.part("J501", P.CONN("SM04B-GHS-TB", 4), xj1 + 2.54, hy - 12.7, {"1": "~CANH", "2": "~CANL", "3": "GND",
+    j = w.part("J501", P.CONN("BM04B-GHS-TBT", 4), xj1 + 2.54, hy - 12.7, {"1": "~CANH", "2": "~CANL", "3": "GND",
                                                                         "4": "~CAN_5V_F"}, rot=90)
     s.move_field("J501", "Reference", xj1 - 3.81, hy - 15.24, "right")
     s.move_field("J501", "Value", xj1 - 3.81, hy - 12.7, "right")
@@ -560,7 +560,7 @@ def can_expansion():
     jn = {"1": "~EXP_VBAT_F", "2": "~EXP_5V_F", "3": "~EXP_3V3_F", "4": "~GND", "5": "~^I2C_SDA", "6": "~^I2C_SCL",
           "7": "~EXP_TX_C", "8": "~EXP_RX_C", "9": "~EXP_INT_C", "10": "~GND", "11": "~EXP_SCK_C",
           "12": "~EXP_MOSI_C", "13": "~EXP_MISO_C", "14": "~EXP_CS_C"}
-    j = w.part("J502", P.CONN("SM14B-GHS-TB", 14), XS + 7.62, Y1 + 15.24, jn)
+    j = w.part("J502", P.CONN("BM14B-GHS-TBT", 14), XS + 7.62, Y1 + 15.24, jn)
     s.move_field("J502", "Reference", XS + 10.16, Y1 - 3.81, "left")
     s.move_field("J502", "Value", XS + 10.16, Y1 - 1.27, "left")
 
@@ -645,7 +645,7 @@ def can_expansion():
         "  STB pulled low (10k) = normal mode. TXD/STB have internal pull-ups (recessive / standby when floating).\n"
         "- Split termination 2x 60.4R + 4.7 nF, normally-open solder jumpers: bridge BOTH JP501 and JP502 to enable the 120 Ohm termination (board at a bus end).\n"
         "- ESD2CAN24DBZRQ1 (+-24 V working, +-30 kV contact) on CANH/CANL. CAN +5V through 0.5 A PTC + SMF5.0A.\n"
-        "- Expansion connector: SM14B-GHS-TB (14 pins) instead of SM12B: the required list is 14 signals\n"
+        "- Expansion connector: BM14B-GHS-TBT (14 pins) instead of 12: the required list is 14 signals\n"
         "  (VBAT, +5V, +3V3, 2x GND, SDA, SCL, TX, RX, SCK, MOSI, MISO, CS, INT).\n"
         "- EXP VBAT via MF-MSMF110/24X-2 (24 V): MF-MSMF110/16X is only 16 V, below the 17 V VBAT rating rule.\n"
         "  Its I_max is 20 A; the battery eFuse limits fault current to ~5.5 A (fast trip 11 A).\n"
