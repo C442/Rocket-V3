@@ -699,8 +699,9 @@ def stack_interface():
     # ---- test points: rails with the symbol on top, GND below, I2C to labels
     s.text("Test points (every rail + I2C)", 15.24, 132.08, 2.0, True)
     x = 25.4
-    for ref, n in (("TP601", "VBAT_PROT"), ("TP602", "+5V_LOGIC"), ("TP603", "+3V3_EXP"), ("TP604", "SERVO_A"),
-                   ("TP605", "SERVO_B")):
+    # TP610: second VBAT_PROT probe, the mirror twin of TP601 in the servo B test-point row (a via to the plane)
+    for ref, n in (("TP601", "VBAT_PROT"), ("TP610", "VBAT_PROT"), ("TP602", "+5V_LOGIC"), ("TP603", "+3V3_EXP"),
+                   ("TP604", "SERVO_A"), ("TP605", "SERVO_B")):
         w.part(ref, P.TP(), x, 147.32, {"1": n}, rot=180, value=n)
         s.move_field(ref, "Reference", x + 2.54, 149.86, "left")
         s.move_field(ref, "Value", x + 2.54, 152.4, "left")

@@ -46,7 +46,7 @@
 "R505","100","1","UNI-ROYAL","0402WGF1000TCE","C25076","Resistor 100 1% 1/16 W 0402 thick film (JLC Basic)","Resistor_SMD:R_0402_1005Metric","https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf","DNP"
 "R512,R513","4.7k","2","Yageo","RC0402FR-074K7L","C105871","Resistor 4.7k 1% 1/16 W 0402 thick film","Resistor_SMD:R_0402_1005Metric","https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L","DNP"
 "R602,R603","2.7k","2","Yageo","RC0402FR-072K7L","C138017","Resistor 2.7k 1% 1/16 W 0402 thick film","Resistor_SMD:R_0402_1005Metric","https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L",""
-"TP601","VBAT_PROT","1","Keystone","5019","C238131","SMD miniature test point","TestPoint:TestPoint_Keystone_5019_Miniature","https://www.keyelco.com/userAssets/file/M65p55.pdf",""
+"TP601,TP610","VBAT_PROT","2","Keystone","5019","C238131","SMD miniature test point","TestPoint:TestPoint_Keystone_5019_Miniature","https://www.keyelco.com/userAssets/file/M65p55.pdf",""
 "TP602","+5V_LOGIC","1","Keystone","5019","C238131","SMD miniature test point","TestPoint:TestPoint_Keystone_5019_Miniature","https://www.keyelco.com/userAssets/file/M65p55.pdf",""
 "TP603","+3V3_EXP","1","Keystone","5019","C238131","SMD miniature test point","TestPoint:TestPoint_Keystone_5019_Miniature","https://www.keyelco.com/userAssets/file/M65p55.pdf",""
 "TP604","SERVO_A","1","Keystone","5019","C238131","SMD miniature test point","TestPoint:TestPoint_Keystone_5019_Miniature","https://www.keyelco.com/userAssets/file/M65p55.pdf",""

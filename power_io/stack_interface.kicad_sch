@@ -4012,8 +4012,8 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "efe4c601-b246-5aa9-9d48-072145ecb38e")
-		(property "Reference" "TP602"
+		(uuid "d1b4ece2-df29-53a7-8d1b-dd0adf529653")
+		(property "Reference" "TP610"
 			(at 71.12 191.77 0)
 			(effects
 				(font
@@ -4022,7 +4022,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "+5V_LOGIC"
+		(property "Value" "VBAT_PROT"
 			(at 71.12 194.31 0)
 			(effects
 				(font
@@ -4086,12 +4086,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "5315776c-dcea-5bdf-a3c1-fc0d81954a9f")
+			(uuid "0cf5603e-5510-5c74-9482-6399ee4a85c7")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
-					(reference "TP602")
+					(reference "TP610")
 					(unit 1)
 				)
 			)
@@ -4109,7 +4109,7 @@
 		(uuid "bd3e35b6-f014-5dc3-bbe4-1e402080925b")
 	)
 	(symbol
-		(lib_id "RocketX:+5V_LOGIC")
+		(lib_id "RocketX:VBAT_PROT")
 		(at 68.58 185.42 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4127,7 +4127,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+5V_LOGIC"
+		(property "Value" "VBAT_PROT"
 			(at 68.58 181.864 0)
 			(effects
 				(font
@@ -4153,7 +4153,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+5V_LOGIC\""
+		(property "Description" "Power symbol creates a global label with name \"VBAT_PROT\""
 			(at 68.58 185.42 0)
 			(effects
 				(font
@@ -4183,8 +4183,8 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "797fed05-d66f-54e5-950f-78f926256fb9")
-		(property "Reference" "TP603"
+		(uuid "efe4c601-b246-5aa9-9d48-072145ecb38e")
+		(property "Reference" "TP602"
 			(at 96.52 191.77 0)
 			(effects
 				(font
@@ -4193,7 +4193,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "+3V3_EXP"
+		(property "Value" "+5V_LOGIC"
 			(at 96.52 194.31 0)
 			(effects
 				(font
@@ -4257,12 +4257,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "2d69e10c-a190-5afb-8fdc-e91fa50c1e85")
+			(uuid "5315776c-dcea-5bdf-a3c1-fc0d81954a9f")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
-					(reference "TP603")
+					(reference "TP602")
 					(unit 1)
 				)
 			)
@@ -4280,7 +4280,7 @@
 		(uuid "0b1b0d4e-24e8-5994-be08-c5e0dc2d89df")
 	)
 	(symbol
-		(lib_id "RocketX:+3V3_EXP")
+		(lib_id "RocketX:+5V_LOGIC")
 		(at 93.98 185.42 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4298,7 +4298,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "+3V3_EXP"
+		(property "Value" "+5V_LOGIC"
 			(at 93.98 181.864 0)
 			(effects
 				(font
@@ -4324,7 +4324,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3_EXP\""
+		(property "Description" "Power symbol creates a global label with name \"+5V_LOGIC\""
 			(at 93.98 185.42 0)
 			(effects
 				(font
@@ -4354,8 +4354,8 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "9fcdfa9b-5b6c-58a3-8129-6574a357a720")
-		(property "Reference" "TP604"
+		(uuid "797fed05-d66f-54e5-950f-78f926256fb9")
+		(property "Reference" "TP603"
 			(at 121.92 191.77 0)
 			(effects
 				(font
@@ -4364,7 +4364,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SERVO_A"
+		(property "Value" "+3V3_EXP"
 			(at 121.92 194.31 0)
 			(effects
 				(font
@@ -4428,12 +4428,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "8f76f220-c1d2-5eeb-8ba9-b623e078727f")
+			(uuid "2d69e10c-a190-5afb-8fdc-e91fa50c1e85")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
-					(reference "TP604")
+					(reference "TP603")
 					(unit 1)
 				)
 			)
@@ -4451,7 +4451,7 @@
 		(uuid "df9413e1-e456-5ca0-9e1f-943a36b52845")
 	)
 	(symbol
-		(lib_id "RocketX:SERVO_A")
+		(lib_id "RocketX:+3V3_EXP")
 		(at 119.38 185.42 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4469,7 +4469,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "SERVO_A"
+		(property "Value" "+3V3_EXP"
 			(at 119.38 181.864 0)
 			(effects
 				(font
@@ -4495,7 +4495,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"SERVO_A\""
+		(property "Description" "Power symbol creates a global label with name \"+3V3_EXP\""
 			(at 119.38 185.42 0)
 			(effects
 				(font
@@ -4525,8 +4525,8 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "3c89ce40-9afc-566a-891c-7cdde2e09492")
-		(property "Reference" "TP605"
+		(uuid "9fcdfa9b-5b6c-58a3-8129-6574a357a720")
+		(property "Reference" "TP604"
 			(at 147.32 191.77 0)
 			(effects
 				(font
@@ -4535,7 +4535,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "SERVO_B"
+		(property "Value" "SERVO_A"
 			(at 147.32 194.31 0)
 			(effects
 				(font
@@ -4599,12 +4599,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "364a0e1c-5256-57f2-8c30-6745507da14c")
+			(uuid "8f76f220-c1d2-5eeb-8ba9-b623e078727f")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
-					(reference "TP605")
+					(reference "TP604")
 					(unit 1)
 				)
 			)
@@ -4622,7 +4622,7 @@
 		(uuid "798d4337-df1b-5146-8760-cd5ff5a985ab")
 	)
 	(symbol
-		(lib_id "RocketX:SERVO_B")
+		(lib_id "RocketX:SERVO_A")
 		(at 144.78 185.42 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4640,7 +4640,7 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "SERVO_B"
+		(property "Value" "SERVO_A"
 			(at 144.78 181.864 0)
 			(effects
 				(font
@@ -4666,7 +4666,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"SERVO_B\""
+		(property "Description" "Power symbol creates a global label with name \"SERVO_A\""
 			(at 144.78 185.42 0)
 			(effects
 				(font
@@ -4689,34 +4689,34 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 170.18 189.23 0)
+		(at 170.18 189.23 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "c247ff66-8eea-5ca7-abe0-15da93ee4b03")
-		(property "Reference" "TP606"
-			(at 172.72 186.69 0)
+		(uuid "3c89ce40-9afc-566a-891c-7cdde2e09492")
+		(property "Reference" "TP605"
+			(at 172.72 191.77 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
-		(property "Value" "GND"
-			(at 172.72 189.23 0)
+		(property "Value" "SERVO_B"
+			(at 172.72 194.31 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5019_Miniature"
-			(at 175.26 189.23 0)
+			(at 165.1 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4725,7 +4725,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.keyelco.com/userAssets/file/M65p55.pdf"
-			(at 175.26 189.23 0)
+			(at 165.1 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4770,12 +4770,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "c3bea052-cf07-5d6b-9fa1-4033895a7ee5")
+			(uuid "364a0e1c-5256-57f2-8c30-6745507da14c")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
-					(reference "TP606")
+					(reference "TP605")
 					(unit 1)
 				)
 			)
@@ -4784,17 +4784,17 @@
 	(wire
 		(pts
 			(xy 170.18 189.23)
-			(xy 170.18 193.04)
+			(xy 170.18 185.42)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cc603968-4873-5a2e-a9d5-7b5bbd17d55e")
+		(uuid "0902e7dc-655c-5917-a549-b87a3d563dba")
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 170.18 193.04 0)
+		(lib_id "RocketX:SERVO_B")
+		(at 170.18 185.42 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4803,7 +4803,7 @@
 		(fields_autoplaced yes)
 		(uuid "ee00fcae-d095-578d-909e-e8df5378bcca")
 		(property "Reference" "#PWR134"
-			(at 170.18 199.39 0)
+			(at 170.18 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4811,8 +4811,8 @@
 				(hide yes)
 			)
 		)
-		(property "Value" "GND"
-			(at 170.18 196.85 0)
+		(property "Value" "SERVO_B"
+			(at 170.18 181.864 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4820,7 +4820,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 170.18 193.04 0)
+			(at 170.18 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4829,7 +4829,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 193.04 0)
+			(at 170.18 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4837,8 +4837,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 170.18 193.04 0)
+		(property "Description" "Power symbol creates a global label with name \"SERVO_B\""
+			(at 170.18 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4860,16 +4860,16 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 185.42 189.23 0)
+		(at 195.58 189.23 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "ae2ac5e1-0791-5ed3-b630-38a05b5d0905")
-		(property "Reference" "TP607"
-			(at 187.96 186.69 0)
+		(uuid "c247ff66-8eea-5ca7-abe0-15da93ee4b03")
+		(property "Reference" "TP606"
+			(at 198.12 186.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4878,7 +4878,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 187.96 189.23 0)
+			(at 198.12 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4887,7 +4887,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5019_Miniature"
-			(at 190.5 189.23 0)
+			(at 200.66 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4896,7 +4896,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.keyelco.com/userAssets/file/M65p55.pdf"
-			(at 190.5 189.23 0)
+			(at 200.66 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4905,7 +4905,7 @@
 			)
 		)
 		(property "Description" "SMD miniature test point"
-			(at 185.42 189.23 0)
+			(at 195.58 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4914,7 +4914,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 185.42 189.23 0)
+			(at 195.58 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4923,7 +4923,7 @@
 			)
 		)
 		(property "MPN" "5019"
-			(at 185.42 189.23 0)
+			(at 195.58 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4932,7 +4932,7 @@
 			)
 		)
 		(property "LCSC" "C238131"
-			(at 185.42 189.23 0)
+			(at 195.58 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4941,12 +4941,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "75ea1733-5409-596e-a65c-db9ed348c1ea")
+			(uuid "c3bea052-cf07-5d6b-9fa1-4033895a7ee5")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
-					(reference "TP607")
+					(reference "TP606")
 					(unit 1)
 				)
 			)
@@ -4954,18 +4954,18 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 189.23)
-			(xy 185.42 193.04)
+			(xy 195.58 189.23)
+			(xy 195.58 193.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "17acdf95-96af-535f-ba1a-3c3bcc44b3bd")
+		(uuid "f371dd1f-c7c7-5a95-aca5-0fcb117d02fe")
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 185.42 193.04 0)
+		(at 195.58 193.04 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4974,7 +4974,7 @@
 		(fields_autoplaced yes)
 		(uuid "d8564636-7c2c-50cd-a7f4-8ab570d3c1c7")
 		(property "Reference" "#PWR135"
-			(at 185.42 199.39 0)
+			(at 195.58 199.39 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4983,7 +4983,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 185.42 196.85 0)
+			(at 195.58 196.85 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4991,7 +4991,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 185.42 193.04 0)
+			(at 195.58 193.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5000,7 +5000,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 185.42 193.04 0)
+			(at 195.58 193.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5009,7 +5009,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 185.42 193.04 0)
+			(at 195.58 193.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5031,16 +5031,16 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 200.66 189.23 0)
+		(at 210.82 189.23 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced no)
-		(uuid "e327c2b1-4ccd-543e-9c7e-a744373726db")
-		(property "Reference" "TP608"
-			(at 203.2 186.69 0)
+		(uuid "ae2ac5e1-0791-5ed3-b630-38a05b5d0905")
+		(property "Reference" "TP607"
+			(at 213.36 186.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5048,8 +5048,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "I2C_SDA"
-			(at 203.2 189.23 0)
+		(property "Value" "GND"
+			(at 213.36 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5058,7 +5058,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5019_Miniature"
-			(at 205.74 189.23 0)
+			(at 215.9 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5067,7 +5067,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.keyelco.com/userAssets/file/M65p55.pdf"
-			(at 205.74 189.23 0)
+			(at 215.9 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5076,7 +5076,7 @@
 			)
 		)
 		(property "Description" "SMD miniature test point"
-			(at 200.66 189.23 0)
+			(at 210.82 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5085,7 +5085,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 200.66 189.23 0)
+			(at 210.82 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5094,7 +5094,7 @@
 			)
 		)
 		(property "MPN" "5019"
-			(at 200.66 189.23 0)
+			(at 210.82 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5103,7 +5103,178 @@
 			)
 		)
 		(property "LCSC" "C238131"
-			(at 200.66 189.23 0)
+			(at 210.82 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "75ea1733-5409-596e-a65c-db9ed348c1ea")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
+					(reference "TP607")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 210.82 189.23)
+			(xy 210.82 193.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1f0f4bfc-a41a-5904-9661-2ca80eb5e7ec")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 210.82 193.04 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "3786942e-2339-5135-97ba-9bafe30c8b72")
+		(property "Reference" "#PWR136"
+			(at 210.82 199.39 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 210.82 196.85 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 210.82 193.04 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3077c69c-be32-555f-83d8-1390f1a42509")
+		)
+		(instances
+			(project "power_io"
+				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
+					(reference "#PWR136")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 226.06 189.23 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced no)
+		(uuid "e327c2b1-4ccd-543e-9c7e-a744373726db")
+		(property "Reference" "TP608"
+			(at 228.6 186.69 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "I2C_SDA"
+			(at 228.6 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Keystone_5019_Miniature"
+			(at 231.14 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.keyelco.com/userAssets/file/M65p55.pdf"
+			(at 231.14 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "SMD miniature test point"
+			(at 226.06 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Manufacturer" "Keystone"
+			(at 226.06 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MPN" "5019"
+			(at 226.06 189.23 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "LCSC" "C238131"
+			(at 226.06 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5125,40 +5296,40 @@
 	)
 	(wire
 		(pts
-			(xy 200.66 189.23)
-			(xy 200.66 193.04)
+			(xy 226.06 189.23)
+			(xy 226.06 193.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "24992529-52f0-590e-9886-7182086e5e1d")
+		(uuid "43872abe-094f-5a61-9488-7b665b2cc873")
 	)
 	(wire
 		(pts
-			(xy 200.66 193.04)
-			(xy 200.66 195.58)
+			(xy 226.06 193.04)
+			(xy 226.06 195.58)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "74f18d3c-87ba-568a-bb06-777489cb5bd3")
+		(uuid "4ad0dbee-7b5f-508d-932b-5071ad199bf2")
 	)
 	(wire
 		(pts
-			(xy 200.66 195.58)
-			(xy 205.74 195.58)
+			(xy 226.06 195.58)
+			(xy 231.14 195.58)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "f92558ab-10fb-58c3-9312-63aa951cb5d7")
+		(uuid "2950b261-89eb-526a-af80-0c4002e65a5d")
 	)
 	(hierarchical_label "I2C_SDA"
 		(shape passive)
-		(at 205.74 195.58 0)
+		(at 231.14 195.58 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5166,11 +5337,11 @@
 			)
 			(justify left)
 		)
-		(uuid "30c1e11c-4438-58a7-b520-f6ee1f0dbea1")
+		(uuid "23ab4f5c-2f71-53a8-b7e6-6c84f73c3bae")
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 223.52 189.23 0)
+		(at 248.92 189.23 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5179,7 +5350,7 @@
 		(fields_autoplaced no)
 		(uuid "4b0d2570-20f5-5e14-ad77-a44a1d0f2278")
 		(property "Reference" "TP609"
-			(at 226.06 186.69 0)
+			(at 251.46 186.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5188,7 +5359,7 @@
 			)
 		)
 		(property "Value" "I2C_SCL"
-			(at 226.06 189.23 0)
+			(at 251.46 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5197,7 +5368,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5019_Miniature"
-			(at 228.6 189.23 0)
+			(at 254 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5206,7 +5377,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.keyelco.com/userAssets/file/M65p55.pdf"
-			(at 228.6 189.23 0)
+			(at 254 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5215,7 +5386,7 @@
 			)
 		)
 		(property "Description" "SMD miniature test point"
-			(at 223.52 189.23 0)
+			(at 248.92 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5224,7 +5395,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 223.52 189.23 0)
+			(at 248.92 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5233,7 +5404,7 @@
 			)
 		)
 		(property "MPN" "5019"
-			(at 223.52 189.23 0)
+			(at 248.92 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5242,7 +5413,7 @@
 			)
 		)
 		(property "LCSC" "C238131"
-			(at 223.52 189.23 0)
+			(at 248.92 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5264,40 +5435,40 @@
 	)
 	(wire
 		(pts
-			(xy 223.52 189.23)
-			(xy 223.52 193.04)
+			(xy 248.92 189.23)
+			(xy 248.92 193.04)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "7bd04f2a-12f3-58b3-8973-ec6f9685489a")
+		(uuid "feece253-8c1f-5cfa-ac0b-8b7b8fb82e0e")
 	)
 	(wire
 		(pts
-			(xy 223.52 193.04)
-			(xy 223.52 195.58)
+			(xy 248.92 193.04)
+			(xy 248.92 195.58)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "53b48e18-f971-5276-ab62-1817dd8ee581")
+		(uuid "f05ab747-a747-5f0a-8191-136f41e2d57d")
 	)
 	(wire
 		(pts
-			(xy 223.52 195.58)
-			(xy 228.6 195.58)
+			(xy 248.92 195.58)
+			(xy 254 195.58)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "753788cf-c433-51df-b1f2-e85a2581d7a3")
+		(uuid "cc9e076b-132b-5dae-a0f5-29c609863bc8")
 	)
 	(hierarchical_label "I2C_SCL"
 		(shape passive)
-		(at 228.6 195.58 0)
+		(at 254 195.58 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5305,7 +5476,7 @@
 			)
 			(justify left)
 		)
-		(uuid "78766a1f-764a-5ac6-9773-8affbc2502c0")
+		(uuid "057841ff-19f1-58c1-921b-59a7d68e3838")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -5424,8 +5595,8 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "3786942e-2339-5135-97ba-9bafe30c8b72")
-		(property "Reference" "#PWR136"
+		(uuid "7fd339fa-212e-599b-be18-ec9077d77d3f")
+		(property "Reference" "#PWR137"
 			(at 311.15 151.13 0)
 			(effects
 				(font
@@ -5470,12 +5641,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "3077c69c-be32-555f-83d8-1390f1a42509")
+			(uuid "0497ec35-bab9-5ec1-a5c4-749ac5472bc1")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
-					(reference "#PWR136")
+					(reference "#PWR137")
 					(unit 1)
 				)
 			)
@@ -5609,8 +5780,8 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "7fd339fa-212e-599b-be18-ec9077d77d3f")
-		(property "Reference" "#PWR137"
+		(uuid "604c0311-f191-505c-b40d-d6843a70fd34")
+		(property "Reference" "#PWR138"
 			(at 311.15 184.15 0)
 			(effects
 				(font
@@ -5655,12 +5826,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "0497ec35-bab9-5ec1-a5c4-749ac5472bc1")
+			(uuid "ce2342ba-b4e3-5d7b-ae81-5acfaafb4e70")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
-					(reference "#PWR137")
+					(reference "#PWR138")
 					(unit 1)
 				)
 			)
@@ -5794,8 +5965,8 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "604c0311-f191-505c-b40d-d6843a70fd34")
-		(property "Reference" "#PWR138"
+		(uuid "a0eef2c8-f329-5aab-b0bf-2ca6cd549451")
+		(property "Reference" "#PWR139"
 			(at 341.63 151.13 0)
 			(effects
 				(font
@@ -5840,12 +6011,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "ce2342ba-b4e3-5d7b-ae81-5acfaafb4e70")
+			(uuid "1498c98a-526c-5a3f-b6dd-ee4f8e751bcc")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
-					(reference "#PWR138")
+					(reference "#PWR139")
 					(unit 1)
 				)
 			)
@@ -5979,8 +6150,8 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "a0eef2c8-f329-5aab-b0bf-2ca6cd549451")
-		(property "Reference" "#PWR139"
+		(uuid "add4911e-8677-5c96-b93b-e9a43d0baadd")
+		(property "Reference" "#PWR140"
 			(at 341.63 184.15 0)
 			(effects
 				(font
@@ -6025,12 +6196,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "1498c98a-526c-5a3f-b6dd-ee4f8e751bcc")
+			(uuid "26164cf8-c4f0-54d0-b850-9aa26f5cdf29")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
-					(reference "#PWR139")
+					(reference "#PWR140")
 					(unit 1)
 				)
 			)
@@ -6164,8 +6335,8 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "add4911e-8677-5c96-b93b-e9a43d0baadd")
-		(property "Reference" "#PWR140"
+		(uuid "25707da5-22f3-5242-a0cd-92541cdf77c5")
+		(property "Reference" "#PWR141"
 			(at 372.11 151.13 0)
 			(effects
 				(font
@@ -6210,12 +6381,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "26164cf8-c4f0-54d0-b850-9aa26f5cdf29")
+			(uuid "28d37cbd-6983-5d7f-bc0e-332f4c8388ef")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
-					(reference "#PWR140")
+					(reference "#PWR141")
 					(unit 1)
 				)
 			)
@@ -6349,8 +6520,8 @@
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "25707da5-22f3-5242-a0cd-92541cdf77c5")
-		(property "Reference" "#PWR141"
+		(uuid "a28841a9-2b6c-50f2-a18e-c4eae2b44bda")
+		(property "Reference" "#PWR142"
 			(at 372.11 184.15 0)
 			(effects
 				(font
@@ -6395,12 +6566,12 @@
 			)
 		)
 		(pin "1"
-			(uuid "28d37cbd-6983-5d7f-bc0e-332f4c8388ef")
+			(uuid "bb5d4e7e-1908-5702-bb16-55a72c1bb086")
 		)
 		(instances
 			(project "power_io"
 				(path "/b4cd06eb-4a8b-558d-bdad-997844a6c382/d07bb92f-5909-56e8-a214-6d3969f03c19"
-					(reference "#PWR141")
+					(reference "#PWR142")
 					(unit 1)
 				)
 			)

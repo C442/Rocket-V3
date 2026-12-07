@@ -587,7 +587,7 @@ class Silk:
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
         return min(xs) - margin, min(ys) - margin, max(xs) + margin, max(ys) + margin
 
-    def plan_rect(self, side, members, title, desc=None, band="bottom", grow=None, margin=0.45):
+    def plan_rect(self, side, members, title, desc=None, band="bottom", grow=None, margin=0.45, pref=None):
         """Planned frame (Ben, 2026-12-07: clean rectangles): the members' courtyard box (+ margin), grown to
         `grow` (x0, y0, x1, y1) if given, with the title band on `band` (bottom / top: title, description under
         it; right / left: the same block beside the parts, top-aligned). Always drawn; problems are reported."""
@@ -601,6 +601,10 @@ class Silk:
         need = max(tw, dw) + 2 * gap + 0.6
         stack = (th + ((inner + dh) if desc else 0)) if title else 0
         bh = gap + stack + gap if title else 0
+        if band == "scan":                  # fixed box, the title goes to the free spot inside nearest pref
+            poly = [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1)]
+            tc, dc = self._scan_text(side, poly, title, desc, pref or ((X0 + X1) / 2, (Y0 + Y1) / 2), members)
+            return self._draw_planned(side, poly, title, desc, tc, dc, members)
         if band in ("bottom", "top"):
             if X1 - X0 < need:
                 e = (need - (X1 - X0)) / 2

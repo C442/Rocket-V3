@@ -229,16 +229,25 @@ def put_rel(ref, base, lx, ly, rot=0.0):
 
 
 BUCK_X = 0.0                      # IC over the gap between the middle fuses (its thermal vias reach B.Cu)
-for u, k, x, y, rot in (("U301", "30", 100.0 + BUCK_X, 77.0, 0), ("U302", "31", 100.0 - BUCK_X, 123.0, 180)):
-    put(u, x, y, rot)
+# Servo A / B buck blocks: top-bottom mirror images about y = 100 (Ben). Both ICs at 0 deg (a QFN cannot be
+# mirrored), so SW pins face L30x on the left and VIN pins the input caps on the right in both blocks; the rows
+# of L, input and output caps and the rail TVS mirror. Routability wins for the small row (SS cap + FB divider):
+# it sits at the IC's FB / SS pins, which are on the IC's lower side in both blocks (A: towards the centre,
+# B: towards the rim), so block B's IC row sits BUCK_B_UP higher than the exact mirror of A's.
+BUCK_YA, BUCK_SR = 77.0, 3.2
+BUCK_B_UP = 1.9
+for u, k, y, sg in (("U301", "30", BUCK_YA, 1), ("U302", "31", 200.0 - BUCK_YA - BUCK_B_UP, -1)):
+    put(u, 100.0 + BUCK_X, y, 0)
     put_rel("L301" if u == "U301" else "L302", u, -4.8, 0.0, 180)
-    for ref, lx, ly, r in ((k + "3", 2.7, -0.4, 90), (k + "1", 4.3, -0.4, 90), (k + "2", 6.4, -0.4, 90),
-                           (k + "5", -8.4, -0.4, 90), (k + "6", -10.5, -0.4, 90), (k + "7", -12.6, -0.4, 90),
-                           (k + "4", 1.6, 3.2, 90)):
+    for ref, lx, ly, r in ((k + "3", 2.7, -0.4 * sg, 90), (k + "1", 4.3, -0.4 * sg, 90), (k + "2", 6.4, -0.4 * sg, 90),
+                           (k + "5", -8.4, -0.4 * sg, 90), (k + "6", -10.5, -0.4 * sg, 90),
+                           (k + "7", -12.6, -0.4 * sg, 90)):
         put_rel("C" + ref, u, lx, ly, r)
-    put_rel("R" + k + "6", u, -0.6, 3.2, 270)
-    put_rel("R" + k + "5", u, -1.8, 3.2, 90)
-    put_rel("D40" + ("1" if u == "U301" else "2"), u, -10.1, 3.65, 0)     # rail TVS under the output caps
+    sr = BUCK_SR
+    put_rel("C" + k + "4", u, 1.6, sr, 90)                # SS / TR cap at pin 9
+    put_rel("R" + k + "6", u, -0.6, sr, 270)              # FB divider at pin 5
+    put_rel("R" + k + "5", u, -1.8, sr, 90)
+    put_rel("D40" + ("1" if u == "U301" else "2"), u, -10.1, 3.65 * sg, 0)   # rail TVS at the output caps
 
 # rim arcs: series R on each connector's radial, the 4-ch ESD on the group axis, test points between them
 R_ARC, R_SER, R_TP = 27.6, 30.2, 31.6      # ESD arrays | series R (clear of the buck frames) | test points
@@ -249,7 +258,7 @@ for u, a in (("U401", 90), ("U402", 270)):
     P.pos.pop(u, None)
     P.polar(u, R_ARC, a, TOP, face=(1, 0))
 TP_ANG = {"TP604": 125, "TP601": 107.5, "TP606": 90, "TP602": 72.5, "TP603": 55,     # SRV A, VBAT, GND, 5V, 3V3
-          "TP605": 235, "TP607": 270, "TP608": 287.5, "TP609": 305}   # mirror slots (252.5 = VBAT's stays free)
+          "TP605": 235, "TP610": 252.5, "TP607": 270, "TP608": 287.5, "TP609": 305}   # SRV B, VBAT, GND, SDA, SCL
 for t, a in TP_ANG.items():
     P.pos.pop(t, None)
     P.polar(t, R_TP, a, TOP, face=(1, 0))
@@ -379,8 +388,11 @@ SECTIONS = [
 # planned frame options per (side, title): title band side, frame grown to the column lines of the floorplan
 COL_L, COL_M, COL_R = (75.8, 86.45), (87.05, 99.85), (100.45, 115.2)
 BAND_U, BAND_L = (85.1, 92.8), (107.2, 114.9)     # inner bands (parts box, title band added outside)
+BUCK_BOX_A = (85.95, 74.12, 114.05, 84.18)                # one box size, centred on x = 100, mirrored
+BUCK_BOX_B = (85.95, 200.0 - 84.18, 114.05, 200.0 - 74.12)
 PLAN = {
-    (TOP, "SERVO A BUCK"): dict(band="bottom"), (TOP, "SERVO B BUCK"): dict(band="top"),
+    (TOP, "SERVO A BUCK"): dict(band="scan", grow=BUCK_BOX_A, pref=(100.0, 83.2)),
+    (TOP, "SERVO B BUCK"): dict(band="scan", grow=BUCK_BOX_B, pref=(100.0, 116.8)),
     (TOP, "LOGIC SUPPLY"): dict(band="bottom"),
     (TOP, "SHUNT"): dict(band="bottom", grow=(COL_M[0], BAND_U[0], COL_M[1], BAND_U[1])),
     (TOP, "SERVO EN"): dict(band="top", grow=(COL_M[0], BAND_L[0], COL_M[1], BAND_L[1])),
@@ -402,16 +414,16 @@ FRAMES = []
 # 180 deg about the board centre (the buck rows: a QFN cannot be mirrored)
 SYM_PAIRS = ([("J40%d" % i, "J40%d" % (i + 4), "mirror") for i in (1, 2, 3, 4)]
              + [("R40%d" % i, "R40%d" % (i + 4), "mirror") for i in (1, 2, 3, 4)]
-             + [("U401", "U402", "mirror"), ("U301", "U302", "point"), ("L301", "L302", "point"),
-                ("D401", "D402", "point")]
-             + [("C30%d" % i, "C31%d" % i, "point") for i in range(1, 8)]
-             + [("R305", "R315", "point"), ("R306", "R316", "point"),
+             + [("U401", "U402", "mirror"), ("U301", "U302", "mirror"), ("L301", "L302", "mirror"),
+                ("D401", "D402", "mirror")]
+             + [("C30%d" % i, "C31%d" % i, "mirror") for i in range(1, 8)]
+             + [("R305", "R315", "mirror"), ("R306", "R316", "mirror"),
                 ("TP604", "TP605", "mirror"), ("TP606", "TP607", "mirror"), ("TP602", "TP608", "mirror"),
-                ("TP603", "TP609", "mirror")]
+                ("TP603", "TP609", "mirror"), ("TP601", "TP610", "mirror")]
              + [("U101", "U102", "mirror-block")])
 # function labels for test points, LEDs, solder jumpers, servo outputs
 FUNC = {"TP606": "GND", "TP604": "SRV A", "TP601": "VBAT", "TP602": "5V", "TP603": "3V3",
-        "TP607": "GND", "TP605": "SRV B", "TP608": "SDA", "TP609": "SCL",
+        "TP607": "GND", "TP605": "SRV B", "TP610": "VBAT", "TP608": "SDA", "TP609": "SCL",
         "D601": "VBAT", "D602": "SRV A", "D603": "SRV B",
         }
 FUNC.update({j: "S" + j[-1] for j in SERVO_A + SERVO_B if j.startswith("J")})
@@ -528,19 +540,22 @@ def extras(b):
             S.plan_orect(side, anchor, members, title, desc, grow=o.get("grow", (0, 0, 0, 0)))
         else:
             o = PLAN.get((side, title), {})
-            S.plan_rect(side, members, title or None, desc, band=o.get("band", "bottom"), grow=o.get("grow"))
+            S.plan_rect(side, members, title or None, desc, band=o.get("band", "bottom"), grow=o.get("grow"),
+                        pref=o.get("pref"))
     # 2. function labels
     def tp_cands(ref):
         """Rim test point: label beside it on the side towards the group axis (90 / 270 deg), else outside."""
         x, y = P.pos[ref][:2]
         a = math.degrees(math.atan2(M.CY - y, x - M.CX)) % 360
-        axis = 90 if a < 180 else 270
-        sgn = 1 if a < axis else -1                  # step towards the axis
+        low = a > 180                                # servo B row: the exact mirror of the A row's spots
+        if low:
+            a = 360 - a
+        sgn = 1 if a < 90 else -1                    # step towards the axis
         out = []
         for da in (sgn * 7.5, -sgn * 7.5, sgn * 6.5, -sgn * 6.5, sgn * 8.5, -sgn * 8.5):
             for rr in (31.6, 31.0, 32.2):
                 px, py = M.polar(rr, a + da)
-                out.append((px, py, 0))
+                out.append((px, 200.0 - py if low else py, 0))
         return out
     for ref, s in FUNC.items():
         side = P.pos[ref][3]
