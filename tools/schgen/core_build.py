@@ -134,10 +134,7 @@ def teensy_mcu():
         io[num] = ("^" + IOX[port][0]) if port in IOX else "NC"
     u = w.part("U103", P.TCA9535(), XU, YU, io)
     # VCC up to the rail, 100n right at the pin
-    x, y = u["24"]
-    w.path((x, y), (x, y - 10.16))
-    w.pwr("+3V3_MCU", x, y - 10.16)
-    w.hcap_gnd("C101", P.C("100n"), x, y - 5.08, "~+3V3_MCU")
+    w.rail_cap("C101", P.C("100n"), u["24"], "+3V3_MCU", up=20.32)
     # address pins A2..A0 to GND (0x20)
     xa = u["3"][0] - 5.08
     for p in ("3", "2", "21"):
@@ -189,6 +186,14 @@ def teensy_mcu():
         "- TCA9535: SERVO_EN_A/B stay low (power-board pull-downs) until firmware sets the ports as outputs;\n"
         "  the hardware ARM loop still gates both rails. I2C pull-ups 4.7k here (power board pull-ups DNP).",
         page_w=594, page_h=420)
+    # ---------------- block layout (Ben's box style)
+    s.drop_texts(keep=("DESIGN NOTES", "TEENSY 4.1 PIN MAP", "22: ", "TCA9535 PORT MAP"))
+    s.move((20, 158, 200, 250, 167.64, -129.54), (10, 140, 220, 157, 5.08, 5.08), (15, 250, 330, 330, 0, -71.12))
+    s.box(15.24, 15.24, 180.34, 134.62, "Teensy 4.1 (SparkFun DEV-16771) on 2x Mill-Max low-profile socket strips")
+    s.box(185.42, 15.24, 365.76, 134.62, "I2C GPIO expander TCA9535 (0x20) + I2C pull-ups")
+    s.box(15.24, 139.7, 365.76, 170.18, "BOM-only items (no footprint of their own) + clamp-strap holes")
+    s.box(15.24, 175.26, 365.76, 246.38, "Pin maps: Teensy 4.1 and TCA9535")
+    s.notes_box(370.84, 15.24, 576.58, 134.62, "Design notes")
     return s
 
 
@@ -204,9 +209,9 @@ def core_power():
                                              "4": "~MUX_PR1", "5": "~+5V_LOGIC", "8": "~^PWR_SRC_ST", "1": "GND"})
     v1, pr, md, v2 = u["3"], u["4"], u["5"], u["6"]
     xv = v1[0] - 12.7
-    w.pwr("+5V_LOGIC", xv, v1[1] - 20.32)
-    w.path((xv, v1[1] - 20.32), (xv, v1[1]), v1)
-    w.hcap_gnd("C202", P.C("1u25"), xv, v1[1] - 10.16, "~+5V_LOGIC")
+    w.pwr("+5V_LOGIC", xv, v1[1] - 25.4)
+    w.path((xv, v1[1] - 25.4), (xv, v1[1]), v1)
+    w.hcap_gnd("C202", P.C("1u25"), xv, v1[1] - 25.4, "~+5V_LOGIC")
     # MODE tied to VIN1 (priority mode); crosses the PR1 line without a junction
     w.path(md, (md[0] - 5.08, md[1]), (md[0] - 5.08, v1[1]))
     # PR1 divider 30k / 10k from +5V_LOGIC
@@ -278,6 +283,14 @@ def core_power():
         "- TLV75533: CIN 1 uF, COUT 1 uF + 10 uF for the radio TX current steps (stable 0.47-200 uF).\n"
         "- Both LDOs run from TEENSY_VIN (5 V): worst-case dissipation TLV75533 1.7 V x 0.14 A = 0.24 W (SOT-23-5 ok).",
         page_w=420, page_h=297)
+    # ---------------- block layout (Ben's box style)
+    s.drop_texts(keep=("DESIGN NOTES",))
+    s.move((15, 20, 200, 104, 0, 12.7), (15, 105, 200, 155, 0, 15.24), (15, 158, 200, 205, 0, 22.86),
+           (15, 205, 145, 235, 195.58, -114.3))
+    s.box(15.24, 15.24, 200.66, 121.92, "Teensy VIN power mux: +5V_LOGIC (priority) / VUSB -> TEENSY_VIN")
+    s.box(15.24, 124.46, 200.66, 180.34, "+3V3_SENS 300 mA low-noise LDO for sensors and GNSS")
+    s.box(15.24, 182.88, 200.66, 238.76, "+3V3_RF 500 mA LDO for the radio (~140 mA TX peaks)")
+    s.notes_box(205.74, 15.24, 403.86, 121.92, "Design notes + Power flags")
     return s
 
 
@@ -415,6 +428,14 @@ def ui_debug():
         "- Debug: 100R series, TPD4E05U06 on TX/RX/3V3, 3V3 out through 0.2 A PTC from the Teensy 3.3 V.\n"
         "- Copper test pads (TP5xx with 'N/A' MPN) are PCB features only and excluded from the BOM.",
         page_w=420, page_h=297)
+    # ---------------- block layout (Ben's box style)
+    s.drop_texts(keep=("DESIGN NOTES",))
+    s.move((250, 115, 400, 205, -38.1, -7.62), (15, 203, 280, 275, 0, 2.54))
+    s.box(15.24, 15.24, 254, 101.6, "Status LEDs: POWER (green), ARMED (red), GNSS FIX / PPS (blue), LOGGING (yellow)")
+    s.notes_box(259.08, 15.24, 403.86, 101.6, "Design notes")
+    s.box(15.24, 106.68, 170.18, 195.58, "Buzzer: MLT-8530, 2.7 kHz PWM, low-side N-MOSFET + flyback diode")
+    s.box(175.26, 106.68, 403.86, 195.58, "Debug UART (JST GH 4p side-entry: 3V3, TX, RX, GND), Serial3")
+    s.box(15.24, 200.66, 289.56, 279.4, "Test points: rails + loop time (Keystone 5019), buses (1 mm copper pads)")
     return s
 
 
@@ -528,6 +549,18 @@ def stack_interface():
         "- RADIO_RST driven by TCA9535 P02, 10k pull-up to +3V3_RF keeps the radio out of reset while the port is input.\n"
         "- All harness signals are 3.3 V logic. GNSS and magnetometer are powered from +3V3_SENS, radio from +3V3_RF.",
         page_w=420, page_h=297)
+    # ---------------- block layout (Ben's box style)
+    s.drop_texts(keep=("DESIGN NOTES", "STACK PINOUT", "RF HARNESS PINOUT"))
+    s.move((74, 125, 230, 252, 12.7, 0))
+    s.set_text("RF HARNESS PINOUT", 17.78, 193.04)
+    s.set_text("STACK PINOUT", 279.4, 27.94)
+    s.box(15.24, 15.24, 269.24, 116.84, "Stack connectors to Power/IO board (2x JST GH 15p top-entry, = power_io J601/J602)")
+    s.box(274.32, 15.24, 403.86, 116.84, "Stack pinout")
+    s.box(15.24, 121.92, 78.74, 180.34, "SPI0 branch to EXP port")
+    s.box(15.24, 182.88, 78.74, 251.46, "RF harness pinout")
+    s.box(83.82, 121.92, 271.78, 251.46, "J603 radio harness to RF board (JST GH 15p)")
+    s.box(276.86, 121.92, 403.86, 198.12, "J604 GNSS + magnetometer I2C (JST GH 8p)")
+    s.notes_box(276.86, 200.66, 403.86, 248.92, "Design notes")
     return s
 
 

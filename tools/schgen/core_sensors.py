@@ -11,18 +11,11 @@ def _supply2(w, e, p1, p2, net, c1, c2, dnp=False):
     """VDD (left) + VDDIO (right) top pins joined at the rail, one symbol, one cap per pin on its own side."""
     (x1, y), (x2, _) = e[p1], e[p2]
     xm = (x1 + x2) / 2
-    w.path((x1, y), (x1, y - 10.16), (xm, y - 10.16), (x2, y - 10.16), (x2, y))
-    w.pwr(net, xm, y - 10.16)
+    yr = y - 25.4
+    w.path((x1, y), (x1, yr), (xm, yr), (x2, yr), (x2, y))
+    w.pwr(net, xm, yr)
     for (ref, val, value), x, right in ((c1, x1, False), (c2, x2, True)):
-        kw = {"dnp": dnp, "value": value}
-        if right:
-            l, r = w.h(ref, P.C(val), x + 5.08, y - 5.08, "~" + net, "~GND", fields="above", **kw)
-            w.path((x, y - 5.08), l)
-            w.gnd(*r, text=False)
-        else:
-            l, r = w.h(ref, P.C(val), x - 17.78, y - 5.08, "~GND", "~" + net, fields="above", rot=270, **kw)
-            w.path(r, (x, y - 5.08))
-            w.gnd(*l, text=False)
+        w.hcap_gnd(ref, P.C(val), x, yr, "~" + net, right=right, dnp=dnp, value=value)
 
 
 def _fields(s, ref, x, y):
@@ -94,6 +87,13 @@ def imu():
         "- ADXL375 (DNP, footprint only): SPI mode 3, max 5 MHz. RESERVED pins open. ADI recommends 1 uF tantalum on VS;\n"
         "  1 uF X5R used (DNP). INT1 to TCA9535 with 100k pull-down so the expander input is defined when not fitted.",
         page_w=420, page_h=297)
+    # ---------------- block layout (Ben's box style)
+    s.drop_texts(keep=("DESIGN NOTES",))
+    s.move((15, 10, 200, 100, 0, 12.7), (15, 100.1, 200, 185, 0, 22.86), (200, 10, 400, 100, 0, 12.7))
+    s.box(15.24, 15.24, 200.66, 114.3, "Primary IMU ICM-45686 (SPI1, CS pin 38, INT1 pin 33)")
+    s.box(15.24, 116.84, 200.66, 208.28, "Secondary IMU BMI088 (SPI1, accel CS 34 / INT1 16, gyro CS 35 / INT3 via IOX)")
+    s.box(205.74, 15.24, 403.86, 114.3, "High-g accelerometer ADXL375, footprint only, DNP (SPI1, CS 40, INT1 via IOX P11)")
+    s.notes_box(205.74, 116.84, 403.86, 208.28, "Design notes")
     return s
 
 
@@ -111,10 +111,7 @@ def baro():
     e = w.part("U402", P.MS5607(), 101.6, 142.24, {"1": "~+3V3_SENS", "2": "~GND", "3": "GND",
                                                    "4": "~^MS5607_CS", "5": "~^MS5607_CS",
                                                    "6": SPI["miso"], "7": SPI["mosi"], "8": SPI["sck"]})
-    x, y = e["1"]
-    w.path((x, y), (x, y - 10.16))
-    w.pwr("+3V3_SENS", x, y - 10.16)
-    w.hcap_gnd("C403", P.C("100n"), x, y - 5.08, "~+3V3_SENS")
+    w.rail_cap("C403", P.C("100n"), e["1"], "+3V3_SENS", up=20.32)
     _fields(s, "U402", 101.6 + 10.16, 142.24 - 3.81)
     # CSB: label at the pin, pull-up drawn below (PS = GND is routed around the left side)
     xs, yc = e["4"]
@@ -141,4 +138,10 @@ def baro():
         "  100 nF directly at VDD (datasheet: 'must'). Keep SPI1 quiet during MS5607 conversions for best noise.\n"
         "- No copper, vias or traces under BMP581 (Bosch 8.2) and none between MS5607 pads (TE).",
         page_w=420, page_h=297)
+    # ---------------- block layout (Ben's box style)
+    s.drop_texts(keep=("DESIGN NOTES",))
+    s.move((15, 10, 200, 90, 0, 12.7), (15, 90.1, 200, 175, 190.5, -60.96))
+    s.box(15.24, 15.24, 200.66, 109.22, "Barometer BMP581 (SPI1, CS pin 20, INT via TCA9535 P10)")
+    s.box(205.74, 15.24, 403.86, 109.22, "Barometer MS5607 (MS560702BA03-50, SPI1, CS pin 21)")
+    s.notes_box(15.24, 114.3, 403.86, 152.4, "Design notes")
     return s

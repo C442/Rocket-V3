@@ -2968,18 +2968,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Status LEDs: POWER (green), ARMED (red), GNSS FIX / PPS (blue), LOGGING (yellow)"
-		(exclude_from_sim no)
-		(at 20.32 25.4 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "64f2a193-cbf9-597d-ac57-33c709fbe51e")
-	)
 	(symbol
 		(lib_id "Device:R")
 		(at 30.48 48.26 0)
@@ -5370,18 +5358,6 @@
 		)
 		(uuid "a978ed4e-d313-5980-96f9-8fffe0acedc1")
 	)
-	(text "Buzzer: MLT-8530 magnetic transducer, 2.7 kHz PWM, low-side N-MOSFET + flyback diode"
-		(exclude_from_sim no)
-		(at 20.32 119.38 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "88389059-0c1f-5a55-a878-fafeb786513c")
-	)
 	(symbol
 		(lib_id "Device:R")
 		(at 76.2 139.7 0)
@@ -6408,21 +6384,9 @@
 		)
 		(uuid "ca0b55d6-bdec-57ae-b26d-5cadda106c21")
 	)
-	(text "Debug UART (JST GH 4p side-entry: 3V3, TX, RX, GND) - Serial3"
-		(exclude_from_sim no)
-		(at 215.9 119.38 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "acf09d81-6e78-559a-ba34-d45921c91f24")
-	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x04")
-		(at 353.06 137.16 0)
+		(at 314.96 129.54 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6431,7 +6395,7 @@
 		(fields_autoplaced no)
 		(uuid "5cd530a9-6d81-55cd-8057-3287f8306316")
 		(property "Reference" "J501"
-			(at 355.6 130.81 0)
+			(at 317.5 123.19 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6440,7 +6404,7 @@
 			)
 		)
 		(property "Value" "SM04B-GHS-TB"
-			(at 355.6 133.35 0)
+			(at 317.5 125.73 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6449,7 +6413,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_GH_SM04B-GHS-TB_1x04-1MP_P1.25mm_Horizontal"
-			(at 353.06 137.16 0)
+			(at 314.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6458,7 +6422,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
-			(at 353.06 137.16 0)
+			(at 314.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6467,7 +6431,7 @@
 			)
 		)
 		(property "Description" "JST GH 1.25 mm 4-pin side-entry SMD header"
-			(at 353.06 137.16 0)
+			(at 314.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6476,7 +6440,7 @@
 			)
 		)
 		(property "Manufacturer" "JST"
-			(at 353.06 137.16 0)
+			(at 314.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6485,7 +6449,7 @@
 			)
 		)
 		(property "MPN" "SM04B-GHS-TB"
-			(at 353.06 137.16 0)
+			(at 314.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6494,7 +6458,7 @@
 			)
 		)
 		(property "LCSC" "C20584968"
-			(at 353.06 137.16 0)
+			(at 314.96 129.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6525,8 +6489,8 @@
 	)
 	(wire
 		(pts
-			(xy 347.98 134.62)
-			(xy 345.44 134.62)
+			(xy 309.88 127)
+			(xy 307.34 127)
 		)
 		(stroke
 			(width 0)
@@ -6536,8 +6500,8 @@
 	)
 	(wire
 		(pts
-			(xy 347.98 137.16)
-			(xy 345.44 137.16)
+			(xy 309.88 129.54)
+			(xy 307.34 129.54)
 		)
 		(stroke
 			(width 0)
@@ -6547,8 +6511,8 @@
 	)
 	(wire
 		(pts
-			(xy 347.98 139.7)
-			(xy 345.44 139.7)
+			(xy 309.88 132.08)
+			(xy 307.34 132.08)
 		)
 		(stroke
 			(width 0)
@@ -6558,8 +6522,8 @@
 	)
 	(wire
 		(pts
-			(xy 347.98 142.24)
-			(xy 345.44 142.24)
+			(xy 309.88 134.62)
+			(xy 307.34 134.62)
 		)
 		(stroke
 			(width 0)
@@ -6569,7 +6533,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 345.44 142.24 0)
+		(at 307.34 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -6578,7 +6542,7 @@
 		(fields_autoplaced yes)
 		(uuid "08bfd447-43e6-5e2b-acc9-ed45ffe78de3")
 		(property "Reference" "#PWR079"
-			(at 345.44 148.59 0)
+			(at 307.34 140.97 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6587,7 +6551,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 345.44 146.05 0)
+			(at 307.34 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6596,7 +6560,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 345.44 142.24 0)
+			(at 307.34 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6605,7 +6569,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 345.44 142.24 0)
+			(at 307.34 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6614,7 +6578,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 345.44 142.24 0)
+			(at 307.34 134.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6636,7 +6600,7 @@
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_MCU")
-		(at 266.7 134.62 0)
+		(at 228.6 127 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -6645,7 +6609,7 @@
 		(fields_autoplaced yes)
 		(uuid "51d6af28-6009-5b5f-a3f7-3f9bcfb0657e")
 		(property "Reference" "#PWR080"
-			(at 266.7 138.43 0)
+			(at 228.6 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6654,7 +6618,7 @@
 			)
 		)
 		(property "Value" "+3V3_MCU"
-			(at 266.7 131.064 0)
+			(at 228.6 123.444 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6662,7 +6626,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 266.7 134.62 0)
+			(at 228.6 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6671,7 +6635,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 266.7 134.62 0)
+			(at 228.6 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6680,7 +6644,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_MCU\""
-			(at 266.7 134.62 0)
+			(at 228.6 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6702,8 +6666,8 @@
 	)
 	(wire
 		(pts
-			(xy 266.7 134.62)
-			(xy 276.86 134.62)
+			(xy 228.6 127)
+			(xy 238.76 127)
 		)
 		(stroke
 			(width 0)
@@ -6713,7 +6677,7 @@
 	)
 	(symbol
 		(lib_id "Device:Polyfuse")
-		(at 283.21 134.62 90)
+		(at 245.11 127 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6722,7 +6686,7 @@
 		(fields_autoplaced no)
 		(uuid "3a6d4958-542c-5e1a-9ba7-53761f06c2db")
 		(property "Reference" "F501"
-			(at 283.21 129.54 90)
+			(at 245.11 121.92 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6730,7 +6694,7 @@
 			)
 		)
 		(property "Value" "MF-PSMF020X"
-			(at 283.21 132.08 90)
+			(at 245.11 124.46 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6738,7 +6702,7 @@
 			)
 		)
 		(property "Footprint" "Fuse:Fuse_0805_2012Metric"
-			(at 288.29 133.35 90)
+			(at 250.19 125.73 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6748,7 +6712,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-psmf.pdf"
-			(at 283.21 134.62 90)
+			(at 245.11 127 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6757,7 +6721,7 @@
 			)
 		)
 		(property "Description" "PTC resettable fuse 0.2 A hold / 0.4 A trip, 9 V, 0805"
-			(at 283.21 134.62 90)
+			(at 245.11 127 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6766,7 +6730,7 @@
 			)
 		)
 		(property "Manufacturer" "Bourns"
-			(at 283.21 134.62 0)
+			(at 245.11 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6775,7 +6739,7 @@
 			)
 		)
 		(property "MPN" "MF-PSMF020X-2"
-			(at 283.21 134.62 0)
+			(at 245.11 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6784,7 +6748,7 @@
 			)
 		)
 		(property "LCSC" "C89657"
-			(at 283.21 134.62 0)
+			(at 245.11 127 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6809,8 +6773,8 @@
 	)
 	(wire
 		(pts
-			(xy 279.4 134.62)
-			(xy 276.86 134.62)
+			(xy 241.3 127)
+			(xy 238.76 127)
 		)
 		(stroke
 			(width 0)
@@ -6820,8 +6784,8 @@
 	)
 	(wire
 		(pts
-			(xy 287.02 134.62)
-			(xy 289.56 134.62)
+			(xy 248.92 127)
+			(xy 251.46 127)
 		)
 		(stroke
 			(width 0)
@@ -6830,7 +6794,7 @@
 		(uuid "4d922c7f-ad68-51a9-80e9-a9a73f0b086b")
 	)
 	(label "DBG_3V3_F"
-		(at 289.56 134.62 0)
+		(at 251.46 127 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6842,8 +6806,8 @@
 	)
 	(wire
 		(pts
-			(xy 289.56 134.62)
-			(xy 345.44 134.62)
+			(xy 251.46 127)
+			(xy 307.34 127)
 		)
 		(stroke
 			(width 0)
@@ -6853,7 +6817,7 @@
 	)
 	(hierarchical_label "DBG_TX"
 		(shape input)
-		(at 276.86 144.78 180)
+		(at 238.76 137.16 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6865,7 +6829,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 283.21 144.78 90)
+		(at 245.11 137.16 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -6874,7 +6838,7 @@
 		(fields_autoplaced no)
 		(uuid "85b8aa93-355b-5096-a1ed-cd4294b79f17")
 		(property "Reference" "R512"
-			(at 283.21 142.24 90)
+			(at 245.11 134.62 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6882,7 +6846,7 @@
 			)
 		)
 		(property "Value" "100"
-			(at 283.21 147.32 90)
+			(at 245.11 139.7 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6890,7 +6854,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 283.21 146.558 0)
+			(at 245.11 138.938 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6899,7 +6863,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 283.21 144.78 90)
+			(at 245.11 137.16 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6908,7 +6872,7 @@
 			)
 		)
 		(property "Description" "Resistor 100 1% 1/16 W 0402 thick film"
-			(at 283.21 144.78 90)
+			(at 245.11 137.16 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6917,7 +6881,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 283.21 144.78 0)
+			(at 245.11 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6926,7 +6890,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-07100RL"
-			(at 283.21 144.78 0)
+			(at 245.11 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6935,7 +6899,7 @@
 			)
 		)
 		(property "LCSC" "C106232"
-			(at 283.21 144.78 0)
+			(at 245.11 137.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6960,8 +6924,8 @@
 	)
 	(wire
 		(pts
-			(xy 279.4 144.78)
-			(xy 276.86 144.78)
+			(xy 241.3 137.16)
+			(xy 238.76 137.16)
 		)
 		(stroke
 			(width 0)
@@ -6971,8 +6935,8 @@
 	)
 	(wire
 		(pts
-			(xy 287.02 144.78)
-			(xy 289.56 144.78)
+			(xy 248.92 137.16)
+			(xy 251.46 137.16)
 		)
 		(stroke
 			(width 0)
@@ -6981,7 +6945,7 @@
 		(uuid "b4c7c7d2-5bf9-53e1-b4d9-70332f227256")
 	)
 	(label "DBG_TX_C"
-		(at 289.56 144.78 0)
+		(at 251.46 137.16 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6993,8 +6957,8 @@
 	)
 	(wire
 		(pts
-			(xy 289.56 144.78)
-			(xy 335.28 144.78)
+			(xy 251.46 137.16)
+			(xy 297.18 137.16)
 		)
 		(stroke
 			(width 0)
@@ -7004,8 +6968,8 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 144.78)
-			(xy 335.28 137.16)
+			(xy 297.18 137.16)
+			(xy 297.18 129.54)
 		)
 		(stroke
 			(width 0)
@@ -7015,8 +6979,8 @@
 	)
 	(wire
 		(pts
-			(xy 335.28 137.16)
-			(xy 345.44 137.16)
+			(xy 297.18 129.54)
+			(xy 307.34 129.54)
 		)
 		(stroke
 			(width 0)
@@ -7026,7 +6990,7 @@
 	)
 	(hierarchical_label "DBG_RX"
 		(shape output)
-		(at 276.86 154.94 180)
+		(at 238.76 147.32 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7038,7 +7002,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 283.21 154.94 270)
+		(at 245.11 147.32 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7047,7 +7011,7 @@
 		(fields_autoplaced no)
 		(uuid "a193a35f-7b47-53c2-b72c-aef8d1e81630")
 		(property "Reference" "R513"
-			(at 283.21 152.4 90)
+			(at 245.11 144.78 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7055,7 +7019,7 @@
 			)
 		)
 		(property "Value" "100"
-			(at 283.21 157.48 90)
+			(at 245.11 149.86 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7063,7 +7027,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 283.21 153.162 0)
+			(at 245.11 145.542 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7072,7 +7036,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 283.21 154.94 90)
+			(at 245.11 147.32 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7081,7 +7045,7 @@
 			)
 		)
 		(property "Description" "Resistor 100 1% 1/16 W 0402 thick film"
-			(at 283.21 154.94 90)
+			(at 245.11 147.32 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7090,7 +7054,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 283.21 154.94 0)
+			(at 245.11 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7099,7 +7063,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-07100RL"
-			(at 283.21 154.94 0)
+			(at 245.11 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7108,7 +7072,7 @@
 			)
 		)
 		(property "LCSC" "C106232"
-			(at 283.21 154.94 0)
+			(at 245.11 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7133,8 +7097,8 @@
 	)
 	(wire
 		(pts
-			(xy 287.02 154.94)
-			(xy 289.56 154.94)
+			(xy 248.92 147.32)
+			(xy 251.46 147.32)
 		)
 		(stroke
 			(width 0)
@@ -7144,8 +7108,8 @@
 	)
 	(wire
 		(pts
-			(xy 279.4 154.94)
-			(xy 276.86 154.94)
+			(xy 241.3 147.32)
+			(xy 238.76 147.32)
 		)
 		(stroke
 			(width 0)
@@ -7154,7 +7118,7 @@
 		(uuid "9d73297e-fe5f-5cf4-9d23-2017295874f7")
 	)
 	(label "DBG_RX_C"
-		(at 289.56 154.94 0)
+		(at 251.46 147.32 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7166,8 +7130,8 @@
 	)
 	(wire
 		(pts
-			(xy 289.56 154.94)
-			(xy 337.82 154.94)
+			(xy 251.46 147.32)
+			(xy 299.72 147.32)
 		)
 		(stroke
 			(width 0)
@@ -7177,8 +7141,8 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 154.94)
-			(xy 337.82 139.7)
+			(xy 299.72 147.32)
+			(xy 299.72 132.08)
 		)
 		(stroke
 			(width 0)
@@ -7188,8 +7152,8 @@
 	)
 	(wire
 		(pts
-			(xy 337.82 139.7)
-			(xy 345.44 139.7)
+			(xy 299.72 132.08)
+			(xy 307.34 132.08)
 		)
 		(stroke
 			(width 0)
@@ -7199,7 +7163,7 @@
 	)
 	(symbol
 		(lib_id "Power_Protection:TPD4E05U06DQA")
-		(at 309.88 180.34 0)
+		(at 271.78 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7208,7 +7172,7 @@
 		(fields_autoplaced no)
 		(uuid "ce9e7885-d0dd-5936-8241-d24cf8e74cab")
 		(property "Reference" "U501"
-			(at 309.245 171.45 0)
+			(at 271.145 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7216,7 +7180,7 @@
 			)
 		)
 		(property "Value" "TPD4E05U06DQAR"
-			(at 313.69 194.31 0)
+			(at 275.59 186.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7225,7 +7189,7 @@
 			)
 		)
 		(property "Footprint" "Package_SON:USON-10_2.5x1.0mm_P0.5mm"
-			(at 311.785 192.405 0)
+			(at 273.685 184.785 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7235,7 +7199,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf"
-			(at 311.785 194.31 0)
+			(at 273.685 186.69 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7245,7 +7209,7 @@
 			)
 		)
 		(property "Description" "4-ch ESD protection 5.5 V, IEC 61000-4-2 +-12 kV contact, USON-10"
-			(at 309.88 180.34 0)
+			(at 271.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7254,7 +7218,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 309.88 180.34 0)
+			(at 271.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7263,7 +7227,7 @@
 			)
 		)
 		(property "MPN" "TPD4E05U06DQAR"
-			(at 309.88 180.34 0)
+			(at 271.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7272,7 +7236,7 @@
 			)
 		)
 		(property "LCSC" "C138714"
-			(at 309.88 180.34 0)
+			(at 271.78 172.72 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7320,13 +7284,13 @@
 		)
 	)
 	(no_connect
-		(at 297.18 172.72)
+		(at 259.08 165.1)
 		(uuid "abf0435d-901a-51f2-9ea1-c5a8c30fb0fe")
 	)
 	(wire
 		(pts
-			(xy 297.18 177.8)
-			(xy 294.64 177.8)
+			(xy 259.08 170.18)
+			(xy 256.54 170.18)
 		)
 		(stroke
 			(width 0)
@@ -7336,8 +7300,8 @@
 	)
 	(wire
 		(pts
-			(xy 297.18 182.88)
-			(xy 294.64 182.88)
+			(xy 259.08 175.26)
+			(xy 256.54 175.26)
 		)
 		(stroke
 			(width 0)
@@ -7346,13 +7310,13 @@
 		(uuid "4c253974-606d-55b4-a871-bf9ff488ce74")
 	)
 	(no_connect
-		(at 297.18 187.96)
+		(at 259.08 180.34)
 		(uuid "9081053b-beb9-5ca0-aefe-94b1c8ed036e")
 	)
 	(wire
 		(pts
-			(xy 309.88 193.04)
-			(xy 309.88 196.85)
+			(xy 271.78 185.42)
+			(xy 271.78 189.23)
 		)
 		(stroke
 			(width 0)
@@ -7362,7 +7326,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 309.88 196.85 0)
+		(at 271.78 189.23 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -7371,7 +7335,7 @@
 		(fields_autoplaced yes)
 		(uuid "3e337c57-13a7-51ed-b3c2-ee5fd222e280")
 		(property "Reference" "#PWR081"
-			(at 309.88 203.2 0)
+			(at 271.78 195.58 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7380,7 +7344,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 309.88 200.66 0)
+			(at 271.78 193.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7388,7 +7352,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 309.88 196.85 0)
+			(at 271.78 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7397,7 +7361,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 309.88 196.85 0)
+			(at 271.78 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7406,7 +7370,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 309.88 196.85 0)
+			(at 271.78 189.23 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7427,13 +7391,13 @@
 		)
 	)
 	(no_connect
-		(at 322.58 172.72)
+		(at 284.48 165.1)
 		(uuid "74877839-fc92-5209-b0b7-c77576270a83")
 	)
 	(wire
 		(pts
-			(xy 322.58 177.8)
-			(xy 325.12 177.8)
+			(xy 284.48 170.18)
+			(xy 287.02 170.18)
 		)
 		(stroke
 			(width 0)
@@ -7442,15 +7406,15 @@
 		(uuid "2914e9c3-4a97-518b-a14c-7fdbad364c08")
 	)
 	(no_connect
-		(at 322.58 182.88)
+		(at 284.48 175.26)
 		(uuid "d9ac08c9-f393-53a3-b55c-c0e70f3dd44d")
 	)
 	(no_connect
-		(at 322.58 187.96)
+		(at 284.48 180.34)
 		(uuid "8c00a66b-f226-556c-b787-18baeaa24e56")
 	)
 	(label "DBG_TX_C"
-		(at 294.64 177.8 180)
+		(at 256.54 170.18 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7461,7 +7425,7 @@
 		(uuid "19cbaf3b-22b9-583b-bcfe-a812610df880")
 	)
 	(label "DBG_RX_C"
-		(at 294.64 182.88 180)
+		(at 256.54 175.26 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7472,7 +7436,7 @@
 		(uuid "c32d7367-03e2-597f-a90b-22681357b807")
 	)
 	(label "DBG_3V3_F"
-		(at 325.12 177.8 0)
+		(at 287.02 170.18 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7482,21 +7446,9 @@
 		)
 		(uuid "54e4ac33-e2c4-51e1-a1fa-f9f8c77f5e1e")
 	)
-	(text "Test points: rails + loop time (Keystone 5019), buses (1 mm copper pads)"
-		(exclude_from_sim no)
-		(at 20.32 200.66 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "ff9226f8-3b36-5a09-a1f6-8da682421eda")
-	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 25.4 218.44 180)
+		(at 25.4 220.98 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7505,15 +7457,6 @@
 		(fields_autoplaced no)
 		(uuid "32703867-4028-59bd-82c1-2dabadc19afb")
 		(property "Reference" "TP501"
-			(at 27.94 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "TEENSY_VIN"
 			(at 27.94 223.52 0)
 			(effects
 				(font
@@ -7522,8 +7465,17 @@
 				(justify right)
 			)
 		)
+		(property "Value" "TEENSY_VIN"
+			(at 27.94 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5019_Miniature"
-			(at 20.32 218.44 0)
+			(at 20.32 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7532,7 +7484,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.keyelco.com/userAssets/file/M65p55.pdf"
-			(at 20.32 218.44 0)
+			(at 20.32 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7541,7 +7493,7 @@
 			)
 		)
 		(property "Description" "SMD miniature test point"
-			(at 25.4 218.44 0)
+			(at 25.4 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7550,7 +7502,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 25.4 218.44 0)
+			(at 25.4 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7559,7 +7511,7 @@
 			)
 		)
 		(property "MPN" "5019"
-			(at 25.4 218.44 0)
+			(at 25.4 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7568,7 +7520,7 @@
 			)
 		)
 		(property "LCSC" "C238131"
-			(at 25.4 218.44 0)
+			(at 25.4 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7590,8 +7542,8 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 218.44)
-			(xy 25.4 214.63)
+			(xy 25.4 220.98)
+			(xy 25.4 217.17)
 		)
 		(stroke
 			(width 0)
@@ -7601,7 +7553,7 @@
 	)
 	(symbol
 		(lib_id "RocketX:TEENSY_VIN")
-		(at 25.4 214.63 0)
+		(at 25.4 217.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -7610,7 +7562,7 @@
 		(fields_autoplaced yes)
 		(uuid "87868c0c-c420-5c59-b223-efe540540ebc")
 		(property "Reference" "#PWR082"
-			(at 25.4 218.44 0)
+			(at 25.4 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7619,7 +7571,7 @@
 			)
 		)
 		(property "Value" "TEENSY_VIN"
-			(at 25.4 211.074 0)
+			(at 25.4 213.614 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7627,7 +7579,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 25.4 214.63 0)
+			(at 25.4 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7636,7 +7588,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 25.4 214.63 0)
+			(at 25.4 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7645,7 +7597,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"TEENSY_VIN\""
-			(at 25.4 214.63 0)
+			(at 25.4 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7667,7 +7619,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 48.26 218.44 180)
+		(at 48.26 220.98 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7676,15 +7628,6 @@
 		(fields_autoplaced no)
 		(uuid "5daa90c3-fb10-5374-9d28-47f4eb9ec5b6")
 		(property "Reference" "TP502"
-			(at 50.8 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "+5V_LOGIC"
 			(at 50.8 223.52 0)
 			(effects
 				(font
@@ -7693,8 +7636,17 @@
 				(justify right)
 			)
 		)
+		(property "Value" "+5V_LOGIC"
+			(at 50.8 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5019_Miniature"
-			(at 43.18 218.44 0)
+			(at 43.18 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7703,7 +7655,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.keyelco.com/userAssets/file/M65p55.pdf"
-			(at 43.18 218.44 0)
+			(at 43.18 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7712,7 +7664,7 @@
 			)
 		)
 		(property "Description" "SMD miniature test point"
-			(at 48.26 218.44 0)
+			(at 48.26 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7721,7 +7673,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 48.26 218.44 0)
+			(at 48.26 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7730,7 +7682,7 @@
 			)
 		)
 		(property "MPN" "5019"
-			(at 48.26 218.44 0)
+			(at 48.26 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7739,7 +7691,7 @@
 			)
 		)
 		(property "LCSC" "C238131"
-			(at 48.26 218.44 0)
+			(at 48.26 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7761,8 +7713,8 @@
 	)
 	(wire
 		(pts
-			(xy 48.26 218.44)
-			(xy 48.26 214.63)
+			(xy 48.26 220.98)
+			(xy 48.26 217.17)
 		)
 		(stroke
 			(width 0)
@@ -7772,7 +7724,7 @@
 	)
 	(symbol
 		(lib_id "RocketX:+5V_LOGIC")
-		(at 48.26 214.63 0)
+		(at 48.26 217.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -7781,7 +7733,7 @@
 		(fields_autoplaced yes)
 		(uuid "2228b1fe-0bbc-54d8-a9a0-26eaac33f57b")
 		(property "Reference" "#PWR083"
-			(at 48.26 218.44 0)
+			(at 48.26 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7790,7 +7742,7 @@
 			)
 		)
 		(property "Value" "+5V_LOGIC"
-			(at 48.26 211.074 0)
+			(at 48.26 213.614 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7798,7 +7750,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 48.26 214.63 0)
+			(at 48.26 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7807,7 +7759,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 48.26 214.63 0)
+			(at 48.26 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7816,7 +7768,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+5V_LOGIC\""
-			(at 48.26 214.63 0)
+			(at 48.26 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7838,7 +7790,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 71.12 218.44 180)
+		(at 71.12 220.98 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7847,15 +7799,6 @@
 		(fields_autoplaced no)
 		(uuid "cc72c0b4-7475-51fd-8d8a-6ae3c463a2d1")
 		(property "Reference" "TP503"
-			(at 73.66 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "+3V3_MCU"
 			(at 73.66 223.52 0)
 			(effects
 				(font
@@ -7864,8 +7807,17 @@
 				(justify right)
 			)
 		)
+		(property "Value" "+3V3_MCU"
+			(at 73.66 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5019_Miniature"
-			(at 66.04 218.44 0)
+			(at 66.04 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7874,7 +7826,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.keyelco.com/userAssets/file/M65p55.pdf"
-			(at 66.04 218.44 0)
+			(at 66.04 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7883,7 +7835,7 @@
 			)
 		)
 		(property "Description" "SMD miniature test point"
-			(at 71.12 218.44 0)
+			(at 71.12 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7892,7 +7844,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 71.12 218.44 0)
+			(at 71.12 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7901,7 +7853,7 @@
 			)
 		)
 		(property "MPN" "5019"
-			(at 71.12 218.44 0)
+			(at 71.12 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7910,7 +7862,7 @@
 			)
 		)
 		(property "LCSC" "C238131"
-			(at 71.12 218.44 0)
+			(at 71.12 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7932,8 +7884,8 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 218.44)
-			(xy 71.12 214.63)
+			(xy 71.12 220.98)
+			(xy 71.12 217.17)
 		)
 		(stroke
 			(width 0)
@@ -7943,7 +7895,7 @@
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_MCU")
-		(at 71.12 214.63 0)
+		(at 71.12 217.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -7952,7 +7904,7 @@
 		(fields_autoplaced yes)
 		(uuid "8db42604-5f09-508f-87d0-05dcf652aed0")
 		(property "Reference" "#PWR084"
-			(at 71.12 218.44 0)
+			(at 71.12 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7961,7 +7913,7 @@
 			)
 		)
 		(property "Value" "+3V3_MCU"
-			(at 71.12 211.074 0)
+			(at 71.12 213.614 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7969,7 +7921,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 71.12 214.63 0)
+			(at 71.12 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7978,7 +7930,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 71.12 214.63 0)
+			(at 71.12 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7987,7 +7939,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_MCU\""
-			(at 71.12 214.63 0)
+			(at 71.12 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8009,7 +7961,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 93.98 218.44 180)
+		(at 93.98 220.98 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8018,15 +7970,6 @@
 		(fields_autoplaced no)
 		(uuid "5c74611a-b74f-5d25-b257-aa1c3548a183")
 		(property "Reference" "TP504"
-			(at 96.52 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "+3V3_SENS"
 			(at 96.52 223.52 0)
 			(effects
 				(font
@@ -8035,8 +7978,17 @@
 				(justify right)
 			)
 		)
+		(property "Value" "+3V3_SENS"
+			(at 96.52 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5019_Miniature"
-			(at 88.9 218.44 0)
+			(at 88.9 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8045,7 +7997,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.keyelco.com/userAssets/file/M65p55.pdf"
-			(at 88.9 218.44 0)
+			(at 88.9 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8054,7 +8006,7 @@
 			)
 		)
 		(property "Description" "SMD miniature test point"
-			(at 93.98 218.44 0)
+			(at 93.98 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8063,7 +8015,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 93.98 218.44 0)
+			(at 93.98 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8072,7 +8024,7 @@
 			)
 		)
 		(property "MPN" "5019"
-			(at 93.98 218.44 0)
+			(at 93.98 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8081,7 +8033,7 @@
 			)
 		)
 		(property "LCSC" "C238131"
-			(at 93.98 218.44 0)
+			(at 93.98 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8103,8 +8055,8 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 218.44)
-			(xy 93.98 214.63)
+			(xy 93.98 220.98)
+			(xy 93.98 217.17)
 		)
 		(stroke
 			(width 0)
@@ -8114,7 +8066,7 @@
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_SENS")
-		(at 93.98 214.63 0)
+		(at 93.98 217.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -8123,7 +8075,7 @@
 		(fields_autoplaced yes)
 		(uuid "e88b2fe2-d58b-5da8-85c8-d41e30b82873")
 		(property "Reference" "#PWR085"
-			(at 93.98 218.44 0)
+			(at 93.98 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8132,7 +8084,7 @@
 			)
 		)
 		(property "Value" "+3V3_SENS"
-			(at 93.98 211.074 0)
+			(at 93.98 213.614 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8140,7 +8092,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 93.98 214.63 0)
+			(at 93.98 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8149,7 +8101,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 93.98 214.63 0)
+			(at 93.98 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8158,7 +8110,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_SENS\""
-			(at 93.98 214.63 0)
+			(at 93.98 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8180,7 +8132,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 116.84 218.44 180)
+		(at 116.84 220.98 180)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8189,15 +8141,6 @@
 		(fields_autoplaced no)
 		(uuid "03686872-530d-5a7a-acd6-b2c5c6c8cb4f")
 		(property "Reference" "TP505"
-			(at 119.38 220.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Value" "+3V3_RF"
 			(at 119.38 223.52 0)
 			(effects
 				(font
@@ -8206,8 +8149,17 @@
 				(justify right)
 			)
 		)
+		(property "Value" "+3V3_RF"
+			(at 119.38 226.06 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5019_Miniature"
-			(at 111.76 218.44 0)
+			(at 111.76 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8216,7 +8168,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.keyelco.com/userAssets/file/M65p55.pdf"
-			(at 111.76 218.44 0)
+			(at 111.76 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8225,7 +8177,7 @@
 			)
 		)
 		(property "Description" "SMD miniature test point"
-			(at 116.84 218.44 0)
+			(at 116.84 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8234,7 +8186,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 116.84 218.44 0)
+			(at 116.84 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8243,7 +8195,7 @@
 			)
 		)
 		(property "MPN" "5019"
-			(at 116.84 218.44 0)
+			(at 116.84 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8252,7 +8204,7 @@
 			)
 		)
 		(property "LCSC" "C238131"
-			(at 116.84 218.44 0)
+			(at 116.84 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8274,8 +8226,8 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 218.44)
-			(xy 116.84 214.63)
+			(xy 116.84 220.98)
+			(xy 116.84 217.17)
 		)
 		(stroke
 			(width 0)
@@ -8285,7 +8237,7 @@
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_RF")
-		(at 116.84 214.63 0)
+		(at 116.84 217.17 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -8294,7 +8246,7 @@
 		(fields_autoplaced yes)
 		(uuid "afbb01be-ad1f-5316-8f24-e4261963a52b")
 		(property "Reference" "#PWR086"
-			(at 116.84 218.44 0)
+			(at 116.84 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8303,7 +8255,7 @@
 			)
 		)
 		(property "Value" "+3V3_RF"
-			(at 116.84 211.074 0)
+			(at 116.84 213.614 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8311,7 +8263,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 116.84 214.63 0)
+			(at 116.84 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8320,7 +8272,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 116.84 214.63 0)
+			(at 116.84 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8329,7 +8281,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_RF\""
-			(at 116.84 214.63 0)
+			(at 116.84 217.17 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8351,7 +8303,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 139.7 218.44 0)
+		(at 139.7 220.98 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8360,15 +8312,6 @@
 		(fields_autoplaced no)
 		(uuid "47595a4e-45ca-580b-9586-c3413d2916a1")
 		(property "Reference" "TP506"
-			(at 142.24 215.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
 			(at 142.24 218.44 0)
 			(effects
 				(font
@@ -8377,8 +8320,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "GND"
+			(at 142.24 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5019_Miniature"
-			(at 144.78 218.44 0)
+			(at 144.78 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8387,7 +8339,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.keyelco.com/userAssets/file/M65p55.pdf"
-			(at 144.78 218.44 0)
+			(at 144.78 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8396,7 +8348,7 @@
 			)
 		)
 		(property "Description" "SMD miniature test point"
-			(at 139.7 218.44 0)
+			(at 139.7 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8405,7 +8357,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 139.7 218.44 0)
+			(at 139.7 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8414,7 +8366,7 @@
 			)
 		)
 		(property "MPN" "5019"
-			(at 139.7 218.44 0)
+			(at 139.7 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8423,7 +8375,7 @@
 			)
 		)
 		(property "LCSC" "C238131"
-			(at 139.7 218.44 0)
+			(at 139.7 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8445,8 +8397,8 @@
 	)
 	(wire
 		(pts
-			(xy 139.7 218.44)
-			(xy 139.7 222.25)
+			(xy 139.7 220.98)
+			(xy 139.7 224.79)
 		)
 		(stroke
 			(width 0)
@@ -8456,7 +8408,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 139.7 222.25 0)
+		(at 139.7 224.79 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -8465,7 +8417,7 @@
 		(fields_autoplaced yes)
 		(uuid "bb9d929f-8750-5a4d-bba2-e73d1d97315d")
 		(property "Reference" "#PWR087"
-			(at 139.7 228.6 0)
+			(at 139.7 231.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8474,7 +8426,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 139.7 226.06 0)
+			(at 139.7 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8482,7 +8434,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 139.7 222.25 0)
+			(at 139.7 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8491,7 +8443,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 139.7 222.25 0)
+			(at 139.7 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8500,7 +8452,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 139.7 222.25 0)
+			(at 139.7 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8522,7 +8474,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 154.94 218.44 0)
+		(at 154.94 220.98 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8531,15 +8483,6 @@
 		(fields_autoplaced no)
 		(uuid "86656bca-b5e0-5def-b06e-05eb8a783b97")
 		(property "Reference" "TP507"
-			(at 157.48 215.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GND"
 			(at 157.48 218.44 0)
 			(effects
 				(font
@@ -8548,8 +8491,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "GND"
+			(at 157.48 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5019_Miniature"
-			(at 160.02 218.44 0)
+			(at 160.02 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8558,7 +8510,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.keyelco.com/userAssets/file/M65p55.pdf"
-			(at 160.02 218.44 0)
+			(at 160.02 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8567,7 +8519,7 @@
 			)
 		)
 		(property "Description" "SMD miniature test point"
-			(at 154.94 218.44 0)
+			(at 154.94 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8576,7 +8528,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 154.94 218.44 0)
+			(at 154.94 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8585,7 +8537,7 @@
 			)
 		)
 		(property "MPN" "5019"
-			(at 154.94 218.44 0)
+			(at 154.94 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8594,7 +8546,7 @@
 			)
 		)
 		(property "LCSC" "C238131"
-			(at 154.94 218.44 0)
+			(at 154.94 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8616,8 +8568,8 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 218.44)
-			(xy 154.94 222.25)
+			(xy 154.94 220.98)
+			(xy 154.94 224.79)
 		)
 		(stroke
 			(width 0)
@@ -8627,7 +8579,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 154.94 222.25 0)
+		(at 154.94 224.79 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -8636,7 +8588,7 @@
 		(fields_autoplaced yes)
 		(uuid "4dc824ec-2ce4-5fce-8f5a-6c0869d91262")
 		(property "Reference" "#PWR088"
-			(at 154.94 228.6 0)
+			(at 154.94 231.14 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8645,7 +8597,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 154.94 226.06 0)
+			(at 154.94 228.6 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8653,7 +8605,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 154.94 222.25 0)
+			(at 154.94 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8662,7 +8614,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 154.94 222.25 0)
+			(at 154.94 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8671,7 +8623,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 154.94 222.25 0)
+			(at 154.94 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8693,7 +8645,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 170.18 218.44 0)
+		(at 170.18 220.98 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8702,15 +8654,6 @@
 		(fields_autoplaced no)
 		(uuid "f5fdc5f6-9832-5380-90fd-c96393ca0a61")
 		(property "Reference" "TP508"
-			(at 172.72 215.9 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "LOOP_TIME"
 			(at 172.72 218.44 0)
 			(effects
 				(font
@@ -8719,8 +8662,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "LOOP_TIME"
+			(at 172.72 220.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Keystone_5019_Miniature"
-			(at 175.26 218.44 0)
+			(at 175.26 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8729,7 +8681,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.keyelco.com/userAssets/file/M65p55.pdf"
-			(at 175.26 218.44 0)
+			(at 175.26 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8738,7 +8690,7 @@
 			)
 		)
 		(property "Description" "SMD miniature test point"
-			(at 170.18 218.44 0)
+			(at 170.18 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8747,7 +8699,7 @@
 			)
 		)
 		(property "Manufacturer" "Keystone"
-			(at 170.18 218.44 0)
+			(at 170.18 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8756,7 +8708,7 @@
 			)
 		)
 		(property "MPN" "5019"
-			(at 170.18 218.44 0)
+			(at 170.18 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8765,7 +8717,7 @@
 			)
 		)
 		(property "LCSC" "C238131"
-			(at 170.18 218.44 0)
+			(at 170.18 220.98 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8787,8 +8739,8 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 218.44)
-			(xy 170.18 222.25)
+			(xy 170.18 220.98)
+			(xy 170.18 224.79)
 		)
 		(stroke
 			(width 0)
@@ -8798,8 +8750,8 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 222.25)
 			(xy 170.18 224.79)
+			(xy 170.18 227.33)
 		)
 		(stroke
 			(width 0)
@@ -8809,8 +8761,8 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 224.79)
-			(xy 175.26 224.79)
+			(xy 170.18 227.33)
+			(xy 175.26 227.33)
 		)
 		(stroke
 			(width 0)
@@ -8820,7 +8772,7 @@
 	)
 	(hierarchical_label "LOOP_TIME"
 		(shape output)
-		(at 175.26 224.79 0)
+		(at 175.26 227.33 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8832,7 +8784,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 25.4 238.76 0)
+		(at 25.4 241.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -8841,15 +8793,6 @@
 		(fields_autoplaced no)
 		(uuid "5b94dd3c-5025-5a67-bc85-ec1b1cab50c5")
 		(property "Reference" "TP509"
-			(at 27.94 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "I2C_SDA"
 			(at 27.94 238.76 0)
 			(effects
 				(font
@@ -8858,8 +8801,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "I2C_SDA"
+			(at 27.94 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 30.48 238.76 0)
+			(at 30.48 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8868,7 +8820,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 238.76 0)
+			(at 30.48 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8877,7 +8829,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 25.4 238.76 0)
+			(at 25.4 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8886,7 +8838,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 25.4 238.76 0)
+			(at 25.4 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8895,7 +8847,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 25.4 238.76 0)
+			(at 25.4 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8904,7 +8856,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 25.4 238.76 0)
+			(at 25.4 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8926,8 +8878,8 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 238.76)
-			(xy 25.4 242.57)
+			(xy 25.4 241.3)
+			(xy 25.4 245.11)
 		)
 		(stroke
 			(width 0)
@@ -8937,8 +8889,8 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 242.57)
 			(xy 25.4 245.11)
+			(xy 25.4 247.65)
 		)
 		(stroke
 			(width 0)
@@ -8948,8 +8900,8 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 245.11)
-			(xy 30.48 245.11)
+			(xy 25.4 247.65)
+			(xy 30.48 247.65)
 		)
 		(stroke
 			(width 0)
@@ -8959,7 +8911,7 @@
 	)
 	(hierarchical_label "I2C_SDA"
 		(shape passive)
-		(at 30.48 245.11 0)
+		(at 30.48 247.65 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8971,7 +8923,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 53.34 238.76 0)
+		(at 53.34 241.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -8980,15 +8932,6 @@
 		(fields_autoplaced no)
 		(uuid "492adbf1-6cc2-5be4-b0da-7308a4e11af2")
 		(property "Reference" "TP510"
-			(at 55.88 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "I2C_SCL"
 			(at 55.88 238.76 0)
 			(effects
 				(font
@@ -8997,8 +8940,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "I2C_SCL"
+			(at 55.88 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 58.42 238.76 0)
+			(at 58.42 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9007,7 +8959,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 58.42 238.76 0)
+			(at 58.42 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9016,7 +8968,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 53.34 238.76 0)
+			(at 53.34 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9025,7 +8977,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 53.34 238.76 0)
+			(at 53.34 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9034,7 +8986,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 53.34 238.76 0)
+			(at 53.34 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9043,7 +8995,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 53.34 238.76 0)
+			(at 53.34 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9065,8 +9017,8 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 238.76)
-			(xy 53.34 242.57)
+			(xy 53.34 241.3)
+			(xy 53.34 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9076,8 +9028,8 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 242.57)
 			(xy 53.34 245.11)
+			(xy 53.34 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9087,8 +9039,8 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 245.11)
-			(xy 58.42 245.11)
+			(xy 53.34 247.65)
+			(xy 58.42 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9098,7 +9050,7 @@
 	)
 	(hierarchical_label "I2C_SCL"
 		(shape passive)
-		(at 58.42 245.11 0)
+		(at 58.42 247.65 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9110,7 +9062,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 81.28 238.76 0)
+		(at 81.28 241.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -9119,15 +9071,6 @@
 		(fields_autoplaced no)
 		(uuid "5381722e-ff5c-5c33-9e98-c3e25974b48f")
 		(property "Reference" "TP511"
-			(at 83.82 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SPI1_SCK"
 			(at 83.82 238.76 0)
 			(effects
 				(font
@@ -9136,8 +9079,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "SPI1_SCK"
+			(at 83.82 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 86.36 238.76 0)
+			(at 86.36 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9146,7 +9098,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 86.36 238.76 0)
+			(at 86.36 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9155,7 +9107,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 81.28 238.76 0)
+			(at 81.28 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9164,7 +9116,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 81.28 238.76 0)
+			(at 81.28 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9173,7 +9125,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 81.28 238.76 0)
+			(at 81.28 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9182,7 +9134,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 81.28 238.76 0)
+			(at 81.28 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9204,8 +9156,8 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 238.76)
-			(xy 81.28 242.57)
+			(xy 81.28 241.3)
+			(xy 81.28 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9215,8 +9167,8 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 242.57)
 			(xy 81.28 245.11)
+			(xy 81.28 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9226,8 +9178,8 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 245.11)
-			(xy 86.36 245.11)
+			(xy 81.28 247.65)
+			(xy 86.36 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9237,7 +9189,7 @@
 	)
 	(hierarchical_label "SPI1_SCK"
 		(shape passive)
-		(at 86.36 245.11 0)
+		(at 86.36 247.65 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9249,7 +9201,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 109.22 238.76 0)
+		(at 109.22 241.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -9258,15 +9210,6 @@
 		(fields_autoplaced no)
 		(uuid "513e75bf-be52-559e-9111-f397ec7bb8e7")
 		(property "Reference" "TP512"
-			(at 111.76 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SPI1_MOSI"
 			(at 111.76 238.76 0)
 			(effects
 				(font
@@ -9275,8 +9218,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "SPI1_MOSI"
+			(at 111.76 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 114.3 238.76 0)
+			(at 114.3 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9285,7 +9237,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 238.76 0)
+			(at 114.3 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9294,7 +9246,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 109.22 238.76 0)
+			(at 109.22 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9303,7 +9255,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 109.22 238.76 0)
+			(at 109.22 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9312,7 +9264,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 109.22 238.76 0)
+			(at 109.22 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9321,7 +9273,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 109.22 238.76 0)
+			(at 109.22 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9343,8 +9295,8 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 238.76)
-			(xy 109.22 242.57)
+			(xy 109.22 241.3)
+			(xy 109.22 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9354,8 +9306,8 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 242.57)
 			(xy 109.22 245.11)
+			(xy 109.22 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9365,8 +9317,8 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 245.11)
-			(xy 114.3 245.11)
+			(xy 109.22 247.65)
+			(xy 114.3 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9376,7 +9328,7 @@
 	)
 	(hierarchical_label "SPI1_MOSI"
 		(shape passive)
-		(at 114.3 245.11 0)
+		(at 114.3 247.65 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9388,7 +9340,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 137.16 238.76 0)
+		(at 137.16 241.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -9397,15 +9349,6 @@
 		(fields_autoplaced no)
 		(uuid "176daa9f-ffad-58e1-9db0-82f1d43ed5c9")
 		(property "Reference" "TP513"
-			(at 139.7 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SPI1_MISO"
 			(at 139.7 238.76 0)
 			(effects
 				(font
@@ -9414,8 +9357,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "SPI1_MISO"
+			(at 139.7 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 142.24 238.76 0)
+			(at 142.24 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9424,7 +9376,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 238.76 0)
+			(at 142.24 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9433,7 +9385,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 137.16 238.76 0)
+			(at 137.16 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9442,7 +9394,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 137.16 238.76 0)
+			(at 137.16 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9451,7 +9403,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 137.16 238.76 0)
+			(at 137.16 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9460,7 +9412,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 137.16 238.76 0)
+			(at 137.16 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9482,8 +9434,8 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 238.76)
-			(xy 137.16 242.57)
+			(xy 137.16 241.3)
+			(xy 137.16 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9493,8 +9445,8 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 242.57)
 			(xy 137.16 245.11)
+			(xy 137.16 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9504,8 +9456,8 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 245.11)
-			(xy 142.24 245.11)
+			(xy 137.16 247.65)
+			(xy 142.24 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9515,7 +9467,7 @@
 	)
 	(hierarchical_label "SPI1_MISO"
 		(shape passive)
-		(at 142.24 245.11 0)
+		(at 142.24 247.65 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9527,7 +9479,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 165.1 238.76 0)
+		(at 165.1 241.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -9536,15 +9488,6 @@
 		(fields_autoplaced no)
 		(uuid "3ad2e468-5c36-51df-933a-999adab1ecdb")
 		(property "Reference" "TP514"
-			(at 167.64 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SPI0_SCK"
 			(at 167.64 238.76 0)
 			(effects
 				(font
@@ -9553,8 +9496,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "SPI0_SCK"
+			(at 167.64 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 170.18 238.76 0)
+			(at 170.18 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9563,7 +9515,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 238.76 0)
+			(at 170.18 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9572,7 +9524,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 165.1 238.76 0)
+			(at 165.1 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9581,7 +9533,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 165.1 238.76 0)
+			(at 165.1 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9590,7 +9542,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 165.1 238.76 0)
+			(at 165.1 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9599,7 +9551,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 165.1 238.76 0)
+			(at 165.1 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9621,8 +9573,8 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 238.76)
-			(xy 165.1 242.57)
+			(xy 165.1 241.3)
+			(xy 165.1 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9632,8 +9584,8 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 242.57)
 			(xy 165.1 245.11)
+			(xy 165.1 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9643,8 +9595,8 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 245.11)
-			(xy 170.18 245.11)
+			(xy 165.1 247.65)
+			(xy 170.18 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9654,7 +9606,7 @@
 	)
 	(hierarchical_label "SPI0_SCK"
 		(shape passive)
-		(at 170.18 245.11 0)
+		(at 170.18 247.65 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9666,7 +9618,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 193.04 238.76 0)
+		(at 193.04 241.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -9675,15 +9627,6 @@
 		(fields_autoplaced no)
 		(uuid "b4af6c3c-7010-5432-96ff-3d469a9f540d")
 		(property "Reference" "TP515"
-			(at 195.58 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SPI0_MOSI"
 			(at 195.58 238.76 0)
 			(effects
 				(font
@@ -9692,8 +9635,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "SPI0_MOSI"
+			(at 195.58 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 198.12 238.76 0)
+			(at 198.12 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9702,7 +9654,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 198.12 238.76 0)
+			(at 198.12 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9711,7 +9663,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 193.04 238.76 0)
+			(at 193.04 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9720,7 +9672,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 193.04 238.76 0)
+			(at 193.04 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9729,7 +9681,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 193.04 238.76 0)
+			(at 193.04 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9738,7 +9690,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 193.04 238.76 0)
+			(at 193.04 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9760,8 +9712,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 238.76)
-			(xy 193.04 242.57)
+			(xy 193.04 241.3)
+			(xy 193.04 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9771,8 +9723,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 242.57)
 			(xy 193.04 245.11)
+			(xy 193.04 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9782,8 +9734,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 245.11)
-			(xy 198.12 245.11)
+			(xy 193.04 247.65)
+			(xy 198.12 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9793,7 +9745,7 @@
 	)
 	(hierarchical_label "SPI0_MOSI"
 		(shape passive)
-		(at 198.12 245.11 0)
+		(at 198.12 247.65 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9805,7 +9757,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 220.98 238.76 0)
+		(at 220.98 241.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -9814,15 +9766,6 @@
 		(fields_autoplaced no)
 		(uuid "1b75967b-b80f-5730-90ac-7f06cbaf4d54")
 		(property "Reference" "TP516"
-			(at 223.52 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "SPI0_MISO"
 			(at 223.52 238.76 0)
 			(effects
 				(font
@@ -9831,8 +9774,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "SPI0_MISO"
+			(at 223.52 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 226.06 238.76 0)
+			(at 226.06 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9841,7 +9793,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 226.06 238.76 0)
+			(at 226.06 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9850,7 +9802,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 220.98 238.76 0)
+			(at 220.98 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9859,7 +9811,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 220.98 238.76 0)
+			(at 220.98 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9868,7 +9820,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 220.98 238.76 0)
+			(at 220.98 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9877,7 +9829,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 220.98 238.76 0)
+			(at 220.98 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9899,8 +9851,8 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 238.76)
-			(xy 220.98 242.57)
+			(xy 220.98 241.3)
+			(xy 220.98 245.11)
 		)
 		(stroke
 			(width 0)
@@ -9910,8 +9862,8 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 242.57)
 			(xy 220.98 245.11)
+			(xy 220.98 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9921,8 +9873,8 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 245.11)
-			(xy 226.06 245.11)
+			(xy 220.98 247.65)
+			(xy 226.06 247.65)
 		)
 		(stroke
 			(width 0)
@@ -9932,7 +9884,7 @@
 	)
 	(hierarchical_label "SPI0_MISO"
 		(shape passive)
-		(at 226.06 245.11 0)
+		(at 226.06 247.65 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -9944,7 +9896,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 248.92 238.76 0)
+		(at 248.92 241.3 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -9953,15 +9905,6 @@
 		(fields_autoplaced no)
 		(uuid "4ae644f3-4a00-52fc-83ec-494332950e2f")
 		(property "Reference" "TP517"
-			(at 251.46 236.22 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "CAN_TX"
 			(at 251.46 238.76 0)
 			(effects
 				(font
@@ -9970,8 +9913,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "CAN_TX"
+			(at 251.46 241.3 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 254 238.76 0)
+			(at 254 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9980,7 +9932,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 254 238.76 0)
+			(at 254 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9989,7 +9941,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 248.92 238.76 0)
+			(at 248.92 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9998,7 +9950,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 248.92 238.76 0)
+			(at 248.92 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10007,7 +9959,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 248.92 238.76 0)
+			(at 248.92 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10016,7 +9968,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 248.92 238.76 0)
+			(at 248.92 241.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10038,8 +9990,8 @@
 	)
 	(wire
 		(pts
-			(xy 248.92 238.76)
-			(xy 248.92 242.57)
+			(xy 248.92 241.3)
+			(xy 248.92 245.11)
 		)
 		(stroke
 			(width 0)
@@ -10049,8 +10001,8 @@
 	)
 	(wire
 		(pts
-			(xy 248.92 242.57)
 			(xy 248.92 245.11)
+			(xy 248.92 247.65)
 		)
 		(stroke
 			(width 0)
@@ -10060,8 +10012,8 @@
 	)
 	(wire
 		(pts
-			(xy 248.92 245.11)
-			(xy 254 245.11)
+			(xy 248.92 247.65)
+			(xy 254 247.65)
 		)
 		(stroke
 			(width 0)
@@ -10071,7 +10023,7 @@
 	)
 	(hierarchical_label "CAN_TX"
 		(shape passive)
-		(at 254 245.11 0)
+		(at 254 247.65 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10083,7 +10035,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 25.4 259.08 0)
+		(at 25.4 261.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10092,15 +10044,6 @@
 		(fields_autoplaced no)
 		(uuid "05896e15-e043-5cac-a67e-e4d5a5de7830")
 		(property "Reference" "TP518"
-			(at 27.94 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "CAN_RX"
 			(at 27.94 259.08 0)
 			(effects
 				(font
@@ -10109,8 +10052,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "CAN_RX"
+			(at 27.94 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 30.48 259.08 0)
+			(at 30.48 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10119,7 +10071,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 259.08 0)
+			(at 30.48 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10128,7 +10080,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 25.4 259.08 0)
+			(at 25.4 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10137,7 +10089,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 25.4 259.08 0)
+			(at 25.4 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10146,7 +10098,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 25.4 259.08 0)
+			(at 25.4 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10155,7 +10107,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 25.4 259.08 0)
+			(at 25.4 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10177,8 +10129,8 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 259.08)
-			(xy 25.4 262.89)
+			(xy 25.4 261.62)
+			(xy 25.4 265.43)
 		)
 		(stroke
 			(width 0)
@@ -10188,8 +10140,8 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 262.89)
 			(xy 25.4 265.43)
+			(xy 25.4 267.97)
 		)
 		(stroke
 			(width 0)
@@ -10199,8 +10151,8 @@
 	)
 	(wire
 		(pts
-			(xy 25.4 265.43)
-			(xy 30.48 265.43)
+			(xy 25.4 267.97)
+			(xy 30.48 267.97)
 		)
 		(stroke
 			(width 0)
@@ -10210,7 +10162,7 @@
 	)
 	(hierarchical_label "CAN_RX"
 		(shape passive)
-		(at 30.48 265.43 0)
+		(at 30.48 267.97 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10222,7 +10174,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 53.34 259.08 0)
+		(at 53.34 261.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10231,15 +10183,6 @@
 		(fields_autoplaced no)
 		(uuid "7537c73c-82dc-5c8c-b2fd-a77b5697c03f")
 		(property "Reference" "TP519"
-			(at 55.88 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "UART_TX"
 			(at 55.88 259.08 0)
 			(effects
 				(font
@@ -10248,8 +10191,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "UART_TX"
+			(at 55.88 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 58.42 259.08 0)
+			(at 58.42 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10258,7 +10210,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 58.42 259.08 0)
+			(at 58.42 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10267,7 +10219,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 53.34 259.08 0)
+			(at 53.34 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10276,7 +10228,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 53.34 259.08 0)
+			(at 53.34 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10285,7 +10237,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 53.34 259.08 0)
+			(at 53.34 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10294,7 +10246,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 53.34 259.08 0)
+			(at 53.34 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10316,8 +10268,8 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 259.08)
-			(xy 53.34 262.89)
+			(xy 53.34 261.62)
+			(xy 53.34 265.43)
 		)
 		(stroke
 			(width 0)
@@ -10327,8 +10279,8 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 262.89)
 			(xy 53.34 265.43)
+			(xy 53.34 267.97)
 		)
 		(stroke
 			(width 0)
@@ -10338,8 +10290,8 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 265.43)
-			(xy 58.42 265.43)
+			(xy 53.34 267.97)
+			(xy 58.42 267.97)
 		)
 		(stroke
 			(width 0)
@@ -10349,7 +10301,7 @@
 	)
 	(hierarchical_label "UART_TX"
 		(shape passive)
-		(at 58.42 265.43 0)
+		(at 58.42 267.97 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10361,7 +10313,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 81.28 259.08 0)
+		(at 81.28 261.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10370,15 +10322,6 @@
 		(fields_autoplaced no)
 		(uuid "425a44b5-f012-5a8d-baf1-1f1c8c816859")
 		(property "Reference" "TP520"
-			(at 83.82 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "UART_RX"
 			(at 83.82 259.08 0)
 			(effects
 				(font
@@ -10387,8 +10330,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "UART_RX"
+			(at 83.82 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 86.36 259.08 0)
+			(at 86.36 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10397,7 +10349,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 86.36 259.08 0)
+			(at 86.36 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10406,7 +10358,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 81.28 259.08 0)
+			(at 81.28 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10415,7 +10367,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 81.28 259.08 0)
+			(at 81.28 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10424,7 +10376,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 81.28 259.08 0)
+			(at 81.28 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10433,7 +10385,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 81.28 259.08 0)
+			(at 81.28 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10455,8 +10407,8 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 259.08)
-			(xy 81.28 262.89)
+			(xy 81.28 261.62)
+			(xy 81.28 265.43)
 		)
 		(stroke
 			(width 0)
@@ -10466,8 +10418,8 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 262.89)
 			(xy 81.28 265.43)
+			(xy 81.28 267.97)
 		)
 		(stroke
 			(width 0)
@@ -10477,8 +10429,8 @@
 	)
 	(wire
 		(pts
-			(xy 81.28 265.43)
-			(xy 86.36 265.43)
+			(xy 81.28 267.97)
+			(xy 86.36 267.97)
 		)
 		(stroke
 			(width 0)
@@ -10488,7 +10440,7 @@
 	)
 	(hierarchical_label "UART_RX"
 		(shape passive)
-		(at 86.36 265.43 0)
+		(at 86.36 267.97 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10500,7 +10452,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 109.22 259.08 0)
+		(at 109.22 261.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10509,15 +10461,6 @@
 		(fields_autoplaced no)
 		(uuid "46eeed16-4e23-50af-af80-4605811289a1")
 		(property "Reference" "TP521"
-			(at 111.76 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GNSS_TX"
 			(at 111.76 259.08 0)
 			(effects
 				(font
@@ -10526,8 +10469,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "GNSS_TX"
+			(at 111.76 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 114.3 259.08 0)
+			(at 114.3 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10536,7 +10488,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 259.08 0)
+			(at 114.3 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10545,7 +10497,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 109.22 259.08 0)
+			(at 109.22 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10554,7 +10506,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 109.22 259.08 0)
+			(at 109.22 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10563,7 +10515,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 109.22 259.08 0)
+			(at 109.22 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10572,7 +10524,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 109.22 259.08 0)
+			(at 109.22 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10594,8 +10546,8 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 259.08)
-			(xy 109.22 262.89)
+			(xy 109.22 261.62)
+			(xy 109.22 265.43)
 		)
 		(stroke
 			(width 0)
@@ -10605,8 +10557,8 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 262.89)
 			(xy 109.22 265.43)
+			(xy 109.22 267.97)
 		)
 		(stroke
 			(width 0)
@@ -10616,8 +10568,8 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 265.43)
-			(xy 114.3 265.43)
+			(xy 109.22 267.97)
+			(xy 114.3 267.97)
 		)
 		(stroke
 			(width 0)
@@ -10627,7 +10579,7 @@
 	)
 	(hierarchical_label "GNSS_TX"
 		(shape passive)
-		(at 114.3 265.43 0)
+		(at 114.3 267.97 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10639,7 +10591,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 137.16 259.08 0)
+		(at 137.16 261.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10648,15 +10600,6 @@
 		(fields_autoplaced no)
 		(uuid "aa945331-e73b-520f-bdc7-00415525acc8")
 		(property "Reference" "TP522"
-			(at 139.7 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GNSS_RX"
 			(at 139.7 259.08 0)
 			(effects
 				(font
@@ -10665,8 +10608,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "GNSS_RX"
+			(at 139.7 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 142.24 259.08 0)
+			(at 142.24 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10675,7 +10627,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 259.08 0)
+			(at 142.24 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10684,7 +10636,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 137.16 259.08 0)
+			(at 137.16 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10693,7 +10645,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 137.16 259.08 0)
+			(at 137.16 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10702,7 +10654,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 137.16 259.08 0)
+			(at 137.16 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10711,7 +10663,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 137.16 259.08 0)
+			(at 137.16 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10733,8 +10685,8 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 259.08)
-			(xy 137.16 262.89)
+			(xy 137.16 261.62)
+			(xy 137.16 265.43)
 		)
 		(stroke
 			(width 0)
@@ -10744,8 +10696,8 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 262.89)
 			(xy 137.16 265.43)
+			(xy 137.16 267.97)
 		)
 		(stroke
 			(width 0)
@@ -10755,8 +10707,8 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 265.43)
-			(xy 142.24 265.43)
+			(xy 137.16 267.97)
+			(xy 142.24 267.97)
 		)
 		(stroke
 			(width 0)
@@ -10766,7 +10718,7 @@
 	)
 	(hierarchical_label "GNSS_RX"
 		(shape passive)
-		(at 142.24 265.43 0)
+		(at 142.24 267.97 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10778,7 +10730,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 165.1 259.08 0)
+		(at 165.1 261.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10787,15 +10739,6 @@
 		(fields_autoplaced no)
 		(uuid "de314054-bb50-5831-af82-2efe31d54037")
 		(property "Reference" "TP523"
-			(at 167.64 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "GNSS_PPS"
 			(at 167.64 259.08 0)
 			(effects
 				(font
@@ -10804,8 +10747,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "GNSS_PPS"
+			(at 167.64 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 170.18 259.08 0)
+			(at 170.18 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10814,7 +10766,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 259.08 0)
+			(at 170.18 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10823,7 +10775,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 165.1 259.08 0)
+			(at 165.1 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10832,7 +10784,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 165.1 259.08 0)
+			(at 165.1 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10841,7 +10793,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 165.1 259.08 0)
+			(at 165.1 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10850,7 +10802,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 165.1 259.08 0)
+			(at 165.1 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10872,8 +10824,8 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 259.08)
-			(xy 165.1 262.89)
+			(xy 165.1 261.62)
+			(xy 165.1 265.43)
 		)
 		(stroke
 			(width 0)
@@ -10883,8 +10835,8 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 262.89)
 			(xy 165.1 265.43)
+			(xy 165.1 267.97)
 		)
 		(stroke
 			(width 0)
@@ -10894,8 +10846,8 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 265.43)
-			(xy 170.18 265.43)
+			(xy 165.1 267.97)
+			(xy 170.18 267.97)
 		)
 		(stroke
 			(width 0)
@@ -10905,7 +10857,7 @@
 	)
 	(hierarchical_label "GNSS_PPS"
 		(shape passive)
-		(at 170.18 265.43 0)
+		(at 170.18 267.97 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -10917,7 +10869,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 193.04 259.08 0)
+		(at 193.04 261.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -10926,15 +10878,6 @@
 		(fields_autoplaced no)
 		(uuid "b9ba4666-95eb-5f19-acbc-69a60cb003fc")
 		(property "Reference" "TP524"
-			(at 195.58 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "DBG_TX"
 			(at 195.58 259.08 0)
 			(effects
 				(font
@@ -10943,8 +10886,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "DBG_TX"
+			(at 195.58 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 198.12 259.08 0)
+			(at 198.12 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10953,7 +10905,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 198.12 259.08 0)
+			(at 198.12 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10962,7 +10914,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 193.04 259.08 0)
+			(at 193.04 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10971,7 +10923,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 193.04 259.08 0)
+			(at 193.04 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10980,7 +10932,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 193.04 259.08 0)
+			(at 193.04 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10989,7 +10941,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 193.04 259.08 0)
+			(at 193.04 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11011,8 +10963,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 259.08)
-			(xy 193.04 262.89)
+			(xy 193.04 261.62)
+			(xy 193.04 265.43)
 		)
 		(stroke
 			(width 0)
@@ -11022,8 +10974,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 262.89)
 			(xy 193.04 265.43)
+			(xy 193.04 267.97)
 		)
 		(stroke
 			(width 0)
@@ -11033,8 +10985,8 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 265.43)
-			(xy 198.12 265.43)
+			(xy 193.04 267.97)
+			(xy 198.12 267.97)
 		)
 		(stroke
 			(width 0)
@@ -11044,7 +10996,7 @@
 	)
 	(hierarchical_label "DBG_TX"
 		(shape passive)
-		(at 198.12 265.43 0)
+		(at 198.12 267.97 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11056,7 +11008,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
-		(at 220.98 259.08 0)
+		(at 220.98 261.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -11065,15 +11017,6 @@
 		(fields_autoplaced no)
 		(uuid "11f8ecd2-dc79-5d2b-98e7-7a3cf1260e0f")
 		(property "Reference" "TP525"
-			(at 223.52 256.54 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "DBG_RX"
 			(at 223.52 259.08 0)
 			(effects
 				(font
@@ -11082,8 +11025,17 @@
 				(justify left)
 			)
 		)
+		(property "Value" "DBG_RX"
+			(at 223.52 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 226.06 259.08 0)
+			(at 226.06 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11092,7 +11044,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 226.06 259.08 0)
+			(at 226.06 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11101,7 +11053,7 @@
 			)
 		)
 		(property "Description" "Test pad 1.0 mm (PCB copper, no part)"
-			(at 220.98 259.08 0)
+			(at 220.98 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11110,7 +11062,7 @@
 			)
 		)
 		(property "Manufacturer" "N/A (PCB copper)"
-			(at 220.98 259.08 0)
+			(at 220.98 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11119,7 +11071,7 @@
 			)
 		)
 		(property "MPN" "N/A"
-			(at 220.98 259.08 0)
+			(at 220.98 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11128,7 +11080,7 @@
 			)
 		)
 		(property "LCSC" ""
-			(at 220.98 259.08 0)
+			(at 220.98 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -11150,8 +11102,8 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 259.08)
-			(xy 220.98 262.89)
+			(xy 220.98 261.62)
+			(xy 220.98 265.43)
 		)
 		(stroke
 			(width 0)
@@ -11161,8 +11113,8 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 262.89)
 			(xy 220.98 265.43)
+			(xy 220.98 267.97)
 		)
 		(stroke
 			(width 0)
@@ -11172,8 +11124,8 @@
 	)
 	(wire
 		(pts
-			(xy 220.98 265.43)
-			(xy 226.06 265.43)
+			(xy 220.98 267.97)
+			(xy 226.06 267.97)
 		)
 		(stroke
 			(width 0)
@@ -11183,7 +11135,7 @@
 	)
 	(hierarchical_label "DBG_RX"
 		(shape passive)
-		(at 226.06 265.43 0)
+		(at 226.06 267.97 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -11193,16 +11145,136 @@
 		)
 		(uuid "40af546e-219e-52f6-abc4-38d1237d3a39")
 	)
-	(text "DESIGN NOTES\n- LED currents: PWR (Vf 3.2 V) (5-3.2)/2.7k = 0.7 mA; ARMED red (5-2.0)/1k = 3 mA;\n  GNSS blue (5-3.2)/1k = 1.8 mA; LOG yellow (3.3-2.0)/1k = 1.3 mA (TCA9535 sinks, active low).\n- ARMED LED follows the hardware ARM_STATUS line (no MCU pin); GNSS LED flashes with the GNSS PPS pulse\n  (PPS is only output with a valid fix on typical GNSS modules -> 'GNSS fix' indication without an MCU pin).\n  1k gate resistor keeps the MOSFET gate charge off the PPS edge seen by the Teensy.\n- Buzzer MLT-8530: 16 Ohm coil, rated 3.6 V0-p (2.5-4.5 V). From 5 V through 10 Ohm: 3.1 V across the coil.\n  R509 1206 (0.25 W): worst case 50 % duty DC 0.19 A -> 0.18 W. Drive 2.7 kHz 50 % square wave (FlexPWM pin 37).\n- Debug: 100R series, TPD4E05U06 on TX/RX/3V3, 3V3 out through 0.2 A PTC from the Teensy 3.3 V.\n- Copper test pads (TP5xx with 'N/A' MPN) are PCB features only and excluded from the BOM."
+	(rectangle
+		(start 15.24 15.24)
+		(end 254 101.6)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "fce23c97-b1e9-51b4-834b-fb57cba09d4d")
+	)
+	(text "Status LEDs: POWER (green), ARMED (red), GNSS FIX / PPS (blue), LOGGING (yellow)"
 		(exclude_from_sim no)
-		(at 275.59 25.4 0)
+		(at 17.78 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "25c41727-dc2e-5f48-97fb-9f3bfe7070e2")
+	)
+	(text "- LED currents: PWR (Vf 3.2 V) (5-3.2)/2.7k = 0.7 mA; ARMED red (5-2.0)/1k = 3 mA;\n  GNSS blue (5-3.2)/1k = 1.8 mA; LOG yellow (3.3-2.0)/1k = 1.3 mA (TCA9535 sinks, active low).\n- ARMED LED follows the hardware ARM_STATUS line (no MCU pin); GNSS LED flashes with the GNSS PPS pulse\n  (PPS is only output with a valid fix on typical GNSS modules -> 'GNSS fix' indication without an MCU pin).\n  1k gate resistor keeps the MOSFET gate charge off the PPS edge seen by the Teensy.\n- Buzzer MLT-8530: 16 Ohm coil, rated 3.6 V0-p (2.5-4.5 V). From 5 V through 10 Ohm: 3.1 V across the coil.\n  R509 1206 (0.25 W): worst case 50 % duty DC 0.19 A -> 0.18 W. Drive 2.7 kHz 50 % square wave (FlexPWM pin 37).\n- Debug: 100R series, TPD4E05U06 on TX/RX/3V3, 3V3 out through 0.2 A PTC from the Teensy 3.3 V.\n- Copper test pads (TP5xx with 'N/A' MPN) are PCB features only and excluded from the BOM."
+		(exclude_from_sim no)
+		(at 261.62 25.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "8273ee7d-ea78-56ce-b61a-8d56aace904a")
+		(uuid "99ff9a58-3f20-53fd-a1de-61f258b9dde3")
+	)
+	(rectangle
+		(start 259.08 15.24)
+		(end 403.86 101.6)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "94be7876-1f42-5c65-ae35-de11c0649d16")
+	)
+	(text "Design notes"
+		(exclude_from_sim no)
+		(at 261.62 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "41cec2a7-173d-5726-b3f2-37f4744629b4")
+	)
+	(rectangle
+		(start 15.24 106.68)
+		(end 170.18 195.58)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "32574d4e-11ca-5cd7-8663-e5a035024136")
+	)
+	(text "Buzzer: MLT-8530, 2.7 kHz PWM, low-side N-MOSFET + flyback diode"
+		(exclude_from_sim no)
+		(at 17.78 109.22 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "29633647-106f-5197-acbf-36628d195fbf")
+	)
+	(rectangle
+		(start 175.26 106.68)
+		(end 403.86 195.58)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "9bc1062e-1e8e-5dfb-bf4a-075993b66a41")
+	)
+	(text "Debug UART (JST GH 4p side-entry: 3V3, TX, RX, GND), Serial3"
+		(exclude_from_sim no)
+		(at 177.8 109.22 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "531a7174-61bc-5bab-abf2-bd5cb517f8b1")
+	)
+	(rectangle
+		(start 15.24 200.66)
+		(end 289.56 279.4)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d50f9468-6b89-53f4-a918-ccac235652d8")
+	)
+	(text "Test points: rails + loop time (Keystone 5019), buses (1 mm copper pads)"
+		(exclude_from_sim no)
+		(at 17.78 203.2 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "180ddbcc-5776-5fc9-84bc-b0d57074d099")
 	)
 	(junction
 		(at 60.96 171.45)

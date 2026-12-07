@@ -1463,18 +1463,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Stack connectors to Power/IO board (2x JST GH 15p top-entry, pin-for-pin with power_io J601/J602)"
-		(exclude_from_sim no)
-		(at 15.24 25.4 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "ce1cefa2-738a-586f-afb8-7409c66ac23f")
-	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x15")
 		(at 114.3 58.42 0)
@@ -3592,7 +3580,7 @@
 	)
 	(text "STACK PINOUT (pin: J601 | J602)\n 1: +5V_LOGIC    | +5V_LOGIC\n 2: GND          | GND\n 3: PWM1         | I2C_SDA\n 4: PWM2         | I2C_SCL\n 5: PWM3         | INA_ALERT\n 6: PWM4         | CAN_TX\n 7: PWM5         | CAN_RX\n 8: PWM6         | UART_TX\n 9: PWM7         | UART_RX\n10: PWM8         | EXP_INT\n11: SERVO_EN_A   | GND\n12: SERVO_EN_B   | EXP_SPI_SCK\n13: PG_SERVO     | EXP_SPI_MOSI\n14: ARM_STATUS   | EXP_SPI_MISO\n15: VBAT_SENSE   | EXP_SPI_CS"
 		(exclude_from_sim no)
-		(at 287.02 38.1 0)
+		(at 279.4 27.94 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3601,21 +3589,9 @@
 		)
 		(uuid "c6efaba0-f304-53bf-af10-525659598dc3")
 	)
-	(text "RF board harness: J603 radio (JST GH 15p), J604 GNSS + magnetometer I2C (JST GH 8p)"
-		(exclude_from_sim no)
-		(at 15.24 127 0)
-		(effects
-			(font
-				(size 2 2)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "964a6270-0c24-5885-9c75-7155d9fbca50")
-	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x15")
-		(at 187.96 157.48 0)
+		(at 200.66 157.48 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3624,7 +3600,7 @@
 		(fields_autoplaced no)
 		(uuid "3f99e4d0-b23f-547c-a2fb-9111a2e2ce74")
 		(property "Reference" "J603"
-			(at 190.5 135.89 0)
+			(at 203.2 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3633,7 +3609,7 @@
 			)
 		)
 		(property "Value" "BM15B-GHS-TBT"
-			(at 190.5 138.43 0)
+			(at 203.2 138.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3642,7 +3618,7 @@
 			)
 		)
 		(property "Footprint" "Connector_JST:JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.25mm_Vertical"
-			(at 187.96 157.48 0)
+			(at 200.66 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3651,7 +3627,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
-			(at 187.96 157.48 0)
+			(at 200.66 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3660,7 +3636,7 @@
 			)
 		)
 		(property "Description" "JST GH 1.25 mm 15-pin top-entry SMD header"
-			(at 187.96 157.48 0)
+			(at 200.66 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3669,7 +3645,7 @@
 			)
 		)
 		(property "Manufacturer" "JST"
-			(at 187.96 157.48 0)
+			(at 200.66 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3678,7 +3654,7 @@
 			)
 		)
 		(property "MPN" "BM15B-GHS-TBT"
-			(at 187.96 157.48 0)
+			(at 200.66 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3687,7 +3663,7 @@
 			)
 		)
 		(property "LCSC" "C20089180"
-			(at 187.96 157.48 0)
+			(at 200.66 157.48 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3751,8 +3727,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 139.7)
-			(xy 180.34 139.7)
+			(xy 195.58 139.7)
+			(xy 193.04 139.7)
 		)
 		(stroke
 			(width 0)
@@ -3762,8 +3738,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 142.24)
-			(xy 180.34 142.24)
+			(xy 195.58 142.24)
+			(xy 193.04 142.24)
 		)
 		(stroke
 			(width 0)
@@ -3773,8 +3749,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 144.78)
-			(xy 180.34 144.78)
+			(xy 195.58 144.78)
+			(xy 193.04 144.78)
 		)
 		(stroke
 			(width 0)
@@ -3784,8 +3760,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 147.32)
-			(xy 180.34 147.32)
+			(xy 195.58 147.32)
+			(xy 193.04 147.32)
 		)
 		(stroke
 			(width 0)
@@ -3795,8 +3771,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 149.86)
-			(xy 180.34 149.86)
+			(xy 195.58 149.86)
+			(xy 193.04 149.86)
 		)
 		(stroke
 			(width 0)
@@ -3806,8 +3782,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 152.4)
-			(xy 180.34 152.4)
+			(xy 195.58 152.4)
+			(xy 193.04 152.4)
 		)
 		(stroke
 			(width 0)
@@ -3817,8 +3793,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 154.94)
-			(xy 180.34 154.94)
+			(xy 195.58 154.94)
+			(xy 193.04 154.94)
 		)
 		(stroke
 			(width 0)
@@ -3828,8 +3804,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 157.48)
-			(xy 180.34 157.48)
+			(xy 195.58 157.48)
+			(xy 193.04 157.48)
 		)
 		(stroke
 			(width 0)
@@ -3839,8 +3815,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 160.02)
-			(xy 180.34 160.02)
+			(xy 195.58 160.02)
+			(xy 193.04 160.02)
 		)
 		(stroke
 			(width 0)
@@ -3850,8 +3826,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 162.56)
-			(xy 180.34 162.56)
+			(xy 195.58 162.56)
+			(xy 193.04 162.56)
 		)
 		(stroke
 			(width 0)
@@ -3861,8 +3837,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 165.1)
-			(xy 180.34 165.1)
+			(xy 195.58 165.1)
+			(xy 193.04 165.1)
 		)
 		(stroke
 			(width 0)
@@ -3872,8 +3848,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 167.64)
-			(xy 180.34 167.64)
+			(xy 195.58 167.64)
+			(xy 193.04 167.64)
 		)
 		(stroke
 			(width 0)
@@ -3883,8 +3859,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 170.18)
-			(xy 180.34 170.18)
+			(xy 195.58 170.18)
+			(xy 193.04 170.18)
 		)
 		(stroke
 			(width 0)
@@ -3894,8 +3870,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 172.72)
-			(xy 180.34 172.72)
+			(xy 195.58 172.72)
+			(xy 193.04 172.72)
 		)
 		(stroke
 			(width 0)
@@ -3905,8 +3881,8 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 175.26)
-			(xy 180.34 175.26)
+			(xy 195.58 175.26)
+			(xy 193.04 175.26)
 		)
 		(stroke
 			(width 0)
@@ -3916,7 +3892,7 @@
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_RF")
-		(at 129.54 139.7 0)
+		(at 142.24 139.7 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -3925,7 +3901,7 @@
 		(fields_autoplaced yes)
 		(uuid "76df8ddc-146a-5d63-9363-1091a38d5a1e")
 		(property "Reference" "#PWR094"
-			(at 129.54 143.51 0)
+			(at 142.24 143.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3934,7 +3910,7 @@
 			)
 		)
 		(property "Value" "+3V3_RF"
-			(at 129.54 136.144 0)
+			(at 142.24 136.144 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3942,7 +3918,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 129.54 139.7 0)
+			(at 142.24 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3951,7 +3927,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 129.54 139.7 0)
+			(at 142.24 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3960,7 +3936,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_RF\""
-			(at 129.54 139.7 0)
+			(at 142.24 139.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3982,8 +3958,8 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 142.24)
-			(xy 142.24 142.24)
+			(xy 193.04 142.24)
+			(xy 154.94 142.24)
 		)
 		(stroke
 			(width 0)
@@ -3993,8 +3969,8 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 142.24)
-			(xy 142.24 139.7)
+			(xy 154.94 142.24)
+			(xy 154.94 139.7)
 		)
 		(stroke
 			(width 0)
@@ -4004,8 +3980,8 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 144.78)
-			(xy 144.78 144.78)
+			(xy 193.04 144.78)
+			(xy 157.48 144.78)
 		)
 		(stroke
 			(width 0)
@@ -4015,7 +3991,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 144.78 144.78 0)
+		(at 157.48 144.78 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4024,7 +4000,7 @@
 		(fields_autoplaced yes)
 		(uuid "7d6fa490-b14c-53fc-ae69-489a3946b8d3")
 		(property "Reference" "#PWR095"
-			(at 144.78 151.13 0)
+			(at 157.48 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4033,7 +4009,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 144.78 148.59 0)
+			(at 157.48 148.59 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4042,7 +4018,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 144.78 144.78 0)
+			(at 157.48 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4051,7 +4027,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 144.78 144.78 0)
+			(at 157.48 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4060,7 +4036,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 144.78 144.78 0)
+			(at 157.48 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4082,8 +4058,8 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 147.32)
-			(xy 147.32 147.32)
+			(xy 193.04 147.32)
+			(xy 160.02 147.32)
 		)
 		(stroke
 			(width 0)
@@ -4093,7 +4069,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 147.32 147.32 0)
+		(at 160.02 147.32 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4102,7 +4078,7 @@
 		(fields_autoplaced yes)
 		(uuid "7b665c88-66bb-5254-b412-519e55beae52")
 		(property "Reference" "#PWR096"
-			(at 147.32 153.67 0)
+			(at 160.02 153.67 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4111,7 +4087,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 147.32 151.13 0)
+			(at 160.02 151.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4120,7 +4096,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 147.32 147.32 0)
+			(at 160.02 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4129,7 +4105,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 147.32 147.32 0)
+			(at 160.02 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4138,7 +4114,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 147.32 147.32 0)
+			(at 160.02 147.32 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4160,7 +4136,7 @@
 	)
 	(hierarchical_label "SPI0_SCK"
 		(shape passive)
-		(at 116.84 170.18 180)
+		(at 129.54 170.18 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4172,7 +4148,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 123.19 170.18 90)
+		(at 135.89 170.18 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4181,7 +4157,7 @@
 		(fields_autoplaced no)
 		(uuid "3411b2c4-493d-5f3b-9138-e1a2a77cc2a2")
 		(property "Reference" "R601"
-			(at 123.19 167.64 90)
+			(at 135.89 167.64 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4189,7 +4165,7 @@
 			)
 		)
 		(property "Value" "22"
-			(at 123.19 172.72 90)
+			(at 135.89 172.72 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4197,7 +4173,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 123.19 171.958 0)
+			(at 135.89 171.958 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4206,7 +4182,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 123.19 170.18 90)
+			(at 135.89 170.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4215,7 +4191,7 @@
 			)
 		)
 		(property "Description" "Resistor 22 1% 1/16 W 0402 thick film"
-			(at 123.19 170.18 90)
+			(at 135.89 170.18 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4224,7 +4200,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 123.19 170.18 0)
+			(at 135.89 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4233,7 +4209,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-0722RL"
-			(at 123.19 170.18 0)
+			(at 135.89 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4242,7 +4218,7 @@
 			)
 		)
 		(property "LCSC" "C114765"
-			(at 123.19 170.18 0)
+			(at 135.89 170.18 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4267,8 +4243,8 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 170.18)
-			(xy 116.84 170.18)
+			(xy 132.08 170.18)
+			(xy 129.54 170.18)
 		)
 		(stroke
 			(width 0)
@@ -4278,8 +4254,8 @@
 	)
 	(wire
 		(pts
-			(xy 127 170.18)
-			(xy 129.54 170.18)
+			(xy 139.7 170.18)
+			(xy 142.24 170.18)
 		)
 		(stroke
 			(width 0)
@@ -4289,8 +4265,8 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 170.18)
-			(xy 149.86 170.18)
+			(xy 142.24 170.18)
+			(xy 162.56 170.18)
 		)
 		(stroke
 			(width 0)
@@ -4300,8 +4276,8 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 170.18)
-			(xy 149.86 149.86)
+			(xy 162.56 170.18)
+			(xy 162.56 149.86)
 		)
 		(stroke
 			(width 0)
@@ -4311,8 +4287,8 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 149.86)
-			(xy 180.34 149.86)
+			(xy 162.56 149.86)
+			(xy 193.04 149.86)
 		)
 		(stroke
 			(width 0)
@@ -4322,8 +4298,8 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 152.4)
-			(xy 152.4 152.4)
+			(xy 193.04 152.4)
+			(xy 165.1 152.4)
 		)
 		(stroke
 			(width 0)
@@ -4333,7 +4309,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 152.4 152.4 0)
+		(at 165.1 152.4 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4342,7 +4318,7 @@
 		(fields_autoplaced yes)
 		(uuid "5055d5eb-3a29-57da-a12b-d4422f571296")
 		(property "Reference" "#PWR097"
-			(at 152.4 158.75 0)
+			(at 165.1 158.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4351,7 +4327,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 152.4 156.21 0)
+			(at 165.1 156.21 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4360,7 +4336,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 152.4 152.4 0)
+			(at 165.1 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4369,7 +4345,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 152.4 152.4 0)
+			(at 165.1 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4378,7 +4354,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 152.4 152.4 0)
+			(at 165.1 152.4 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4400,7 +4376,7 @@
 	)
 	(hierarchical_label "SPI0_MOSI"
 		(shape passive)
-		(at 116.84 185.42 180)
+		(at 129.54 185.42 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4412,7 +4388,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 123.19 185.42 90)
+		(at 135.89 185.42 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4421,7 +4397,7 @@
 		(fields_autoplaced no)
 		(uuid "4c2f7798-bc1a-58af-9814-0d1c22cde33e")
 		(property "Reference" "R602"
-			(at 123.19 182.88 90)
+			(at 135.89 182.88 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4429,7 +4405,7 @@
 			)
 		)
 		(property "Value" "22"
-			(at 123.19 187.96 90)
+			(at 135.89 187.96 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4437,7 +4413,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 123.19 187.198 0)
+			(at 135.89 187.198 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4446,7 +4422,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 123.19 185.42 90)
+			(at 135.89 185.42 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4455,7 +4431,7 @@
 			)
 		)
 		(property "Description" "Resistor 22 1% 1/16 W 0402 thick film"
-			(at 123.19 185.42 90)
+			(at 135.89 185.42 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4464,7 +4440,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 123.19 185.42 0)
+			(at 135.89 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4473,7 +4449,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-0722RL"
-			(at 123.19 185.42 0)
+			(at 135.89 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4482,7 +4458,7 @@
 			)
 		)
 		(property "LCSC" "C114765"
-			(at 123.19 185.42 0)
+			(at 135.89 185.42 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4507,8 +4483,8 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 185.42)
-			(xy 116.84 185.42)
+			(xy 132.08 185.42)
+			(xy 129.54 185.42)
 		)
 		(stroke
 			(width 0)
@@ -4518,8 +4494,8 @@
 	)
 	(wire
 		(pts
-			(xy 127 185.42)
-			(xy 129.54 185.42)
+			(xy 139.7 185.42)
+			(xy 142.24 185.42)
 		)
 		(stroke
 			(width 0)
@@ -4529,8 +4505,8 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 185.42)
-			(xy 154.94 185.42)
+			(xy 142.24 185.42)
+			(xy 167.64 185.42)
 		)
 		(stroke
 			(width 0)
@@ -4540,8 +4516,8 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 185.42)
-			(xy 154.94 154.94)
+			(xy 167.64 185.42)
+			(xy 167.64 154.94)
 		)
 		(stroke
 			(width 0)
@@ -4551,8 +4527,8 @@
 	)
 	(wire
 		(pts
-			(xy 154.94 154.94)
-			(xy 180.34 154.94)
+			(xy 167.64 154.94)
+			(xy 193.04 154.94)
 		)
 		(stroke
 			(width 0)
@@ -4562,7 +4538,7 @@
 	)
 	(hierarchical_label "SPI0_MISO"
 		(shape passive)
-		(at 116.84 193.04 180)
+		(at 129.54 193.04 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4574,7 +4550,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 123.19 193.04 270)
+		(at 135.89 193.04 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4583,7 +4559,7 @@
 		(fields_autoplaced no)
 		(uuid "9a896c57-d8ef-54de-95f5-fbf43f3caef1")
 		(property "Reference" "R603"
-			(at 123.19 190.5 90)
+			(at 135.89 190.5 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4591,7 +4567,7 @@
 			)
 		)
 		(property "Value" "22"
-			(at 123.19 195.58 90)
+			(at 135.89 195.58 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4599,7 +4575,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 123.19 191.262 0)
+			(at 135.89 191.262 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4608,7 +4584,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 123.19 193.04 90)
+			(at 135.89 193.04 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4617,7 +4593,7 @@
 			)
 		)
 		(property "Description" "Resistor 22 1% 1/16 W 0402 thick film"
-			(at 123.19 193.04 90)
+			(at 135.89 193.04 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4626,7 +4602,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 123.19 193.04 0)
+			(at 135.89 193.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4635,7 +4611,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-0722RL"
-			(at 123.19 193.04 0)
+			(at 135.89 193.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4644,7 +4620,7 @@
 			)
 		)
 		(property "LCSC" "C114765"
-			(at 123.19 193.04 0)
+			(at 135.89 193.04 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4669,8 +4645,8 @@
 	)
 	(wire
 		(pts
-			(xy 127 193.04)
-			(xy 129.54 193.04)
+			(xy 139.7 193.04)
+			(xy 142.24 193.04)
 		)
 		(stroke
 			(width 0)
@@ -4680,8 +4656,8 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 193.04)
-			(xy 116.84 193.04)
+			(xy 132.08 193.04)
+			(xy 129.54 193.04)
 		)
 		(stroke
 			(width 0)
@@ -4691,8 +4667,8 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 193.04)
-			(xy 157.48 193.04)
+			(xy 142.24 193.04)
+			(xy 170.18 193.04)
 		)
 		(stroke
 			(width 0)
@@ -4702,8 +4678,8 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 193.04)
-			(xy 157.48 157.48)
+			(xy 170.18 193.04)
+			(xy 170.18 157.48)
 		)
 		(stroke
 			(width 0)
@@ -4713,8 +4689,8 @@
 	)
 	(wire
 		(pts
-			(xy 157.48 157.48)
-			(xy 180.34 157.48)
+			(xy 170.18 157.48)
+			(xy 193.04 157.48)
 		)
 		(stroke
 			(width 0)
@@ -4724,8 +4700,8 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 160.02)
-			(xy 160.02 160.02)
+			(xy 193.04 160.02)
+			(xy 172.72 160.02)
 		)
 		(stroke
 			(width 0)
@@ -4735,7 +4711,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 160.02 160.02 0)
+		(at 172.72 160.02 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -4744,7 +4720,7 @@
 		(fields_autoplaced yes)
 		(uuid "28664a28-6c55-5456-9e43-01fa12293ea9")
 		(property "Reference" "#PWR098"
-			(at 160.02 166.37 0)
+			(at 172.72 166.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4753,7 +4729,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 160.02 163.83 0)
+			(at 172.72 163.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4762,7 +4738,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 160.02 160.02 0)
+			(at 172.72 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4771,7 +4747,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 160.02 160.02 0)
+			(at 172.72 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4780,7 +4756,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 160.02 160.02 0)
+			(at 172.72 160.02 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4802,7 +4778,7 @@
 	)
 	(hierarchical_label "RADIO_CS"
 		(shape passive)
-		(at 116.84 208.28 180)
+		(at 129.54 208.28 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4814,7 +4790,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 123.19 208.28 90)
+		(at 135.89 208.28 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4823,7 +4799,7 @@
 		(fields_autoplaced no)
 		(uuid "6ff9bd9d-94e8-5993-8592-d32f9d4e189a")
 		(property "Reference" "R604"
-			(at 123.19 205.74 90)
+			(at 135.89 205.74 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4831,7 +4807,7 @@
 			)
 		)
 		(property "Value" "22"
-			(at 123.19 210.82 90)
+			(at 135.89 210.82 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4839,7 +4815,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 123.19 210.058 0)
+			(at 135.89 210.058 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4848,7 +4824,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 123.19 208.28 90)
+			(at 135.89 208.28 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4857,7 +4833,7 @@
 			)
 		)
 		(property "Description" "Resistor 22 1% 1/16 W 0402 thick film"
-			(at 123.19 208.28 90)
+			(at 135.89 208.28 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4866,7 +4842,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 123.19 208.28 0)
+			(at 135.89 208.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4875,7 +4851,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-0722RL"
-			(at 123.19 208.28 0)
+			(at 135.89 208.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4884,7 +4860,7 @@
 			)
 		)
 		(property "LCSC" "C114765"
-			(at 123.19 208.28 0)
+			(at 135.89 208.28 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4909,8 +4885,8 @@
 	)
 	(wire
 		(pts
-			(xy 119.38 208.28)
-			(xy 116.84 208.28)
+			(xy 132.08 208.28)
+			(xy 129.54 208.28)
 		)
 		(stroke
 			(width 0)
@@ -4920,8 +4896,8 @@
 	)
 	(wire
 		(pts
-			(xy 127 208.28)
-			(xy 129.54 208.28)
+			(xy 139.7 208.28)
+			(xy 142.24 208.28)
 		)
 		(stroke
 			(width 0)
@@ -4931,8 +4907,8 @@
 	)
 	(wire
 		(pts
-			(xy 129.54 208.28)
-			(xy 162.56 208.28)
+			(xy 142.24 208.28)
+			(xy 175.26 208.28)
 		)
 		(stroke
 			(width 0)
@@ -4942,8 +4918,8 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 208.28)
-			(xy 162.56 162.56)
+			(xy 175.26 208.28)
+			(xy 175.26 162.56)
 		)
 		(stroke
 			(width 0)
@@ -4953,8 +4929,8 @@
 	)
 	(wire
 		(pts
-			(xy 162.56 162.56)
-			(xy 180.34 162.56)
+			(xy 175.26 162.56)
+			(xy 193.04 162.56)
 		)
 		(stroke
 			(width 0)
@@ -4964,7 +4940,7 @@
 	)
 	(hierarchical_label "RADIO_IRQ"
 		(shape passive)
-		(at 116.84 215.9 180)
+		(at 129.54 215.9 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4976,8 +4952,8 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 215.9)
-			(xy 165.1 215.9)
+			(xy 129.54 215.9)
+			(xy 177.8 215.9)
 		)
 		(stroke
 			(width 0)
@@ -4987,8 +4963,8 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 215.9)
-			(xy 165.1 165.1)
+			(xy 177.8 215.9)
+			(xy 177.8 165.1)
 		)
 		(stroke
 			(width 0)
@@ -4998,8 +4974,8 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 165.1)
-			(xy 180.34 165.1)
+			(xy 177.8 165.1)
+			(xy 193.04 165.1)
 		)
 		(stroke
 			(width 0)
@@ -5009,7 +4985,7 @@
 	)
 	(hierarchical_label "RADIO_BUSY"
 		(shape passive)
-		(at 116.84 223.52 180)
+		(at 129.54 223.52 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5021,8 +4997,8 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 223.52)
-			(xy 167.64 223.52)
+			(xy 129.54 223.52)
+			(xy 180.34 223.52)
 		)
 		(stroke
 			(width 0)
@@ -5032,8 +5008,8 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 223.52)
-			(xy 167.64 167.64)
+			(xy 180.34 223.52)
+			(xy 180.34 167.64)
 		)
 		(stroke
 			(width 0)
@@ -5043,8 +5019,8 @@
 	)
 	(wire
 		(pts
-			(xy 167.64 167.64)
 			(xy 180.34 167.64)
+			(xy 193.04 167.64)
 		)
 		(stroke
 			(width 0)
@@ -5054,7 +5030,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 93.98 223.52 0)
+		(at 106.68 223.52 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5063,7 +5039,7 @@
 		(fields_autoplaced no)
 		(uuid "92feda7f-6f10-564d-b9ee-a3a38220c6be")
 		(property "Reference" "R608"
-			(at 96.52 222.25 0)
+			(at 109.22 222.25 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5072,7 +5048,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 96.52 224.79 0)
+			(at 109.22 224.79 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5081,7 +5057,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 92.202 223.52 90)
+			(at 104.902 223.52 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5090,7 +5066,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 93.98 223.52 0)
+			(at 106.68 223.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5099,7 +5075,7 @@
 			)
 		)
 		(property "Description" "Resistor 10k 1% 1/16 W 0402 thick film"
-			(at 93.98 223.52 0)
+			(at 106.68 223.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5108,7 +5084,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 93.98 223.52 0)
+			(at 106.68 223.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5117,7 +5093,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-0710KL"
-			(at 93.98 223.52 0)
+			(at 106.68 223.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5126,7 +5102,7 @@
 			)
 		)
 		(property "LCSC" "C60490"
-			(at 93.98 223.52 0)
+			(at 106.68 223.52 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5151,8 +5127,8 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 219.71)
-			(xy 93.98 215.9)
+			(xy 106.68 219.71)
+			(xy 106.68 215.9)
 		)
 		(stroke
 			(width 0)
@@ -5162,7 +5138,7 @@
 	)
 	(symbol
 		(lib_id "RocketX:+3V3_RF")
-		(at 93.98 215.9 0)
+		(at 106.68 215.9 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5171,7 +5147,7 @@
 		(fields_autoplaced yes)
 		(uuid "6626b79f-b75a-5350-bee1-952cf2457ba4")
 		(property "Reference" "#PWR099"
-			(at 93.98 219.71 0)
+			(at 106.68 219.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5180,7 +5156,7 @@
 			)
 		)
 		(property "Value" "+3V3_RF"
-			(at 93.98 212.344 0)
+			(at 106.68 212.344 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5188,7 +5164,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 93.98 215.9 0)
+			(at 106.68 215.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5197,7 +5173,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 93.98 215.9 0)
+			(at 106.68 215.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5206,7 +5182,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3_RF\""
-			(at 93.98 215.9 0)
+			(at 106.68 215.9 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5228,8 +5204,8 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 227.33)
-			(xy 93.98 231.14)
+			(xy 106.68 227.33)
+			(xy 106.68 231.14)
 		)
 		(stroke
 			(width 0)
@@ -5239,7 +5215,7 @@
 	)
 	(hierarchical_label "RADIO_RST"
 		(shape passive)
-		(at 88.9 231.14 180)
+		(at 101.6 231.14 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5251,8 +5227,8 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 231.14)
-			(xy 170.18 231.14)
+			(xy 129.54 231.14)
+			(xy 182.88 231.14)
 		)
 		(stroke
 			(width 0)
@@ -5262,8 +5238,8 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 231.14)
-			(xy 170.18 170.18)
+			(xy 182.88 231.14)
+			(xy 182.88 170.18)
 		)
 		(stroke
 			(width 0)
@@ -5273,8 +5249,8 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 170.18)
-			(xy 180.34 170.18)
+			(xy 182.88 170.18)
+			(xy 193.04 170.18)
 		)
 		(stroke
 			(width 0)
@@ -5284,7 +5260,7 @@
 	)
 	(hierarchical_label "RADIO_TXEN"
 		(shape passive)
-		(at 116.84 238.76 180)
+		(at 129.54 238.76 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5296,8 +5272,8 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 238.76)
-			(xy 172.72 238.76)
+			(xy 129.54 238.76)
+			(xy 185.42 238.76)
 		)
 		(stroke
 			(width 0)
@@ -5307,8 +5283,8 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 238.76)
-			(xy 172.72 172.72)
+			(xy 185.42 238.76)
+			(xy 185.42 172.72)
 		)
 		(stroke
 			(width 0)
@@ -5318,8 +5294,8 @@
 	)
 	(wire
 		(pts
-			(xy 172.72 172.72)
-			(xy 180.34 172.72)
+			(xy 185.42 172.72)
+			(xy 193.04 172.72)
 		)
 		(stroke
 			(width 0)
@@ -5329,7 +5305,7 @@
 	)
 	(hierarchical_label "RADIO_RFOFF"
 		(shape passive)
-		(at 116.84 246.38 180)
+		(at 129.54 246.38 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5341,8 +5317,8 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 246.38)
-			(xy 175.26 246.38)
+			(xy 129.54 246.38)
+			(xy 187.96 246.38)
 		)
 		(stroke
 			(width 0)
@@ -5352,8 +5328,8 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 246.38)
-			(xy 175.26 175.26)
+			(xy 187.96 246.38)
+			(xy 187.96 175.26)
 		)
 		(stroke
 			(width 0)
@@ -5363,8 +5339,8 @@
 	)
 	(wire
 		(pts
-			(xy 175.26 175.26)
-			(xy 180.34 175.26)
+			(xy 187.96 175.26)
+			(xy 193.04 175.26)
 		)
 		(stroke
 			(width 0)
@@ -6033,18 +6009,6 @@
 		)
 		(uuid "a6c7a8b1-06f5-59ad-ac60-0fe4db3bedcc")
 	)
-	(text "SPI0 branch to the expansion port (via stack J602)"
-		(exclude_from_sim no)
-		(at 15.24 139.7 0)
-		(effects
-			(font
-				(size 1.5 1.5)
-				(bold yes)
-			)
-			(justify left top)
-		)
-		(uuid "7d88f340-fcb7-59bd-aa78-178942a8cb7b")
-	)
 	(hierarchical_label "SPI0_SCK"
 		(shape passive)
 		(at 35.56 152.4 180)
@@ -6503,7 +6467,7 @@
 	)
 	(text "RF HARNESS PINOUT\nJ603 radio (BM15B-GHS-TBT)\n 1: +3V3_RF\n 2: +3V3_RF\n 3: GND\n 4: GND\n 5: RADIO_SCK (22R)\n 6: GND\n 7: RADIO_MOSI (22R)\n 8: RADIO_MISO (22R)\n 9: GND\n10: RADIO_NSS (22R)\n11: RADIO_IRQ\n12: RADIO_BUSY\n13: RADIO_RST (10k pull-up)\n14: RADIO_TXEN (pin 17)\n15: RADIO_RFOFF (TCA9535 P14)\nJ604 GNSS / mag (BM08B-GHS-TBT)\n 1: +3V3_SENS\n 2: GND\n 3: GNSS_TX (MCU TX1 -> GNSS RXD)\n 4: GNSS_RX (MCU RX1 <- GNSS TXD)\n 5: GNSS_PPS (GNSS -> MCU pin 22)\n 6: GND\n 7: I2C_SDA (mag)\n 8: I2C_SCL (mag)"
 		(exclude_from_sim no)
-		(at 15.24 190.5 0)
+		(at 17.78 193.04 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6512,72 +6476,240 @@
 		)
 		(uuid "25594cdd-f448-53e5-8be7-30a395c29f97")
 	)
-	(text "DESIGN NOTES\n- J601/J602 nets come from the same source list as power_io (tools/schgen/stack_pinout.py): pin n = pin n.\n- RF harness split into two connectors: one GH-15 cannot carry 15 signals/rails plus enough GND returns.\n  J603 radio: 2x +3V3_RF (~140 mA TX), 4x GND, SPI with GND around SCK, TXEN + RFOFF for the PA/LNA switch.\n  J604: GNSS UART + PPS, magnetometer I2C (Wire, shared with INA228 / TCA9535), +3V3_SENS.\n- SPI0 is shared by the radio (CS pin 10) and the expansion port (CS pin 36); 22R series resistors split the\n  branches so each cable stub is source-terminated. Expansion lines have a further 100R on the power board.\n- RADIO_RST driven by TCA9535 P02, 10k pull-up to +3V3_RF keeps the radio out of reset while the port is input.\n- All harness signals are 3.3 V logic. GNSS and magnetometer are powered from +3V3_SENS, radio from +3V3_RF."
+	(rectangle
+		(start 15.24 15.24)
+		(end 269.24 116.84)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "1cd74f6b-ef0d-505c-80a2-126121c3a0aa")
+	)
+	(text "Stack connectors to Power/IO board (2x JST GH 15p top-entry, = power_io J601/J602)"
 		(exclude_from_sim no)
-		(at 276.86 200.66 0)
+		(at 17.78 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "e57542e5-8b9f-567e-9f80-205aa9989d90")
+	)
+	(rectangle
+		(start 274.32 15.24)
+		(end 403.86 116.84)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "68806d56-5c23-551e-8b68-262399b9b9bb")
+	)
+	(text "Stack pinout"
+		(exclude_from_sim no)
+		(at 276.86 17.78 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "7a2c00be-5435-58a4-ac26-2c5a4174ae1f")
+	)
+	(rectangle
+		(start 15.24 121.92)
+		(end 78.74 180.34)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "f04f6f1d-af25-5496-a750-944548a1a78c")
+	)
+	(text "SPI0 branch to EXP port"
+		(exclude_from_sim no)
+		(at 17.78 124.46 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "df626385-9b09-5bb7-b43c-6a025bdba0dd")
+	)
+	(rectangle
+		(start 15.24 182.88)
+		(end 78.74 251.46)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "63e837e7-b6c0-5d80-9c7a-b4891e48d4b8")
+	)
+	(text "RF harness pinout"
+		(exclude_from_sim no)
+		(at 17.78 185.42 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "7dc99104-7680-53b5-bff8-a6f9e83bfd40")
+	)
+	(rectangle
+		(start 83.82 121.92)
+		(end 271.78 251.46)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "32f9a08c-ec6f-57b4-adb0-9d5138cea376")
+	)
+	(text "J603 radio harness to RF board (JST GH 15p)"
+		(exclude_from_sim no)
+		(at 86.36 124.46 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "5f75b32a-7904-51de-95ea-e5366591d8f7")
+	)
+	(rectangle
+		(start 276.86 121.92)
+		(end 403.86 198.12)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "3daed1d7-437d-5b27-bf51-58452c5d3a64")
+	)
+	(text "J604 GNSS + magnetometer I2C (JST GH 8p)"
+		(exclude_from_sim no)
+		(at 279.4 124.46 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "c0b49e65-c5b9-5683-a31c-b7f4410666db")
+	)
+	(text "- J601/J602 nets come from the same source list as power_io (tools/schgen/stack_pinout.py): pin n = pin n.\n- RF harness split into two connectors: one GH-15 cannot carry 15 signals/rails plus enough GND returns.\n  J603 radio: 2x +3V3_RF (~140 mA TX), 4x GND, SPI with GND around SCK, TXEN + RFOFF for the PA/LNA switch.\n  J604: GNSS UART + PPS, magnetometer I2C (Wire, shared with INA228 / TCA9535), +3V3_SENS.\n- SPI0 is shared by the radio (CS pin 10) and the expansion port (CS pin 36); 22R series resistors split the\n  branches so each cable stub is source-terminated. Expansion lines have a further 100R on the power board.\n- RADIO_RST driven by TCA9535 P02, 10k pull-up to +3V3_RF keeps the radio out of reset while the port is input.\n- All harness signals are 3.3 V logic. GNSS and magnetometer are powered from +3V3_SENS, radio from +3V3_RF."
+		(exclude_from_sim no)
+		(at 279.4 210.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left top)
 		)
-		(uuid "ad4bb045-f2dc-50b0-9d82-d0cdee022398")
+		(uuid "d25f0fba-e11f-51cf-9fb2-73ac9947736e")
+	)
+	(rectangle
+		(start 276.86 200.66)
+		(end 403.86 248.92)
+		(stroke
+			(width 0.5)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "defc1e94-f7fd-5ebe-ba58-f5360c96e940")
+	)
+	(text "Design notes"
+		(exclude_from_sim no)
+		(at 279.4 203.2 0)
+		(effects
+			(font
+				(size 2 2)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "c5c797a6-03b8-5dc7-b1d2-728d9bab272a")
 	)
 	(wire
 		(pts
-			(xy 129.54 139.7)
 			(xy 142.24 139.7)
+			(xy 154.94 139.7)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "2a47892e-fcde-5408-be51-c94a72d95bdf")
+		(uuid "3297f027-e8af-5fc7-a646-4b10e01d5396")
 	)
 	(wire
 		(pts
-			(xy 142.24 139.7)
-			(xy 180.34 139.7)
+			(xy 154.94 139.7)
+			(xy 193.04 139.7)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "3d7801d0-cd6d-5820-8f2e-ce1cd080498e")
+		(uuid "d6f61246-9c8a-58f4-8f73-1c1a866a5edc")
 	)
 	(wire
 		(pts
-			(xy 116.84 231.14)
-			(xy 93.98 231.14)
+			(xy 129.54 231.14)
+			(xy 106.68 231.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "53aedf8b-115e-5d8e-a18d-9a93bbd13710")
+		(uuid "e0c3121b-e57c-535c-9234-560e9a065edb")
 	)
 	(wire
 		(pts
-			(xy 93.98 231.14)
-			(xy 88.9 231.14)
+			(xy 106.68 231.14)
+			(xy 101.6 231.14)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "be46e533-a770-50f2-adbb-4991a49a83ab")
+		(uuid "31386c0d-0a45-5208-a50b-d38e2fdc533e")
 	)
 	(junction
-		(at 93.98 231.14)
+		(at 106.68 231.14)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "65537759-a0a1-531a-8ef2-14e33177b404")
+		(uuid "04b2291c-01ad-516b-b389-ba507f699da5")
 	)
 	(junction
-		(at 142.24 139.7)
+		(at 154.94 139.7)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "13a0a387-3777-5d20-874f-e0505d1ecb44")
+		(uuid "861f2709-9761-556b-8816-aaf6f264299c")
 	)
 	(embedded_fonts no)
 )
