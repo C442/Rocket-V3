@@ -1369,7 +1369,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SON:WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias"
+		(property "Footprint" "RocketX:WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias_0.3mm"
 			(at 148.59 120.65 0)
 			(effects
 				(font
@@ -2351,7 +2351,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61C226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL21A226MAQNNNE.do"
 			(at 185.42 111.76 0)
 			(effects
 				(font
@@ -2360,7 +2360,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 22 uF 16 V X5R 0805"
+		(property "Description" "MLCC 22 uF 25 V X5R 0805 (JLC Basic)"
 			(at 185.42 111.76 0)
 			(effects
 				(font
@@ -2369,7 +2369,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 185.42 111.76 0)
 			(effects
 				(font
@@ -2378,7 +2378,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM21BR61C226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 185.42 111.76 0)
 			(effects
 				(font
@@ -2387,7 +2387,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C86817"
+		(property "LCSC" "C45783"
 			(at 185.42 111.76 0)
 			(effects
 				(font
@@ -2536,7 +2536,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61C226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL21A226MAQNNNE.do"
 			(at 195.58 111.76 0)
 			(effects
 				(font
@@ -2545,7 +2545,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 22 uF 16 V X5R 0805"
+		(property "Description" "MLCC 22 uF 25 V X5R 0805 (JLC Basic)"
 			(at 195.58 111.76 0)
 			(effects
 				(font
@@ -2554,7 +2554,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 195.58 111.76 0)
 			(effects
 				(font
@@ -2563,7 +2563,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM21BR61C226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 195.58 111.76 0)
 			(effects
 				(font
@@ -2572,7 +2572,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C86817"
+		(property "LCSC" "C45783"
 			(at 195.58 111.76 0)
 			(effects
 				(font

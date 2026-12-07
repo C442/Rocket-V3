@@ -3459,7 +3459,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-071M5L"
+		(property "MPN" "AC0402FR-071M5L"
 			(at 88.9 91.44 0)
 			(effects
 				(font
@@ -3468,7 +3468,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C138034"
+		(property "LCSC" "C226871"
 			(at 88.9 91.44 0)
 			(effects
 				(font
@@ -7726,7 +7726,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-071M5L"
+		(property "MPN" "AC0402FR-071M5L"
 			(at 88.9 170.18 0)
 			(effects
 				(font
@@ -7735,7 +7735,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C138034"
+		(property "LCSC" "C226871"
 			(at 88.9 170.18 0)
 			(effects
 				(font

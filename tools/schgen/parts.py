@@ -10,7 +10,7 @@ LITTELFUSE_SMF = "https://www.littelfuse.com/media?resourcetype=datasheets&itemi
 # MPN -> LCSC number, verified on lcsc.com 2026-12-06 (blank = not stocked by LCSC)
 LCSC = {
     "5019": "C238131",
-    "BM15B-GHS-TBT": "C20089180",
+    "BM15B-GHS-TBT": "C5305069",       # 2026-12-07: C20089180 not for sale; C5305069 = BM15B-GHS-TBT(LF)(SN), in stock
     "BM02B-GHS-TBT": "C161690",
     "BM03B-GHS-TBT": "C161691",
     "BM04B-GHS-TBT": "C161692",
@@ -41,6 +41,13 @@ LCSC = {
     "GRM21BR61C226ME44L": "C86817",
     "GRM21BR61E106KA73L": "C84416",
     "MF-MSMF110/24X-2": "C210835",
+    # 2026-12-07 JLC stock check (Ben: BOM must be assemblable at JLC)
+    "MF-MSMF110/16-2": "C210834",
+    "MF-MSMF050-2": "C17313",
+    "150060VS75000": "C6848499",
+    "AC0402FR-071M5L": "C226871",
+    "AC0402FR-07536KL": "C144748",
+    "CL21A226MAQNNNE": "C45783",
     "RC0402FR-07100KL": "C60491",
     "RC0402FR-07100RL": "C106232",
     "RC0402FR-07102KL": "C188254",
@@ -124,9 +131,13 @@ def _yageo_code(val):
     return v + mult + "L"
 
 
+# values whose RC0402FR listing is pre-order only at LCSC (2026-12-07): same Yageo thick film, AC = automotive grade
+R_AC = {"1.5M", "536k"}
+
+
 def R(val, size="0402", note=""):
     code = _yageo_code(val)
-    mpn = "RC%sFR-07%s" % (size, code)
+    mpn = ("AC%sFR-07%s" if (size == "0402" and val in R_AC) else "RC%sFR-07%s") % (size, code)
     fp = {"0402": "Resistor_SMD:R_0402_1005Metric", "0603": "Resistor_SMD:R_0603_1608Metric",
           "1206": "Resistor_SMD:R_1206_3216Metric"}[size]
     pw = {"0402": "1/16 W", "0603": "1/10 W", "1206": "1/4 W"}[size]
@@ -146,11 +157,16 @@ _CAPS = {
     "1u25": ("1u", "GRM188R61E105KA12D", "Capacitor_SMD:C_0603_1608Metric", "MLCC 1 uF 25 V X5R 0603"),
     "10u25": ("10u", "GRM21BR61E106KA73L", "Capacitor_SMD:C_0805_2012Metric", "MLCC 10 uF 25 V X5R 0805"),
     "22u16": ("22u", "GRM21BR61C226ME44L", "Capacitor_SMD:C_0805_2012Metric", "MLCC 22 uF 16 V X5R 0805"),
+    # JLC Basic part for low-voltage rails (5 V / servo); battery-voltage caps stay Murata >= 25 V (Ben's rule)
+    "22u25b": ("22u", "CL21A226MAQNNNE", "Capacitor_SMD:C_0805_2012Metric", "MLCC 22 uF 25 V X5R 0805 (JLC Basic)"),
 }
+SAMSUNG_DS = "https://product.samsungsem.com/mlcc/%s.do"
 
 
 def C(key):
     v, mpn, fp, d = _CAPS[key]
+    if mpn.startswith("CL"):
+        return _fin(P("Device:C", v, fp, SAMSUNG_DS % mpn, d, "Samsung Electro-Mechanics", mpn))
     url = MURATA_DS % mpn[:-1]
     if mpn == "GRM188R61E105KA12D":
         url = url.replace("-01A-", "-01-")
@@ -180,6 +196,9 @@ def PTC(kind):
         "110/16X": ("MF-MSMF110/16X-2", "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"),
         "110/24X": ("MF-MSMF110/24X-2", "PTC resettable fuse 1.1 A hold / 2.2 A trip, 24 V (Imax 20 A), 1812"),
         "050/16X": ("MF-MSMF050/16X-2", "PTC resettable fuse 0.5 A hold / 1.0 A trip, 16 V, 1812"),
+        # in stock at JLC (the X versions are not): same hold / trip, style-1 outline, fits the 1812 land
+        "110/16": ("MF-MSMF110/16-2", "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"),
+        "050": ("MF-MSMF050-2", "PTC resettable fuse 0.5 A hold / 1.0 A trip, 15 V, 1812 (5 V / 3.3 V rails only)"),
         "020/33X": ("MF-MSMF020/33X-2", "PTC resettable fuse 0.2 A hold / 0.4 A trip, 33 V, 1812"),
     }[kind]
     return _fin(P("Device:Polyfuse", "MF-MSMF" + kind, "Fuse:Fuse_1812_4532Metric", BOURNS_MSMF, d[1], "Bourns", d[0]))
@@ -252,13 +271,13 @@ def INA228():
 
 def TPS62163():
     return _fin(P("Regulator_Switching:TPS62163DSG", "TPS62163DSGR",
-                  "Package_SON:WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias", TI % "tps62163",
+                  "RocketX:WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias_0.3mm", TI % "tps62163",
                   "Buck converter 3-17 V in, fixed 5.0 V, 1 A, WSON-8", "Texas Instruments", "TPS62163DSGR"))
 
 
 def TPS62130():
     return _fin(P("Regulator_Switching:TPS62130", "TPS62130RGTR",
-                  "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm_ThermalVias", TI % "tps62130",
+                  "RocketX:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm_ThermalVias_0.3mm", TI % "tps62130",
                   "Buck converter 3-17 V in, adj. 0.9-6 V, 3 A, VQFN-16", "Texas Instruments", "TPS62130RGTR"))
 
 

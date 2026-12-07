@@ -51,6 +51,58 @@ def run(*args):
     subprocess.run([KICAD_CLI, *args], check=True, stdout=subprocess.DEVNULL)
 
 
+# Sourcing notes for the full BOM (stock state checked on LCSC/JLC, Dec 2026)
+SOURCING = {
+    "INA228AIDGSR": "LCSC pre-order / low stock",
+    "TPS62163DSGR": "LCSC pre-order / low stock",
+    "BM02B-GHS-TBT": "LCSC pre-order, minimum order 72",
+    "ESD2CAN24DBZRQ1": "LCSC pre-order (in-stock ESD2CANFD24DBZRQ1 C20345392 has a lower surge rating)",
+    "RC0402FR-07255KL": "LCSC pre-order (no in-stock Yageo 255k 0402)",
+    "MF-MSMF110/16-2": "NRND at Bourns, in stock at LCSC",
+}
+
+
+def write_full_bom(b, path):
+    """Every footprint on the board, one line per orderable part, with how it gets on the board."""
+    def fld(fp, n):
+        return fp.GetFieldText(n) if fp.HasFieldByName(n) else ""
+
+    def assembly(fp):
+        if fld(fp, "MPN") in ("", "N/A") or fp.GetValue() == "Fiducial":
+            return "PCB feature (nothing to buy)"
+        if fp.IsDNP():
+            return "DNP (not fitted)"
+        if fp.IsExcludedFromPosFiles() or fp.IsExcludedFromBOM():
+            return "Hand-soldered (not in JLC BOM/CPL)"
+        return "JLC assembly"
+
+    order = {"JLC assembly": 0, "Hand-soldered (not in JLC BOM/CPL)": 1, "DNP (not fitted)": 2,
+             "PCB feature (nothing to buy)": 3}
+    groups = OrderedDict()
+    for fp in sorted(b.GetFootprints(), key=lambda f: natural(f.GetReference())):
+        a = assembly(fp)
+        foot = fp.GetFPID().GetLibItemName().wx_str()
+        mpn = fld(fp, "MPN")
+        key = (a, mpn, foot) if a != "PCB feature (nothing to buy)" else (a, fp.GetValue(), foot)
+        g = groups.setdefault(key, {"refs": [], "vals": set(), "sides": set(), "fp": fp})
+        g["refs"].append(fp.GetReference())
+        g["vals"].add(fp.GetValue())
+        g["sides"].add("Bottom" if fp.IsFlipped() else "Top")
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        w.writerow(["Assembly", "Qty", "Designators", "Value", "Manufacturer", "MPN", "LCSC Part #",
+                    "Description", "Footprint", "Side", "Sourcing note"])
+        for (a, mpn, foot), g in sorted(groups.items(), key=lambda kv: (order[kv[0][0]],
+                                                                        natural(kv[1]["refs"][0]))):
+            fp = g["fp"]
+            val = g["vals"].pop() if len(g["vals"]) == 1 else "(per net)"
+            real = a != "PCB feature (nothing to buy)"
+            w.writerow([a, len(g["refs"]), ",".join(g["refs"]), val,
+                        fld(fp, "Manufacturer") if real else "", mpn if real else "",
+                        fld(fp, "LCSC") if real else "", fld(fp, "Description"), foot,
+                        "/".join(sorted(g["sides"])), SOURCING.get(mpn, "")])
+
+
 def main(board_dir):
     pcb = os.path.join(board_dir, os.path.basename(os.path.normpath(board_dir)) + ".kicad_pcb")
     name = os.path.splitext(os.path.basename(pcb))[0]
@@ -136,6 +188,7 @@ def main(board_dir):
         f.write("\nLeft out of BOM / CPL: %s\n" % ", ".join(sorted(skipped, key=natural)))
         if no_lcsc:
             f.write("\nNo LCSC number (JLC cannot place them until one is set): %s\n" % "; ".join(no_lcsc))
+    write_full_bom(b, os.path.join(out, name + "_bom_full.csv"))
     print("gerbers:", len(os.listdir(gdir)), "files ->", zpath)
     print("BOM lines:", len(groups), " CPL parts:", len(rows), " left out:", len(skipped))
     print("rotation checks:", len(checks), " without LCSC:", no_lcsc)

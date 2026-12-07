@@ -2158,7 +2158,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm_ThermalVias"
+		(property "Footprint" "RocketX:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm_ThermalVias_0.3mm"
 			(at 81.28 81.28 0)
 			(effects
 				(font
@@ -3625,7 +3625,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-07536KL"
+		(property "MPN" "AC0402FR-07536KL"
 			(at 118.11 72.39 0)
 			(effects
 				(font
@@ -3634,7 +3634,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C327337"
+		(property "LCSC" "C144748"
 			(at 118.11 72.39 0)
 			(effects
 				(font
@@ -4001,7 +4001,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61C226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL21A226MAQNNNE.do"
 			(at 138.43 72.39 0)
 			(effects
 				(font
@@ -4010,7 +4010,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 22 uF 16 V X5R 0805"
+		(property "Description" "MLCC 22 uF 25 V X5R 0805 (JLC Basic)"
 			(at 138.43 72.39 0)
 			(effects
 				(font
@@ -4019,7 +4019,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 138.43 72.39 0)
 			(effects
 				(font
@@ -4028,7 +4028,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM21BR61C226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 138.43 72.39 0)
 			(effects
 				(font
@@ -4037,7 +4037,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C86817"
+		(property "LCSC" "C45783"
 			(at 138.43 72.39 0)
 			(effects
 				(font
@@ -4186,7 +4186,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61C226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL21A226MAQNNNE.do"
 			(at 148.59 72.39 0)
 			(effects
 				(font
@@ -4195,7 +4195,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 22 uF 16 V X5R 0805"
+		(property "Description" "MLCC 22 uF 25 V X5R 0805 (JLC Basic)"
 			(at 148.59 72.39 0)
 			(effects
 				(font
@@ -4204,7 +4204,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 148.59 72.39 0)
 			(effects
 				(font
@@ -4213,7 +4213,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM21BR61C226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 148.59 72.39 0)
 			(effects
 				(font
@@ -4222,7 +4222,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C86817"
+		(property "LCSC" "C45783"
 			(at 148.59 72.39 0)
 			(effects
 				(font
@@ -4371,7 +4371,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61C226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL21A226MAQNNNE.do"
 			(at 158.75 72.39 0)
 			(effects
 				(font
@@ -4380,7 +4380,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 22 uF 16 V X5R 0805"
+		(property "Description" "MLCC 22 uF 25 V X5R 0805 (JLC Basic)"
 			(at 158.75 72.39 0)
 			(effects
 				(font
@@ -4389,7 +4389,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 158.75 72.39 0)
 			(effects
 				(font
@@ -4398,7 +4398,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM21BR61C226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 158.75 72.39 0)
 			(effects
 				(font
@@ -4407,7 +4407,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C86817"
+		(property "LCSC" "C45783"
 			(at 158.75 72.39 0)
 			(effects
 				(font
@@ -4756,7 +4756,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm_ThermalVias"
+		(property "Footprint" "RocketX:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm_ThermalVias_0.3mm"
 			(at 81.28 184.15 0)
 			(effects
 				(font
@@ -6223,7 +6223,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-07536KL"
+		(property "MPN" "AC0402FR-07536KL"
 			(at 118.11 175.26 0)
 			(effects
 				(font
@@ -6232,7 +6232,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C327337"
+		(property "LCSC" "C144748"
 			(at 118.11 175.26 0)
 			(effects
 				(font
@@ -6599,7 +6599,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61C226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL21A226MAQNNNE.do"
 			(at 138.43 175.26 0)
 			(effects
 				(font
@@ -6608,7 +6608,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 22 uF 16 V X5R 0805"
+		(property "Description" "MLCC 22 uF 25 V X5R 0805 (JLC Basic)"
 			(at 138.43 175.26 0)
 			(effects
 				(font
@@ -6617,7 +6617,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 138.43 175.26 0)
 			(effects
 				(font
@@ -6626,7 +6626,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM21BR61C226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 138.43 175.26 0)
 			(effects
 				(font
@@ -6635,7 +6635,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C86817"
+		(property "LCSC" "C45783"
 			(at 138.43 175.26 0)
 			(effects
 				(font
@@ -6784,7 +6784,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61C226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL21A226MAQNNNE.do"
 			(at 148.59 175.26 0)
 			(effects
 				(font
@@ -6793,7 +6793,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 22 uF 16 V X5R 0805"
+		(property "Description" "MLCC 22 uF 25 V X5R 0805 (JLC Basic)"
 			(at 148.59 175.26 0)
 			(effects
 				(font
@@ -6802,7 +6802,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 148.59 175.26 0)
 			(effects
 				(font
@@ -6811,7 +6811,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM21BR61C226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 148.59 175.26 0)
 			(effects
 				(font
@@ -6820,7 +6820,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C86817"
+		(property "LCSC" "C45783"
 			(at 148.59 175.26 0)
 			(effects
 				(font
@@ -6969,7 +6969,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61C226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL21A226MAQNNNE.do"
 			(at 158.75 175.26 0)
 			(effects
 				(font
@@ -6978,7 +6978,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 22 uF 16 V X5R 0805"
+		(property "Description" "MLCC 22 uF 25 V X5R 0805 (JLC Basic)"
 			(at 158.75 175.26 0)
 			(effects
 				(font
@@ -6987,7 +6987,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 158.75 175.26 0)
 			(effects
 				(font
@@ -6996,7 +6996,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM21BR61C226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 158.75 175.26 0)
 			(effects
 				(font
@@ -7005,7 +7005,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C86817"
+		(property "LCSC" "C45783"
 			(at 158.75 175.26 0)
 			(effects
 				(font

@@ -243,7 +243,7 @@ def logic_power():
     xo = l2[0] + 5.08
     w.path(l2, (xo + 25.4, R))
     w.path(e["6"], (xo, e["6"][1]), (xo, R))                                        # VOS sensed at the output
-    w.caps(xo + 7.62, R, [("C203", P.C("22u16")), ("C204", P.C("22u16"))], "+5V_LOGIC")
+    w.caps(xo + 7.62, R, [("C203", P.C("22u25b")), ("C204", P.C("22u25b"))], "+5V_LOGIC")
     w.pwr("+5V_LOGIC", xo + 25.4, R)
     s.pwr_flag("+5V_LOGIC", xo + 40.64, R, gap=12.7)
     # ---------------- LDO
@@ -342,7 +342,7 @@ def servo_power():
         w.v("R%d" % (n + 6), P.R("82.5k"), xf, yfb, "FB_" + X, "GND")
         fb = e["5"]
         w.path(fb, (fb[0] + 5.08, fb[1]), (fb[0] + 5.08, yfb), (xf, yfb))
-        w.caps(xf + 20.32, y_out, [("C%d" % (n + k), P.C("22u16")) for k in (5, 6, 7)], "SERVO_" + X)
+        w.caps(xf + 20.32, y_out, [("C%d" % (n + k), P.C("22u25b")) for k in (5, 6, 7)], "SERVO_" + X)
         w.pwr("SERVO_" + X, xe, y_out)
         s.pwr_flag("SERVO_" + X, xe + 12.7, y_out, gap=12.7)
     # ---------------- enable logic (right column)
@@ -441,7 +441,7 @@ def servo_outputs():
             w.path(r, (xd, yc - 7.62), (xd, yc - 2.54), (xj, yc - 2.54))
             w.label("SIG%d" % ch, xd, yc - 7.62)
             # V+: bus tap -> PTC -> pin 2
-            fl, fr = w.h("F%d" % (400 + ch), P.PTC("110/16X"), xb + 50.8, yc, "~" + rail, "~VS%d" % ch, fields="below")
+            fl, fr = w.h("F%d" % (400 + ch), P.PTC("110/16"), xb + 50.8, yc, "~" + rail, "~VS%d" % ch, fields="below")
             s.move_field("F%d" % (400 + ch), "Reference", xb + 57.15, yc + 3.81)
             s.move_field("F%d" % (400 + ch), "Value", xb + 57.15, yc + 6.35)
             w.path((xb, yc), fl)
@@ -471,7 +471,7 @@ def servo_outputs():
     f.y = 190.5
     f.notes(
         "DESIGN NOTES\n"
-        "- Each V+ pin through Bourns MF-MSMF110/16X-2 (1.1 A hold, 2.2 A trip, 16 V; plain MF-MSMF110 is only 6 V).\n"
+        "- Each V+ pin through Bourns MF-MSMF110/16-2 (1.1 A hold, 2.2 A trip, 16 V; plain MF-MSMF110 is only 6 V).\n"
         "- 220R series on every PWM signal; TPD4E05U06 (IEC 61000-4-2 +-12 kV contact) on every SIG pin.\n"
         "- V+ pins: protected by the rail TVS SMF9.0A (Vrwm 9 V, OK for the 6.0 V rails) behind the low-ohm PTC.\n"
         "  GND pins are the reference (no TVS). Place D401/D402 at the connector row.\n"
@@ -549,7 +549,7 @@ def can_expansion():
     w.path(j["4"], (j["4"][0], y5))
     xf = xc
     w.pwr("+5V_LOGIC", xf, y5)
-    fl, fr = w.h("F501", P.PTC("050/16X"), xf, y5, "~+5V_LOGIC", "~CAN_5V_F", fields="below")
+    fl, fr = w.h("F501", P.PTC("050"), xf, y5, "~+5V_LOGIC", "~CAN_5V_F", fields="below")
     xd = fr[0] + 7.62
     w.path(fr, (j["4"][0], y5))
     w.v("D501", P.TVS("SMF5.0A"), xd, y5, "~CAN_5V_F", "GND", rot=270)
@@ -578,8 +578,8 @@ def can_expansion():
 
     # power pins: rail symbol -> PTC -> TVS/ESD to GND -> pin (staircase so nothing hangs across a lower row)
     for k, ref, ptc, rail, dref, dpart, x0 in ((1, "F502", "110/24X", "VBAT_PROT", "D502", P.TVS("SMF15A"), 205.74),
-                                               (2, "F503", "050/16X", "+5V_LOGIC", "D503", P.TVS("SMF5.0A"), 241.3),
-                                               (3, "F504", "050/16X", "+3V3_EXP", "D504", None, 276.86)):
+                                               (2, "F503", "050", "+5V_LOGIC", "D503", P.TVS("SMF5.0A"), 241.3),
+                                               (3, "F504", "050", "+3V3_EXP", "D504", None, 276.86)):
         net = jn[str(k)]
         w.pwr(rail, x0 - 10.16, Y(k))
         w.path((x0 - 10.16, Y(k)), (x0, Y(k)))

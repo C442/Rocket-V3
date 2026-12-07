@@ -2012,7 +2012,7 @@
 				)
 			)
 		)
-		(property "Value" "MF-MSMF110/16X"
+		(property "Value" "MF-MSMF110/16"
 			(at 107.95 52.07 90)
 			(effects
 				(font
@@ -2057,7 +2057,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MF-MSMF110/16X-2"
+		(property "MPN" "MF-MSMF110/16-2"
 			(at 107.95 45.72 0)
 			(effects
 				(font
@@ -2066,7 +2066,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C210834"
 			(at 107.95 45.72 0)
 			(effects
 				(font
@@ -2525,7 +2525,7 @@
 				)
 			)
 		)
-		(property "Value" "MF-MSMF110/16X"
+		(property "Value" "MF-MSMF110/16"
 			(at 107.95 72.39 90)
 			(effects
 				(font
@@ -2570,7 +2570,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MF-MSMF110/16X-2"
+		(property "MPN" "MF-MSMF110/16-2"
 			(at 107.95 66.04 0)
 			(effects
 				(font
@@ -2579,7 +2579,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C210834"
 			(at 107.95 66.04 0)
 			(effects
 				(font
@@ -3038,7 +3038,7 @@
 				)
 			)
 		)
-		(property "Value" "MF-MSMF110/16X"
+		(property "Value" "MF-MSMF110/16"
 			(at 107.95 92.71 90)
 			(effects
 				(font
@@ -3083,7 +3083,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MF-MSMF110/16X-2"
+		(property "MPN" "MF-MSMF110/16-2"
 			(at 107.95 86.36 0)
 			(effects
 				(font
@@ -3092,7 +3092,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C210834"
 			(at 107.95 86.36 0)
 			(effects
 				(font
@@ -3551,7 +3551,7 @@
 				)
 			)
 		)
-		(property "Value" "MF-MSMF110/16X"
+		(property "Value" "MF-MSMF110/16"
 			(at 107.95 113.03 90)
 			(effects
 				(font
@@ -3596,7 +3596,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MF-MSMF110/16X-2"
+		(property "MPN" "MF-MSMF110/16-2"
 			(at 107.95 106.68 0)
 			(effects
 				(font
@@ -3605,7 +3605,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C210834"
 			(at 107.95 106.68 0)
 			(effects
 				(font
@@ -4618,7 +4618,7 @@
 				)
 			)
 		)
-		(property "Value" "MF-MSMF110/16X"
+		(property "Value" "MF-MSMF110/16"
 			(at 306.07 52.07 90)
 			(effects
 				(font
@@ -4663,7 +4663,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MF-MSMF110/16X-2"
+		(property "MPN" "MF-MSMF110/16-2"
 			(at 306.07 45.72 0)
 			(effects
 				(font
@@ -4672,7 +4672,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C210834"
 			(at 306.07 45.72 0)
 			(effects
 				(font
@@ -5131,7 +5131,7 @@
 				)
 			)
 		)
-		(property "Value" "MF-MSMF110/16X"
+		(property "Value" "MF-MSMF110/16"
 			(at 306.07 72.39 90)
 			(effects
 				(font
@@ -5176,7 +5176,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MF-MSMF110/16X-2"
+		(property "MPN" "MF-MSMF110/16-2"
 			(at 306.07 66.04 0)
 			(effects
 				(font
@@ -5185,7 +5185,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C210834"
 			(at 306.07 66.04 0)
 			(effects
 				(font
@@ -5644,7 +5644,7 @@
 				)
 			)
 		)
-		(property "Value" "MF-MSMF110/16X"
+		(property "Value" "MF-MSMF110/16"
 			(at 306.07 92.71 90)
 			(effects
 				(font
@@ -5689,7 +5689,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MF-MSMF110/16X-2"
+		(property "MPN" "MF-MSMF110/16-2"
 			(at 306.07 86.36 0)
 			(effects
 				(font
@@ -5698,7 +5698,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C210834"
 			(at 306.07 86.36 0)
 			(effects
 				(font
@@ -6157,7 +6157,7 @@
 				)
 			)
 		)
-		(property "Value" "MF-MSMF110/16X"
+		(property "Value" "MF-MSMF110/16"
 			(at 306.07 113.03 90)
 			(effects
 				(font
@@ -6202,7 +6202,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MF-MSMF110/16X-2"
+		(property "MPN" "MF-MSMF110/16-2"
 			(at 306.07 106.68 0)
 			(effects
 				(font
@@ -6211,7 +6211,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C210834"
 			(at 306.07 106.68 0)
 			(effects
 				(font
@@ -7063,7 +7063,7 @@
 		)
 		(uuid "24b78222-df82-55fc-9470-d80be9cea30d")
 	)
-	(text "- Each V+ pin through Bourns MF-MSMF110/16X-2 (1.1 A hold, 2.2 A trip, 16 V; plain MF-MSMF110 is only 6 V).\n- 220R series on every PWM signal; TPD4E05U06 (IEC 61000-4-2 +-12 kV contact) on every SIG pin.\n- V+ pins: protected by the rail TVS SMF9.0A (Vrwm 9 V, OK for the 6.0 V rails) behind the low-ohm PTC.\n  GND pins are the reference (no TVS). Place D401/D402 at the connector row.\n- Teensy 4.1 PWM outputs are 3.3 V; most servos accept 3.3 V logic."
+	(text "- Each V+ pin through Bourns MF-MSMF110/16-2 (1.1 A hold, 2.2 A trip, 16 V; plain MF-MSMF110 is only 6 V).\n- 220R series on every PWM signal; TPD4E05U06 (IEC 61000-4-2 +-12 kV contact) on every SIG pin.\n- V+ pins: protected by the rail TVS SMF9.0A (Vrwm 9 V, OK for the 6.0 V rails) behind the low-ohm PTC.\n  GND pins are the reference (no TVS). Place D401/D402 at the connector row.\n- Teensy 4.1 PWM outputs are 3.3 V; most servos accept 3.3 V logic."
 		(exclude_from_sim no)
 		(at 195.58 213.36 0)
 		(effects

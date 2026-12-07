@@ -5617,7 +5617,7 @@
 				)
 			)
 		)
-		(property "Value" "MF-MSMF050/16X"
+		(property "Value" "MF-MSMF050"
 			(at 95.25 139.7 90)
 			(effects
 				(font
@@ -5644,7 +5644,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "PTC resettable fuse 0.5 A hold / 1.0 A trip, 16 V, 1812"
+		(property "Description" "PTC resettable fuse 0.5 A hold / 1.0 A trip, 15 V, 1812 (5 V / 3.3 V rails only)"
 			(at 95.25 134.62 90)
 			(effects
 				(font
@@ -5662,7 +5662,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MF-MSMF050/16X-2"
+		(property "MPN" "MF-MSMF050-2"
 			(at 95.25 134.62 0)
 			(effects
 				(font
@@ -5671,7 +5671,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C17313"
 			(at 95.25 134.62 0)
 			(effects
 				(font
@@ -6664,7 +6664,7 @@
 				)
 			)
 		)
-		(property "Value" "MF-MSMF050/16X"
+		(property "Value" "MF-MSMF050"
 			(at 248.92 45.72 90)
 			(effects
 				(font
@@ -6691,7 +6691,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "PTC resettable fuse 0.5 A hold / 1.0 A trip, 16 V, 1812"
+		(property "Description" "PTC resettable fuse 0.5 A hold / 1.0 A trip, 15 V, 1812 (5 V / 3.3 V rails only)"
 			(at 248.92 48.26 90)
 			(effects
 				(font
@@ -6709,7 +6709,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MF-MSMF050/16X-2"
+		(property "MPN" "MF-MSMF050-2"
 			(at 248.92 48.26 0)
 			(effects
 				(font
@@ -6718,7 +6718,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C17313"
 			(at 248.92 48.26 0)
 			(effects
 				(font
@@ -7066,7 +7066,7 @@
 				)
 			)
 		)
-		(property "Value" "MF-MSMF050/16X"
+		(property "Value" "MF-MSMF050"
 			(at 284.48 58.42 90)
 			(effects
 				(font
@@ -7093,7 +7093,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "PTC resettable fuse 0.5 A hold / 1.0 A trip, 16 V, 1812"
+		(property "Description" "PTC resettable fuse 0.5 A hold / 1.0 A trip, 15 V, 1812 (5 V / 3.3 V rails only)"
 			(at 284.48 60.96 90)
 			(effects
 				(font
@@ -7111,7 +7111,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MF-MSMF050/16X-2"
+		(property "MPN" "MF-MSMF050-2"
 			(at 284.48 60.96 0)
 			(effects
 				(font
@@ -7120,7 +7120,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C17313"
 			(at 284.48 60.96 0)
 			(effects
 				(font
