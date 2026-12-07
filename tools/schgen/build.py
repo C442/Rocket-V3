@@ -25,24 +25,55 @@ def power_input():
     s = Sheet("power_input", "Power input: battery + pad eFuses, ORing, INA228, VBAT_SENSE", page=2,
               comments=(BOARD, "Sheet 1/6: power_input"))
     f = Flow(s, 20, 25, 570 if s.paper == "A2" else 400)
-    f.heading("Battery input (XT30) - shunt - eFuse U101 (I_LIM 5.5 A)")
-    f.place("J101", P.XT30(), {"1": "GND", "2": "VBAT_IN"})
-    f.place("D101", P.TVS("SMF15A"), {"1": "VBAT_IN", "2": "GND"})
-    f.place("C101", P.C("1u25"), {"1": "VBAT_IN", "2": "GND"})
-    f.place("R101", P.SHUNT(), {"1": "VBAT_IN", "2": "VBAT_SHUNT"})
-    f.place("C102", P.C("1u25"), {"1": "VBAT_SHUNT", "2": "GND"})
-    f.place("U101", P.TPS25947(), {"5": "VBAT_SHUNT", "6": "VBAT_PROT", "1": "BAT_EN", "2": "BAT_OV", "4": "NC", "3": "NC",
-                                    "7": "BAT_DVDT", "10": "BAT_ITMR", "9": "BAT_ILM", "8": "GND"})
-    f.place("R102", P.R("470k"), {"1": "VBAT_SHUNT", "2": "BAT_EN"})
-    f.place("R103", P.R("78.7k"), {"1": "BAT_EN", "2": "BAT_OV"})
-    f.place("R104", P.R("49.9k"), {"1": "BAT_OV", "2": "GND"})
+    f.heading("Battery input (XT30) - TVS - eFuse U101 (I_LIM 5.5 A) - shunt R101 - VBAT_PROT")
+    # visible power chain (real wires): XT30 -> TVS -> C101/C102 -> eFuse IN; eFuse OUT -> shunt -> VBAT_PROT
+    R = sch.snap(f.y + 10.16)                       # y of the VBAT rail
+    XD, XC1, XC2, XU, XR = 48.26, 63.5, 78.74, 116.84, 157.48
+    s.place("J101", P.XT30(), 30.48, R + 2.54, {"1": "~GND", "2": "~VBAT_IN"}, rot=180)
+    j = dict(s.ends)
+    s.place("D101", P.TVS("SMF15CA"), XD, R + 7.62, {"1": "~VBAT_IN", "2": "GND"}, rot=270)
+    s.move_field("D101", "Reference", XD + 2.54, R + 6.35, "left")
+    s.move_field("D101", "Value", XD + 2.54, R + 8.89, "left")
+    s.place("C101", P.C("1u25"), XC1, R + 7.62, {"1": "~VBAT_IN", "2": "GND"})
+    s.place("C102", P.C("1u25"), XC2, R + 7.62, {"1": "~VBAT_IN", "2": "GND"})
+    s.place("U101", P.TPS25947(), XU, R + 7.62, {"5": "~VBAT_IN", "6": "~VBAT_EFUSE", "1": "BAT_EN", "2": "BAT_OV",
+                                                 "4": "NC", "3": "NC", "7": "BAT_DVDT", "10": "BAT_ITMR",
+                                                 "9": "BAT_ILM", "8": "GND"})
+    s.place("R101", P.SHUNT(), XR, R, {"1": "~VBAT_EFUSE", "2": "~VBAT_PROT"}, rot=90)
+    s.move_field("R101", "Reference", XR, R - 2.54)
+    s.move_field("R101", "Value", XR, R + 2.54)
+    gx, gy = j["1"]                                  # J101 pin 1 (GND, '-'): short wire down to a GND symbol
+    s.wire(gx, gy, gx + 2.54, gy)
+    s.wire(gx + 2.54, gy, gx + 2.54, gy + 2.54)
+    s.power("GND", gx + 2.54, gy + 2.54, 270)
+    xs = [j["2"][0], XD, XC1, XC2, XU - 19.05]       # VBAT_IN: J101 pin 2 (+) -> D101 -> C101 -> C102 -> U101 IN
+    for a, b in zip(xs, xs[1:]):
+        s.wire(a, R, b, R)
+    s.wire(XU + 19.05, R, XR - 6.35, R)              # VBAT_EFUSE: U101 OUT -> shunt
+    s.wire(XR + 6.35, R, XR + 8.89, R)               # VBAT_PROT: shunt -> rail symbol
+    s.power("VBAT_PROT", XR + 8.89, R, 90)
+    for x in (XD, XC1, XC2):
+        s.junction(x, R)
+    s.label("VBAT_IN", XD + 2.54, R, 0)
+    s.label("VBAT_EFUSE", XU + 21.59, R, 0)
+    for n in ("VBAT_IN", "VBAT_EFUSE"):
+        s.local_nets[n] = s.local_nets.get(n, 0) + 1
+    f.rows.append((f.y, R + 36, 180))
+    f.y, f.x, f.rowh = R + 38, f.x0, 0
+    f.place("R102", P.R("1M"), {"1": "VBAT_IN", "2": "BAT_EN"})
+    f.place("R103", P.R("169k"), {"1": "BAT_EN", "2": "BAT_OV"})
+    f.place("R104", P.R("107k"), {"1": "BAT_OV", "2": "GND"})
     f.place("R105", P.R("604"), {"1": "BAT_ILM", "2": "GND"})
     f.place("C103", P.C("2n2"), {"1": "BAT_ITMR", "2": "GND"})
     f.place("C104", P.C("1n"), {"1": "BAT_DVDT", "2": "GND"})
     f.newline()
     f.heading("Battery current / voltage monitor (INA228, I2C address 0x40)")
-    f.place("U103", P.INA228(), {"10": "VBAT_IN", "9": "VBAT_SHUNT", "8": "VBAT_IN", "6": "+3V3_EXP", "7": "GND",
+    f.place("U103", P.INA228(), {"10": "VBAT_EFUSE", "9": "~VBAT_PROT", "8": "VBAT_EFUSE", "6": "+3V3_EXP", "7": "GND",
                                   "1": "GND", "2": "GND", "4": "^I2C_SDA", "5": "^I2C_SCL", "3": "^INA_ALERT"})
+    px, py = s.ends["9"]                             # IN- -> VBAT_PROT symbol pointing down (keeps the text off the pins)
+    s.wire(px, py, px - 2.54, py)
+    s.wire(px - 2.54, py, px - 2.54, py + 2.54)
+    s.power("VBAT_PROT", px - 2.54, py + 2.54, 270)
     f.place("C111", P.C("100n"), {"1": "+3V3_EXP", "2": "GND"})
     f.place("R115", P.R("10k"), {"1": "+3V3_EXP", "2": "^INA_ALERT"})
     f.skip(10)
@@ -55,13 +86,13 @@ def power_input():
     f.heading("Pad / umbilical input (JST GH 6p) - eFuse U102 (I_LIM 2.0 A), UART with 100R + ESD")
     f.place("J102", P.CONN("SM06B-GHS-TB", 6), {"1": "PAD_V_IN", "2": "PAD_V_IN", "3": "GND", "4": "GND",
                                                  "5": "UMB_TX_C", "6": "UMB_RX_C"})
-    f.place("D102", P.TVS("SMF15A"), {"1": "PAD_V_IN", "2": "GND"})
+    f.place("D102", P.TVS("SMF15CA"), {"1": "PAD_V_IN", "2": "GND"})
     f.place("C105", P.C("1u25"), {"1": "PAD_V_IN", "2": "GND"})
     f.place("U102", P.TPS25947(), {"5": "PAD_V_IN", "6": "VBAT_PROT", "1": "PAD_EN", "2": "PAD_OV", "4": "NC", "3": "NC",
                                     "7": "PAD_DVDT", "10": "PAD_ITMR", "9": "PAD_ILM", "8": "GND"})
-    f.place("R106", P.R("470k"), {"1": "PAD_V_IN", "2": "PAD_EN"})
-    f.place("R107", P.R("78.7k"), {"1": "PAD_EN", "2": "PAD_OV"})
-    f.place("R108", P.R("49.9k"), {"1": "PAD_OV", "2": "GND"})
+    f.place("R106", P.R("1M"), {"1": "PAD_V_IN", "2": "PAD_EN"})
+    f.place("R107", P.R("169k"), {"1": "PAD_EN", "2": "PAD_OV"})
+    f.place("R108", P.R("107k"), {"1": "PAD_OV", "2": "GND"})
     f.place("R109", P.R("1.65k"), {"1": "PAD_ILM", "2": "GND"})
     f.place("C106", P.C("2n2"), {"1": "PAD_ITMR", "2": "GND"})
     f.place("C107", P.C("1n"), {"1": "PAD_DVDT", "2": "GND"})
@@ -74,7 +105,7 @@ def power_input():
     f.place("C109", P.C("10u25"), {"1": "VBAT_PROT", "2": "GND"})
     f.newline()
     s.pwr_flag("VBAT_IN", 30, f.y + 5)
-    s.pwr_flag("VBAT_SHUNT", 90, f.y + 5)
+    s.pwr_flag("VBAT_EFUSE", 90, f.y + 5)
     s.pwr_flag("VBAT_PROT", 120, f.y + 5)
     s.pwr_flag("GND", 150, f.y + 5)
     s.pwr_flag("PAD_V_IN", 60, f.y + 5)
@@ -86,12 +117,26 @@ def power_input():
         "  Active ORing per TPS25947 datasheet Fig. 8-7: OUT pins tied to VBAT_PROT, each device blocks reverse current\n"
         "  (FET off at VIN-VOUT = -29 mV). The higher input supplies the board; equal inputs share.\n"
         "- I_LIM: R_ILM = 3334 / I_LIM -> 604R = 5.52 A (battery), 1.65k = 2.02 A (pad). Fast trip 2x I_LIM.\n"
-        "- UVLO/OVLO divider 470k / 78.7k / 49.9k: V_UV = 1.20 V x 598.6/128.6 = 5.59 V, V_OV = 1.20 V x 598.6/49.9 = 14.4 V\n"
-        "  (2S min 6.0 V ... 3S max 12.6 V; downstream bucks rated 17 V recommended / 20 V abs max).\n"
+        "- UVLO/OVLO divider (U101: R102/R103/R104, U102: R106/R107/R108) = 1.00M / 169k / 107k (1276k), top at the eFuse IN node.\n"
+        "  TPS25947 thresholds min/typ/max: V_UVLO(R) 1.183/1.20/1.223 V, V_UVLO(F) 1.076/1.09/1.116 V (hysteresis ~110 mV);\n"
+        "  V_OV(R) 1.183/1.20/1.223 V, V_OV(F) 1.076/1.09/1.116 V.\n"
+        "  Turn-on   V_IN = V_UVLO(R) x 1276/276 = 5.47/5.55/5.65 V    turn-off  V_IN = V_UVLO(F) x 1276/276 = 4.97/5.04/5.16 V\n"
+        "  OV off    V_IN = V_OV(R) x 1276/107   = 14.11/14.31/14.58 V  OV back on V_IN = V_OV(F) x 1276/107 = 12.83/13.00/13.31 V\n"
+        "  (+-1 % resistors add ~+-1 %; pin leakage +-0.1 uA x 216k = +-22 mV at the pin, ~+-1.8 %).\n"
+        "  2S min 6.0 V ... 3S max 12.6 V operate; a 4S pack (16.8 V) is locked out. Downstream bucks 17 V rec. / 20 V abs max.\n"
+        "- REVERSE BATTERY (-12.6 V at the XT30): D101/D102 SMF15CA bidirectional (Vrwm 15 V) do not conduct in reverse.\n"
+        "  TPS25947 IN rated down to max(-15 V, V_OUT - 21 V): OK on its own. If the pad supply holds VBAT_PROT at ~12 V the\n"
+        "  limit is ~-9 V, so a reversed battery WITH the pad supply connected exceeds the rating (never do both).\n"
+        "  EN/UVLO + OVLO: datasheet asks < 10 uA pin current in reverse polarity: (12.6 - 0.6 V)/1.00M - 0.6 V/107k = ~6 uA -> OK\n"
+        "  (top resistor >= 350k as recommended). INA228 sits after U101 (IN+ and VBUS on VBAT_EFUSE, IN- on VBAT_PROT), so it\n"
+        "  never sees the reversed input (abs max -0.3 V on IN+/IN-/VBUS).\n"
         "- ITIMER 2.2 nF -> ~1.8 ms overcurrent blanking. DVDT 1 nF -> 2 V/ms output slew (~120 mA inrush into ~60 uF).\n"
         "- FLT and AUXOFF open-drain outputs unused (no stack pins left) -> no connect.\n"
-        "- Shunt R101 in battery path only: INA228 measures battery current/charge (coulomb counting) and VBUS = VBAT.\n"
-        "  Route IN+/IN- as Kelvin pair from the shunt pads. Shunt 10 mOhm: 0.30 W at 5.5 A (WSLP1206 rated 1 W).\n"
+        "- Shunt R101 after the battery eFuse, before the OR node (U101 OUT -> R101 -> VBAT_PROT): INA228 measures battery-only\n"
+        "  current/charge; VBUS = VBAT_EFUSE (battery minus eFuse drop; reads 0 V while U101 is off). Reverse-current blocking is\n"
+        "  unaffected: each TPS25947 compares its own IN and OUT pins; the 10 mOhm adds only 55 mV at 5.5 A, so the battery must be\n"
+        "  ~55 mV above the pad supply to take the full load. Route IN+/IN- as a Kelvin pair from the shunt pads.\n"
+        "  Shunt 10 mOhm: 0.30 W at 5.5 A (WSLP1206 rated 1 W).\n"
         "- UMB UART shares the stack UART_TX/UART_RX with the expansion port (no free stack pins);\n"
         "  expansion RX series resistor R505 is DNP by default (see can_expansion).\n"
         "- XT30PW-M: KiCad footprint marks pad 1 '-' / pad 2 '+'; Amass drawing has no polarity mark -> verify on part.")

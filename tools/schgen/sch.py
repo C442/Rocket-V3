@@ -84,6 +84,27 @@ class Sheet:
         self.items.append(["hierarchical_label", Q(name), ["shape", shape], ["at", x, y, ang],
                            ["fields_autoplaced", "yes"], fnt(justify=just), ["uuid", uid(self.name, "h", name, x, y)]])
 
+    def move_field(self, ref, key, x, y, justify=None):
+        """Re-position a placed symbol's visible field (Reference/Value), drawn horizontal on the sheet.
+        KiCad shows field angles relative to the symbol rotation, so 90/270 symbols need a 90 deg field."""
+        for it in self.items:
+            if it[0] == "symbol" and any(p[0] == "property" and p[1] == Q("Reference") and p[2] == Q(ref)
+                                         for p in it if isinstance(p, list)):
+                rot = next(p for p in it if isinstance(p, list) and p[0] == "at")[3]
+                for i, p in enumerate(it):
+                    if isinstance(p, list) and p[0] == "fields_autoplaced":
+                        it[i] = ["fields_autoplaced", "no"]
+                for p in it:
+                    if isinstance(p, list) and p[0] == "property" and p[1] == Q(key):
+                        p[3] = ["at", x, y, 90 if rot in (90, 270) else 0]
+                        p[4] = fnt(justify=justify)
+                return
+        raise KeyError(ref)
+
+    def junction(self, x, y):
+        self.items.append(["junction", ["at", x, y], ["diameter", 0], ["color", 0, 0, 0, 0],
+                           ["uuid", uid(self.name, "j", x, y)]])
+
     def noconn(self, x, y):
         self.items.append(["no_connect", ["at", x, y], ["uuid", uid(self.name, "nc", x, y)]])
 
@@ -188,8 +209,12 @@ class Sheet:
         assert not missing, "%s: unassigned pins %s" % (ref, sorted(missing))
         assert not extra_c, "%s: unknown pins %s" % (ref, sorted(extra_c))
         done = {}
+        self.ends = {}
         for num, (px, py, pang, pname, ptype) in pins.items():
             net = conns[num]
+            wired = net.startswith("~")  # stub only: caller draws the wire (and a net label) itself
+            if wired:
+                net = net[1:]
             ox, oy = lib.xform(px, py, rot)
             ex, ey = round(x + ox, 4), round(y + oy, 4)
             if (ex, ey) in done:
@@ -206,7 +231,9 @@ class Sheet:
             st = stub if out in (0, 180) else stub + 1.27
             sx, sy = round(ex + dx * st, 4), round(ey + dy * st, 4)
             self.wire(ex, ey, sx, sy)
-            self.terminal(net, sx, sy, int(out), vertical=len(pins) > 2)
+            self.ends[num] = (sx, sy)
+            if not wired:
+                self.terminal(net, sx, sy, int(out), vertical=len(pins) > 2)
             self.intent.append((ref, num, self.netkey(net)))
         return pins
 

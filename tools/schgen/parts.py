@@ -54,6 +54,10 @@ LCSC = {
     "RC0402FR-0760R4L": "C137954",
     "RC0402FR-0778K7L": "C163454",
     "SMF15A": "C151294",
+    "SMF15CA": "C1851361",
+    "RC0402FR-071ML": "C138033",
+    "RC0402FR-07169KL": "C327367",
+    "RC0402FR-07107KL": "C138070",
     "SMF9.0A": "C1973343",
     "SMF5.0A": "C151296",
     "WSLP1206R0100FEA": "C844910",
@@ -172,13 +176,16 @@ def PTC(kind):
 
 
 _TVSD = {"SMF15A": "Vrwm 15 V, Vbr 16.7 V min, Vc 24.4 V @ 8.2 A",
+         "SMF15CA": "Vrwm 15 V, Vbr 16.7 V min, Vc 24.4 V @ 8.2 A",
          "SMF9.0A": "Vrwm 9.0 V, Vbr 10.0 V min, Vc 15.4 V @ 13 A",
          "SMF5.0A": "Vrwm 5.0 V, Vbr 6.4 V min, Vc 9.2 V @ 21.7 A"}
 
 
 def TVS(mpn):
-    return _fin(P("Device:D_Zener", mpn, "Diode_SMD:D_SOD-123F", LITTELFUSE_SMF,
-                  "TVS diode unidirectional 200 W SOD-123FL, %s, IEC 61000-4-2 30 kV contact" % _TVSD[mpn], "Littelfuse", mpn))
+    bi = mpn.endswith("CA")   # SMFxxCA = bidirectional (survives a reversed battery without conducting)
+    return _fin(P("Device:D_TVS" if bi else "Device:D_Zener", mpn, "Diode_SMD:D_SOD-123F", LITTELFUSE_SMF,
+                  "TVS diode %s 200 W SOD-123FL, %s, IEC 61000-4-2 30 kV contact"
+                  % ("bidirectional" if bi else "unidirectional", _TVSD[mpn]), "Littelfuse", mpn))
 
 
 _LEDS = {"green": ("150060VS75000", "LED green 0603"),
