@@ -87,6 +87,14 @@ class Router:
         self.b.Add(v)
         return v
 
+    def via_ok(self, net, x, y, r=0.3):
+        """A hand via spot clear of other copper on F.Cu / B.Cu, holes and the B.Cu bridge keep-outs."""
+        if not hasattr(self, "obst"):
+            self.obst = Obstacles(self.b)
+        if in_bridge(x, y, r):
+            return False
+        return self.obst.free(x, y, self.net(net).GetNetCode(), r)
+
     def zone(self, net, layer, poly, priority=0, clearance=0.2, min_w=0.2, thermal="smd_solid",
              name=None, remove_islands=True):
         z = pcbnew.ZONE(self.b)
@@ -161,91 +169,212 @@ def ep_solid(R):
                 p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
 
+def bottom_thermal(R):
+    """Bottom side = hand-soldered parts (connectors, PTCs, TVS, jumpers): every pad joins a pour through
+    thermal spokes, so a soldering iron can bring the pad up to temperature."""
+    for fp in R.b.GetFootprints():
+        if fp.IsFlipped():
+            for p in fp.Pads():
+                p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+
+
 def planes(R):
     R.zone("GND", IN1, circle(R_BOARD - 0.5), priority=0, name="GND plane", thermal="thermal")
     R.zone("VBAT_PROT", IN2, circle(R_BOARD - 0.5), priority=0, name="VBAT_PROT plane", thermal="thermal")
 
 
 # ------------------------------------------------------------------ stage 3: hand routes
-# The servo signals cross the B.Cu servo rail pour to reach the ESD array in its middle (U401 / U402), which can
-# cut the pour in two halves. A strip next to it stays free of tracks and vias, so both halves of the pour (two fuses
-# each) always join there; signals hop over it on F.Cu.
-SERVO_BRIDGES = ((95.5, 86.3, 104.5, 88.4), (95.5, 111.6, 104.5, 113.7))
+# Signal tracks that cross the B.Cu servo rail pour (servo PWM to the rim ESD arrays, EN / PG to the bucks) can cut
+# it in pieces and leave a fuse on a thin track. A strip through the four fuse inputs stays free of B.Cu tracks and
+# vias, so the pour always joins all four fuses there; signals hop over it on F.Cu.
+def _bridge(y0, y1, notch_y, xs=(90.94, 109.06), w=0.3):
+    """Band y0..y1 (x 89..111) with a slot from the y0 edge to each fuse pin centre: Freerouting drops any
+    keep-out that encloses an SMD pin centre, so the centres must lie outside the polygon."""
+    pts = [(89.0, y0)]
+    for x in xs:
+        pts += [(x - w, y0), (x - w, notch_y), (x + w, notch_y), (x + w, y0)]
+    return pts + [(111.0, y0), (111.0, y1), (89.0, y1)]
+
+
+SERVO_BRIDGES = (_bridge(80.3, 83.0, 81.95), _bridge(119.7, 117.0, 118.05))
+
+
+def in_bridge(x, y, r):
+    """(x, y) with radius r touches a B.Cu bridge keep-out (bounding boxes, 0.1 mm margin)."""
+    for band in SERVO_BRIDGES:
+        xs, ys = [p[0] for p in band], [p[1] for p in band]
+        if min(xs) - r - 0.1 <= x <= max(xs) + r + 0.1 and min(ys) - r - 0.1 <= y <= max(ys) + r + 0.1:
+            return True
+    return False
+
+
+def rect(x0, y0, x1, y1):
+    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+
+
+# Current vias between a pour and the plane / the other outer layer: (net, keep-out layers, keep-out polygon, vias)
+POWER_VIAS = [
+    # servo outputs: F.Cu pour (output caps, L.2, rail TVS) -> B.Cu fuse pour, 10 x 0.8 mm each
+    ("SERVO_A", [F], [(86.4, 78.35), (92.6, 78.35), (92.6, 79.75), (87.65, 79.75), (87.65, 81.55), (92.6, 81.55),
+                      (92.6, 85.3), (86.4, 85.3)],
+     [(x, y) for y in (83.7, 84.8) for x in (87.2, 88.3, 89.4, 90.5, 91.6)]),
+    ("SERVO_B", [F], [(86.4, 113.95), (92.6, 113.95), (92.6, 116.6), (87.65, 116.6), (87.65, 118.25),
+                      (92.6, 118.25), (92.6, 119.8), (86.4, 119.8)],
+     [(x, y) for y in (114.4, 115.4) for x in (87.2, 88.3, 89.4, 90.5, 91.6)]),
+    # shunt -> In2 VBAT_PROT plane: the whole battery current, 9 x 0.8 mm
+    ("VBAT_PROT", [F], rect(89.2, 93.0, 92.3, 96.0), [(x, y) for y in (93.5, 94.5, 95.5) for x in (89.7, 90.7, 91.7)]),
+    # buck inputs and logic buck input <- In2 plane
+    ("VBAT_PROT", [F], rect(105.0, 78.45, 108.1, 79.55), [(105.5, 79.0), (106.5, 79.0), (107.5, 79.0)]),
+    ("VBAT_PROT", [F], rect(105.4, 122.45, 108.4, 123.55), [(105.9, 123.0), (106.9, 123.0), (107.9, 123.0)]),
+    ("VBAT_PROT", [F], rect(89.5, 100.25, 91.8, 101.25), [(90.1, 100.75), (91.2, 100.75)]),
+    # launch pad supply: B.Cu pour at J102 / D102 -> F.Cu pour at C105
+    ("/power_input/PAD_V_IN", [F, B], rect(76.7, 106.8, 78.6, 108.7),
+     [(77.2, 107.3), (78.1, 107.3), (77.2, 108.2), (78.1, 108.2)]),
+]
+
+
+def buck_routes(R, u, n):
+    """TPS62130 servo buck (U301 / U302, both at 0 deg) after the layout example of SLVSAG7F fig. 11-1:
+    SW pins 1-3 straight to L.1, PVIN pins 10-12 to the 100 nF input cap C3n3 (its GND pad faces the PGND pins
+    15/16), VOS (pin 14) as a separate thin line over the top of the inductor to the first output cap,
+    away from the switch node. Coordinates relative to the IC centre (block B is a translated copy)."""
+    p = R.b.FindFootprintByReference(u).GetPosition()
+    ux, uy = p.x / 1e6, p.y / 1e6
+    sw, rail = "Net-(L30%d-Pad1)" % n, ("SERVO_A" if n == 1 else "SERVO_B")
+    lx = R.xy("L30%d.1" % n)[0]
+    for dy in (-0.75, -0.25, 0.25):                            # SW pins 1-3 -> L.1
+        R.track(sw, F, [(ux - 1.46, uy + dy), (lx, uy + dy)], 0.25)
+    R.track("VBAT_PROT", F, [(ux + 1.46, uy - 0.75), (ux + 1.46, uy + 0.25)], 0.25)   # PVIN pins 10-12
+    cx, cy = R.xy("C3%d3.1" % (n - 1 if n == 1 else 1))
+    R.track("VBAT_PROT", F, [(ux + 1.46, uy + 0.08), (cx, uy + 0.08)], 0.3)          # -> C3x3.1 (100 nF)
+    # VOS: up 0.7 mm past the pin, left above L.1 / L.2, down in the gap between L.2 and the first output cap
+    ox, oy = R.xy("C3%d5.1" % (0 if n == 1 else 1))
+    gx = (R.pad("C3%d5.1" % (0 if n == 1 else 1)).GetBoundingBox().GetRight() / 1e6 +
+          R.pad("L30%d.2" % n).GetBoundingBox().GetLeft() / 1e6) / 2
+    top = uy - 2.6
+    R.track(rail, F, [(ux + 0.25, uy - 1.6), (ux + 0.25, top), (gx, top), (gx, oy), (ox, oy)], 0.2)
+    # GND pads of the input and output caps (and the rail TVS): up to two vias each into the In1 plane, on the
+    # side away from the rail, at the first spot clear of the B.Cu parts underneath (fuses, connectors)
+    R.obst = Obstacles(R.b)
+    caps = ["C3%d%s" % (0 if n == 1 else 1, k) for k in ("1", "2", "3", "5", "6", "7")]
+    for ref in caps + ["D40%d" % n]:
+        g = R.pad(ref + ".2").GetBoundingBox()
+        gx0, gx1 = g.GetLeft() / 1e6, g.GetRight() / 1e6
+        gy0, gy1 = g.GetTop() / 1e6, g.GetBottom() / 1e6
+        cx, cy = (gx0 + gx1) / 2, (gy0 + gy1) / 2
+        up = R.xy(ref + ".1")[1] > cy if ref.startswith("C") else n == 2
+        cands = []
+        for dd in (0.55, 0.75, 0.95, 1.2):
+            vy = gy0 - dd if up else gy1 + dd
+            cands += [(cx - 0.4, vy), (cx + 0.4, vy), (cx, vy), (cx - 0.8, vy), (cx + 0.8, vy)]
+        cands += [(gx0 - 0.6, cy), (gx1 + 0.6, cy)]
+        placed = 0
+        for x, y in cands:
+            if placed == (1 if gx1 - gx0 < 1.0 else 2):
+                break
+            if R.via_ok("GND", x, y):
+                ax = min(max(x, gx0 + 0.2), gx1 - 0.2)
+                ay = min(max(y, gy0 + 0.2), gy1 - 0.2)
+                R.track("GND", F, [(ax, ay), (x, y)], 0.4)
+                R.obst.add_via(R.via("GND", x, y, VIA_SIG))
+                placed += 1
+
+
+def efuse_routes(R, u, vin, vout, n_out_vias):
+    """TPS259470 (SLVSFC9C sec. 8.4): IN bar (pad 5) leaves at its top end into the input-cap pour, OUT bar
+    (pad 6) at its bottom end; each 0.3 mm bar keeps bar width while it passes the neighbouring pins."""
+    x5, _ = R.xy(u + ".5")
+    x6, _ = R.xy(u + ".6")
+    bb = R.pad(u + ".5").GetBoundingBox()
+    top, bot = bb.GetTop() / 1e6, bb.GetBottom() / 1e6
+    R.track(vin, F, [(x5, top + 0.2), (x5, top - 0.55)], 0.3)
+    R.track(vout, F, [(x6, bot - 0.2), (x6, bot + 0.55)], 0.3)
+    R.track(vout, F, [(x6, bot + 0.45), (x6, bot + 0.9)], 0.5)
+    # GND pin 8 between pins 7 and 9: short stub to a via (In1 GND) in the gap to the right column
+    gx, gy = R.xy(u + ".8")
+    R.track("GND", F, [(gx, gy), (gx + 0.75, gy)], 0.2)
+    R.via("GND", gx + 0.75, gy, VIA_SIG)
 
 
 def hand_routes(R):
     for i, r in enumerate(SERVO_BRIDGES):
-        R.keepout([B], rect(*r), "servo pour bridge %d" % (i + 1), pours=False, tracks=True, vias=True)
-    # --- BATT eFuse U101: VIN bar (pad 5) leaves at its top end to C102, VOUT bar (pad 6) at its bottom end
-    # Each bar is 0.3 mm wide with 0.2 mm to its neighbours, so the copper leaves it at bar width and widens
-    # as soon as the clearance to the neighbouring pad corners allows: 0.3 -> 0.5 (0.3 mm past the bar end)
-    # -> 1.0 mm (0.7 mm past the bar end) -> pour. The 1.0 mm bar joins C101.1 and C102.1 (both VBAT_IN).
-    R.track("/power_input/VBAT_IN", F, [(78.15, 98.0), (78.15, 97.0)], 0.3)
-    R.track("/power_input/VBAT_IN", F, [(78.15, 97.0), (78.15, 96.6)], 0.5)
-    R.track("/power_input/VBAT_IN", F, [(77.58, 96.55), (79.22, 96.55)], 1.0)
-    R.track("/power_input/VBAT_IN", F, [(70.0, 96.9), (70.0, 94.7), (79.22, 94.7)], 1.2)
-    for x in (77.4, 78.4, 79.4):                   # just below C101 / C102: into the B.Cu VBAT_IN pour
-        R.via("/power_input/VBAT_IN", x, 95.2)
-    # VOUT -> shunt R101.1 (VBAT_EFUSE)
-    R.track("/power_input/VBAT_EFUSE", F, [(78.65, 99.0), (78.65, 100.0)], 0.3)
-    R.track("/power_input/VBAT_EFUSE", F, [(78.65, 100.0), (78.65, 100.4)], 0.5)
-    R.track("/power_input/VBAT_EFUSE", F, [(78.65, 100.4), (79.0, 100.6), (86.4, 100.6)], 1.0)
-    R.track("/power_input/VBAT_EFUSE", F, [(86.4, 100.6), (86.9, 100.1), (86.9, 94.6)], 0.8)
+        R.keepout([B], r, "servo pour bridge %d" % (i + 1), pours=False, tracks=True, vias=True)
+    efuse_routes(R, "U101", "/power_input/VBAT_IN", "/power_input/VBAT_EFUSE", 0)
+    efuse_routes(R, "U102", "/power_input/PAD_V_IN", "VBAT_PROT", 0)
+    # BATT eFuse OUT -> shunt R101.1: 1.0 mm along under the right-hand R/C column, into the pour
+    x6 = R.xy("U101.6")[0]
+    y0 = R.pad("U101.6").GetBoundingBox().GetBottom() / 1e6 + 0.9
+    rx = R.xy("R101.1")[0] - 0.4
+    R.track("/power_input/VBAT_EFUSE", F, [(x6, y0), (x6 + 0.45, y0 + 0.45), (rx - 0.7, y0 + 0.45),
+                                          (rx, y0 - 0.25), (rx, 89.5)], 1.0)
+    # PAD eFuse OUT -> VBAT_PROT island below the eFuse (In2 vias in the pour)
+    x6 = R.xy("U102.6")[0]
+    y0 = R.pad("U102.6").GetBoundingBox().GetBottom() / 1e6 + 0.9
+    R.track("VBAT_PROT", F, [(x6, y0), (x6, y0 + 0.6)], 0.8)
 
-    # --- PAD eFuse U102: VIN bar straight up into C105.1, VOUT bar down to In2 vias
-    R.track("/power_input/PAD_V_IN", F, [(78.15, 109.0), (78.15, 108.0)], 0.3)
-    R.track("/power_input/PAD_V_IN", F, [(78.15, 108.0), (78.15, 107.6)], 0.5)
-    R.track("/power_input/PAD_V_IN", F, [(77.85, 107.55), (77.62, 107.15)], 1.0)
-    R.track("/power_input/PAD_V_IN", F, [(78.15, 107.6), (77.85, 107.55)], 0.5)
-    R.track("VBAT_PROT", F, [(78.65, 110.0), (78.65, 111.0)], 0.3)
-    R.track("VBAT_PROT", F, [(78.65, 111.0), (78.65, 111.4)], 0.5)
-    R.track("VBAT_PROT", F, [(78.65, 111.4), (79.0, 111.6), (84.8, 111.6)], 1.0)
-    for x in (83.0, 83.9, 84.8):
-        R.via("VBAT_PROT", x, 111.6)
+    # --- shunt Kelvin sense (INA228 SLYS021A sec. 10: 4-wire to the shunt). Both sense lines start at the
+    #     inner edges of the shunt pads, drop through two vias in the gap under the shunt body and run as a
+    #     pair on B.Cu (no current) to the IN+ / IN- pins on the far side of U103.
+    e, p = "/power_input/VBAT_EFUSE", "VBAT_PROT"
+    a = R.pad("R101.1").GetBoundingBox().GetRight() / 1e6      # 88.85
+    c = R.pad("R101.2").GetBoundingBox().GetLeft() / 1e6       # 90.65
+    ry = R.xy("R101.1")[1]
+    ve = (a + 0.55, ry - 0.5)
+    vp = (c - 0.55, ry + 0.5)
+    R.track(e, F, [(a, ve[1]), ve], 0.25)
+    R.track(p, F, [(c, vp[1]), vp], 0.25)
+    R.via(e, *ve, VIA_SIG)
+    R.via(p, *vp, VIA_SIG)
+    ix, iy = R.xy("U103.10")                 # IN+
+    nx, ny = R.xy("U103.9")                  # IN-
+    pr = R.pad("U103.10").GetBoundingBox().GetRight() / 1e6
+    v_in = (pr + 0.58, iy - 0.35)
+    v_im = (pr + 0.68, ny + 0.15)
+    R.track(e, B, [ve, (pr - 0.75, ve[1]), v_in], 0.2)
+    R.track(p, B, [vp, (pr - 0.15, vp[1]), v_im], 0.2)
+    R.via(e, *v_in, VIA_SIG)
+    R.via(p, *v_im, VIA_SIG)
+    R.track(e, F, [v_in, (pr + 0.13, iy), (pr - 0.3, iy)], 0.2)
+    R.track(p, F, [v_im, (pr + 0.33, ny), (pr - 0.3, ny)], 0.2)
+    # C109.2 (GND) sits between the EFUSE and PROT pours: own via below it
+    g = R.pad("C109.2").GetBoundingBox()
+    gx, gy = (g.GetLeft() + g.GetRight()) / 2e6, g.GetBottom() / 1e6 + 0.55
+    R.track("GND", F, [(gx, gy - 0.6), (gx, gy)], 0.4)
+    R.via("GND", gx, gy, VIA_SIG)
 
-    # --- shunt output into the In2 plane: battery current leaves R101.2 / C109.1 through four 0.8 mm vias
-    #     below C109 (the B.Cu Kelvin pair runs at y 93.7 / 94.9, so not beside the shunt)
-    R.track("VBAT_PROT", F, [(89.95, 97.0), (89.95, 98.95)], 1.0)
-    R.track("VBAT_PROT", F, [(88.6, 98.95), (91.6, 98.95)], 1.0)
-    for x in (88.6, 89.6, 90.6, 91.6):
-        R.via("VBAT_PROT", x, 98.95)
+    # --- current vias placed before Freerouting (it routes around them), each with a track keep-out so no
+    #     signal can cut the pour between the pads and the vias
+    for net, layers, keep, pts in POWER_VIAS:
+        R.keepout(layers, keep, "%s via field" % net.split("/")[-1], pours=False, tracks=True, vias=False)
+        for x, y in pts:
+            R.via(net, x, y)
 
-    # --- shunt Kelvin sense (INA228: pin 10 IN+, pin 9 IN-, pin 8 VBUS) on B.Cu from the pad inner edges
-    R.track("/power_input/VBAT_EFUSE", F, [(87.04, 94.2), (88.1, 94.2)], 0.25)
-    R.via("/power_input/VBAT_EFUSE", 88.1, 94.2, VIA_SIG)
-    R.track("VBAT_PROT", F, [(89.96, 95.0), (88.9, 95.0)], 0.25)
-    R.via("VBAT_PROT", 88.9, 95.0, VIA_SIG)
-    # B.Cu pair to the right side of U103
-    R.track("/power_input/VBAT_EFUSE", B, [(88.1, 94.2), (88.6, 93.7), (98.4, 93.7), (98.8, 93.3)], 0.2)
-    R.track("VBAT_PROT", B, [(88.9, 95.0), (89.0, 94.9), (98.3, 94.9), (98.8, 94.4)], 0.2)
-    R.via("/power_input/VBAT_EFUSE", 98.8, 93.3, VIA_SIG)
-    R.via("VBAT_PROT", 98.8, 94.4, VIA_SIG)
-    R.track("/power_input/VBAT_EFUSE", F, [(98.8, 93.3), (98.1, 93.6), (97.2, 93.6)], 0.2)      # IN+ pin 10
-    R.track("VBAT_PROT", F, [(98.8, 94.4), (98.5, 94.1), (97.2, 94.1)], 0.2)                    # IN- pin 9
-    # VBUS (pin 8) under the body to the IN+ line
-    R.track("/power_input/VBAT_EFUSE", F, [(97.2, 94.6), (96.0, 94.6), (95.85, 94.45), (95.85, 93.15),
-                                          (96.0, 93.0), (98.5, 93.0), (98.8, 93.3)], 0.2)
+    # --- servo bucks
+    buck_routes(R, "U301", 1)
+    buck_routes(R, "U302", 2)
+    # FB divider top (R3x5.1) to L.2 / the output caps, as its own thin line
+    for r5, l2, sg in (("R305", "L301", 1), ("R315", "L302", -1)):
+        x, y = R.xy(r5 + ".1")
+        lx, ly = R.xy(l2 + ".2")
+        ly_end = R.pad(l2 + ".2").GetBoundingBox().GetBottom() / 1e6 - 0.2
+        R.track("SERVO_A" if sg > 0 else "SERVO_B", F, [(x, y), (lx + 1.0, y), (lx, y - 1.0), (lx, ly_end)], 0.25)
 
-    # --- buck A (U301, top): SW node, VIN to input caps, VOUT to output caps
-    for y in (76.25, 76.75, 77.25):
-        R.track("Net-(L301-Pad1)", F, [(98.54, y), (96.39, y)], 0.25)
-    R.track("VBAT_PROT", F, [(101.46, 76.25), (101.46, 77.25)], 0.25)
-    R.track("VBAT_PROT", F, [(101.46, 77.25), (102.7, 77.25)], 0.25)
-    R.track("VBAT_PROT", F, [(102.7, 77.25), (103.0, 77.55), (106.4, 77.55)], 0.6)
-    R.track("SERVO_A", F, [(94.02, 77.55), (87.4, 77.55)], 1.0)
-    # buck B (U302, bottom of the board, rotated 180)
-    for y in (122.75, 123.25, 123.75):
-        R.track("Net-(L302-Pad1)", F, [(101.46, y), (103.61, y)], 0.25)
-    R.track("VBAT_PROT", F, [(98.54, 122.75), (98.54, 123.75)], 0.25)
-    R.track("VBAT_PROT", F, [(98.54, 122.75), (97.3, 122.75)], 0.25)
-    R.track("VBAT_PROT", F, [(97.3, 122.75), (97.0, 122.45), (93.6, 122.45)], 0.6)
-    R.track("SERVO_B", F, [(105.98, 122.45), (112.6, 122.45)], 1.0)
-    # U302 pin 14 (output sense) leaves downward, under the switch node to L302.2
-    R.track("SERVO_B", F, [(99.75, 124.46), (99.75, 125.3), (105.98, 125.3), (105.98, 124.0)], 0.2)
-    # eFuse GND pin 8 sits between pins 7 and 9: short stub to a via (In1 GND) in the gap to the right column
-    for y in (98.72, 109.72):
-        R.track("GND", F, [(79.3, y), (80.1, y)], 0.2)
-        R.via("GND", 80.1, y, VIA_SIG)
+
+    # --- logic buck U201 (TPS62163, SLVSAM2E sec. 11): SW pin 7 -> L201.1, VIN pins 2/3 joined at the pad
+    #     ends, VOS (pin 6) leaves down past GND pin 5 and runs under the output row to C203.1, not past SW
+    sx, sy = R.xy("U201.7")
+    R.track("Net-(U201-SW)", F, [(sx, sy), (R.xy("L201.1")[0], sy)], 0.3)
+    v2, v3 = R.xy("U201.2"), R.xy("U201.3")
+    R.track("VBAT_PROT", F, [(v2[0] - 0.15, v2[1]), (v3[0] - 0.15, v3[1])], 0.25)
+    ox, oy = R.xy("U201.6")
+    pr = R.pad("U201.6").GetBoundingBox().GetRight() / 1e6
+    lx0 = R.pad("L201.1").GetBoundingBox().GetLeft() / 1e6
+    cx, _ = R.xy("C203.1")
+    cb = R.pad("C203.1").GetBoundingBox().GetBottom() / 1e6
+    lb = R.pad("L201.1").GetBoundingBox().GetBottom() / 1e6
+    gx = (pr + lx0) / 2 + 0.05
+    R.track("+5V_LOGIC", F, [(ox, oy), (gx - 0.25, oy), (gx, oy + 0.25), (gx, lb + 0.75), (cx, lb + 0.75),
+                             (cx, cb - 0.3)], 0.2)
 
 
 # ------------------------------------------------------------------ stage 4: Freerouting round trip
@@ -299,9 +428,11 @@ class Obstacles:
         self.circles = []        # (x, y, r, clearance or None = hole clearance): via holes, fiducial keep-outs
         for fp in b.GetFootprints():
             for p in fp.Pads():
+                smd = p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD
                 for L in (F, B):
-                    if p.IsOnLayer(L):
-                        self.items.append((L, p.GetNetCode(), p.GetEffectiveShape(L), p.GetBoundingBox()))
+                    if p.IsOnLayer(L):          # no stitching via in an SMD pad of any net (solder wicking)
+                        self.items.append((L, -2 if smd else p.GetNetCode(), p.GetEffectiveShape(L),
+                                           p.GetBoundingBox()))
                 if p.GetDrillSize().x > 0:
                     self.items.append((None, -1, p.GetEffectiveHoleShape(), p.GetBoundingBox()))
         for t in b.GetTracks():
@@ -363,7 +494,7 @@ def stitch(R, obst, net, need, region, step, size=VIA_PWR, maxn=999, offset=(0.0
         while x <= x1 and n < maxn:
             if math.hypot(x - CX, y - CY) < R_BOARD - 0.9 and \
                all(fill_contains(z, L, x, y, size[0] / 2 + 0.05) for z, L in need) and \
-               obst.free(x, y, netcode, size[0] / 2):
+               not in_bridge(x, y, size[0] / 2) and obst.free(x, y, netcode, size[0] / 2):
                 v = R.via(net, x, y, size, locked=False)
                 obst.add_via(v)
                 n += 1
@@ -372,43 +503,52 @@ def stitch(R, obst, net, need, region, step, size=VIA_PWR, maxn=999, offset=(0.0
     return n
 
 
-def rect(x0, y0, x1, y1):
-    return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
-
-
 # power islands on the outer layers: (net, layer, polygon); filled before GND, knocked out around other nets
 POWER_POURS = [
-    ("/power_input/VBAT_IN", F, [(68.3, 93.2), (81.0, 93.2), (81.0, 95.35), (79.9, 95.35), (79.9, 97.05),
-                                 (77.0, 97.05), (77.0, 96.9), (68.3, 96.9)]),   # down to the IN bar end
-    ("/power_input/VBAT_IN", B, rect(67.5, 93.0, 81.0, 97.5)),     # second layer for the battery current
-    ("/power_input/VBAT_EFUSE", F, [(78.0, 99.95), (83.3, 99.95), (83.3, 93.6), (87.6, 93.6), (87.6, 104.0), (78.3, 104.0)]),
-    ("VBAT_PROT", F, rect(88.0, 91.4, 92.2, 99.8)),
-    ("VBAT_PROT", F, rect(101.0, 76.9, 107.6, 80.6)),           # buck A input
-    ("VBAT_PROT", F, rect(92.4, 119.3, 98.6, 123.1)),           # buck B input
-    ("VBAT_PROT", F, rect(77.2, 110.9, 86.0, 112.6)),           # PAD eFuse out
-    ("SERVO_A", F, rect(86.4, 76.9, 94.6, 86.6)),
+    # battery: XT30 (THT) -> C101 / C102 at the eFuse IN bar, on F.Cu and B.Cu (the battery current)
+    ("/power_input/VBAT_IN", F, [(68.3, 98.3), (71.8, 98.3), (71.8, 94.9), (76.9, 89.5), (78.45, 89.5),
+                                 (78.45, 90.5), (79.35, 90.5), (79.35, 89.5), (82.4, 89.5), (82.4, 87.2),
+                                 (74.6, 87.2), (68.3, 93.5)]),
+    ("/power_input/VBAT_IN", B, [(67.8, 98.3), (76.7, 98.3), (76.7, 90.5), (82.4, 90.5), (82.4, 87.2),
+                                 (74.6, 87.2), (67.8, 94.0)]),
+    # eFuse OUT -> shunt R101.1 (the Kelvin gap between the shunt pads stays free)
+    ("/power_input/VBAT_EFUSE", F, [(80.6, 92.75), (85.0, 92.75), (85.0, 87.6), (88.85, 87.6), (88.85, 90.35),
+                                    (88.3, 90.35), (88.3, 94.4), (80.6, 94.4)]),
+    # shunt R101.2 + C108 / C109 -> In2 plane through the vias below C109
+    ("VBAT_PROT", F, [(90.65, 85.5), (92.4, 85.5), (92.4, 96.2), (88.6, 96.2), (88.6, 94.9), (89.0, 94.9),
+                      (89.0, 92.4), (90.65, 92.4)]),
+    ("VBAT_PROT", F, rect(102.2, 76.6, 108.2, 79.6)),            # buck A input caps
+    ("VBAT_PROT", F, rect(102.2, 120.7, 108.5, 123.6)),          # buck B input caps
+    ("VBAT_PROT", F, rect(80.6, 112.3, 86.0, 114.0)),            # PAD eFuse out
+    ("VBAT_PROT", F, rect(89.2, 98.45, 92.75, 101.35)),          # logic buck input caps
+    # servo rails: L.2 + output caps + rail TVS on F.Cu, stitched to the B.Cu fuse pour
+    ("SERVO_A", F, [(86.4, 76.9), (94.6, 76.9), (94.6, 78.2), (92.6, 78.2), (92.6, 85.5), (86.4, 85.5)]),
     ("SERVO_A", B, [(86.4, 78.3), (113.6, 78.3), (113.6, 86.8), (104.5, 86.8), (104.5, 88.2), (95.5, 88.2),
                     (95.5, 86.8), (86.4, 86.8)]),          # + bridge past the ESD array (SERVO_BRIDGES)
-    ("SERVO_B", F, rect(104.5, 115.8, 114.6, 123.1)),
+    ("SERVO_B", F, [(86.4, 113.9), (92.6, 113.9), (92.6, 119.9), (94.6, 119.9), (94.6, 121.3), (86.4, 121.3)]),
     ("SERVO_B", B, [(86.4, 113.2), (95.5, 113.2), (95.5, 111.8), (104.5, 111.8), (104.5, 113.2), (113.6, 113.2),
                     (113.6, 121.7), (86.4, 121.7)]),
-    ("Net-(L301-Pad1)", F, rect(96.2, 75.9, 98.3, 77.5)),
-    ("Net-(L302-Pad1)", F, rect(101.7, 122.5, 103.8, 124.1)),
-    ("+5V_LOGIC", F, rect(98.6, 102.1, 108.6, 103.9)),
-    ("/power_input/PAD_V_IN", B, rect(72.6, 107.4, 77.4, 110.4)),
-    ("/power_input/PAD_V_IN", F, rect(74.7, 106.2, 78.45, 108.05)),   # up to the IN bar end
+    ("Net-(L301-Pad1)", F, rect(96.6, 76.0, 98.4, 77.5)),
+    ("Net-(L302-Pad1)", F, rect(96.6, 120.1, 98.4, 121.6)),
+    ("Net-(U201-SW)", F, rect(95.6, 97.0, 96.9, 98.45)),
+    ("+5V_LOGIC", F, rect(98.5, 98.6, 108.0, 100.5)),
+    # launch pad supply: J102 / D102 (B.Cu) -> C105 at the PAD eFuse IN bar
+    ("/power_input/PAD_V_IN", B, rect(72.6, 106.9, 80.6, 111.3)),
+    ("/power_input/PAD_V_IN", F, rect(76.8, 106.9, 80.6, 108.75)),
 ]
-
 
 def pours(R):
     zs = {}
+    R.pour_list = []
     for net, L, poly in POWER_POURS:
-        zs.setdefault((net, L), []).append(R.zone(net, L, poly, priority=2, clearance=0.25, min_w=0.25))
+        z = R.zone(net, L, poly, priority=2, clearance=0.25, min_w=0.25)
+        zs.setdefault((net, L), []).append(z)
+        R.pour_list.append(z)
     for L in (F, B):
         zs[("GND", L)] = [R.zone("GND", L, circle(R_BOARD - 0.5), priority=0, clearance=0.25, min_w=0.25,
                                  name="GND pour")]
     # no pour between the shunt pads (Kelvin sense leaves from the inner pad edges)
-    R.keepout([F], rect(87.62, 93.6, 89.38, 95.6), "shunt Kelvin")
+    R.keepout([F], rect(88.85, 87.6, 90.65, 90.4), "shunt Kelvin")
     return zs
 
 
@@ -429,18 +569,16 @@ def stitching(R, zs):
             pcbnew.BOX2I(V(region[0], region[1]), pcbnew.VECTOR2I(MM(region[2] - region[0]), MM(region[3] - region[1]))))],
             region, step, maxn=maxn)
     # servo rails: F.Cu output pour <-> B.Cu fuse pour
-    both("SERVO_A", (86.4, 78.3, 94.6, 86.6), 1.3, maxn=12)
-    both("SERVO_B", (104.5, 115.8, 113.6, 121.7), 1.3, maxn=12)
-    both("/power_input/PAD_V_IN", (74.7, 107.4, 77.4, 108.0), 0.9, maxn=4)
-    both("/power_input/VBAT_IN", (71.0, 93.2, 81.0, 96.9), 0.7, maxn=8)
+    both("SERVO_A", (86.4, 78.3, 92.6, 85.5), 1.0, maxn=12)
+    both("SERVO_B", (86.4, 114.5, 92.6, 121.7), 1.0, maxn=12)
+    both("/power_input/PAD_V_IN", (76.8, 106.9, 80.6, 108.75), 0.9, maxn=6)
+    both("/power_input/VBAT_IN", (68.3, 87.2, 82.4, 98.3), 0.9, maxn=14)
     # VBAT_PROT F.Cu islands -> In2 plane
-    for net, L, poly in POWER_POURS:
+    for (net, L, poly), z in zip(POWER_POURS, R.pour_list):
         if net == "VBAT_PROT":
             xs = [p[0] for p in poly]
             ys = [p[1] for p in poly]
-            zl = [z for z in zs[(net, F)] if z.GetBoundingBox().GetLeft() / 1e6 <= min(xs) + 0.01 and
-                  z.GetBoundingBox().GetTop() / 1e6 <= min(ys) + 0.01]
-            n["VBAT_PROT"] = n.get("VBAT_PROT", 0) + stitch(R, obst, net, [(zl[-1], F)],
+            n["VBAT_PROT"] = n.get("VBAT_PROT", 0) + stitch(R, obst, net, [(z, F)],
                                                              (min(xs), min(ys), max(xs), max(ys)), 1.0, maxn=8)
     # GND: F + B pours to the In1 plane, about every 4 mm, and a ring along the edge
     gnd = [(zs[("GND", F)][0], F), (zs[("GND", B)][0], B)]
@@ -636,7 +774,7 @@ def island_vias(R, zs):
                 while x <= bb.GetRight() / 1e6 and not done:
                     ok = all(one.Contains(V(x + 0.36 * math.cos(a * math.pi / 4), y + 0.36 * math.sin(a * math.pi / 4)))
                              for a in range(8)) and one.Contains(V(x, y))
-                    if ok and math.hypot(x - CX, y - CY) < R_BOARD - 0.9 and obst.free(x, y, netcode, 0.3):
+                    if ok and math.hypot(x - CX, y - CY) < R_BOARD - 0.9 and not in_bridge(x, y, 0.3) and obst.free(x, y, netcode, 0.3):
                         v = R.via("GND", x, y, VIA_SIG, locked=False)
                         obst.add_via(v)
                         vias.append(v.GetPosition())
@@ -655,6 +793,7 @@ def main():
     planes(R)
     fiducial_keepouts(R)
     ep_solid(R)
+    bottom_thermal(R)
     hand_routes(R)
     prep = os.path.join(OUT, "prep.kicad_pcb")
     pcbnew.SaveBoard(prep, b)
@@ -699,6 +838,7 @@ def main():
              if z.GetNetname() in ("SERVO_A", "SERVO_B") and z.IsOnLayer(B) and not z.GetIsRuleArea()]
     print("SERVO POUR CHECK: B.Cu pieces", split)
     if any(c != 1 for _, c in split):
+        pcbnew.SaveBoard(os.path.join(OUT, "failed.kicad_pcb"), b)     # for a look at the split
         raise SystemExit("servo pour check failed: %s" % split)
     pcbnew.SaveBoard(PCB, b)
     # Freerouting's 0.8 / 0.4 vias placed in a pad come back as 0.6 / 0.4 after saving (0.1 mm ring):

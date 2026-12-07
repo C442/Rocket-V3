@@ -234,14 +234,20 @@ BUCK_X = 0.0                      # IC over the gap between the middle fuses (it
 # of L, input and output caps and the rail TVS mirror. Routability wins for the small row (SS cap + FB divider):
 # it sits at the IC's FB / SS pins, which are on the IC's lower side in both blocks (A: towards the centre,
 # B: towards the rim), so block B's IC row sits BUCK_B_UP higher than the exact mirror of A's.
+# Input caps are a plain copy in both blocks (90 deg, 0.4 mm above the IC centre): the VIN pad of C3x3 lines up
+# with PVIN pins 10/11 (clear of SS pin 9) and its GND pad faces the PGND pins 15/16 on the top edge, the short
+# CIN -> PVIN -> PGND loop of the TPS6213x layout example (SLVSAG7F fig. 11-1). Output caps mirror (B at 270 deg):
+# the VOUT pad faces the board centre in both blocks, towards L30x.2, the VOS line and the B.Cu fuse pour,
+# and the GND pad faces the rim where the GND pour and its vias reach it.
 BUCK_YA, BUCK_SR = 77.0, 3.2
 BUCK_B_UP = 1.9
 for u, k, y, sg in (("U301", "30", BUCK_YA, 1), ("U302", "31", 200.0 - BUCK_YA - BUCK_B_UP, -1)):
     put(u, 100.0 + BUCK_X, y, 0)
     put_rel("L301" if u == "U301" else "L302", u, -4.8, 0.0, 180)
-    for ref, lx, ly, r in ((k + "3", 2.7, -0.4 * sg, 90), (k + "1", 4.3, -0.4 * sg, 90), (k + "2", 6.4, -0.4 * sg, 90),
-                           (k + "5", -8.4, -0.4 * sg, 90), (k + "6", -10.5, -0.4 * sg, 90),
-                           (k + "7", -12.6, -0.4 * sg, 90)):
+    for ref, lx, ly, r in ((k + "3", 2.7, -0.4, 90), (k + "1", 4.3, -0.4, 90), (k + "2", 6.4, -0.4, 90),
+                           (k + "5", -8.4, -0.4 * sg, 90 if sg > 0 else 270),
+                           (k + "6", -10.5, -0.4 * sg, 90 if sg > 0 else 270),
+                           (k + "7", -12.6, -0.4 * sg, 90 if sg > 0 else 270)):
         put_rel("C" + ref, u, lx, ly, r)
     sr = BUCK_SR
     put_rel("C" + k + "4", u, 1.6, sr, 90)                # SS / TR cap at pin 9

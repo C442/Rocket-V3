@@ -6,13 +6,15 @@ Writes <board>/output/jlc/:
   gerbers/                     Gerbers (L1-L4, mask, paste, silk, Edge.Cuts) + Excellon drill (PTH / NPTH split)
   <board>_gerbers.zip          what you upload as "Gerber file"
   <board>_bom_jlc.csv          Comment, Designator, Footprint, LCSC Part #
-  <board>_cpl_jlc.csv          Designator, Mid X, Mid Y, Layer, Rotation (both sides)
+  <board>_cpl_jlc.csv          Designator, Mid X, Mid Y, Layer, Rotation (assembled parts only; single-sided boards: top only)
   ROTATION_CHECK.md            parts whose rotation JLC's preview may show wrong
+  <board>_bom_full.csv         every part: JLC assembly / hand-soldered / DNP / PCB feature
+  HAND_SOLDER_PARTS.md         shopping list for the hand-soldered parts
 
 Plot settings follow JLCPCB's KiCad guide: Protel extensions, no X2 / netlist attributes, soldermask
 subtracted from silkscreen, Excellon in mm with decimal zeros, oval holes as alternate drill, absolute
 origin for Gerbers, drill and CPL. Parts that are DNP, excluded from BOM or excluded from position files
-(hand-soldered XT30 J101, solder jumpers, mounting holes, fiducials) are left out of BOM and CPL.
+(hand-soldered bottom parts and the XT30, mounting holes, fiducials) are left out of BOM and CPL.
 """
 import csv
 import os
@@ -103,6 +105,34 @@ def write_full_bom(b, path):
                         "/".join(sorted(g["sides"])), SOURCING.get(mpn, "")])
 
 
+def write_hand_list(b, path, boards=(2, 5)):
+    """Shopping list for the parts Ben solders himself (bottom side + THT): one line per MPN."""
+    groups = OrderedDict()
+    for fp in sorted(b.GetFootprints(), key=lambda f: natural(f.GetReference())):
+        if fp.IsDNP() or not (fp.IsExcludedFromPosFiles() or fp.IsExcludedFromBOM()):
+            continue
+        mpn = fp.GetFieldText("MPN") if fp.HasFieldByName("MPN") else ""
+        if mpn in ("", "N/A"):
+            continue
+        g = groups.setdefault(mpn, {"refs": [], "fp": fp})
+        g["refs"].append(fp.GetReference())
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("# Hand-solder parts (not assembled by JLC)\n\n"
+                "Bottom-side and through-hole parts. Order them together with the JLC boards (LCSC parts can "
+                "ship in the same parcel). The MPN finds the same part at Mouser / DigiKey. Order a few spares: "
+                "the GH connectors and 1812 PTCs are cheap and easy to lose.\n\n")
+        f.write("| MPN | Manufacturer | LCSC | Description | Designators | Per board | %s | Note |\n"
+                % " | ".join("x%d boards" % n for n in boards))
+        f.write("|---|---|---|---|---|---|%s---|\n" % ("---|" * len(boards)))
+        for mpn, g in groups.items():
+            fp = g["fp"]
+            fld = lambda n: fp.GetFieldText(n) if fp.HasFieldByName(n) else ""
+            q = len(g["refs"])
+            f.write("| %s | %s | %s | %s | %s | %d | %s | %s |\n" % (
+                mpn, fld("Manufacturer"), fld("LCSC"), fld("Description"), ", ".join(g["refs"]), q,
+                " | ".join(str(q * n) for n in boards), SOURCING.get(mpn, "")))
+
+
 def main(board_dir):
     pcb = os.path.join(board_dir, os.path.basename(os.path.normpath(board_dir)) + ".kicad_pcb")
     name = os.path.splitext(os.path.basename(pcb))[0]
@@ -189,6 +219,7 @@ def main(board_dir):
         if no_lcsc:
             f.write("\nNo LCSC number (JLC cannot place them until one is set): %s\n" % "; ".join(no_lcsc))
     write_full_bom(b, os.path.join(out, name + "_bom_full.csv"))
+    write_hand_list(b, os.path.join(out, "HAND_SOLDER_PARTS.md"))
     print("gerbers:", len(os.listdir(gdir)), "files ->", zpath)
     print("BOM lines:", len(groups), " CPL parts:", len(rows), " left out:", len(skipped))
     print("rotation checks:", len(checks), " without LCSC:", no_lcsc)
