@@ -3629,7 +3629,7 @@
 		(fields_autoplaced no)
 		(uuid "bebb4f7d-981f-5b56-ae13-3a24209b26ac")
 		(property "Reference" "C501"
-			(at 46.99 36.83 90)
+			(at 46.99 35.56 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3637,7 +3637,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 46.99 39.37 90)
+			(at 46.99 38.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3890,7 +3890,7 @@
 		(fields_autoplaced no)
 		(uuid "a9ccec39-2610-55f5-af88-900bba810b8d")
 		(property "Reference" "C502"
-			(at 80.01 36.83 90)
+			(at 80.01 35.56 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3898,7 +3898,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 80.01 39.37 90)
+			(at 80.01 38.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4803,7 +4803,7 @@
 		(fields_autoplaced no)
 		(uuid "8542cd87-fb58-5c7c-b8b3-74c9e8bcd9d2")
 		(property "Reference" "C503"
-			(at 107.95 86.36 90)
+			(at 107.95 85.09 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4811,7 +4811,7 @@
 			)
 		)
 		(property "Value" "4.7n"
-			(at 107.95 88.9 90)
+			(at 107.95 87.63 90)
 			(effects
 				(font
 					(size 1.27 1.27)

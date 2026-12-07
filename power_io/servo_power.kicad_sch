@@ -9195,7 +9195,7 @@
 		(fields_autoplaced no)
 		(uuid "44580a89-730e-5f71-97cf-76daa83b1f66")
 		(property "Reference" "C321"
-			(at 331.47 36.83 90)
+			(at 331.47 35.56 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9203,7 +9203,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 331.47 39.37 90)
+			(at 331.47 38.1 90)
 			(effects
 				(font
 					(size 1.27 1.27)
