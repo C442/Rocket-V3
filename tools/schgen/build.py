@@ -67,8 +67,8 @@ def power_input():
     w.path(j["2"], (45.72, R))
     out, xin = efuse(w, R, 45.72,
                      [("D101", P.TVS("SMF15CA"), {"rot": 270}), ("C101", P.C("1u25"), {}), ("C102", P.C("1u25"), {})],
-                     {"u": "U101", "upart": P.TPS25947(), "rtop": ("R102", P.R("1M")), "rmid": ("R103", P.R("169k")),
-                      "rbot": ("R104", P.R("107k")), "rilm": ("R105", P.R("604")), "citmr": ("C103", P.C("2n2")),
+                     {"u": "U101", "upart": P.TPS25947(), "rtop": ("R102", P.R("1.5M")), "rmid": ("R103", P.R("255k")),
+                      "rbot": ("R104", P.R("160k")), "rilm": ("R105", P.R("604")), "citmr": ("C103", P.C("2n2")),
                       "cdvdt": ("C104", P.C("1n")), "en": "BAT_EN", "ov": "BAT_OV", "dvdt": "BAT_DVDT",
                       "itmr": "BAT_ITMR", "ilm": "BAT_ILM", "out": "VBAT_EFUSE"}, "VBAT_IN", 0, None)
     w.path((45.72, R), (xin, R))
@@ -139,8 +139,8 @@ def power_input():
     w.gnd(40.64, jp["3"][1], text=False)
     out2, xin2 = efuse(w, R2, 58.42,
                        [("D102", P.TVS("SMF15CA"), {"rot": 270}), ("C105", P.C("1u25"), {})],
-                       {"u": "U102", "upart": P.TPS25947(), "rtop": ("R106", P.R("1M")), "rmid": ("R107", P.R("169k")),
-                        "rbot": ("R108", P.R("107k")), "rilm": ("R109", P.R("1.65k")), "citmr": ("C106", P.C("2n2")),
+                       {"u": "U102", "upart": P.TPS25947(), "rtop": ("R106", P.R("1.5M")), "rmid": ("R107", P.R("255k")),
+                        "rbot": ("R108", P.R("160k")), "rilm": ("R109", P.R("1.65k")), "citmr": ("C106", P.C("2n2")),
                         "cdvdt": ("C107", P.C("1n")), "en": "PAD_EN", "ov": "PAD_OV", "dvdt": "PAD_DVDT",
                         "itmr": "PAD_ITMR", "ilm": "PAD_ILM", "out": "~VBAT_PROT"}, "PAD_V_IN", 0, None)
     w.path((55.88, R2), (xin2, R2))
@@ -180,17 +180,19 @@ def power_input():
         "  Active ORing per TPS25947 datasheet Fig. 8-7: OUT pins tied to VBAT_PROT, each device blocks reverse current\n"
         "  (FET off at VIN-VOUT = -29 mV). The higher input supplies the board; equal inputs share.\n"
         "- I_LIM: R_ILM = 3334 / I_LIM -> 604R = 5.52 A (battery), 1.65k = 2.02 A (pad). Fast trip 2x I_LIM.\n"
-        "- UVLO/OVLO divider (U101: R102/R103/R104, U102: R106/R107/R108) = 1.00M / 169k / 107k (1276k), top at the eFuse IN node.\n"
+        "- UVLO/OVLO divider (U101: R102/R103/R104, U102: R106/R107/R108) = 1.50M / 255k / 160k (1915k), top at the eFuse IN node.\n"
         "  TPS25947 thresholds min/typ/max: V_UVLO(R) 1.183/1.20/1.223 V, V_UVLO(F) 1.076/1.09/1.116 V (hysteresis ~110 mV);\n"
         "  V_OV(R) 1.183/1.20/1.223 V, V_OV(F) 1.076/1.09/1.116 V.\n"
-        "  Turn-on   V_IN = V_UVLO(R) x 1276/276 = 5.47/5.55/5.65 V    turn-off  V_IN = V_UVLO(F) x 1276/276 = 4.97/5.04/5.16 V\n"
-        "  OV off    V_IN = V_OV(R) x 1276/107   = 14.11/14.31/14.58 V  OV back on V_IN = V_OV(F) x 1276/107 = 12.83/13.00/13.31 V\n"
-        "  (+-1 % resistors add ~+-1 %; pin leakage +-0.1 uA x 216k = +-22 mV at the pin, ~+-1.8 %).\n"
+        "  Turn-on   V_IN = V_UVLO(R) x 1915/415 = 5.46/5.54/5.64 V    turn-off  V_IN = V_UVLO(F) x 1915/415 = 4.97/5.03/5.15 V\n"
+        "  OV off    V_IN = V_OV(R) x 1915/160   = 14.16/14.36/14.64 V  OV back on V_IN = V_OV(F) x 1915/160 = 12.88/13.05/13.36 V\n"
+        "  (+-1 % resistors add ~+-1 %; pin leakage +-0.1 uA x 325k = +-33 mV at the pin, ~+-2.7 %).\n"
+        "  Divider current 6.6 uA at 12.6 V (> 20x the 0.1 uA pin leakage); it sits before the eFuse, so it is always on.\n"
         "  2S min 6.0 V ... 3S max 12.6 V operate; a 4S pack (16.8 V) is locked out. Downstream bucks 17 V rec. / 20 V abs max.\n"
+        "  The UVLO only qualifies the supply; deep-discharge protection of the pack is a firmware job (INA228 bus voltage).\n"
         "- REVERSE BATTERY (-12.6 V at the XT30): D101/D102 SMF15CA bidirectional (Vrwm 15 V) do not conduct in reverse.\n"
         "  TPS25947 IN rated down to max(-15 V, V_OUT - 21 V): OK on its own. If the pad supply holds VBAT_PROT at ~12 V the\n"
         "  limit is ~-9 V, so a reversed battery WITH the pad supply connected exceeds the rating (never do both).\n"
-        "  EN/UVLO + OVLO: datasheet asks < 10 uA pin current in reverse polarity: (12.6 - 0.6 V)/1.00M - 0.6 V/107k = ~6 uA -> OK\n"
+        "  EN/UVLO + OVLO: datasheet asks < 10 uA pin current in reverse polarity: (12.6 - 0.6 V)/1.50M - 0.6 V/160k = ~4 uA -> OK\n"
         "  (top resistor >= 350k as recommended). INA228 sits after U101 (IN+ and VBUS on VBAT_EFUSE, IN- on VBAT_PROT), so it\n"
         "  never sees the reversed input (abs max -0.3 V on IN+/IN-/VBUS).\n"
         "- ITIMER 2.2 nF -> ~1.8 ms overcurrent blanking. DVDT 1 nF -> 2 V/ms output slew (~120 mA inrush into ~60 uF).\n"
@@ -302,7 +304,7 @@ def servo_power():
     for i, X in enumerate(("A", "B")):
         n = 300 + 10 * i
         y0 = 25 + 78.74 * i
-        s.text("SERVO_%s 3 A buck (TPS62130, 5.0 V default, 6.0 V with R%d fitted)" % (X, n + 7), 20, y0, 2.0, True)
+        s.text("SERVO_%s 3 A buck (TPS62130, 6.0 V)" % X, 20, y0, 2.0, True)
         XU, YU = 88.9, y0 + 45.72
         e = w.part("U%d" % (301 + i), P.TPS62130(), XU, YU,
                    {"10": "~VBAT_PROT", "11": "~VBAT_PROT", "12": "~VBAT_PROT", "13": "EN_" + X, "9": "SS_" + X,
@@ -366,46 +368,42 @@ def servo_power():
     w.path((xp, y0 + 30.48), (xp + 5.08, y0 + 30.48))
     w.pullup("R323", P.R("100k"), xp, y0 + 30.48, "+3V3_EXP", "~^PG_SERVO")
     w.hlabel("PG_SERVO", xp + 5.08, y0 + 30.48, "input")
-    # ---------------- arming connector
+    # ---------------- arming connector (RBF shorting plug: inserted = SAFE, pulled = ARMED)
     y0 = 93.98
-    s.text("Arming connector (JST GH 2p): loop closed = ARMED, open/unplugged = SAFE", x0r, y0, 2.0, True)
     ya = y0 + 25.4
     xj = x0r + 7.62
-    j = w.part("J301", P.CONN("SM02B-GHS-TB", 2), xj, ya + 2.54, {"1": "ARM_SUP_C", "2": "ARM_RET_C"}, mirror="y")
-    s.move_field("J301", "Reference", xj + 2.54, ya - 3.81, "right")
-    s.move_field("J301", "Value", xj + 2.54, ya - 6.35, "right")
-    sup, ret = j["1"], j["2"]
-    # SUP lane: ESD above the lane, PTC from +3V3_EXP
-    xd = sup[0] + 7.62
-    d = w.part("D301", P.TPD1E10B06(), xd + 11.43, sup[1] - 15.24, {"1": "ARM_SUP_C", "2": "GND"})
-    w.path(sup, (xd + 22.86, sup[1]))
-    w.path((xd, sup[1]), d["1"])
-    w.pullup("F301", P.PTC("020/33X"), xd + 22.86, sup[1], "+3V3_EXP", "ARM_SUP_C")
-    # RET lane: ESD below, series 1k, pull-down 10k, to ARM_STATUS
-    xr = ret[0] + 5.08
-    d = w.part("D302", P.TPD1E10B06(), xr + 11.43, ret[1] + 17.78, {"1": "ARM_RET_C", "2": "GND"})
-    w.path((xr, ret[1]), d["1"])
-    r1, r2 = w.h("R324", P.R("1k"), xr + 33.02, ret[1], "ARM_RET_C", "~^ARM_STATUS")
-    w.path(ret, r1)
-    w.path(r2, (r2[0] + 12.7, ret[1]))
-    w.v("R325", P.R("10k"), r2[0] + 5.08, ret[1], "~^ARM_STATUS", "GND")
-    w.hlabel("ARM_STATUS", r2[0] + 12.7, ret[1], "output")
+    j = w.part("J301", P.CONN("SM02B-GHS-TB", 2), xj + 2.54, ya - 5.08, {"1": "GND", "2": "~ARM_SENSE"}, rot=90)
+    s.move_field("J301", "Reference", xj - 3.81, ya - 7.62, "right")
+    s.move_field("J301", "Value", xj - 3.81, ya - 5.08, "right")
+    sen = j["2"]
+    yl = sen[1] + 5.08
+    xr = sen[0] + 7.62
+    w.path(sen, (sen[0], yl), (xr + 22.86, yl))
+    # ESD on the sense line (connector side), series 1k, 10k pull-up to +3V3_EXP on the board side
+    d = w.part("D302", P.TPD1E10B06(), xr + 11.43, yl + 17.78, {"1": "ARM_SENSE", "2": "GND"})
+    w.path((xr, yl), d["1"])
+    r1, r2 = w.h("R324", P.R("1k"), xr + 22.86, yl, "ARM_SENSE", "~^ARM_STATUS")
+    w.path(r2, (r2[0] + 12.7, yl))
+    w.pullup("R325", P.R("10k"), r2[0] + 5.08, yl, "+3V3_EXP", "~^ARM_STATUS")
+    w.hlabel("ARM_STATUS", r2[0] + 12.7, yl, "output")
     f.rows += [(25, 270, 410)]
     f.y = 187.96
     f.notes(
         "DESIGN NOTES\n"
-        "- TPS62130: V_FB = 0.8 V, VOUT = 0.8 x (1 + R_top/R_bot). 536k/102k -> 5.00 V. Fit R307/R317 (432k || 102k = 82.5k)\n"
-        "  -> 6.00 V (TPS62130 max VOUT 6.0 V). FSW = GND (2.5 MHz), DEF = GND (no +5 %). SS 3.3 nF -> ~1.65 ms.\n"
+        "- TPS62130: V_FB = 0.8 V, VOUT = 0.8 x (1 + R_top/R_bot) = 0.8 x (1 + 536k/82.5k) = 6.00 V (TPS62130 max VOUT 6.0 V).\n"
+        "  FSW = GND (2.5 MHz), DEF = GND (no +5 %). SS 3.3 nF -> ~1.65 ms.\n"
         "  AVIN (pin 10) needs its own 100 nF to AGND close to the pin (C303/C313). CIN 2x 10 uF 25 V.\n"
-        "  L301/L302 2.2 uH (datasheet standard 2.2 uH + 22 uF; Isat >= 4 A required). COUT 3x 22 uF 16 V per rail.\n"
+        "  L301/L302 2.2 uH (datasheet standard 2.2 uH + 22 uF; Isat >= 4 A required). COUT 3x 22 uF 16 V per rail (~8 uF each at 6 V).\n"
+        "- 2S headroom: at 3 A the buck drops ~0.35 V (high-side FET + DCR), so 6.0 V holds down to ~6.4 V in; below that it runs at\n"
+        "  100 % duty and the servos get VBAT - 0.35 V. 3S always gives a clean 6.0 V.\n"
+        "- Budget: 6 V x 3 A = 18 W per rail. 3S: ~1.6 A battery current per rail. 2S at 6.5 V: ~3.1 A per rail, so both rails at\n"
+        "  full load plus logic exceed the 5.5 A battery eFuse limit (it trips). Fine for normal servo duty; mind it with 2S + strong servos.\n"
         "- PG of both bucks wired-AND on PG_SERVO (open drain, 100k to +3V3_EXP): high only when both rails in regulation.\n"
         "  (Stack connectors have no room for separate PG_A/PG_B.)\n"
-        "- ARM logic: J301 pin 1 = 3.3 V through 0.2 A PTC, pin 2 returns via 1k into ARM_STATUS (10k pull-down).\n"
-        "  Wire the remove-before-flight device so the loop is CLOSED when armed (pin pulled). Broken wire = SAFE.\n"
-        "  SERVO_EN_A/B have 100k pull-downs: MCU in reset = rails off. 74LVC2G08 inputs are 5.5 V tolerant.\n"
-        "- HV option (all DNP): fit U304, R326 (3.0 A limit), C322, C323; REMOVE L302 so the buck is disconnected;\n"
-        "  change D402 (SERVO_B TVS) to SMF15A. U304 EN = EN_B (arming still applies), OVLO grounded (no OV trip),\n"
-        "  SERVO_B then = VBAT (6.0-12.6 V). Servo V+ PTCs (16 V) remain within rating up to 12.6 V.")
+        "- ARM logic: J301 pin 1 = GND, pin 2 = ARM_SENSE -> 1k R324 -> ARM_STATUS with 10k R325 pull-up to +3V3_EXP.\n"
+        "  RBF shorting plug inserted = ARM_STATUS low (0.3 V) = SAFE; plug pulled = high = ARMED (74LVC2G08 / TCA9535 P05).\n"
+        "  Harness unplugged also reads ARMED: the servo rails still need SERVO_EN_A/B from the MCU.\n"
+        "  SERVO_EN_A/B have 100k pull-downs: MCU in reset = rails off. 74LVC2G08 inputs are 5.5 V tolerant.")
     # ---------------- Ben's block layout
     s.drop_texts(keep=("DESIGN NOTES",))
     s.move((25, 28, 182, 100, -11.43, -1.27),          # buck A
@@ -418,7 +416,7 @@ def servo_power():
     s.box(15.24, 15.24, 182.88, 116.84, "6V Servo A rail (3A)")
     s.box(15.24, 119.38, 182.88, 220.98, "6V Servo B rail (3A)")
     s.box(190.5, 15.24, 403.86, 116.84, "Arming logic")
-    s.box(190.5, 119.38, 403.86, 220.98, "Physical Arming Connector: loop closed = ARMED, open/unplugged = SAFE")
+    s.box(190.5, 119.38, 403.86, 220.98, "Physical Arming Connector: RBF plug inserted = SAFE, pulled = ARMED")
     s.notes_box(15.24, 228.6, 294.64, 279.4, "Design notes + Power flags + Pullup")
     return s
 
@@ -475,7 +473,7 @@ def servo_outputs():
         "DESIGN NOTES\n"
         "- Each V+ pin through Bourns MF-MSMF110/16X-2 (1.1 A hold, 2.2 A trip, 16 V; plain MF-MSMF110 is only 6 V).\n"
         "- 220R series on every PWM signal; TPD4E05U06 (IEC 61000-4-2 +-12 kV contact) on every SIG pin.\n"
-        "- V+ pins: protected by the rail TVS SMF9.0A (Vrwm 9 V, 6 V rail option OK) behind the low-ohm PTC.\n"
+        "- V+ pins: protected by the rail TVS SMF9.0A (Vrwm 9 V, OK for the 6.0 V rails) behind the low-ohm PTC.\n"
         "  GND pins are the reference (no TVS). Place D401/D402 at the connector row.\n"
         "- Teensy 4.1 PWM outputs are 3.3 V; most servos accept 3.3 V logic.")
     # ---------------- Ben's block layout
@@ -641,7 +639,7 @@ def can_expansion():
         "DESIGN NOTES\n"
         "- TCAN1044AVDRQ1: the only SOIC-8 variant with VIO is the -Q1 (automotive) part; no industrial SOIC TCAN1044AV exists.\n"
         "  STB pulled low (10k) = normal mode. TXD/STB have internal pull-ups (recessive / standby when floating).\n"
-        "- Split termination 2x 60.4R + 4.7 nF, enabled by bridging BOTH JP501 and JP502 (board at bus end only).\n"
+        "- Split termination 2x 60.4R + 4.7 nF, normally-open solder jumpers: bridge BOTH JP501 and JP502 to enable the 120 Ohm termination (board at a bus end).\n"
         "- ESD2CAN24DBZRQ1 (+-24 V working, +-30 kV contact) on CANH/CANL. CAN +5V through 0.5 A PTC + SMF5.0A.\n"
         "- Expansion connector: SM14B-GHS-TB (14 pins) instead of SM12B: the required list is 14 signals\n"
         "  (VBAT, +5V, +3V3, 2x GND, SDA, SCL, TX, RX, SCK, MOSI, MISO, CS, INT).\n"
@@ -732,7 +730,7 @@ def stack_interface():
         "- 30 stack pins for 32 requested signals: GND reduced to 3 pins and PG_A/PG_B merged into PG_SERVO;\n"
         "  umbilical UART shares UART_TX/RX with the expansion port. GND pins separate the SPI group.\n"
         "- All stack signals are 3.3 V logic (Teensy 4.1 is NOT 5 V tolerant). +5V_LOGIC 2 pins (JST GH 1 A/pin).\n"
-        "- LED currents: VBAT 10k -> ~1 mA at 12.6 V; servo rails 2.7k -> ~1.1 mA at 5 V.")
+        "- LED currents: VBAT 10k -> ~1 mA at 12.6 V; servo rails 2.7k -> ~1.5 mA at 6 V.")
     # ---------------- Ben's block layout
     s.drop_texts(keep=("DESIGN NOTES", "PINOUT"))
     s.move((20, 138, 265, 160, 17.78, 41.91),          # test points
@@ -774,11 +772,11 @@ def root(children):
         "- Input: 2S-3S LiPo 6.0-12.6 V (XT30) and pad/umbilical supply (JST GH 6p), eFuse ORed\n"
         "\n"
         "RAILS\n"
-        "  VBAT_PROT  6.0-12.6 V  eFuse ORed battery (5.5 A) / pad (2 A), UV 5.6 V, OV 14.4 V\n"
+        "  VBAT_PROT  6.0-12.6 V  eFuse ORed battery (5.5 A) / pad (2 A), UV on 5.54 V / off 5.03 V, OV 14.36 V\n"
         "  +5V_LOGIC  5.0 V 1 A   TPS62163 -> core stack, CAN, expansion\n"
         "  +3V3_EXP   3.3 V 0.5 A TLV75533 -> expansion port + local 3.3 V logic\n"
-        "  SERVO_A    5.0 V (6.0 V opt) 3 A TPS62130 -> CH1-4, enable = SERVO_EN_A AND ARM\n"
-        "  SERVO_B    5.0 V (6.0 V opt) 3 A TPS62130 -> CH5-8, enable = SERVO_EN_B AND ARM (DNP HV option: VBAT)\n"
+        "  SERVO_A    6.0 V 3 A     TPS62130 -> CH1-4, enable = SERVO_EN_A AND ARM\n"
+        "  SERVO_B    6.0 V 3 A     TPS62130 -> CH5-8, enable = SERVO_EN_B AND ARM\n"
         "\n"
         "PROTECTION: every external connector: PTC on power pins (battery/pad: eFuse), TVS/ESD on every\n"
         "non-GND pin (>= +-8 kV contact), series R on signals. Parts on VBAT nets rated >= 17 V.\n"
