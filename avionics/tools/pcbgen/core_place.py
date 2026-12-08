@@ -101,19 +101,19 @@ for ref, y in zip(("R605", "R608", "R606", "R607"), SPI_ROWS):   # EXP branch + 
 # ================================================================ top, middle right: IMU row, GPIO expander
 IMU_Y = 97.1                          # all three IMUs at 0 deg: axes parallel to the board axes
 put("U301", 112.9, IMU_Y, 0)          # ICM-45686, closest to the roll axis
-put("R301", 113.4, IMU_Y - 3.3, 90)
-put("C302", 112.3, IMU_Y + 3.3, 90)   # VDDIO pin 5
-put("C301", 113.6, IMU_Y + 3.3, 90)   # VDD pin 8
+put("R301", 115.2, IMU_Y - 3.3, 90)   # CS pull-up, beside the IMU1 label
+put("C302", 112.3, IMU_Y + 2.8, 90)   # VDDIO pin 5
+put("C301", 113.6, IMU_Y + 2.8, 90)   # VDD pin 8
 put("C304", 115.6, IMU_Y + 0.5, 90)   # BMI088 VDDIO pin 11
 put("U302", 118.4, IMU_Y, 0)          # BMI088
 put("R302", 117.8, IMU_Y - 4.2, 90)
 put("R303", 119.0, IMU_Y - 4.2, 90)
 put("C303", 121.0, IMU_Y - 0.5, 90)   # VDD pin 3
 put("U303", 124.6, IMU_Y, 0)          # ADXL375 (DNP footprint)
-put("C305", 123.6, IMU_Y - 4.2, 0)    # VS pin 1
-put("C306", 122.9, IMU_Y + 4.2, 90)   # VDDIO pin 6
-put("R304", 124.6, IMU_Y + 4.2, 90)   # CS pull-up, pin 7
-put("R305", 125.9, IMU_Y + 4.2, 90)   # INT1 pull-down, pin 8
+put("C305", 122.5, IMU_Y + 4.2, 0)    # 1u at VS pin 6 (ADXL375 DS: C_S at V_S)
+put("C306", 123.6, IMU_Y - 4.2, 0)    # 100n at VDD I/O pin 1
+put("R304", 125.0, IMU_Y + 4.2, 90)   # CS pull-up, pin 7
+put("R305", 126.3, IMU_Y + 4.2, 90)   # INT1 pull-down, pin 8
 GPIO_Y = 107.6
 put("U103", 118.0, GPIO_Y, 90)        # pins 13-24 on top (I2C at the left end), 1-12 below
 for ref, y in (("C101", -2.7), ("R102", -1.5), ("R103", -0.3), ("R101", 2.9)):
@@ -191,14 +191,15 @@ SECTIONS = [  # (side, title, desc, members, outline, title spot)
     (TOP, "SPI0", "22R", ["R601", "R602", "R603", "R604", "R605", "R606", "R607", "R608"],
      rect(84.55, 94.6, 90.5, 109.4), (87.3, 107.2)),
     (TOP, "IMU", None, ["U301", "C301", "C302", "R301", "U302", "C303", "C304", "R302", "R303", "U303", "C305",
-                        "C306", "R304", "R305"], rect(109.5, 91.4, 134.5, 102.8), (130.6, 97.1)),
+                        "C306", "R304", "R305"], rect(109.5, 91.4, 134.5, 102.8), (131.0, 100.6)),
     (TOP, "GPIO", "TCA9535", ["U103", "C101", "R101", "R102", "R103"], rect(109.5, 103.35, 134.5, 112.0),
      (127.5, 107.6)),
     (TOP, "3V3 RF", "radio LDO", ["C208", "U203", "C209", "C210"],
      rect(67.0, 112.9, 90.5, 117.75), (86.4, 115.3)),
     (TOP, "BUZZER", None, ["Q503", "R510", "R511", "D505", "R509"], rect(82.35, 118.25, 90.5, 133.0), None),
     (TOP, "BARO", "foam cap", ["R402", "U401", "C401", "C402", "R401", "C403", "U402"],
-     rect(109.5, 112.55, 133.0, 117.75), (113.6, 115.1)),
+     [(109.5, 112.55), (133.0, 112.55), (133.0, 119.2), (124.6, 119.2), (123.2, 117.75), (109.5, 117.75)],
+     (113.6, 115.1)),                   # stepped down at the rim to hold the BARO2 name
     (TOP, "DEBUG", "UART3 ESD", ["U501", "R512", "R513", "F501"], rect(109.5, 118.25, 117.65, 133.0), None),
     (BOT, "STACK", "to Power/IO", ["J601", "J602"], rect(110.9, 86.5, 134.0, 113.5), None),
     (BOT, "DEBUG", "J501", ["J501"], None, None),
@@ -206,7 +207,9 @@ SECTIONS = [  # (side, title, desc, members, outline, title spot)
     (BOT, "RAILS", None, RAIL_TP, rect(75.5, 82.4, 90.9, 111.6), (84.0, 110.0)),
     (BOT, "BUS", None, BUS_TP, rect(93.9, 72.5, 106.1, 118.1), (100.0, 116.6)),
 ]
-FUNC = {"J601": "J601", "J602": "J602", "J604": "GNSS",
+SENSORS = ("U301", "U302", "U303", "U401", "U402")
+FUNC = {"U301": "IMU1", "U302": "IMU2", "U303": "HIGH-G", "U401": "BARO1", "U402": "BARO2",
+        "J601": "J601", "J602": "J602", "J604": "GNSS",
         "D501": "PWR", "D502": "ARM", "D503": "GNSS", "D504": "LOG", "PAD201": "VUSB",
         "TP501": "VIN", "TP502": "5V", "TP503": "3V3", "TP504": "SENS", "TP505": "RF", "TP506": "GND",
         "TP507": "GND", "TP508": "LOOP",
@@ -289,6 +292,16 @@ def extras(b):
             cands = [(x - 3.1 - w / 2 - 0.1 * k, y, 0) for k in range(10)]
         elif ref in ("J601", "J602"):  # above the connector's upper end
             cands = [(x + 0.1 * k, 87.3 - 0.1 * j, 0) for j in range(6) for k in (0, 1, -1, 2, -2)]
+        elif ref == "U303":             # ADXL375 is 5 mm tall with parts above and below: name on its right
+            w = S.width(s, 0.8, True)
+            cands = [(x + 2.1 + w / 2 + 0.1 * k, y + 0.1 * j, 0) for k in range(8) for j in (0, -1, 1, -2, 2)]
+        elif ref in ("U401", "U402"):  # baro names under the packages (BARO2 slides left, away from the rim)
+            h0 = {"U401": 1.9, "U402": 2.5}[ref]
+            cands = [(x - 0.25 * k, y + h0 + 0.1 * j, 0) for j in range(10) for k in range(12)]
+        elif ref in SENSORS:            # sensor name centred straight above or below the package
+            h0 = {"U301": 2.2, "U302": 3.1, "U401": 1.9, "U402": 2.5}[ref]   # half body + pads + gap
+            cands = [(x + 0.25 * k, y + sgn * (h0 + 0.1 * j), 0) for j in range(30) for sgn in (-1, 1)
+                     for k in (0, 1, -1, 2, -2)]
         elif ref == "J604":             # under the connector, in the RF frame
             cands = [(x + 0.1 * k, 109.6 + 0.1 * j, 0) for j in range(10) for k in (0, 1, -1, 2, -2)]
         else:

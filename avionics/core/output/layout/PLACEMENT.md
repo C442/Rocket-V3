@@ -22,5 +22,8 @@ Bottom (iron only): STACK J601/J602, DEBUG J501 (side entry at 299 deg), BUZZER 
 4. **IMUs** are ~13-25 mm right of the roll axis (the Teensy takes the centre); all three at 0 deg so their axes line up with the board axes.
 5. **Test points on the bottom**: rails + bus pads reachable on the bench; the top had no room.
 
+## Sensor names on the silk (Ben, 2026-12-08)
+IMU1 = ICM-45686 (primary), IMU2 = BMI088 (secondary), HIGH-G = ADXL375, BARO1 = BMP581, BARO2 = MS5607.
+
 ## Next (after your OK)
 Routing: In1 solid GND, In2 signals/power, keep-outs under the IMUs, GND stitching ~4 mm + edge ring, pours, DRC with schematic parity, Gerbers + top stencil.
