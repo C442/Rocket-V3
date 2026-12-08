@@ -91,7 +91,7 @@ class Router:
         """A hand via spot clear of other copper on F.Cu / B.Cu, holes and the B.Cu bridge keep-outs."""
         if not hasattr(self, "obst"):
             self.obst = Obstacles(self.b)
-        if in_bridge(x, y, r):
+        if in_bridge(x, y, r) or in_field(x, y, r + 0.1, net):
             return False
         return self.obst.free(x, y, self.net(net).GetNetCode(), r)
 
@@ -233,6 +233,33 @@ POWER_VIAS = [
 ]
 
 
+def _in_poly(poly, x, y):
+    c = False
+    for (x0, y0), (x1, y1) in zip(poly, poly[1:] + poly[:1]):
+        if (y0 > y) != (y1 > y) and x < x0 + (y - y0) * (x1 - x0) / (y1 - y0):
+            c = not c
+    return c
+
+
+def in_field(x, y, r, net=None):
+    """(x, y) with radius r touches a current-via field keep-out of another net (tracks are not allowed there)."""
+    for fnet, _, poly, _ in POWER_VIAS:
+        if fnet == net:
+            continue
+        for a in range(8):
+            if _in_poly(poly, x + r * math.cos(a * math.pi / 4), y + r * math.sin(a * math.pi / 4)):
+                return True
+        if _in_poly(poly, x, y):
+            return True
+    return False
+
+
+def seg_in_field(p0, p1, half_w, net=None):
+    n = max(2, int(math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / 0.1))
+    return any(in_field(p0[0] + (p1[0] - p0[0]) * i / n, p0[1] + (p1[1] - p0[1]) * i / n, half_w, net)
+               for i in range(n + 1))
+
+
 def buck_routes(R, u, n):
     """TPS62130 servo buck (U301 / U302, both at 0 deg) after the layout example of SLVSAG7F fig. 11-1:
     SW pins 1-3 straight to L.1, PVIN pins 10-12 to the 100 nF input cap C3n3 (its GND pad faces the PGND pins
@@ -272,9 +299,9 @@ def buck_routes(R, u, n):
         for x, y in cands:
             if placed == (1 if gx1 - gx0 < 1.0 else 2):
                 break
-            if R.via_ok("GND", x, y):
-                ax = min(max(x, gx0 + 0.2), gx1 - 0.2)
-                ay = min(max(y, gy0 + 0.2), gy1 - 0.2)
+            ax = min(max(x, gx0 + 0.2), gx1 - 0.2)
+            ay = min(max(y, gy0 + 0.2), gy1 - 0.2)
+            if R.via_ok("GND", x, y) and not seg_in_field((ax, ay), (x, y), 0.25, "GND"):
                 R.track("GND", F, [(ax, ay), (x, y)], 0.4)
                 R.obst.add_via(R.via("GND", x, y, VIA_SIG))
                 placed += 1
@@ -801,7 +828,8 @@ def main():
     ses = os.path.join(OUT, "power_io.ses")
     export_dsn(b, dsn)
     if "--no-autoroute" not in sys.argv:
-        freeroute(dsn, ses)
+        passes = int(sys.argv[sys.argv.index("--passes") + 1]) if "--passes" in sys.argv else 40
+        freeroute(dsn, ses, passes)
     if os.path.exists(ses) and "--no-autoroute" not in sys.argv:
         b = pcbnew.LoadBoard(prep)
         assert pcbnew.ImportSpecctraSES(b, ses), "SES import failed"

@@ -1,9 +1,62 @@
-silk: frame CAN: description left out (no room)
-silk: frame EXP touches frame SERVO 5-8
-silk: frame EXP: description left out (no room)
-silk: frame UMBILICAL: description left out (no room)
-silk: frame ARM: description left out (no room)
-silk refdes on silk: 30, fab only: 123
+courtyard overlap F406 / U302
+courtyard overlap F407 / U302
+courtyard overlap H1 / TP603
+courtyard overlap H2 / TP604
+courtyard overlap H3 / J102
+courtyard overlap H3 / TP605
+courtyard overlap H4 / TP609
+silk refdes on silk: 1, fab only: 153
 OVERLAP CHECK: 0 problem(s)
+FRAME CHECK (gap >= 0.5 mm, one frame per part): 0 problem(s)
+   frame top    SERVO A BUCK   x 85.95..114.05  y 74.12..84.18
+   frame top    SERVO B BUCK   x 85.95..114.05  y 115.82..125.88
+   frame top    LOGIC SUPPLY   x 88.64..114.94  y 95.73..104.30
+   frame top    SHUNT          x 86.99..99.91  y 85.10..94.70
+   frame top    SERVO EN       x 87.05..99.85  y 105.30..114.90
+   frame top    CAN            x 100.45..115.22  y 85.08..94.70
+   frame top    EXP            x 100.45..115.20  y 105.30..114.90
+   frame top    BATT eFUSE     x 75.80..86.45  y 87.55..95.00
+   frame top    PAD eFUSE      x 75.80..86.45  y 104.95..112.40
+   frame top    ARM            x 74.08..85.34  y 82.44..85.54
+   frame top    UART           x 71.97..85.33  y 113.09..116.19
+   frame top    STATUS         x 75.80..86.45  y 95.60..104.41
+   frame top    VBAT SENSE     x 116.62..127.46  y 82.30..86.10
+   frame top    STACK          x 115.72..132.67  y 87.92..112.08
+   frame bottom SERVO 1-4      x 79.94..120.06  y 65.76..88.16  sector r 14.6..34.2  a 54.2..125.8 deg
+   frame bottom SERVO 5-8      x 79.94..120.06  y 111.84..134.24  sector r 14.6..34.2  a -125.8..-54.2 deg
+   frame bottom EXP            x 109.13..134.25  y 93.54..126.73  sector r 14.6..34.2  a -51.3..10.9 deg
+   frame bottom CAN            x 111.50..133.21  y 78.88..96.43  sector r 14.6..34.2  a 14.1..38.1 deg
+   frame bottom UMBILICAL      x 66.75..89.01  y 103.51..122.54  sector r 14.6..34.2  a -166.1..-138.8 deg
+   frame bottom ARM            x 68.18..88.54  y 78.78..94.60  sector r 14.6..34.2  a 141.7..158.3 deg
+   frame bottom BATT           x 65.75..86.20  y 88.81..106.93  sector r 14.6..34.2  a -199.1..-168.3 deg
+SYMMETRY REPORT (position error of mirrored pairs, mm):
+   J401   / J405   mirror       0.00
+   J402   / J406   mirror       0.00
+   J403   / J407   mirror       0.00
+   J404   / J408   mirror       0.00
+   R401   / R405   mirror       0.00
+   R402   / R406   mirror       0.00
+   R403   / R407   mirror       0.00
+   R404   / R408   mirror       0.00
+   U401   / U402   mirror       0.00
+   U301   / U302   mirror       1.90
+   L301   / L302   mirror       1.90
+   D401   / D402   mirror       1.90
+   C301   / C311   mirror       2.70
+   C302   / C312   mirror       2.70
+   C303   / C313   mirror       2.70
+   C304   / C314   mirror       4.50
+   C305   / C315   mirror       1.90
+   C306   / C316   mirror       1.90
+   C307   / C317   mirror       1.90
+   R305   / R315   mirror       4.50
+   R306   / R316   mirror       4.50
+   TP604  / TP605  mirror       0.00
+   TP606  / TP607  mirror       0.00
+   TP602  / TP608  mirror       0.00
+   TP603  / TP609  mirror       0.00
+   TP601  / TP610  mirror       0.00
+   U101   / U102   mirror-block 1.50
 ALIGNMENT CHECK: 0 problem(s)
-placed 163 / 163, off-board: -
+turned 180 deg towards their nets: 16  R506 (5.5 -> 5.0 mm), R324 (32.8 -> 32.1 mm), R323 (12.0 -> 11.2 mm), R108 (1.5 -> 1.1 mm), R107 (2.6 -> 2.1 mm), R104 (1.5 -> 1.0 mm), R103 (2.6 -> 2.1 mm), R102 (3.8 -> 2.8 mm), F504 (20.8 -> 14.2 mm), F503 (23.6 -> 16.0 mm), F502 (8.7 -> 4.5 mm), D505 (3.7 -> 3.0 mm), D101 (6.8 -> 5.7 mm), C502 (4.0 -> 3.1 mm), C314 (2.9 -> 2.0 mm), C304 (2.9 -> 2.0 mm)
+placed 161 / 161, off-board: -

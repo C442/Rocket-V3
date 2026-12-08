@@ -63,6 +63,22 @@ SOURCING = {
     "MF-MSMF110/16-2": "NRND at Bourns, in stock at LCSC",
 }
 
+# Distributor numbers for the hand-solder parts (Mouser EU / DigiKey cut tape, checked 2026-12-08)
+DISTRIBUTORS = {
+    "MF-MSMF110/16-2": ("652-MF-MSMF110/16-2", "MF-MSMF110/16-2CT-ND", "NRND; stock at all three"),
+    "MF-MSMF110/24X-2": ("652-MF-MSMF110/24X-2", "MF-MSMF110/24X-2CT-ND", "active, in stock"),
+    "MF-MSMF050-2": ("652-MF-MSMF050-2", "MF-MSMF050-2CT-ND", "NRND; in stock"),
+    "SMF15CA": ("576-SMF15CA", "18-SMF15CACT-ND", "in stock; buy the Littelfuse part"),
+    "SMF15A": ("576-SMF15A", "F5817CT-ND", "0 stock at Mouser/DigiKey (Mouser 576-SMF15A-T13 in stock); use LCSC"),
+    "SMF5.0A": ("576-SMF5.0A", "F5748CT-ND", "0 stock at Mouser/DigiKey (Jan 2027); use LCSC"),
+    "BM02B-GHS-TBT": ("306-BM02BGHSTBTLFSNN", "455-BM02B-GHS-TBTCT-ND", "in stock at Mouser/DigiKey"),
+    "BM03B-GHS-TBT": ("306-BM03BGHSTBTLFSNN", "455-BM03B-GHS-TBTCT-ND", "DigiKey in stock, Mouser 0"),
+    "BM04B-GHS-TBT": ("306-BM04BGHSTBTLFSNN", "455-BM04B-GHS-TBTCT-ND", "DigiKey in stock, Mouser 0"),
+    "BM06B-GHS-TBT": ("306-BM06BGHSTBTLFSNN", "455-BM06B-GHS-TBTCT-ND", "0 stock at Mouser/DigiKey (mid Dec); check LCSC"),
+    "BM14B-GHS-TBT": ("306-BM14BGHSTBTLFSN", "455-1590-1-ND", "DigiKey in stock, Mouser 0"),
+    "XT30UPB-M": ("-", "-", "Amass not at Mouser/DigiKey: LCSC or RC shops"),
+}
+
 
 def write_full_bom(b, path):
     """Every footprint on the board, one line per orderable part, with how it gets on the board."""
@@ -121,16 +137,20 @@ def write_hand_list(b, path, boards=(2, 5)):
                 "Bottom-side and through-hole parts. Order them together with the JLC boards (LCSC parts can "
                 "ship in the same parcel). The MPN finds the same part at Mouser / DigiKey. Order a few spares: "
                 "the GH connectors and 1812 PTCs are cheap and easy to lose.\n\n")
-        f.write("| MPN | Manufacturer | LCSC | Description | Designators | Per board | %s | Note |\n"
-                % " | ".join("x%d boards" % n for n in boards))
-        f.write("|---|---|---|---|---|---|%s---|\n" % ("---|" * len(boards)))
+        f.write("| MPN | Manufacturer | LCSC | Mouser | DigiKey | Description | Designators | Per board | %s | "
+                "Note |\n" % " | ".join("x%d boards" % n for n in boards))
+        f.write("|---|---|---|---|---|---|---|---|%s---|\n" % ("---|" * len(boards)))
         for mpn, g in groups.items():
             fp = g["fp"]
             fld = lambda n: fp.GetFieldText(n) if fp.HasFieldByName(n) else ""
             q = len(g["refs"])
-            f.write("| %s | %s | %s | %s | %s | %d | %s | %s |\n" % (
-                mpn, fld("Manufacturer"), fld("LCSC"), fld("Description"), ", ".join(g["refs"]), q,
-                " | ".join(str(q * n) for n in boards), SOURCING.get(mpn, "")))
+            mo, dk, note = DISTRIBUTORS.get(mpn, ("?", "?", ""))
+            note = "; ".join(x for x in (note, SOURCING.get(mpn, "")) if x)
+            f.write("| %s | %s | %s | %s | %s | %s | %s | %d | %s | %s |\n" % (
+                mpn, fld("Manufacturer"), fld("LCSC"), mo, dk, fld("Description"),
+                ", ".join(sorted(g["refs"], key=natural)), q, " | ".join(str(q * n) for n in boards), note))
+        f.write("\nDistributor numbers and stock checked on 2026-12-08 (Mouser EU site, DigiKey). "
+                "Stock changes daily, so check it again before you order.\n")
 
 
 def main(board_dir):
@@ -203,6 +223,8 @@ def main(board_dir):
         w.writerow(["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         w.writerows(rows)
 
+    bottom = [r[0] for r in rows if r[3] == "Bottom"]
+    assert not bottom, "single-side assembly: bottom parts in the CPL: %s" % bottom
     no_lcsc = [", ".join(g["refs"]) + " (" + g["comment"] + ")" for (_, lcsc), g in groups.items()
                if not lcsc.startswith("C")]
     with open(os.path.join(out, "ROTATION_CHECK.md"), "w", encoding="utf-8") as f:
@@ -210,7 +232,9 @@ def main(board_dir):
         f.write("CPL rotations are KiCad's own (bottom side converted to the view from below). JLC's 3D models do "
                 "not always share KiCad's zero orientation. The offsets below come from the community table "
                 "used by the JLC KiCad plugins. They are only hints: rotate in the preview until pin 1 and "
-                "polarity match the silkscreen.\n\n")
+                "polarity match the silkscreen.\n\n"
+                "**Order as Economic PCBA, assemble the top side only.** Every part in the CPL is on the top. "
+                "The bottom parts and the XT30 are soldered by hand (see HAND_SOLDER_PARTS.md).\n\n")
         f.write("| Part | Footprint | Side | CPL rotation | Typical correction | Note |\n|---|---|---|---|---|---|\n")
         for ref, foot, side, rot, off, why in checks:
             f.write("| %s | %s | %s | %.1f | %s | %s |\n" % (ref, foot, side, rot,
