@@ -1,0 +1,28 @@
+** Drc report for power_io.kicad_pcb **
+** Created on 2026-12-07T18:15:21+0100 **
+
+** Found 0 DRC violations **
+
+** Found 0 unconnected pads **
+
+** Found 6 Footprint errors **
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(116.6000 mm, 71.2480 mm): Footprint FID1
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(128.7520 mm, 116.6000 mm): Footprint FID3
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(68.8022 mm, 111.3551 mm): Footprint FID2
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(126.1620 mm, 120.4400 mm): Footprint FID6
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(73.8380 mm, 79.5600 mm): Footprint FID5
+[extra_footprint]: Extra footprint
+    Local override; warning
+    @(132.4745 mm, 93.0973 mm): Footprint FID4
+
+** End of Report **

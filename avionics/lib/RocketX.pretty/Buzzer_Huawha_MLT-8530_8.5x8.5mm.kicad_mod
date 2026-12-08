@@ -1,0 +1,148 @@
+(footprint "Buzzer_Huawha_MLT-8530_8.5x8.5mm"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Magnetic buzzer 8.5x8.5 mm, MLT-8530, land pattern per Huawha spec sheet 5.1")
+	(tags "buzzer magnetic MLT-8530")
+	(property "Reference" "REF**"
+		(at 0 -5.6 0)
+		(layer "F.SilkS")
+		(uuid "51d61389-ee53-5dc8-91b9-cc0413290771")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Buzzer_Huawha_MLT-8530_8.5x8.5mm"
+		(at 0 5.6 0)
+		(layer "F.Fab")
+		(uuid "1f147228-7899-573b-9d02-970ef77d7c88")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.ickey.cn/static-pf/datasheet/d7/71/ec7a/d7/bbdf37929c805ce80b6f8f3895f74d07.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3c319e14-119e-540d-8a52-7ee1882ffa96")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" "Magnetic buzzer 8.5x8.5 mm, MLT-8530, land pattern per Huawha spec sheet 5.1"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "9f45d2c7-2389-524d-89dc-28b395565414")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(pad "1" smd roundrect
+		(at -3.55 -3.55)
+		(size 2.3 2.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "19a871da-aac7-5c4a-9674-e9e563c22310")
+	)
+	(pad "2" smd roundrect
+		(at -3.55 3.55)
+		(size 2.3 2.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "274cef62-303d-5650-98e7-fb520a2258e9")
+	)
+	(pad "" smd roundrect
+		(at 3.55 -3.55)
+		(size 2.3 2.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "55b3968b-3682-504a-a794-56a7ff27e988")
+	)
+	(pad "" smd roundrect
+		(at 3.55 3.55)
+		(size 2.3 2.3)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.2)
+		(uuid "07564523-4edd-5ae0-a4ad-5ca9164d894e")
+	)
+	(fp_rect
+		(start -4.25 -4.25)
+		(end 4.25 4.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "6ace4639-f86b-5495-8fe8-f7e3ba7b5e84")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 0.75 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "fdf36ace-1454-5fdd-a71b-b22922dda39b")
+	)
+	(fp_rect
+		(start -5 -5)
+		(end 5 5)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "a003e375-8213-5432-b00a-8e8a2f682a69")
+	)
+	(fp_line
+		(start -2.2 -4.4)
+		(end 2.2 -4.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "a8cf10f4-9078-56a8-8762-e32b06541363")
+	)
+	(fp_line
+		(start -2.2 4.4)
+		(end 2.2 4.4)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "2b631d3a-dab4-51c5-ba45-25fa86b12532")
+	)
+	(fp_text user "+"
+		(at -5.6 -3.55 0)
+		(layer "F.SilkS")
+		(uuid "9aae76b7-0fdf-5a9e-8f8b-ef3ad04a62ae")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(embedded_fonts no)
+)
