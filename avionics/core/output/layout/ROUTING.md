@@ -25,20 +25,27 @@ a wide margin. Vias 0.6 / 0.3 mm.
 
 ## What the script does
 1. Clears copper, writes the net classes into `core.kicad_pro`.
-2. In1 GND plane; In2 keep-outs (tracks + vias) under U301 / U302 / U303 / U401 / U402 (TDK AN-000393, Bosch
-   handling guides: nothing under the MEMS packages). B.Cu under the IMU row holds J601 / J602, so the
-   sensors rely on the solid In1 GND plane between them and the bottom.
+2. In1 GND plane; sensor keep-outs (TDK AN-000393, Bosch handling guides; Ben's review 2026-12-08):
+   - F.Cu: no tracks / vias on the floor between the pad rows of U301 / U302 / U303 / U401 / U402
+     (`inner_rect`: the keep-out ends 0.12 mm from the pads, closer makes Freerouting fail);
+   - In2.Cu: no tracks / vias under the whole package (+0.3 mm);
+   - B.Cu: no tracks under U301 / U401 / U402. Under U302 / U303 B.Cu carries tracks to the stack connectors
+     J601 / J602 (their pads sit there); the solid In1 GND plane lies between them and the sensors.
+   The top GND pour still fills the floor under the packages (GND only; it ties BMI088 GND pin 4, which has no
+   other way out). Rev A's first route had signal tracks across the BMI088 / ADXL375 / MS5607 floors.
 3. Freerouting 2.6.0 (same jar as on the laptop, sha256 a2929fe3...) routes all nets on F.Cu / In2 / B.Cu.
-4. GND pours on F.Cu, In2 and B.Cu; GND stitching vias on a ~4 mm grid (73) + an edge ring (53); every
-   pour island gets a via (20) or is removed; tracks lying in a same-net pour are removed (93, Ben's rule).
+   With the floor keep-outs it needs `-mp 200` (~55 min): the fallback strategies close the last 5 gaps.
+   The .ses of the committed route was not kept: re-running core_route.py routes the board again.
+4. GND pours on F.Cu, In2 and B.Cu; GND stitching vias on a ~4 mm grid (64) + an edge ring (52); every
+   pour island gets a via (25) or is removed; vias closer than 0.5 mm hole to hole are dropped; tracks lying in
+   a same-net pour are removed (99, Ben's rule). J601 / J602 GND pads join the B.Cu pour solid.
 5. Checks: covered-track check 0; DRC as above.
 
 ## Numbers
-1237 track segments (F 583 / In2 361 / B 293), 3.25 m in total; 339 vias.
+1286 track segments (F 593 / In2 364 / B 329), 3.39 m in total; 331 vias.
 
 ## Notes for review
 - The routing comes from the autorouter, like on the Power/IO board: some long diagonals and detours (e.g. the
-  loop around U303). Electrically fine; cleanup on request.
-- J602.11 (GND) joins the B.Cu pour solid: its neighbours leave room for one thermal spoke only (fine for an iron).
+  loops). Electrically fine; cleanup on request.
 - Gerbers: `core/output/jlc/core_gerbers.zip`. Order bare PCBs + **top stencil only**. D501 / D503 / D504 (LEDs)
   and U101 (Teensy) have no LCSC number yet.

@@ -83,16 +83,60 @@ def body_rect(fp, grow=0.3):
     return pr.rect(x0, y0, x1, y1)
 
 
+def inner_rect(fp, margin=0.12):
+    """The floor between the pad rows: a rectangle around the package centre whose edges touch the inner ends
+    of the pads (pads grown by `margin`). No track fits between a pad and the floor, and no pad lies inside
+    (Freerouting drops keep-outs that enclose an SMD pad centre and gets stuck on keep-outs that overlap
+    pads)."""
+    pads = []
+    for p in fp.Pads():
+        bb = p.GetBoundingBox()
+        pads.append((bb.GetLeft() / 1e6 - margin, bb.GetTop() / 1e6 - margin,
+                     bb.GetRight() / 1e6 + margin, bb.GetBottom() / 1e6 + margin))
+    x0 = min(q[0] for q in pads) + margin
+    y0 = min(q[1] for q in pads) + margin
+    x1 = max(q[2] for q in pads) - margin
+    y1 = max(q[3] for q in pads) - margin
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    for _ in range(4):
+        for a0, b0, a1, b1 in pads:
+            if a0 >= x1 or a1 <= x0 or b0 >= y1 or b1 <= y0:
+                continue
+            pcx, pcy = (a0 + a1) / 2, (b0 + b1) / 2
+            hx, hy = max(1e-6, (x1 - x0) / 2), max(1e-6, (y1 - y0) / 2)
+            if abs(pcx - cx) / hx >= abs(pcy - cy) / hy:     # pad on the left / right side
+                if pcx < cx:
+                    x0 = max(x0, a1)
+                else:
+                    x1 = min(x1, a0)
+            else:
+                if pcy < cy:
+                    y0 = max(y0, b1)
+                else:
+                    y1 = min(y1, b0)
+    return pr.rect(x0, y0, x1, y1) if x1 - x0 > 0.2 and y1 - y0 > 0.2 else None
+
+
 def sensor_keepouts(R):
-    """No tracks and no vias under the MEMS sensors on In2 (F.Cu: only their own pads). In1 right below the
-    sensors is solid GND, which shields them from B.Cu; B.Cu under the IMU row holds the stack connectors
-    J601 / J602, whose pads and tracks cannot move (a B.Cu keep-out there is dropped by Freerouting anyway,
-    because it encloses SMD pad centres)."""
+    """Nothing under the MEMS sensors (TDK AN-000393, Bosch handling guides; Ben's review 2026-12-08):
+    - F.Cu: no tracks on the floor between the pad rows (inner_rect);
+    - In2.Cu: no tracks, no vias under the whole package (+0.3 mm);
+    - B.Cu: no tracks under the whole package where no bottom pad sits there (J601 / J602 pads would make
+      Freerouting drop the keep-out); In1 right below the sensors is solid GND in any case."""
+    bot_pads = [p.GetPosition() for f in R.b.GetFootprints() if f.IsFlipped() for p in f.Pads()]
     for ref in SENSORS:
         fp = R.b.FindFootprintByReference(ref)
         poly = body_rect(fp, 0.3)
+        x0, y0, x1, y1 = poly[0][0], poly[0][1], poly[2][0], poly[2][1]
         R.keepout([IN2], poly, "under " + ref, pours=False, tracks=True, vias=True)
-        SENSOR_BOXES.append((poly[0][0], poly[0][1], poly[2][0], poly[2][1]))
+        SENSOR_BOXES.append((x0, y0, x1, y1))
+        inner = inner_rect(fp)
+        if inner:
+            R.keepout([F], inner, "floor of " + ref, pours=False, tracks=True, vias=True)
+        if not any(x0 <= q.x / 1e6 <= x1 and y0 <= q.y / 1e6 <= y1 for q in bot_pads):
+            R.keepout([B], poly, "below " + ref, pours=False, tracks=True, vias=True)
+        else:
+            print("note: bottom pads under %s, no B.Cu keep-out there" % ref)
 
 
 def bottom_thermal(R):
@@ -102,7 +146,12 @@ def bottom_thermal(R):
                 p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_THERMAL)
     # J602.11 (GND) sits between signal pads and their tracks: room for one spoke only -> solid (GH pad, fine
     # for an iron)
-    R.pad("J602.11").SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    # GND pads of the stack connectors sit between signal pads and their tracks: often room for one spoke
+    # only -> solid (GH pads, fine for an iron)
+    for ref in ("J601", "J602"):
+        for p in R.b.FindFootprintByReference(ref).Pads():
+            if p.GetNetname() == "GND":
+                p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
 
 def export_dsn(b, path):
@@ -225,6 +274,29 @@ def dead_slivers(R, zs):
     return n
 
 
+def hole_spacing(b, min_gap=0.5):
+    """Stitching / island vias (unlocked GND, added after the SES import) closer than the 0.5 mm hole-to-hole
+    rule to any other via go; the other via joins the same pours."""
+    gnd = b.FindNet("GND").GetNetCode()
+    vias = [v for v in b.GetTracks() if v.GetClass() == "PCB_VIA"]
+    mine = [v for v in vias if v.GetNetCode() == gnd and not v.IsLocked()]
+    dead = set()
+    for v in mine:
+        for w in vias:
+            if w is v or id(w) in dead:
+                continue
+            d = (v.GetPosition() - w.GetPosition()).EuclideanNorm() / 1e6
+            if d - v.GetDrillValue() / 2e6 - w.GetDrillValue() / 2e6 < min_gap:
+                dead.add(id(v))
+                break
+    n = 0
+    for v in mine:
+        if id(v) in dead:
+            b.Delete(v)
+            n += 1
+    return n
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     pcbgen.netclasses(PCB.replace(".kicad_pcb", ".kicad_pro"), NETCLASSES, NETCLASS_PATTERNS,
@@ -258,6 +330,7 @@ def main():
     n = stitching(R, zs)
     pr.fill(b)
     n["GND island vias"] = island_vias(R, zs)
+    n["stitching vias dropped (hole to hole)"] = hole_spacing(b)
     for (net, L), zl in zs.items():          # pieces that still have no via (too small for one) go away
         for z in zl:
             z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
@@ -274,6 +347,12 @@ def main():
             break
     r, k = pr.prune_tracks(b)
     r += pr.drop_dangling(b)
+    k = hole_spacing(b)                     # once more on the final via set
+    if k:
+        n["stitching vias dropped (hole to hole)"] += k
+        pr.fill(b)
+        b.BuildConnectivity()
+        assert b.GetConnectivity().GetUnconnectedCount(False) == 0, "via removal broke a connection"
     n["tracks covered by a pour, removed"] = total + r
     print("mostly-covered tracks: %d removed, %d kept (needed for the connection)" % (r, k))
     kept = []

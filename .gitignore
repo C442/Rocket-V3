@@ -15,3 +15,8 @@ __pycache__/
 # Tool binaries (Freerouting, bundled JRE)
 tools/jre/
 *.jar
+
+# PCB routing intermediates
+prep.kicad_p*
+*_kicad.dsn
+freerouting*.log
