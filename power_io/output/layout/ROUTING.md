@@ -113,3 +113,16 @@ The temperature rises use the IPC-2221 external-conductor formula for a long con
 - **CAN pair:** routed by Freerouting as two 0.2 mm tracks, not as an impedance-controlled 120 Ω pair. At 1 Mbit/s over about 30 mm on the board this is uncritical. A true 120 Ω pair would need its own width / gap calculation for this stack-up.
 - **Track style:** the autorouted signals are clean 45° work, but a few long B.Cu runs cross the board diagonally and split the bottom GND pour. The In1 GND plane under them is solid, so the return paths are intact. A manual tidy-up in KiCad is possible if you want it nicer.
 - **Current capacity:** set by pours and via counts, estimated below. There is no copper-thickness or current simulation.
+
+## Cloud routing run (2026-12-08)
+Routed in the cloud (KiCad 9.0.7 Linux image, Freerouting 2.6.0, OpenJDK 25) from 3607608.
+- Added the U103 VBUS (pin 8) tie to the IN+ Kelvin via (F.Cu loop around the IN- via).
+- R106.1 (PAD_V_IN divider) now drops through a via into the B.Cu PAD_V_IN pour (lands in D102.1, same net).
+- SERVO_A / SERVO_B get their own Freerouting class at 0.3 mm: the rail current runs in the pours and via
+  fields; Freerouting only has to reach the status LED and the test point. This closed the R602 feed.
+- D402.2 (servo B rail TVS GND) gets its own GND via above the B.Cu servo bridge band.
+- J501.3 (CAN GND, bottom): solid pour connection; the spokes were blocked down to one.
+- Dead GND pour slivers without via/pad/track are blocked by a pour keep-out (dead_slivers()).
+- Servo pour check ignores via/pad slivers under 2 mm^2.
+Result: DRC 0 errors, 0 unconnected (library-path warnings only, from the Linux run; 3 fiducial parity items).
+Freerouting: 15 passes, no optimizer pass (-mt 0).

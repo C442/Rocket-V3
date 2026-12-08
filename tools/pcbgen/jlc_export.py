@@ -26,7 +26,7 @@ from collections import OrderedDict
 
 import pcbnew
 
-KICAD_CLI = os.path.join(os.path.dirname(sys.executable), "kicad-cli.exe")
+KICAD_CLI = os.environ.get("KICAD_CLI") or os.path.join(os.path.dirname(sys.executable), "kicad-cli.exe")
 LAYERS = "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts"
 
 # Rotation offsets JLC's placement data often needs for KiCad library footprints (the widely used

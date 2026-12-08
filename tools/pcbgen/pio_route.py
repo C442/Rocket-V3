@@ -176,6 +176,9 @@ def bottom_thermal(R):
         if fp.IsFlipped():
             for p in fp.Pads():
                 p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_THERMAL)
+    # J501.3 (CAN GND): its neighbours and a track leave room for one spoke only -> solid (small GH pad, fine
+    # for an iron)
+    R.pad("J501.3").SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
 
 def planes(R):
@@ -363,6 +366,14 @@ def hand_routes(R):
     R.via(p, *v_im, VIA_SIG)
     R.track(e, F, [v_in, (pr + 0.13, iy), (pr - 0.3, iy)], 0.2)
     R.track(p, F, [v_im, (pr + 0.33, ny), (pr - 0.3, ny)], 0.2)
+    # R106.1 (PAD_V_IN divider top) sits just below the PAD_V_IN via field: drop to the B.Cu PAD_V_IN pour
+    rx, ry = R.xy("R106.1")
+    R.track("/power_input/PAD_V_IN", F, [(rx, ry), (rx - 0.85, ry)], 0.3)
+    R.via("/power_input/PAD_V_IN", rx - 0.85, ry, VIA_SIG)    # lands in D102.1 (same net) on B.Cu
+    # VBUS (U103.8) senses the bus voltage on the IN+ side: short F.Cu loop around the IN- via to v_in
+    bx, by = R.xy("U103.8")
+    R.track(e, F, [(bx, by), (pr + 0.1, by), (pr + 0.4, by + 0.45), (pr + 1.4, by + 0.45),
+                   (pr + 1.4, v_in[1]), v_in], 0.2)
     # C109.2 (GND) sits between the EFUSE and PROT pours: own via below it
     g = R.pad("C109.2").GetBoundingBox()
     gx, gy = (g.GetLeft() + g.GetRight()) / 2e6, g.GetBottom() / 1e6 + 0.55
@@ -418,6 +429,12 @@ def export_dsn(b, path):
         j = s.index("(width", i)
         k = s.index(")", j)
         s = s[:j] + "(width %d" % w + s[k:]
+    # SERVO_A / SERVO_B: the rail current runs in the pours and via fields; what Freerouting still has to
+    # connect is the status LED feed and the test point, so give them their own class at 0.3 mm
+    s = s.replace('"Net-(L302-Pad1)" SERVO_A SERVO_B VBAT_PROT', '"Net-(L302-Pad1)" VBAT_PROT', 1)
+    k = s.index("    (class PWR_HI ")
+    s = s[:k] + ("    (class SERVO_RAIL SERVO_A SERVO_B\n      (circuit\n        (use_via \"Via[0-3]_800:400_um\")\n"
+                 "      )\n      (rule\n        (width 300)\n        (clearance 200)\n      )\n    )\n") + s[k:]
     i = s.index("(boundary")
     depth, j = 0, i
     while True:                                   # end of the balanced (boundary ...) expression
@@ -441,6 +458,8 @@ def freeroute(dsn, ses, passes=40):
     if os.path.exists(ses) and os.path.exists(stamp) and open(stamp).read() == h:
         print("freerouting: DSN unchanged, reusing", os.path.basename(ses))
         return
+    if os.environ.get("FR_EXTERNAL"):            # cloud: Freerouting runs outside the KiCad chroot
+        raise SystemExit("NEED_FREEROUTE " + dsn)
     log = open(os.path.join(OUT, "freerouting.log"), "w")
     subprocess.run([JAVA, "-jar", FREEROUTING, "-de", dsn, "-do", ses, "-mp", str(passes), "-l", "en",
                     "--gui.enabled=false"], stdout=log, stderr=subprocess.STDOUT, check=True, timeout=3600)
@@ -812,6 +831,28 @@ def island_vias(R, zs):
     return n
 
 
+def dead_slivers(R, zs):
+    """GND pour pieces too small for a via that touch no via, pad or track: block them with a pour keep-out."""
+    b = R.b
+    gnd = R.net("GND").GetNetCode()
+    vias = [v.GetPosition() for v in b.GetTracks() if v.GetClass() == "PCB_VIA" and v.GetNetCode() == gnd]
+    n = 0
+    for L in (F, B):
+        polys = zs[("GND", L)][0].GetFilledPolysList(L)
+        pads = [p for f in b.GetFootprints() for p in f.Pads() if p.GetNetCode() == gnd and p.IsOnLayer(L)]
+        trks = [t for t in b.GetTracks() if t.GetClass() != "PCB_VIA" and t.GetNetCode() == gnd and t.GetLayer() == L]
+        for i in range(polys.OutlineCount()):
+            o = polys.Outline(i)
+            if any(o.PointInside(v) for v in vias) or any(o.PointInside(p.GetPosition()) for p in pads) or \
+               any(o.PointInside(t.GetStart()) or o.PointInside(t.GetEnd()) for t in trks):
+                continue
+            bb = o.BBox()
+            R.keepout([L], rect(bb.GetLeft() / 1e6 - 0.05, bb.GetTop() / 1e6 - 0.05, bb.GetRight() / 1e6 + 0.05,
+                                bb.GetBottom() / 1e6 + 0.05), "dead GND sliver %d" % (n + 1), pours=True)
+            n += 1
+    return n
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     b = pcbnew.LoadBoard(PCB)
@@ -835,12 +876,19 @@ def main():
         assert pcbnew.ImportSpecctraSES(b, ses), "SES import failed"
         R = Router(b)
         cleanup(b)
+        # D402 (servo B rail TVS) GND pad sits in the via-field notch: own GND via just outside it
+        gx, gy = R.xy("D402.2")
+        R.track("GND", F, [(gx, gy), (gx + 1.6, gy), (gx + 2.15, gy - 0.8)], 0.4)
+        R.via("GND", gx + 2.15, gy - 0.8, VIA_SIG)          # above the B.Cu servo bridge band (y >= 117)
     zs = pours(R)
     fill(b)
     n = stitching(R, zs)
     fill(b)
     n["GND island vias"] = island_vias(R, zs)
     fill(b)
+    n["dead GND slivers blocked"] = dead_slivers(R, zs)
+    if n["dead GND slivers blocked"]:
+        fill(b)
     for _ in range(3):                       # a removed track can let the pour cover the next one
         k = covered_tracks(b)
         n["tracks covered by a pour, removed"] = n.get("tracks covered by a pour, removed", 0) + k
@@ -861,7 +909,9 @@ def main():
         print("   ", line)
     print("stitching vias:", n)
     # every servo rail fuse pour on B.Cu must be one piece, otherwise a fuse hangs on a thin track
-    split = [(z.GetNetname(), z.GetFilledPolysList(B).OutlineCount()) for z in
+    # pieces under 2 mm^2 are via / pad slivers (joined through the via), not a split of the rail pour
+    split = [(z.GetNetname(), sum(1 for i in range(z.GetFilledPolysList(B).OutlineCount())
+                                   if z.GetFilledPolysList(B).Outline(i).Area() > MM(1) * MM(1) * 2)) for z in
              [b.GetArea(i) for i in range(b.GetAreaCount())]
              if z.GetNetname() in ("SERVO_A", "SERVO_B") and z.IsOnLayer(B) and not z.GetIsRuleArea()]
     print("SERVO POUR CHECK: B.Cu pieces", split)

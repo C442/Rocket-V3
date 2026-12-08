@@ -1,4 +1,4 @@
-(pcb C:\Users\liesb\RocketX\avionics\power_io\output\routing\power_io_kicad.dsn
+(pcb /work/avionics/power_io/output/routing/power_io_kicad.dsn
   (parser
     (string_quote ")
     (space_in_quoted_tokens on)
@@ -2783,26 +2783,6 @@
         (clearance 150)
       )
     )
-    (class PWR_LOGIC +3V3_EXP +5V_LOGIC "Net-(D501-K)" "Net-(D502-K)" "Net-(D503-K)"
-      "Net-(D504-IO)" "Net-(U201-SW)"
-      (circuit
-        (use_via "Via[0-3]_600:300_um")
-      )
-      (rule
-        (width 400)
-        (clearance 150)
-      )
-    )
-    (class PWR_HI /power_input/PAD_V_IN /power_input/VBAT_EFUSE /power_input/VBAT_IN
-      "Net-(L301-Pad1)" "Net-(L302-Pad1)" SERVO_A SERVO_B VBAT_PROT
-      (circuit
-        (use_via "Via[0-3]_800:400_um")
-      )
-      (rule
-        (width 500)
-        (clearance 200)
-      )
-    )
     (class SERVO_CH "Net-(J401-Pin_2)" "Net-(J402-Pin_2)" "Net-(J403-Pin_2)"
       "Net-(J404-Pin_2)" "Net-(J405-Pin_2)" "Net-(J406-Pin_2)" "Net-(J407-Pin_2)"
       "Net-(J408-Pin_2)"
@@ -2812,6 +2792,35 @@
       (rule
         (width 800)
         (clearance 200)
+      )
+    )
+    (class SERVO_RAIL SERVO_A SERVO_B
+      (circuit
+        (use_via "Via[0-3]_800:400_um")
+      )
+      (rule
+        (width 300)
+        (clearance 200)
+      )
+    )
+    (class PWR_HI /power_input/PAD_V_IN /power_input/VBAT_EFUSE /power_input/VBAT_IN
+      "Net-(L301-Pad1)" "Net-(L302-Pad1)" VBAT_PROT
+      (circuit
+        (use_via "Via[0-3]_800:400_um")
+      )
+      (rule
+        (width 500)
+        (clearance 200)
+      )
+    )
+    (class PWR_LOGIC +3V3_EXP +5V_LOGIC "Net-(D501-K)" "Net-(D502-K)" "Net-(D503-K)"
+      "Net-(D504-IO)" "Net-(U201-SW)"
+      (circuit
+        (use_via "Via[0-3]_600:300_um")
+      )
+      (rule
+        (width 400)
+        (clearance 150)
       )
     )
   )
@@ -2861,6 +2870,12 @@
     (wire (path F.Cu 250  98540 -76750  96385 -76750)(net "Net-(L301-Pad1)")(type fix))
     (wire (path F.Cu 250  98540 -76250  96385 -76250)(net "Net-(L301-Pad1)")(type fix))
     (wire (path F.Cu 400  89300 -92025  89300 -92625)(net GND)(type fix))
+    (wire (path F.Cu 200  100575 -87600  99755 -87600)(net /power_input/VBAT_EFUSE)(type fix))
+    (wire (path F.Cu 200  100575 -89400  100575 -87600)(net /power_input/VBAT_EFUSE)(type fix))
+    (wire (path F.Cu 200  99575 -89400  100575 -89400)(net /power_input/VBAT_EFUSE)(type fix))
+    (wire (path F.Cu 200  99275 -88950  99575 -89400)(net /power_input/VBAT_EFUSE)(type fix))
+    (wire (path F.Cu 200  98450 -88950  99275 -88950)(net /power_input/VBAT_EFUSE)(type fix))
+    (wire (path F.Cu 300  77840 -109350  76990 -109350)(net /power_input/PAD_V_IN)(type fix))
     (wire (path F.Cu 200  99505 -88450  98875 -88450)(net VBAT_PROT)(type fix))
     (wire (path F.Cu 200  99855 -88600  99505 -88450)(net VBAT_PROT)(type fix))
     (wire (path F.Cu 200  99305 -87950  98875 -87950)(net /power_input/VBAT_EFUSE)(type fix))
@@ -2939,6 +2954,7 @@
     (via "Via[0-3]_800:400_um"  88300 -83700 (net SERVO_A)(type fix))
     (via "Via[0-3]_800:400_um"  87200 -83700 (net SERVO_A)(type fix))
     (via "Via[0-3]_600:300_um"  89300 -92625 (net GND)(type fix))
+    (via "Via[0-3]_600:300_um"  76990 -109350 (net /power_input/PAD_V_IN)(type fix))
     (via "Via[0-3]_600:300_um"  99855 -88600 (net VBAT_PROT)(type fix))
     (via "Via[0-3]_600:300_um"  99755 -87600 (net /power_input/VBAT_EFUSE)(type fix))
     (via "Via[0-3]_600:300_um"  90100 -89450 (net VBAT_PROT)(type fix))
