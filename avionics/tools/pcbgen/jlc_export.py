@@ -224,7 +224,8 @@ def main(board_dir):
         w.writerows(rows)
 
     bottom = [r[0] for r in rows if r[3] == "Bottom"]
-    assert not bottom, "single-side assembly: bottom parts in the CPL: %s" % bottom
+    if bottom:   # Ben assembles every board himself (2026-12-08): the CPL is only a reference, no JLC PCBA
+        print("note: bottom parts in the CPL (hand-soldered, not for JLC assembly): %s" % ", ".join(bottom))
     no_lcsc = [", ".join(g["refs"]) + " (" + g["comment"] + ")" for (_, lcsc), g in groups.items()
                if not lcsc.startswith("C")]
     with open(os.path.join(out, "ROTATION_CHECK.md"), "w", encoding="utf-8") as f:
