@@ -11,3 +11,7 @@ The last rocket was done in 5 months. The expected time frame for the next rocke
 
 Further Updates will follow in the comming weeks.
 
+
+## Repository layout
+
+- `avionics/` – flight computer PCB stack (KiCad): power_io, core and rf boards, shared library, generator scripts. See [avionics/README.md](avionics/README.md).
