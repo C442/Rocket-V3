@@ -24,3 +24,4 @@ core/output/netcmp.net
 rf/output/netcmp.net
 power_io/output/routing/prep.*
 power_io/output/routing/*_kicad.dsn
+*.log
