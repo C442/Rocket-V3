@@ -345,9 +345,14 @@ def SOLDER_PAD():
 
 
 def STRAP_HOLE():
-    return _fin(P("Mechanical:MountingHole", "STRAP", "MountingHole:MountingHole_3.2mm_M3", "",
+    p = _fin(P("Mechanical:MountingHole", "STRAP", "MountingHole:MountingHole_3.2mm_M3", "",
                   "Hole 3.2 mm for the Teensy clamp strap / cable tie (PCB feature, no part)", "N/A (PCB feature)", "N/A"),
                 in_bom=False)
+    # 2026-12-08 (core layout): not on the board. Machined-pin sockets hold the Teensy with > 10x margin at 20 g,
+    # and the holes cost the space of a whole functional block on the Ø70 board. The part stays in the
+    # schematic so the strap can come back by setting on_board again.
+    p["on_board"] = False
+    return p
 
 
 def PTC0805():

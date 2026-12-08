@@ -383,6 +383,8 @@ def autoplace(place, geoms, padnet, order, obst, log):
 # ------------------------------------------------------------------ build
 def build(netfile, pcbfile, place, extras=None, offboard_x=None, auto=(), extra_fps=None, silk_ref=None, no_pos=()):
     comps, nets = netlist.load(netfile)
+    # BOM-only items (no footprint: socket strips, headers, the NAND on the Teensy) never go on the board
+    comps = {r: c for r, c in comps.items() if c["footprint"]}
     for ref, (fpid, val) in (extra_fps or {}).items():      # fiducials etc. (no nets, not in the schematic)
         comps[ref] = {"ref": ref, "value": val, "footprint": fpid, "fields": {}}
     b = pcbnew.NewBoard(pcbfile)

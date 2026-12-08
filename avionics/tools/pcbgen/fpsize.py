@@ -2,7 +2,7 @@
 import sys, os, pcbnew
 sys.path.insert(0, os.path.dirname(__file__))
 import netlist
-KI = r"C:\Users\liesb\AppData\Local\Programs\KiCad\9.0\share\kicad\footprints"
+KI = os.environ.get("KICAD9_FOOTPRINT_DIR", r"C:\Users\liesb\AppData\Local\Programs\KiCad\9.0\share\kicad\footprints")
 ROCKETX = os.path.join(os.path.dirname(__file__), "..", "..", "lib", "RocketX.pretty")
 
 
