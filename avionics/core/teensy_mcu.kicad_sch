@@ -2360,7 +2360,7 @@
 		)
 		(uuid "1deeee10-ad3f-5215-84d8-1af3224c3dad")
 	)
-	(text "TEENSY 4.1 PIN MAP (pin: net - function)\n 0: GNSS_RX      Serial1 RX1 <- GNSS TXD\n 1: GNSS_TX      Serial1 TX1 -> GNSS RXD\n 2: PWM1         servo CH1, FlexPWM4.2\n 3: PWM2         servo CH2, FlexPWM4.2\n 4: PWM3         servo CH3, FlexPWM2.0\n 5: PWM4         servo CH4, FlexPWM2.1\n 6: PWM5         servo CH5, FlexPWM2.2\n 7: UART_RX      Serial2 RX2, expansion / umbilical UART\n 8: UART_TX      Serial2 TX2, expansion / umbilical UART\n 9: PWM6         servo CH6, FlexPWM2.2\n10: RADIO_CS     SPI0 CS radio\n11: SPI0_MOSI    SPI0 MOSI (radio + expansion)\n12: SPI0_MISO    SPI0 MISO (radio + expansion)\n13: SPI0_SCK     SPI0 SCK (on-module LED blinks with SCK)\n14: DBG_TX       Serial3 TX3, debug UART\n15: DBG_RX       Serial3 RX3, debug UART\n16: BMI_ACC_INT  BMI088 accel INT1 (data ready)\n17: RADIO_TXEN   radio PA enable TX_EN; RX_EN = NOR(TXEN, RFOFF) on RF board\n18: I2C_SDA      Wire SDA (INA228, IO expander, RF-board mag)\n19: I2C_SCL      Wire SCL\n20: BMP581_CS    SPI1 CS BMP581\n21: MS5607_CS    SPI1 CS MS5607"
+	(text "TEENSY 4.1 PIN MAP (pin: net - function)\n 0: GNSS_RX      Serial1 RX1 <- GNSS TXD\n 1: GNSS_TX      Serial1 TX1 -> GNSS RXD\n 2: PWM1         servo CH1, FlexPWM4.2\n 3: PWM2         servo CH2, FlexPWM4.2\n 4: PWM3         servo CH3, FlexPWM2.0\n 5: PWM4         servo CH4, FlexPWM2.1\n 6: PWM5         servo CH5, FlexPWM2.2\n 7: UART_RX      Serial2 RX2, expansion / umbilical UART\n 8: UART_TX      Serial2 TX2, expansion / umbilical UART\n 9: PWM6         servo CH6, FlexPWM2.2\n10: RADIO_CS     SPI0 CS radio\n11: SPI0_MOSI    SPI0 MOSI (radio + expansion)\n12: SPI0_MISO    SPI0 MISO (radio + expansion)\n13: SPI0_SCK     SPI0 SCK (on-module LED blinks with SCK)\n14: DBG_TX       Serial3 TX3, debug UART\n15: DBG_RX       Serial3 RX3, debug UART\n16: BMI_ACC_INT  BMI088 accel INT1 (data ready)\n17: RADIO_TXEN   radio PA enable TX_EN; RX_EN = NOR(TXEN, RFOFF) on RF board\n18: I2C_SDA      Wire SDA (INA237, IO expander, RF-board mag)\n19: I2C_SCL      Wire SCL\n20: BMP581_CS    SPI1 CS BMP581\n21: MS5607_CS    SPI1 CS MS5607"
 		(exclude_from_sim no)
 		(at 20.32 182.88 0)
 		(effects
@@ -2429,7 +2429,7 @@
 		)
 		(uuid "9916c5d1-c5e2-5c50-ada8-d205455b8191")
 	)
-	(text "TCA9535 PORT MAP (0x20, all pins inputs after power-up)\nP00: SERVO_EN_A  out servo rail A enable (power board 100k pull-down)\nP01: SERVO_EN_B  out servo rail B enable (power board 100k pull-down)\nP02: RADIO_RST   out radio NRESET (10k pull-up)\nP03: LED_LOG_N   out logging LED, active low\nP04: PG_SERVO    in  servo rails power good\nP05: ARM_STATUS  in  hardware arming loop state\nP06: INA_ALERT   in  INA228 alert\nP07: EXP_INT     in  expansion port interrupt\nP10: BMP581_INT  in  BMP581 interrupt\nP11: ADXL_INT1   in  ADXL375 INT1 (DNP)\nP12: PWR_SRC_ST  in  TPS2116 ST: low = running from VUSB\nP13: BMI_GYR_INT in  BMI088 gyro INT3 (data ready)\nP14: RADIO_RFOFF out radio PA+LNA off (RF-board pull-up: off at boot)\nP15: spare           unused -> configure as output low\nP16: spare           unused -> configure as output low\nP17: spare           unused -> configure as output low"
+	(text "TCA9535 PORT MAP (0x20, all pins inputs after power-up)\nP00: SERVO_EN_A  out servo rail A enable (power board 100k pull-down)\nP01: SERVO_EN_B  out servo rail B enable (power board 100k pull-down)\nP02: RADIO_RST   out radio NRESET (10k pull-up)\nP03: LED_LOG_N   out logging LED, active low\nP04: PG_SERVO    in  servo rails power good\nP05: ARM_STATUS  in  hardware arming loop state\nP06: INA_ALERT   in  INA237 alert\nP07: EXP_INT     in  expansion port interrupt\nP10: BMP581_INT  in  BMP581 interrupt\nP11: ADXL_INT1   in  ADXL375 INT1 (DNP)\nP12: PWR_SRC_ST  in  TPS2116 ST: low = running from VUSB\nP13: BMI_GYR_INT in  BMI088 gyro INT3 (data ready)\nP14: RADIO_RFOFF out radio PA+LNA off (RF-board pull-up: off at boot)\nP15: spare           unused -> configure as output low\nP16: spare           unused -> configure as output low\nP17: spare           unused -> configure as output low"
 		(exclude_from_sim no)
 		(at 196.85 182.88 0)
 		(effects
@@ -5248,7 +5248,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 218.44 60.96 0)
 			(effects
 				(font
@@ -5257,7 +5257,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 10k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 10k 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 218.44 60.96 0)
 			(effects
 				(font
@@ -5266,7 +5266,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 218.44 60.96 0)
 			(effects
 				(font
@@ -5275,7 +5275,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "0402WGF1002TCE"
 			(at 218.44 60.96 0)
 			(effects
 				(font
@@ -5284,7 +5284,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C60490"
+		(property "LCSC" "C25744"
 			(at 218.44 60.96 0)
 			(effects
 				(font

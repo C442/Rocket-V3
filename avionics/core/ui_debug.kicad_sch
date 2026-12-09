@@ -5084,7 +5084,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 167.64 87.63 0)
 			(effects
 				(font
@@ -5093,7 +5093,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 100k 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 167.64 87.63 0)
 			(effects
 				(font
@@ -5102,7 +5102,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 167.64 87.63 0)
 			(effects
 				(font
@@ -5111,7 +5111,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "0402WGF1003TCE"
 			(at 167.64 87.63 0)
 			(effects
 				(font
@@ -5120,7 +5120,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C60491"
+		(property "LCSC" "C25741"
 			(at 167.64 87.63 0)
 			(effects
 				(font
@@ -5623,7 +5623,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 182.88 48.26 0)
 			(effects
 				(font
@@ -5632,7 +5632,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 1k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 1k 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 182.88 48.26 0)
 			(effects
 				(font
@@ -5641,7 +5641,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 182.88 48.26 0)
 			(effects
 				(font
@@ -5650,7 +5650,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-071KL"
+		(property "MPN" "0402WGF1001TCE"
 			(at 182.88 48.26 0)
 			(effects
 				(font
@@ -5659,7 +5659,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106235"
+		(property "LCSC" "C11702"
 			(at 182.88 48.26 0)
 			(effects
 				(font
@@ -6253,7 +6253,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/150060VS75000.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C12065.html"
 			(at 30.48 63.5 90)
 			(effects
 				(font
@@ -6271,7 +6271,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Wurth Elektronik"
+		(property "Manufacturer" "Lite-On"
 			(at 30.48 63.5 0)
 			(effects
 				(font
@@ -6280,7 +6280,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "150060VS75000"
+		(property "MPN" "LTST-C193TGKT-5A"
 			(at 30.48 63.5 0)
 			(effects
 				(font
@@ -6289,7 +6289,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C12065"
 			(at 30.48 63.5 0)
 			(effects
 				(font
@@ -6922,7 +6922,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/150060RS75000.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C2286.html"
 			(at 106.68 63.5 90)
 			(effects
 				(font
@@ -6931,7 +6931,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "LED red 0603 (WL-SMCW)"
+		(property "Description" "LED red 0603"
 			(at 106.68 63.5 90)
 			(effects
 				(font
@@ -6940,7 +6940,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Wurth Elektronik"
+		(property "Manufacturer" "Hubei KENTO Elec"
 			(at 106.68 63.5 0)
 			(effects
 				(font
@@ -6949,7 +6949,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "150060RS75000"
+		(property "MPN" "KT-0603R"
 			(at 106.68 63.5 0)
 			(effects
 				(font
@@ -6958,7 +6958,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C3030991"
+		(property "LCSC" "C2286"
 			(at 106.68 63.5 0)
 			(effects
 				(font
@@ -7531,7 +7531,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 228.6 48.26 0)
 			(effects
 				(font
@@ -7540,7 +7540,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 1k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 1k 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 228.6 48.26 0)
 			(effects
 				(font
@@ -7549,7 +7549,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 228.6 48.26 0)
 			(effects
 				(font
@@ -7558,7 +7558,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-071KL"
+		(property "MPN" "0402WGF1001TCE"
 			(at 228.6 48.26 0)
 			(effects
 				(font
@@ -7567,7 +7567,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106235"
+		(property "LCSC" "C11702"
 			(at 228.6 48.26 0)
 			(effects
 				(font
@@ -7915,7 +7915,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 156.21 80.01 90)
 			(effects
 				(font
@@ -7924,7 +7924,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 1k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 1k 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 156.21 80.01 90)
 			(effects
 				(font
@@ -7933,7 +7933,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 156.21 80.01 0)
 			(effects
 				(font
@@ -7942,7 +7942,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-071KL"
+		(property "MPN" "0402WGF1001TCE"
 			(at 156.21 80.01 0)
 			(effects
 				(font
@@ -7951,7 +7951,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106235"
+		(property "LCSC" "C11702"
 			(at 156.21 80.01 0)
 			(effects
 				(font
@@ -8110,7 +8110,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 80.01 80.01 90)
 			(effects
 				(font
@@ -8119,7 +8119,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 100 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 80.01 80.01 90)
 			(effects
 				(font
@@ -8128,7 +8128,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 80.01 80.01 0)
 			(effects
 				(font
@@ -8137,7 +8137,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-07100RL"
+		(property "MPN" "0402WGF1000TCE"
 			(at 80.01 80.01 0)
 			(effects
 				(font
@@ -8146,7 +8146,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106232"
+		(property "LCSC" "C25076"
 			(at 80.01 80.01 0)
 			(effects
 				(font
@@ -8270,7 +8270,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 245.11 137.16 90)
 			(effects
 				(font
@@ -8279,7 +8279,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 100 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 245.11 137.16 90)
 			(effects
 				(font
@@ -8288,7 +8288,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 245.11 137.16 0)
 			(effects
 				(font
@@ -8297,7 +8297,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-07100RL"
+		(property "MPN" "0402WGF1000TCE"
 			(at 245.11 137.16 0)
 			(effects
 				(font
@@ -8306,7 +8306,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106232"
+		(property "LCSC" "C25076"
 			(at 245.11 137.16 0)
 			(effects
 				(font
@@ -8657,7 +8657,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 106.68 48.26 0)
 			(effects
 				(font
@@ -8666,7 +8666,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 1k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 1k 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 106.68 48.26 0)
 			(effects
 				(font
@@ -8675,7 +8675,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 106.68 48.26 0)
 			(effects
 				(font
@@ -8684,7 +8684,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-071KL"
+		(property "MPN" "0402WGF1001TCE"
 			(at 106.68 48.26 0)
 			(effects
 				(font
@@ -8693,7 +8693,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106235"
+		(property "LCSC" "C11702"
 			(at 106.68 48.26 0)
 			(effects
 				(font
@@ -9015,7 +9015,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 245.11 147.32 90)
 			(effects
 				(font
@@ -9024,7 +9024,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 100 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 245.11 147.32 90)
 			(effects
 				(font
@@ -9033,7 +9033,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 245.11 147.32 0)
 			(effects
 				(font
@@ -9042,7 +9042,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-07100RL"
+		(property "MPN" "0402WGF1000TCE"
 			(at 245.11 147.32 0)
 			(effects
 				(font
@@ -9051,7 +9051,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106232"
+		(property "LCSC" "C25076"
 			(at 245.11 147.32 0)
 			(effects
 				(font
@@ -10030,7 +10030,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 60.96 179.07 0)
 			(effects
 				(font
@@ -10039,7 +10039,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 100k 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 60.96 179.07 0)
 			(effects
 				(font
@@ -10048,7 +10048,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 60.96 179.07 0)
 			(effects
 				(font
@@ -10057,7 +10057,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "0402WGF1003TCE"
 			(at 60.96 179.07 0)
 			(effects
 				(font
@@ -10066,7 +10066,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C60491"
+		(property "LCSC" "C25741"
 			(at 60.96 179.07 0)
 			(effects
 				(font
@@ -10217,7 +10217,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 49.53 171.45 90)
 			(effects
 				(font
@@ -10226,7 +10226,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 100 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 49.53 171.45 90)
 			(effects
 				(font
@@ -10235,7 +10235,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 49.53 171.45 0)
 			(effects
 				(font
@@ -10244,7 +10244,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-07100RL"
+		(property "MPN" "0402WGF1000TCE"
 			(at 49.53 171.45 0)
 			(effects
 				(font
@@ -10253,7 +10253,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106232"
+		(property "LCSC" "C25076"
 			(at 49.53 171.45 0)
 			(effects
 				(font
@@ -10538,7 +10538,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 91.44 87.63 0)
 			(effects
 				(font
@@ -10547,7 +10547,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 100k 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 91.44 87.63 0)
 			(effects
 				(font
@@ -10556,7 +10556,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 91.44 87.63 0)
 			(effects
 				(font
@@ -10565,7 +10565,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "0402WGF1003TCE"
 			(at 91.44 87.63 0)
 			(effects
 				(font
@@ -10574,7 +10574,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C60491"
+		(property "LCSC" "C25741"
 			(at 91.44 87.63 0)
 			(effects
 				(font

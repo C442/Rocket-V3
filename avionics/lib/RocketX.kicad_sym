@@ -5493,7 +5493,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "ESD2CAN24DBZ"
+		(property "Value" "ESD2CANFD24DBZRQ1"
 			(at -6.35 8.89 0)
 			(effects
 				(font
@@ -5511,7 +5511,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd2canfd24-q1.pdf"
 			(at 0 0 0)
 			(effects
 				(font
@@ -5520,7 +5520,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "2-ch CAN bus ESD protection +-24 V, IEC 61000-4-2 +-30 kV contact, SOT-23"
+		(property "Description" "2-ch CAN FD bus ESD protection +-24 V, SOT-23 (pin-compatible with ESD2CAN24)"
 			(at 0 0 0)
 			(effects
 				(font
@@ -5538,7 +5538,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "ESD2CAN24DBZRQ1"
+		(property "MPN" "ESD2CANFD24DBZRQ1"
 			(at 0 0 0)
 			(effects
 				(font
@@ -5547,7 +5547,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5736151"
+		(property "LCSC" "C20345392"
 			(at 0 0 0)
 			(effects
 				(font

@@ -5700,7 +5700,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/150060VS75000.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C12065.html"
 			(at 311.15 170.18 90)
 			(effects
 				(font
@@ -5718,7 +5718,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Wurth Elektronik"
+		(property "Manufacturer" "Lite-On"
 			(at 311.15 170.18 0)
 			(effects
 				(font
@@ -5727,7 +5727,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "150060VS75000"
+		(property "MPN" "LTST-C193TGKT-5A"
 			(at 311.15 170.18 0)
 			(effects
 				(font
@@ -5736,7 +5736,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C6848499"
+		(property "LCSC" "C12065"
 			(at 311.15 170.18 0)
 			(effects
 				(font
@@ -6070,7 +6070,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/150060VS75000.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C12065.html"
 			(at 341.63 170.18 90)
 			(effects
 				(font
@@ -6088,7 +6088,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Wurth Elektronik"
+		(property "Manufacturer" "Lite-On"
 			(at 341.63 170.18 0)
 			(effects
 				(font
@@ -6097,7 +6097,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "150060VS75000"
+		(property "MPN" "LTST-C193TGKT-5A"
 			(at 341.63 170.18 0)
 			(effects
 				(font
@@ -6106,7 +6106,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C6848499"
+		(property "LCSC" "C12065"
 			(at 341.63 170.18 0)
 			(effects
 				(font
@@ -6440,7 +6440,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/150060VS75000.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C12065.html"
 			(at 372.11 170.18 90)
 			(effects
 				(font
@@ -6458,7 +6458,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Wurth Elektronik"
+		(property "Manufacturer" "Lite-On"
 			(at 372.11 170.18 0)
 			(effects
 				(font
@@ -6467,7 +6467,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "150060VS75000"
+		(property "MPN" "LTST-C193TGKT-5A"
 			(at 372.11 170.18 0)
 			(effects
 				(font
@@ -6476,7 +6476,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C6848499"
+		(property "LCSC" "C12065"
 			(at 372.11 170.18 0)
 			(effects
 				(font

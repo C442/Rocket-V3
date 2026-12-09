@@ -256,7 +256,7 @@ def magnetometer():
     f.y = 137.16
     f.notes(
         "DESIGN NOTES (MMC5983MA datasheet Rev A)\n"
-        "- I2C address 0x30: no clash with INA228 (0x40, power board) or TCA9535 (0x20, core board).\n"
+        "- I2C address 0x30: no clash with INA237 (0x40, power board) or TCA9535 (0x20, core board).\n"
         "- CAP (pin 10): 10 uF low-ESR X5R right at the pin (SET/RESET supply, datasheet minimum 10 uF). VDD 1 uF.\n"
         "  100 nF on VDDIO is an addition (the datasheet circuit shows none).\n"
         "- INT (active high, hi-Z until enabled) to a test pad only - no free pin on the core.\n"

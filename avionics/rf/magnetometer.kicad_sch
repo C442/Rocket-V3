@@ -1490,7 +1490,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61E105KA12-01-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A105KB8NNNC.do"
 			(at 127 52.07 0)
 			(effects
 				(font
@@ -1499,7 +1499,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 1 uF 25 V X5R 0603"
+		(property "Description" "MLCC 1 uF 25 V X5R 0603 (JLC Basic)"
 			(at 127 52.07 0)
 			(effects
 				(font
@@ -1508,7 +1508,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 127 52.07 0)
 			(effects
 				(font
@@ -1517,7 +1517,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 127 52.07 0)
 			(effects
 				(font
@@ -1526,7 +1526,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77046"
+		(property "LCSC" "C15849"
 			(at 127 52.07 0)
 			(effects
 				(font
@@ -2641,7 +2641,7 @@
 		)
 		(uuid "de7dc0d3-60d9-5b18-bf8b-5d9d42d38b95")
 	)
-	(text "- I2C address 0x30: no clash with INA228 (0x40, power board) or TCA9535 (0x20, core board).\n- CAP (pin 10): 10 uF low-ESR X5R right at the pin (SET/RESET supply, datasheet minimum 10 uF). VDD 1 uF.\n  100 nF on VDDIO is an addition (the datasheet circuit shows none).\n- INT (active high, hi-Z until enabled) to a test pad only - no free pin on the core.\n- Bus pull-ups are on the core board (4.7k); R301/R302 DNP for stand-alone testing.\n- PLACEMENT: as far as possible from the E28 module/antenna, the LDO/buck inductors and any current-carrying\n  traces; no traces under the sensor or on the opposite side; no magnetisable parts nearby (shield cans, battery,\n  steel screws - use brass/nylon M2.5 hardware near it). Fields > 10 G need a SET/RESET pulse afterwards."
+	(text "- I2C address 0x30: no clash with INA237 (0x40, power board) or TCA9535 (0x20, core board).\n- CAP (pin 10): 10 uF low-ESR X5R right at the pin (SET/RESET supply, datasheet minimum 10 uF). VDD 1 uF.\n  100 nF on VDDIO is an addition (the datasheet circuit shows none).\n- INT (active high, hi-Z until enabled) to a test pad only - no free pin on the core.\n- Bus pull-ups are on the core board (4.7k); R301/R302 DNP for stand-alone testing.\n- PLACEMENT: as far as possible from the E28 module/antenna, the LDO/buck inductors and any current-carrying\n  traces; no traces under the sensor or on the opposite side; no magnetisable parts nearby (shield cans, battery,\n  steel screws - use brass/nylon M2.5 hardware near it). Fields > 10 G need a SET/RESET pulse afterwards."
 		(exclude_from_sim no)
 		(at 208.28 25.4 0)
 		(effects

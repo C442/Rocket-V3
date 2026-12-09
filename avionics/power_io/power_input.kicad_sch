@@ -5,7 +5,7 @@
 	(uuid "4917bdfa-bb0d-50e5-8add-957006f6094b")
 	(paper "A3")
 	(title_block
-		(title "Power input: battery + pad eFuses, ORing, INA228, VBAT_SENSE")
+		(title "Power input: battery + pad eFuses, ORing, INA237, VBAT_SENSE")
 		(date "2026-12-06")
 		(rev "A")
 		(company "RocketX")
@@ -2161,7 +2161,7 @@
 					)
 				)
 			)
-			(property "Value" "INA228"
+			(property "Value" "INA237"
 				(at 3.81 11.43 0)
 				(effects
 					(font
@@ -3062,7 +3062,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61E105KA12-01-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A105KB8NNNC.do"
 			(at 58.42 91.44 0)
 			(effects
 				(font
@@ -3071,7 +3071,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 1 uF 25 V X5R 0603"
+		(property "Description" "MLCC 1 uF 25 V X5R 0603 (JLC Basic)"
 			(at 58.42 91.44 0)
 			(effects
 				(font
@@ -3080,7 +3080,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 58.42 91.44 0)
 			(effects
 				(font
@@ -3089,7 +3089,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 58.42 91.44 0)
 			(effects
 				(font
@@ -3098,7 +3098,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77046"
+		(property "LCSC" "C15849"
 			(at 58.42 91.44 0)
 			(effects
 				(font
@@ -3247,7 +3247,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61E105KA12-01-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A105KB8NNNC.do"
 			(at 71.12 91.44 0)
 			(effects
 				(font
@@ -3256,7 +3256,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 1 uF 25 V X5R 0603"
+		(property "Description" "MLCC 1 uF 25 V X5R 0603 (JLC Basic)"
 			(at 71.12 91.44 0)
 			(effects
 				(font
@@ -3265,7 +3265,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 71.12 91.44 0)
 			(effects
 				(font
@@ -3274,7 +3274,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 71.12 91.44 0)
 			(effects
 				(font
@@ -3283,7 +3283,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77046"
+		(property "LCSC" "C15849"
 			(at 71.12 91.44 0)
 			(effects
 				(font
@@ -3551,7 +3551,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 88.9 106.68 0)
 			(effects
 				(font
@@ -3569,7 +3569,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 88.9 106.68 0)
 			(effects
 				(font
@@ -3578,7 +3578,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-07255KL"
+		(property "MPN" "CRCW0402255KFKED"
 			(at 88.9 106.68 0)
 			(effects
 				(font
@@ -3587,7 +3587,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C327361"
+		(property "LCSC" "C4308344"
 			(at 88.9 106.68 0)
 			(effects
 				(font
@@ -5371,7 +5371,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "INA228AIDGSR"
+		(property "Value" "INA237AIDGSR"
 			(at 203.2 72.39 0)
 			(effects
 				(font
@@ -5389,7 +5389,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ina228.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ina237.pdf"
 			(at 209.55 60.96 0)
 			(effects
 				(font
@@ -5398,7 +5398,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "20-bit power/energy/charge monitor, I2C, 85 V"
+		(property "Description" "16-bit power/current monitor, I2C, 85 V (pin-compatible with INA228; no energy/charge registers)"
 			(at 200.66 58.42 0)
 			(effects
 				(font
@@ -5416,7 +5416,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "INA228AIDGSR"
+		(property "MPN" "INA237AIDGSR"
 			(at 200.66 58.42 0)
 			(effects
 				(font
@@ -5425,7 +5425,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C2887910"
+		(property "LCSC" "C2864837"
 			(at 200.66 58.42 0)
 			(effects
 				(font
@@ -6347,7 +6347,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 314.96 67.31 0)
 			(effects
 				(font
@@ -6356,7 +6356,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 100k 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 314.96 67.31 0)
 			(effects
 				(font
@@ -6365,7 +6365,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 314.96 67.31 0)
 			(effects
 				(font
@@ -6374,7 +6374,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "0402WGF1003TCE"
 			(at 314.96 67.31 0)
 			(effects
 				(font
@@ -6383,7 +6383,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C60491"
+		(property "LCSC" "C25741"
 			(at 314.96 67.31 0)
 			(effects
 				(font
@@ -7514,7 +7514,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61E105KA12-01-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A105KB8NNNC.do"
 			(at 71.12 170.18 0)
 			(effects
 				(font
@@ -7523,7 +7523,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 1 uF 25 V X5R 0603"
+		(property "Description" "MLCC 1 uF 25 V X5R 0603 (JLC Basic)"
 			(at 71.12 170.18 0)
 			(effects
 				(font
@@ -7532,7 +7532,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 71.12 170.18 0)
 			(effects
 				(font
@@ -7541,7 +7541,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 71.12 170.18 0)
 			(effects
 				(font
@@ -7550,7 +7550,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C77046"
+		(property "LCSC" "C15849"
 			(at 71.12 170.18 0)
 			(effects
 				(font
@@ -7818,7 +7818,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 88.9 185.42 0)
 			(effects
 				(font
@@ -7836,7 +7836,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 88.9 185.42 0)
 			(effects
 				(font
@@ -7845,7 +7845,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-07255KL"
+		(property "MPN" "CRCW0402255KFKED"
 			(at 88.9 185.42 0)
 			(effects
 				(font
@@ -7854,7 +7854,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C327361"
+		(property "LCSC" "C4308344"
 			(at 88.9 185.42 0)
 			(effects
 				(font
@@ -10346,7 +10346,7 @@
 		)
 		(uuid "ae6038a7-3501-524c-9f78-1644290909ed")
 	)
-	(text "- U101/U102 = TPS259470ARPWR (auto-retry 110 ms, adjustable OVLO, active current limit, FLT/AUXOFF).\n  Active ORing per TPS25947 datasheet Fig. 8-7: OUT pins tied to VBAT_PROT, each device blocks reverse current\n  (FET off at VIN-VOUT = -29 mV). The higher input supplies the board; equal inputs share.\n- I_LIM: R_ILM = 3334 / I_LIM -> 604R = 5.52 A (battery), 1.65k = 2.02 A (pad). Fast trip 2x I_LIM.\n- UVLO/OVLO divider (U101: R102/R103/R104, U102: R106/R107/R108) = 1.50M / 255k / 160k (1915k), top at the eFuse IN node.\n  TPS25947 thresholds min/typ/max: V_UVLO(R) 1.183/1.20/1.223 V, V_UVLO(F) 1.076/1.09/1.116 V (hysteresis ~110 mV);\n  V_OV(R) 1.183/1.20/1.223 V, V_OV(F) 1.076/1.09/1.116 V.\n  Turn-on   V_IN = V_UVLO(R) x 1915/415 = 5.46/5.54/5.64 V    turn-off  V_IN = V_UVLO(F) x 1915/415 = 4.97/5.03/5.15 V\n  OV off    V_IN = V_OV(R) x 1915/160   = 14.16/14.36/14.64 V  OV back on V_IN = V_OV(F) x 1915/160 = 12.88/13.05/13.36 V\n  (+-1 % resistors add ~+-1 %; pin leakage +-0.1 uA x 325k = +-33 mV at the pin, ~+-2.7 %).\n  Divider current 6.6 uA at 12.6 V (> 20x the 0.1 uA pin leakage); it sits before the eFuse, so it is always on.\n  2S min 6.0 V ... 3S max 12.6 V operate; a 4S pack (16.8 V) is locked out. Downstream bucks 17 V rec. / 20 V abs max.\n  The UVLO only qualifies the supply; deep-discharge protection of the pack is a firmware job (INA228 bus voltage).\n- REVERSE BATTERY (-12.6 V at the XT30): D101/D102 SMF15CA bidirectional (Vrwm 15 V) do not conduct in reverse.\n  TPS25947 IN rated down to max(-15 V, V_OUT - 21 V): OK on its own. If the pad supply holds VBAT_PROT at ~12 V the\n  limit is ~-9 V, so a reversed battery WITH the pad supply connected exceeds the rating (never do both).\n  EN/UVLO + OVLO: datasheet asks < 10 uA pin current in reverse polarity: (12.6 - 0.6 V)/1.50M - 0.6 V/160k = ~4 uA -> OK\n  (top resistor >= 350k as recommended). INA228 sits after U101 (IN+ and VBUS on VBAT_EFUSE, IN- on VBAT_PROT), so it\n  never sees the reversed input (abs max -0.3 V on IN+/IN-/VBUS).\n- ITIMER 2.2 nF -> ~1.8 ms overcurrent blanking. DVDT 1 nF -> 2 V/ms output slew (~120 mA inrush into ~60 uF).\n- FLT and AUXOFF open-drain outputs unused (no stack pins left) -> no connect.\n- Shunt R101 after the battery eFuse, before the OR node (U101 OUT -> R101 -> VBAT_PROT): INA228 measures battery-only\n  current/charge; VBUS = VBAT_EFUSE (battery minus eFuse drop; reads 0 V while U101 is off). Reverse-current blocking is\n  unaffected: each TPS25947 compares its own IN and OUT pins; the 10 mOhm adds only 55 mV at 5.5 A, so the battery must be\n  ~55 mV above the pad supply to take the full load. Route IN+/IN- as a Kelvin pair from the shunt pads.\n  Shunt 10 mOhm: 0.30 W at 5.5 A (WSLP1206 rated 1 W).\n- UMB UART shares the stack UART_TX/UART_RX with the expansion port (no free stack pins);\n  expansion RX series resistor R505 is DNP by default (see can_expansion).\n- XT30UPB-M (vertical THT, faces aft from the bottom side): KiCad footprint marks pad 1 '-' / pad 2 '+' -> verify on part."
+	(text "- U101/U102 = TPS259470ARPWR (auto-retry 110 ms, adjustable OVLO, active current limit, FLT/AUXOFF).\n  Active ORing per TPS25947 datasheet Fig. 8-7: OUT pins tied to VBAT_PROT, each device blocks reverse current\n  (FET off at VIN-VOUT = -29 mV). The higher input supplies the board; equal inputs share.\n- I_LIM: R_ILM = 3334 / I_LIM -> 604R = 5.52 A (battery), 1.65k = 2.02 A (pad). Fast trip 2x I_LIM.\n- UVLO/OVLO divider (U101: R102/R103/R104, U102: R106/R107/R108) = 1.50M / 255k / 160k (1915k), top at the eFuse IN node.\n  TPS25947 thresholds min/typ/max: V_UVLO(R) 1.183/1.20/1.223 V, V_UVLO(F) 1.076/1.09/1.116 V (hysteresis ~110 mV);\n  V_OV(R) 1.183/1.20/1.223 V, V_OV(F) 1.076/1.09/1.116 V.\n  Turn-on   V_IN = V_UVLO(R) x 1915/415 = 5.46/5.54/5.64 V    turn-off  V_IN = V_UVLO(F) x 1915/415 = 4.97/5.03/5.15 V\n  OV off    V_IN = V_OV(R) x 1915/160   = 14.16/14.36/14.64 V  OV back on V_IN = V_OV(F) x 1915/160 = 12.88/13.05/13.36 V\n  (+-1 % resistors add ~+-1 %; pin leakage +-0.1 uA x 325k = +-33 mV at the pin, ~+-2.7 %).\n  Divider current 6.6 uA at 12.6 V (> 20x the 0.1 uA pin leakage); it sits before the eFuse, so it is always on.\n  2S min 6.0 V ... 3S max 12.6 V operate; a 4S pack (16.8 V) is locked out. Downstream bucks 17 V rec. / 20 V abs max.\n  The UVLO only qualifies the supply; deep-discharge protection of the pack is a firmware job (INA237 bus voltage).\n- REVERSE BATTERY (-12.6 V at the XT30): D101/D102 SMF15CA bidirectional (Vrwm 15 V) do not conduct in reverse.\n  TPS25947 IN rated down to max(-15 V, V_OUT - 21 V): OK on its own. If the pad supply holds VBAT_PROT at ~12 V the\n  limit is ~-9 V, so a reversed battery WITH the pad supply connected exceeds the rating (never do both).\n  EN/UVLO + OVLO: datasheet asks < 10 uA pin current in reverse polarity: (12.6 - 0.6 V)/1.50M - 0.6 V/160k = ~4 uA -> OK\n  (top resistor >= 350k as recommended). INA237 sits after U101 (IN+ and VBUS on VBAT_EFUSE, IN- on VBAT_PROT), so it\n  never sees the reversed input (abs max -0.3 V on IN+/IN-/VBUS).\n- ITIMER 2.2 nF -> ~1.8 ms overcurrent blanking. DVDT 1 nF -> 2 V/ms output slew (~120 mA inrush into ~60 uF).\n- FLT and AUXOFF open-drain outputs unused (no stack pins left) -> no connect.\n- Shunt R101 after the battery eFuse, before the OR node (U101 OUT -> R101 -> VBAT_PROT): INA237 measures battery-only\n  current/charge; VBUS = VBAT_EFUSE (battery minus eFuse drop; reads 0 V while U101 is off). Reverse-current blocking is\n  unaffected: each TPS25947 compares its own IN and OUT pins; the 10 mOhm adds only 55 mV at 5.5 A, so the battery must be\n  ~55 mV above the pad supply to take the full load. Route IN+/IN- as a Kelvin pair from the shunt pads.\n  Shunt 10 mOhm: 0.30 W at 5.5 A (WSLP1206 rated 1 W).\n- UMB UART shares the stack UART_TX/UART_RX with the expansion port (no free stack pins);\n  expansion RX series resistor R505 is DNP by default (see can_expansion).\n- XT30UPB-M (vertical THT, faces aft from the bottom side): KiCad footprint marks pad 1 '-' / pad 2 '+' -> verify on part."
 		(exclude_from_sim no)
 		(at 254 152.4 0)
 		(effects

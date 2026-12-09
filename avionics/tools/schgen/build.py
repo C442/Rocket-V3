@@ -54,12 +54,12 @@ def efuse(w, R, x0, ins, refs, vin, out_x_extra, rails):
 
 
 def power_input():
-    s = Sheet("power_input", "Power input: battery + pad eFuses, ORing, INA228, VBAT_SENSE", page=2,
+    s = Sheet("power_input", "Power input: battery + pad eFuses, ORing, INA237, VBAT_SENSE", page=2,
               comments=(BOARD, "Sheet 1/6: power_input"))
     w = W(s)
     f = Flow(s, 20, 25, 400)
-    # ---------------- battery: XT30 -> TVS -> caps -> eFuse U101 -> shunt R101 -> VBAT_PROT, INA228 on the shunt
-    f.heading("Battery input (XT30) - TVS - eFuse U101 (I_LIM 5.5 A) - shunt R101 - VBAT_PROT, INA228 monitor (0x40)")
+    # ---------------- battery: XT30 -> TVS -> caps -> eFuse U101 -> shunt R101 -> VBAT_PROT, INA237 on the shunt
+    f.heading("Battery input (XT30) - TVS - eFuse U101 (I_LIM 5.5 A) - shunt R101 - VBAT_PROT, INA237 monitor (0x40)")
     R = 83.82
     j = w.part("J101", P.XT30(), 30.48, R + 2.54, {"1": "~GND", "2": "VBAT_IN"}, rot=180)
     w.path(j["1"], (40.64, R + 2.54), (40.64, R + 5.08))
@@ -84,7 +84,7 @@ def power_input():
     w.v("C108", P.C("10u25"), xc1, R, "~VBAT_PROT", "GND")
     w.v("C109", P.C("10u25"), xc2, R, "~VBAT_PROT", "GND")
     w.pwr("VBAT_PROT", xp, R)
-    # INA228 above the rail: Vbus/Vin+ from the eFuse-side node, Vin- from the VBAT_PROT-side node
+    # INA237 above the rail: Vbus/Vin+ from the eFuse-side node, Vin- from the VBAT_PROT-side node
     XI = xb + 25.4
     YI = R - 25.4
     e = w.part("U103", P.INA228(), XI, YI, {"10": "VBAT_EFUSE", "9": "~VBAT_PROT", "8": "VBAT_EFUSE", "6": "~+3V3_EXP",
@@ -114,7 +114,7 @@ def power_input():
     w.path(al, (xn, al[1]), (xn + 2.54, al[1]))
     w.pullup("R115", P.RB("10k"), xn, al[1], "+3V3_EXP", "~^INA_ALERT")
     w.hlabel("INA_ALERT", xn + 2.54, al[1])
-    # ---------------- VBAT_SENSE divider + RC filter (to the right of the INA228)
+    # ---------------- VBAT_SENSE divider + RC filter (to the right of the INA237)
     xv, yv = XI + 60.96, YI - 22.86
     s.text("VBAT_SENSE (VBAT_PROT / 5.52, 3.08 V at 17 V) + RC filter", xv - 7.62, yv - 12.7, 1.524, True)
     w.v("R112", P.R("100k"), xv, yv, "VBAT_PROT", "VSNS_DIV")
@@ -188,16 +188,16 @@ def power_input():
         "  (+-1 % resistors add ~+-1 %; pin leakage +-0.1 uA x 325k = +-33 mV at the pin, ~+-2.7 %).\n"
         "  Divider current 6.6 uA at 12.6 V (> 20x the 0.1 uA pin leakage); it sits before the eFuse, so it is always on.\n"
         "  2S min 6.0 V ... 3S max 12.6 V operate; a 4S pack (16.8 V) is locked out. Downstream bucks 17 V rec. / 20 V abs max.\n"
-        "  The UVLO only qualifies the supply; deep-discharge protection of the pack is a firmware job (INA228 bus voltage).\n"
+        "  The UVLO only qualifies the supply; deep-discharge protection of the pack is a firmware job (INA237 bus voltage).\n"
         "- REVERSE BATTERY (-12.6 V at the XT30): D101/D102 SMF15CA bidirectional (Vrwm 15 V) do not conduct in reverse.\n"
         "  TPS25947 IN rated down to max(-15 V, V_OUT - 21 V): OK on its own. If the pad supply holds VBAT_PROT at ~12 V the\n"
         "  limit is ~-9 V, so a reversed battery WITH the pad supply connected exceeds the rating (never do both).\n"
         "  EN/UVLO + OVLO: datasheet asks < 10 uA pin current in reverse polarity: (12.6 - 0.6 V)/1.50M - 0.6 V/160k = ~4 uA -> OK\n"
-        "  (top resistor >= 350k as recommended). INA228 sits after U101 (IN+ and VBUS on VBAT_EFUSE, IN- on VBAT_PROT), so it\n"
+        "  (top resistor >= 350k as recommended). INA237 sits after U101 (IN+ and VBUS on VBAT_EFUSE, IN- on VBAT_PROT), so it\n"
         "  never sees the reversed input (abs max -0.3 V on IN+/IN-/VBUS).\n"
         "- ITIMER 2.2 nF -> ~1.8 ms overcurrent blanking. DVDT 1 nF -> 2 V/ms output slew (~120 mA inrush into ~60 uF).\n"
         "- FLT and AUXOFF open-drain outputs unused (no stack pins left) -> no connect.\n"
-        "- Shunt R101 after the battery eFuse, before the OR node (U101 OUT -> R101 -> VBAT_PROT): INA228 measures battery-only\n"
+        "- Shunt R101 after the battery eFuse, before the OR node (U101 OUT -> R101 -> VBAT_PROT): INA237 measures battery-only\n"
         "  current/charge; VBUS = VBAT_EFUSE (battery minus eFuse drop; reads 0 V while U101 is off). Reverse-current blocking is\n"
         "  unaffected: each TPS25947 compares its own IN and OUT pins; the 10 mOhm adds only 55 mV at 5.5 A, so the battery must be\n"
         "  ~55 mV above the pad supply to take the full load. Route IN+/IN- as a Kelvin pair from the shunt pads.\n"
@@ -270,7 +270,7 @@ def logic_power():
         "  L201 2.2 uH XFL4020-222MEC (Isat 3.1 A @10% drop >= 1.5 A requirement), COUT 2x 22 uF 16 V (datasheet: 2.2 uH / 22 uF).\n"
         "  Exposed pad (pin 9) to AGND/GND plane.\n"
         "- TLV75533: VIN 1.45-5.5 V, CIN >= 1 uF, COUT 1 uF (>= 0.47 uF effective). +3V3_EXP also powers on-board 3.3 V\n"
-        "  logic (INA228, 74LVC2G08, TCAN1044 VIO, pull-ups, arming loop). Expansion port gets it through PTC F504.\n"
+        "  logic (INA237, 74LVC2G08, TCAN1044 VIO, pull-ups, arming loop). Expansion port gets it through PTC F504.\n"
         "- Budget: +5V_LOGIC 1 A = core stack (2 pins) + CAN 5 V (0.5 A PTC) + EXP 5 V (0.5 A PTC) + LDO.")
     # ---------------- Ben's block layout
     s.drop_texts(keep=("DESIGN NOTES",))
@@ -644,7 +644,7 @@ def can_expansion():
         "- TCAN1044AVDRQ1: the only SOIC-8 variant with VIO is the -Q1 (automotive) part; no industrial SOIC TCAN1044AV exists.\n"
         "  STB pulled low (10k) = normal mode. TXD/STB have internal pull-ups (recessive / standby when floating).\n"
         "- Split termination 2x 60.4R + 4.7 nF, normally-open solder jumpers: bridge BOTH JP501 and JP502 to enable the 120 Ohm termination (board at a bus end).\n"
-        "- ESD2CAN24DBZRQ1 (+-24 V working, +-30 kV contact) on CANH/CANL. CAN +5V through 0.5 A PTC + SMF5.0A.\n"
+        "- ESD2CANFD24DBZRQ1 (+-24 V working) on CANH/CANL. CAN +5V through 0.5 A PTC + SMF5.0A.\n"
         "- Expansion connector: BM14B-GHS-TBT (14 pins) instead of 12: the required list is 14 signals\n"
         "  (VBAT, +5V, +3V3, 2x GND, SDA, SCL, TX, RX, SCK, MOSI, MISO, CS, INT).\n"
         "- EXP VBAT via MF-MSMF110/24X-2 (24 V): MF-MSMF110/16X is only 16 V, below the 17 V VBAT rating rule.\n"

@@ -3218,7 +3218,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 132.08 52.07 0)
 			(effects
 				(font
@@ -3227,7 +3227,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 1k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 1k 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 132.08 52.07 0)
 			(effects
 				(font
@@ -3236,7 +3236,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 132.08 52.07 0)
 			(effects
 				(font
@@ -3245,7 +3245,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-071KL"
+		(property "MPN" "0402WGF1001TCE"
 			(at 132.08 52.07 0)
 			(effects
 				(font
@@ -3254,7 +3254,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C106235"
+		(property "LCSC" "C11702"
 			(at 132.08 52.07 0)
 			(effects
 				(font
@@ -3403,7 +3403,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM21BR61C226ME44-01A-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL21A226MAQNNNE.do"
 			(at 137.16 67.31 0)
 			(effects
 				(font
@@ -3412,7 +3412,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 22 uF 16 V X5R 0805"
+		(property "Description" "MLCC 22 uF 25 V X5R 0805 (JLC Basic)"
 			(at 137.16 67.31 0)
 			(effects
 				(font
@@ -3421,7 +3421,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 137.16 67.31 0)
 			(effects
 				(font
@@ -3430,7 +3430,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "GRM21BR61C226ME44L"
+		(property "MPN" "CL21A226MAQNNNE"
 			(at 137.16 67.31 0)
 			(effects
 				(font
@@ -3439,7 +3439,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C86817"
+		(property "LCSC" "C45783"
 			(at 137.16 67.31 0)
 			(effects
 				(font

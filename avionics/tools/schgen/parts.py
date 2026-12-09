@@ -24,6 +24,12 @@ LCSC = {
     "SM14B-GHS-TB": "C265343",
     "ESD2CAN24DBZRQ1": "C5736151",
     "INA228AIDGSR": "C2887910",
+    # 2026-12-09 parts order (Ben): substitutes for parts out of stock / not at LCSC, same pads and pinout
+    "ESD2CANFD24DBZRQ1": "C20345392",
+    "INA237AIDGSR": "C2864837",
+    "CRCW0402255KFKED": "C4308344",
+    "LTST-C193TGKT-5A": "C12065",
+    "KT-0603R": "C2286",
     "SN74LVC2G08DCUR": "C91875",
     "TCAN1044AVDRQ1": "C3234993",
     "TLV75533PDBVR": "C404027",
@@ -135,7 +141,19 @@ def _yageo_code(val):
 R_AC = {"1.5M", "536k"}
 
 
+# 2026-12-09 parts order (Ben): plain values bought as UNI-ROYAL JLC Basic (RB), 255k as Vishay (Yageo backordered)
+R_VISHAY = {"255k": "CRCW0402255KFKED"}
+
+
 def R(val, size="0402", note=""):
+    if size == "0402" and val in RB_LCSC:
+        p = RB(val)
+        if note:
+            p["description"] = p["description"].replace(" (JLC Basic)", ", %s (JLC Basic)" % note)
+        return p
+    if size == "0402" and val in R_VISHAY:
+        return _fin(P("Device:R", val, "Resistor_SMD:R_0402_1005Metric", "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
+                      "Resistor %s 1%% 1/16 W 0402 thick film%s" % (val, (", " + note) if note else ""), "Vishay Dale", R_VISHAY[val]))
     code = _yageo_code(val)
     mpn = ("AC%sFR-07%s" if (size == "0402" and val in R_AC) else "RC%sFR-07%s") % (size, code)
     fp = {"0402": "Resistor_SMD:R_0402_1005Metric", "0603": "Resistor_SMD:R_0603_1608Metric",
@@ -169,9 +187,10 @@ _CAPS = {
     "3n3": ("3.3n", "GRM155R71H332KA01D", "Capacitor_SMD:C_0402_1005Metric", "MLCC 3.3 nF 50 V X7R 0402"),
     "2n2": ("2.2n", "GRM155R71H222KA01D", "Capacitor_SMD:C_0402_1005Metric", "MLCC 2.2 nF 50 V X7R 0402"),
     "1n": ("1n", "GRM155R71H102KA01D", "Capacitor_SMD:C_0402_1005Metric", "MLCC 1 nF 50 V X7R 0402"),
-    "1u25": ("1u", "GRM188R61E105KA12D", "Capacitor_SMD:C_0603_1608Metric", "MLCC 1 uF 25 V X5R 0603"),
+    # 2026-12-09 parts order: 1u 0603 and 22u 0805 bought as Samsung JLC Basic only (same or higher rating)
+    "1u25": ("1u", "CL10A105KB8NNNC", "Capacitor_SMD:C_0603_1608Metric", "MLCC 1 uF 25 V X5R 0603 (JLC Basic)"),
     "10u25": ("10u", "GRM21BR61E106KA73L", "Capacitor_SMD:C_0805_2012Metric", "MLCC 10 uF 25 V X5R 0805"),
-    "22u16": ("22u", "GRM21BR61C226ME44L", "Capacitor_SMD:C_0805_2012Metric", "MLCC 22 uF 16 V X5R 0805"),
+    "22u16": ("22u", "CL21A226MAQNNNE", "Capacitor_SMD:C_0805_2012Metric", "MLCC 22 uF 25 V X5R 0805 (JLC Basic)"),
     # JLC Basic part for low-voltage rails (5 V / servo); battery-voltage caps stay Murata >= 25 V (Ben's rule)
     # JLC Basic, low-voltage nets only (<= 6 V or small-signal nodes; never VBAT)
     "100nb": ("100n", "CL05B104KO5NNNC", "Capacitor_SMD:C_0402_1005Metric", "MLCC 100 nF 16 V X7R 0402 (JLC Basic)"),
@@ -239,6 +258,8 @@ def TVS(mpn):
                   % ("bidirectional" if bi else "unidirectional", _TVSD[mpn]), "Littelfuse", mpn))
 
 
+# 2026-12-09 parts order: Wurth green/red not at LCSC -> Lite-On / KENTO (blue/yellow still Wurth, to be bought)
+_LEDS_ALT = {"green": ("LTST-C193TGKT-5A", "LED green 0603", "Lite-On"), "red": ("KT-0603R", "LED red 0603", "Hubei KENTO Elec")}
 _LEDS = {"green": ("150060VS75000", "LED green 0603"),
          "red": ("150060RS75000", "LED red 0603 (WL-SMCW)"),
          "blue": ("150060BS75000", "LED blue 0603 (WL-SMCW)"),
@@ -246,6 +267,10 @@ _LEDS = {"green": ("150060VS75000", "LED green 0603"),
 
 
 def LED(color="green"):
+    if color in _LEDS_ALT:
+        mpn, d, mfr = _LEDS_ALT[color]
+        return _fin(P("Device:LED", color, "LED_SMD:LED_0603_1608Metric",
+                      "https://www.lcsc.com/product-detail/%s.html" % LCSC[mpn], d, mfr, mpn))
     mpn, d = _LEDS[color]
     return _fin(P("Device:LED", color, "LED_SMD:LED_0603_1608Metric",
                   "https://www.we-online.com/components/products/datasheet/%s.pdf" % mpn, d, "Wurth Elektronik", mpn))
@@ -287,8 +312,10 @@ def TPS25947():
 
 
 def INA228():
-    return _fin(P("Sensor_Energy:INA228", "INA228AIDGSR", "Package_SO:VSSOP-10_3x3mm_P0.5mm", TI % "ina228",
-                  "20-bit power/energy/charge monitor, I2C, 85 V", "Texas Instruments", "INA228AIDGSR"))
+    # 2026-12-09: INA228 out of stock everywhere until 2027 -> INA237 (same VSSOP-10 pinout; firmware: INA237 registers)
+    return _fin(P("Sensor_Energy:INA228", "INA237AIDGSR", "Package_SO:VSSOP-10_3x3mm_P0.5mm", TI % "ina237",
+                  "16-bit power/current monitor, I2C, 85 V (pin-compatible with INA228; no energy/charge registers)",
+                  "Texas Instruments", "INA237AIDGSR"))
 
 
 def TPS62163():
@@ -319,8 +346,9 @@ def TCAN1044AV():
 
 
 def ESD2CAN24():
-    return _fin(P("RocketX:ESD2CAN24DBZ", "ESD2CAN24DBZRQ1", "Package_TO_SOT_SMD:SOT-23", TI % "esd2can24-q1",
-                  "2-ch CAN bus ESD protection +-24 V, IEC 61000-4-2 +-30 kV contact, SOT-23", "Texas Instruments", "ESD2CAN24DBZRQ1"))
+    # 2026-12-09: ESD2CAN24 only from LCSC marketplace -> CAN FD version, same SOT-23 pinout
+    return _fin(P("RocketX:ESD2CAN24DBZ", "ESD2CANFD24DBZRQ1", "Package_TO_SOT_SMD:SOT-23", TI % "esd2canfd24-q1",
+                  "2-ch CAN FD bus ESD protection +-24 V, SOT-23 (pin-compatible with ESD2CAN24)", "Texas Instruments", "ESD2CANFD24DBZRQ1"))
 
 
 def TPD4E05U06():

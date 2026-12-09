@@ -1615,7 +1615,7 @@
 		)
 		(uuid "c6efaba0-f304-53bf-af10-525659598dc3")
 	)
-	(text "- J601/J602 nets come from the same source list as power_io (tools/schgen/stack_pinout.py): pin n = pin n.\n- RF harness split into two connectors: one GH-15 cannot carry 15 signals/rails plus enough GND returns.\n  J603 radio: 2x +3V3_RF (~140 mA TX), 4x GND, SPI with GND around SCK, TXEN + RFOFF for the PA/LNA switch.\n  J604: GNSS UART + PPS, magnetometer I2C (Wire, shared with INA228 / TCA9535), +3V3_SENS.\n- SPI0 is shared by the radio (CS pin 10) and the expansion port (CS pin 36); 22R series resistors split the\n  branches so each cable stub is source-terminated. Expansion lines have a further 100R on the power board.\n- RADIO_RST driven by TCA9535 P02, 10k pull-up to +3V3_RF keeps the radio out of reset while the port is input.\n- All harness signals are 3.3 V logic. GNSS and magnetometer are powered from +3V3_SENS, radio from +3V3_RF."
+	(text "- J601/J602 nets come from the same source list as power_io (tools/schgen/stack_pinout.py): pin n = pin n.\n- RF harness split into two connectors: one GH-15 cannot carry 15 signals/rails plus enough GND returns.\n  J603 radio: 2x +3V3_RF (~140 mA TX), 4x GND, SPI with GND around SCK, TXEN + RFOFF for the PA/LNA switch.\n  J604: GNSS UART + PPS, magnetometer I2C (Wire, shared with INA237 / TCA9535), +3V3_SENS.\n- SPI0 is shared by the radio (CS pin 10) and the expansion port (CS pin 36); 22R series resistors split the\n  branches so each cable stub is source-terminated. Expansion lines have a further 100R on the power board.\n- RADIO_RST driven by TCA9535 P02, 10k pull-up to +3V3_RF keeps the radio out of reset while the port is input.\n- All harness signals are 3.3 V logic. GNSS and magnetometer are powered from +3V3_SENS, radio from +3V3_RF."
 		(exclude_from_sim no)
 		(at 279.4 210.82 0)
 		(effects
@@ -5126,7 +5126,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 106.68 223.52 0)
 			(effects
 				(font
@@ -5135,7 +5135,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 10k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 10k 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 106.68 223.52 0)
 			(effects
 				(font
@@ -5144,7 +5144,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 106.68 223.52 0)
 			(effects
 				(font
@@ -5153,7 +5153,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-0710KL"
+		(property "MPN" "0402WGF1002TCE"
 			(at 106.68 223.52 0)
 			(effects
 				(font
@@ -5162,7 +5162,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C60490"
+		(property "LCSC" "C25744"
 			(at 106.68 223.52 0)
 			(effects
 				(font

@@ -5063,7 +5063,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "ESD2CAN24DBZRQ1"
+		(property "Value" "ESD2CANFD24DBZRQ1"
 			(at 134.62 81.28 0)
 			(effects
 				(font
@@ -5081,7 +5081,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd2canfd24-q1.pdf"
 			(at 140.97 90.17 0)
 			(effects
 				(font
@@ -5090,7 +5090,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "2-ch CAN bus ESD protection +-24 V, IEC 61000-4-2 +-30 kV contact, SOT-23"
+		(property "Description" "2-ch CAN FD bus ESD protection +-24 V, SOT-23 (pin-compatible with ESD2CAN24)"
 			(at 140.97 90.17 0)
 			(effects
 				(font
@@ -5108,7 +5108,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "ESD2CAN24DBZRQ1"
+		(property "MPN" "ESD2CANFD24DBZRQ1"
 			(at 140.97 90.17 0)
 			(effects
 				(font
@@ -5117,7 +5117,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C5736151"
+		(property "LCSC" "C20345392"
 			(at 140.97 90.17 0)
 			(effects
 				(font
@@ -10283,7 +10283,7 @@
 		)
 		(uuid "fbc1341f-5874-5d74-b39a-dae8928b965b")
 	)
-	(text "- TCAN1044AVDRQ1: the only SOIC-8 variant with VIO is the -Q1 (automotive) part; no industrial SOIC TCAN1044AV exists.\n  STB pulled low (10k) = normal mode. TXD/STB have internal pull-ups (recessive / standby when floating).\n- Split termination 2x 60.4R + 4.7 nF, normally-open solder jumpers: bridge BOTH JP501 and JP502 to enable the 120 Ohm termination (board at a bus end).\n- ESD2CAN24DBZRQ1 (+-24 V working, +-30 kV contact) on CANH/CANL. CAN +5V through 0.5 A PTC + SMF5.0A.\n- Expansion connector: BM14B-GHS-TBT (14 pins) instead of 12: the required list is 14 signals\n  (VBAT, +5V, +3V3, 2x GND, SDA, SCL, TX, RX, SCK, MOSI, MISO, CS, INT).\n- EXP VBAT via MF-MSMF110/24X-2 (24 V): MF-MSMF110/16X is only 16 V, below the 17 V VBAT rating rule.\n  Its I_max is 20 A; the battery eFuse limits fault current to ~5.5 A (fast trip 11 A).\n- 100R series on UART/SPI/INT, I2C direct. I2C pull-ups R512/R513 DNP (core board provides them).\n- UART_TX/UART_RX are shared with the pad umbilical (power_input). R505 (expansion RX) DNP by default to avoid two\n  drivers on UART_RX; fit R505 and remove R111 to give the UART to a mission board.\n- EXP_INT: open-drain / active-low recommended for mission boards, 10k pull-up R511."
+	(text "- TCAN1044AVDRQ1: the only SOIC-8 variant with VIO is the -Q1 (automotive) part; no industrial SOIC TCAN1044AV exists.\n  STB pulled low (10k) = normal mode. TXD/STB have internal pull-ups (recessive / standby when floating).\n- Split termination 2x 60.4R + 4.7 nF, normally-open solder jumpers: bridge BOTH JP501 and JP502 to enable the 120 Ohm termination (board at a bus end).\n- ESD2CANFD24DBZRQ1 (+-24 V working) on CANH/CANL. CAN +5V through 0.5 A PTC + SMF5.0A.\n- Expansion connector: BM14B-GHS-TBT (14 pins) instead of 12: the required list is 14 signals\n  (VBAT, +5V, +3V3, 2x GND, SDA, SCL, TX, RX, SCK, MOSI, MISO, CS, INT).\n- EXP VBAT via MF-MSMF110/24X-2 (24 V): MF-MSMF110/16X is only 16 V, below the 17 V VBAT rating rule.\n  Its I_max is 20 A; the battery eFuse limits fault current to ~5.5 A (fast trip 11 A).\n- 100R series on UART/SPI/INT, I2C direct. I2C pull-ups R512/R513 DNP (core board provides them).\n- UART_TX/UART_RX are shared with the pad umbilical (power_input). R505 (expansion RX) DNP by default to avoid two\n  drivers on UART_RX; fit R505 and remove R111 to give the UART to a mission board.\n- EXP_INT: open-drain / active-low recommended for mission boards, 10k pull-up R511."
 		(exclude_from_sim no)
 		(at 193.04 220.98 0)
 		(effects

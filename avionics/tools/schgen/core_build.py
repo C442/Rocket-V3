@@ -49,7 +49,7 @@ PINMAP = {
     15: ("DBG_RX", "Serial3 RX3, debug UART"),
     16: ("BMI_ACC_INT", "BMI088 accel INT1 (data ready)"),
     17: ("RADIO_TXEN", "radio PA enable TX_EN; RX_EN = NOR(TXEN, RFOFF) on RF board"),
-    18: ("I2C_SDA", "Wire SDA (INA228, IO expander, RF-board mag)"),
+    18: ("I2C_SDA", "Wire SDA (INA237, IO expander, RF-board mag)"),
     19: ("I2C_SCL", "Wire SCL"),
     20: ("BMP581_CS", "SPI1 CS BMP581"),
     21: ("MS5607_CS", "SPI1 CS MS5607"),
@@ -82,7 +82,7 @@ IOX = {
     "P03": ("LED_LOG_N", "out", "logging LED, active low"),
     "P04": ("PG_SERVO", "in", "servo rails power good"),
     "P05": ("ARM_STATUS", "in", "hardware arming loop state"),
-    "P06": ("INA_ALERT", "in", "INA228 alert"),
+    "P06": ("INA_ALERT", "in", "INA237 alert"),
     "P07": ("EXP_INT", "in", "expansion port interrupt"),
     "P10": ("BMP581_INT", "in", "BMP581 interrupt"),
     "P11": ("ADXL_INT1", "in", "ADXL375 INT1 (DNP)"),
@@ -543,7 +543,7 @@ def stack_interface():
         "- J601/J602 nets come from the same source list as power_io (tools/schgen/stack_pinout.py): pin n = pin n.\n"
         "- RF harness split into two connectors: one GH-15 cannot carry 15 signals/rails plus enough GND returns.\n"
         "  J603 radio: 2x +3V3_RF (~140 mA TX), 4x GND, SPI with GND around SCK, TXEN + RFOFF for the PA/LNA switch.\n"
-        "  J604: GNSS UART + PPS, magnetometer I2C (Wire, shared with INA228 / TCA9535), +3V3_SENS.\n"
+        "  J604: GNSS UART + PPS, magnetometer I2C (Wire, shared with INA237 / TCA9535), +3V3_SENS.\n"
         "- SPI0 is shared by the radio (CS pin 10) and the expansion port (CS pin 36); 22R series resistors split the\n"
         "  branches so each cable stub is source-terminated. Expansion lines have a further 100R on the power board.\n"
         "- RADIO_RST driven by TCA9535 P02, 10k pull-up to +3V3_RF keeps the radio out of reset while the port is input.\n"

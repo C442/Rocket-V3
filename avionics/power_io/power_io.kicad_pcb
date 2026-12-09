@@ -2333,7 +2333,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61E105KA12-01-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A105KB8NNNC.do"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2345,7 +2345,7 @@
 				)
 			)
 		)
-		(property "Description" "MLCC 1 uF 25 V X5R 0603"
+		(property "Description" "MLCC 1 uF 25 V X5R 0603 (JLC Basic)"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -2357,7 +2357,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2369,7 +2369,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -2381,7 +2381,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77046"
+		(property "LCSC" "C15849"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11051,7 +11051,7 @@
 				)
 			)
 		)
-		(property "Value" "INA228AIDGSR"
+		(property "Value" "INA237AIDGSR"
 			(at 0 2.45 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11063,7 +11063,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ina228.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ina237.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11075,7 +11075,7 @@
 				)
 			)
 		)
-		(property "Description" "20-bit power/energy/charge monitor, I2C, 85 V"
+		(property "Description" "16-bit power/current monitor, I2C, 85 V (pin-compatible with INA228; no energy/charge registers)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -11099,7 +11099,7 @@
 				)
 			)
 		)
-		(property "MPN" "INA228AIDGSR"
+		(property "MPN" "INA237AIDGSR"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -11111,7 +11111,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2887910"
+		(property "LCSC" "C2864837"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12609,7 +12609,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12621,7 +12621,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor 100k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 100k 1% 1/16 W 0402 thick film (JLC Basic)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12633,7 +12633,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12645,7 +12645,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07100KL"
+		(property "MPN" "0402WGF1003TCE"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -12657,7 +12657,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C60491"
+		(property "LCSC" "C25741"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15761,7 +15761,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61E105KA12-01-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A105KB8NNNC.do"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15773,7 +15773,7 @@
 				)
 			)
 		)
-		(property "Description" "MLCC 1 uF 25 V X5R 0603"
+		(property "Description" "MLCC 1 uF 25 V X5R 0603 (JLC Basic)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15785,7 +15785,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15797,7 +15797,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -15809,7 +15809,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77046"
+		(property "LCSC" "C15849"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21338,7 +21338,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM188R61E105KA12-01-EN_PDF_CERAMICCAPACITORSMD"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL10A105KB8NNNC.do"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21350,7 +21350,7 @@
 				)
 			)
 		)
-		(property "Description" "MLCC 1 uF 25 V X5R 0603"
+		(property "Description" "MLCC 1 uF 25 V X5R 0603 (JLC Basic)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -21362,7 +21362,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Samsung Electro-Mechanics"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21374,7 +21374,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM188R61E105KA12D"
+		(property "MPN" "CL10A105KB8NNNC"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -21386,7 +21386,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C77046"
+		(property "LCSC" "C15849"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23432,7 +23432,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/150060VS75000.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C12065.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23456,7 +23456,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Wurth Elektronik"
+		(property "Manufacturer" "Lite-On"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23468,7 +23468,7 @@
 				)
 			)
 		)
-		(property "MPN" "150060VS75000"
+		(property "MPN" "LTST-C193TGKT-5A"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23480,7 +23480,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C6848499"
+		(property "LCSC" "C12065"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -26156,7 +26156,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -26180,7 +26180,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -26192,7 +26192,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07255KL"
+		(property "MPN" "CRCW0402255KFKED"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -26204,7 +26204,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C327361"
+		(property "LCSC" "C4308344"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -28758,7 +28758,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/150060VS75000.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C12065.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28782,7 +28782,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Wurth Elektronik"
+		(property "Manufacturer" "Lite-On"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -28794,7 +28794,7 @@
 				)
 			)
 		)
-		(property "MPN" "150060VS75000"
+		(property "MPN" "LTST-C193TGKT-5A"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -28806,7 +28806,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C6848499"
+		(property "LCSC" "C12065"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -30333,7 +30333,7 @@
 				)
 			)
 		)
-		(property "Value" "ESD2CAN24DBZRQ1"
+		(property "Value" "ESD2CANFD24DBZRQ1"
 			(at 0 2.4 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30345,7 +30345,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd2canfd24-q1.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30357,7 +30357,7 @@
 				)
 			)
 		)
-		(property "Description" "2-ch CAN bus ESD protection +-24 V, IEC 61000-4-2 +-30 kV contact, SOT-23"
+		(property "Description" "2-ch CAN FD bus ESD protection +-24 V, SOT-23 (pin-compatible with ESD2CAN24)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30381,7 +30381,7 @@
 				)
 			)
 		)
-		(property "MPN" "ESD2CAN24DBZRQ1"
+		(property "MPN" "ESD2CANFD24DBZRQ1"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -30393,7 +30393,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C5736151"
+		(property "LCSC" "C20345392"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31666,7 +31666,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 0 0 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -31690,7 +31690,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Vishay Dale"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31702,7 +31702,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-07255KL"
+		(property "MPN" "CRCW0402255KFKED"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31714,7 +31714,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C327361"
+		(property "LCSC" "C4308344"
 			(at 0 0 180)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31898,7 +31898,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/150060VS75000.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C12065.html"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -31922,7 +31922,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Wurth Elektronik"
+		(property "Manufacturer" "Lite-On"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31934,7 +31934,7 @@
 				)
 			)
 		)
-		(property "MPN" "150060VS75000"
+		(property "MPN" "LTST-C193TGKT-5A"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -31946,7 +31946,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C6848499"
+		(property "LCSC" "C12065"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
