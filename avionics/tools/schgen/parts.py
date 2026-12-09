@@ -30,6 +30,8 @@ LCSC = {
     "CRCW0402255KFKED": "C4308344",
     "LTST-C193TGKT-5A": "C12065",
     "KT-0603R": "C2286",
+    "LTST-C193TBKT-5A": "C125103",
+    "LTST-C193KSKT-5A": "C160477",
     "SN74LVC2G08DCUR": "C91875",
     "TCAN1044AVDRQ1": "C3234993",
     "TLV75533PDBVR": "C404027",
@@ -258,8 +260,9 @@ def TVS(mpn):
                   % ("bidirectional" if bi else "unidirectional", _TVSD[mpn]), "Littelfuse", mpn))
 
 
-# 2026-12-09 parts order: Wurth green/red not at LCSC -> Lite-On / KENTO (blue/yellow still Wurth, to be bought)
-_LEDS_ALT = {"green": ("LTST-C193TGKT-5A", "LED green 0603", "Lite-On"), "red": ("KT-0603R", "LED red 0603", "Hubei KENTO Elec")}
+# 2026-12-09 parts order: Wurth LEDs not at LCSC -> Lite-On LTST-C193 series / KENTO red
+_LEDS_ALT = {"green": ("LTST-C193TGKT-5A", "LED green 0603", "Lite-On"), "red": ("KT-0603R", "LED red 0603", "Hubei KENTO Elec"),
+             "blue": ("LTST-C193TBKT-5A", "LED blue 0603", "Lite-On"), "yellow": ("LTST-C193KSKT-5A", "LED yellow 0603", "Lite-On")}
 _LEDS = {"green": ("150060VS75000", "LED green 0603"),
          "red": ("150060RS75000", "LED red 0603 (WL-SMCW)"),
          "blue": ("150060BS75000", "LED blue 0603 (WL-SMCW)"),

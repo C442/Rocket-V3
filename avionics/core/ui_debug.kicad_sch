@@ -5273,7 +5273,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/150060BS75000.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C125103.html"
 			(at 182.88 63.5 90)
 			(effects
 				(font
@@ -5282,7 +5282,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "LED blue 0603 (WL-SMCW)"
+		(property "Description" "LED blue 0603"
 			(at 182.88 63.5 90)
 			(effects
 				(font
@@ -5291,7 +5291,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Wurth Elektronik"
+		(property "Manufacturer" "Lite-On"
 			(at 182.88 63.5 0)
 			(effects
 				(font
@@ -5300,7 +5300,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "150060BS75000"
+		(property "MPN" "LTST-C193TBKT-5A"
 			(at 182.88 63.5 0)
 			(effects
 				(font
@@ -5309,7 +5309,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C125103"
 			(at 182.88 63.5 0)
 			(effects
 				(font
@@ -7627,7 +7627,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/150060YS75000.pdf"
+		(property "Datasheet" "https://www.lcsc.com/product-detail/C160477.html"
 			(at 228.6 63.5 90)
 			(effects
 				(font
@@ -7636,7 +7636,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "LED yellow 0603 (WL-SMCW)"
+		(property "Description" "LED yellow 0603"
 			(at 228.6 63.5 90)
 			(effects
 				(font
@@ -7645,7 +7645,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Wurth Elektronik"
+		(property "Manufacturer" "Lite-On"
 			(at 228.6 63.5 0)
 			(effects
 				(font
@@ -7654,7 +7654,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "150060YS75000"
+		(property "MPN" "LTST-C193KSKT-5A"
 			(at 228.6 63.5 0)
 			(effects
 				(font
@@ -7663,7 +7663,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" ""
+		(property "LCSC" "C160477"
 			(at 228.6 63.5 0)
 			(effects
 				(font
