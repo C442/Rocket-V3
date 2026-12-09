@@ -34,7 +34,7 @@ def gnss():
     XU, YU = 101.6, 88.9
     u = w.part("U101", P.MAXM10S(), XU, YU, {"1": "GND", "10": "~GND", "12": "~GND", "2": "^GNSS_RX", "3": "^GNSS_TX",
                                             "4": "^GNSS_PPS", "5": "~GNSS_EXTINT", "6": "~GNSS_VBCKP",
-                                            "7": "~+3V3_SENS", "8": "~+3V3_SENS", "9": "~GNSS_RESET_N",
+                                            "7": "~GNSS_VCC", "8": "~GNSS_VCC", "9": "~GNSS_RESET_N",
                                             "11": "~GNSS_RF", "13": "NC", "14": "~GNSS_VCC_RF", "15": "NC",
                                             "16": "NC", "17": "NC", "18": "~GNSS_SAFEBOOT_N"})
     s.move_field("U101", "Reference", XU + 17.78, YU - 16.51, "left")
@@ -43,10 +43,17 @@ def gnss():
     (xa, yt), (xb, _) = u["8"], u["7"]
     yr = yt - 13.97
     w.path((xb, yt), (xb, yr), (xa, yr))
-    w.path((xa, yt), (xa, yr), (xa - 12.7, yr), (xa - 22.86, yr), (xa - 30.48, yr))
-    w.pwr("+3V3_SENS", xa - 30.48, yr)
-    w.v("C102", P.C("100n"), xa - 12.7, yr, "~+3V3_SENS", "GND")
-    w.v("C101", P.C("10u25"), xa - 22.86, yr, "~+3V3_SENS", "GND")
+    # +3V3_SENS (shared with the core sensors) -> C106 10u -> FB101 -> GNSS_VCC (C101 10u + C102 100n at the pins):
+    # the GNSS current pulses stay local instead of reaching the baros / IMUs on the core board
+    w.path((xa, yt), (xa, yr), (xa - 12.7, yr), (xa - 17.78, yr), (xa - 22.86, yr), (xa - 27.94, yr))
+    w.v("C102", P.C("100n"), xa - 12.7, yr, "~GNSS_VCC", "GND")
+    w.v("C101", P.C("10u25"), xa - 22.86, yr, "~GNSS_VCC", "GND")
+    fl, fr = w.h("FB101", P.FERRITE(), xa - 40.64, yr, "~+3V3_SENS", "~GNSS_VCC", rot=90, fields="above")
+    w.path(fr, (xa - 27.94, yr))
+    w.flag("GNSS_VCC", xa - 17.78, yr)
+    w.path((xa - 48.26, yr), fl)
+    w.pwr("+3V3_SENS", xa - 48.26, yr)
+    w.v("C106", P.C("10u25"), xa - 45.72, yr, "~+3V3_SENS", "GND", label_side="left")
     # V_BCKP: open by default; DNP 1k from +3V3_SENS + backup cap
     xv, _ = u["6"]
     yv = yt - 7.62
@@ -99,7 +106,8 @@ def gnss():
     f.y = 160.02
     f.notes(
         "DESIGN NOTES (u-blox MAX-M10S integration manual UBX-20053088, datasheet UBX-20035208)\n"
-        "- VCC and V_IO tied to +3V3_SENS (u-blox 3.3 V reference design); VIO_SEL open = 3.3 V I/O. No series R > 0.2 Ohm on VCC.\n"
+        "- VCC and V_IO tied to GNSS_VCC = +3V3_SENS via FB101 (BLM18PG221SN1D, DCR 0.1 Ohm < u-blox 0.2 Ohm limit) with\n"
+        "  C106 10 uF on the harness side: keeps the GNSS pulses off the shared sensor rail. VIO_SEL open = 3.3 V I/O.\n"
         "  u-blox gives no decoupling values: 10 uF + 100 nF at the VCC/V_IO pins is a design choice.\n"
         "- V_BCKP: u-blox says leave open when no backup supply is used (it does NOT say tie to VCC), so it is open by default.\n"
         "  Hot-start option: fit R101 (1k from +3V3_SENS) + C103 (backup cap) or replace C103 with a small cell.\n"

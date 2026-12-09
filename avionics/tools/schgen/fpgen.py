@@ -1,5 +1,6 @@
 """Custom footprints for RocketX.pretty (from datasheet land patterns)."""
 import os
+import sys
 from sexpr import Q, dumps
 import sch
 import uuid as _uuid
@@ -310,3 +311,7 @@ def build():
         name, fp = fn()
         with open(os.path.join(PRETTY, name + ".kicad_mod"), "w", encoding="utf-8", newline="\n") as f:
             f.write(dumps(fp) + "\n")
+    # keep the 3D model links (tools/models3d/link_models.py) that a plain re-write would drop
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models3d"))
+    import link_models
+    link_models.link_lib()

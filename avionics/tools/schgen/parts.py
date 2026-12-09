@@ -468,12 +468,19 @@ def MS5607():
 LCSC.update({"MAX-M10S-00B": "C4153167", "E28-2G4M20S": "C411311", "MMC5983MA": "C404329",
              "1461530100": "C152350", "ESD101-B1-02ELS E6327": "C535144", "U.FL-R-SMT-1(10)": "C88373",
              "W25N02KVZEIR": "C17626844", "RC0402JR-070RL": "C60485", "LQG15HS27NJ02D": "C12669",
-             "SN74LVC1G02DBVR": "C16360", "GRM1555C1H470JA01D": "C76970", "GRM155R71H103KA88D": "C77019"})
+             "SN74LVC1G02DBVR": "C16360", "BLM18PG221SN1D": "C80165", "GRM1555C1H470JA01D": "C76970", "GRM155R71H103KA88D": "C77019"})
 
 
 def R0(dnp_note=""):
     return _fin(P("Device:R", "0", "Resistor_SMD:R_0402_1005Metric", YAGEO_DS,
                   "Resistor 0 Ohm jumper 0402 (RF path select%s)" % dnp_note, "Yageo", "RC0402JR-070RL"))
+
+
+def FERRITE():
+    return _fin(P("Device:FerriteBead", "220R@100M", "Inductor_SMD:L_0603_1608Metric",
+                  "https://www.murata.com/en-us/products/productdata/8796738650142/ENFA0003.pdf",
+                  "Ferrite bead 220 Ohm @ 100 MHz, 1.4 A, DCR 0.1 Ohm max, 0603 (GNSS supply filter)",
+                  "Murata", "BLM18PG221SN1D"))
 
 
 def L27N():

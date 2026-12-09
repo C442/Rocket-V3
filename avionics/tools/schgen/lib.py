@@ -4,7 +4,7 @@ import math
 import os
 from sexpr import parse, find, findall, Q
 
-KICAD_SYM_DIR = r"C:\Users\liesb\AppData\Local\Programs\KiCad\9.0\share\kicad\symbols"
+KICAD_SYM_DIR = os.environ.get("KICAD_SYM_DIR", r"C:\Users\liesb\AppData\Local\Programs\KiCad\9.0\share\kicad\symbols")
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROCKETX_SYM = os.path.normpath(os.path.join(HERE, "..", "..", "lib", "RocketX.kicad_sym"))
 
