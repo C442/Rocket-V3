@@ -377,10 +377,10 @@ def root(children):
         r.place("H%d" % (i + 1), P.HOLE(), 250 + 15 * i, 232, {})
     r.textbox(
         "BOARD NOTES - " + BOARD + "\n"
-        "- Outline: round, Ø70 mm, 1.0 mm thick, 4 layers: L1 RF + parts, L2 solid GND (RF reference), L3 power/signals, L4 GND + radio\n"
+        "- Outline: round, Ø70 mm, 1.6 mm JLC04161H-7628, 4 layers: L1 RF + parts, L2 solid GND (RF reference), L3 signals + GND, L4 GND + radio\n"
         "- Mounting: 4x M2.5 holes (H1-H4, NPTH 2.7 mm) on Ø60 mm bolt circle, 90° spacing (same as Core / Power-IO)\n"
         "- RF feeds: 50 Ohm grounded coplanar waveguide on L1 referenced to L2; compute width/gap with the fab's\n"
-        "  impedance calculator for the ordered 1.0 mm 4-layer stack-up, keep feeds short, stitch GND vias along both sides\n"
+        "  impedance calculator for the ordered 4-layer stack-up (patch feed on L4 over L3 GND), keep feeds short, GND via fences\n"
         "- GNSS patch (Taoglas CGGBP.18.4.A.02) on TOP, centred, facing the nose; solid GND under it\n"
         "- Radio module (E28-2G4M20S) on BOTTOM; flex antenna on the bay wall via the module IPEX lead\n"
         "- Magnetometer: keep away from the radio module, its antenna lead and any inductors / high-current traces\n"

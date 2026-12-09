@@ -245,6 +245,27 @@ def stock_fixes():
     save(a, "TestPoint_Keystone_5019_Miniature.step")
 
 
+def rf_stock_fixes():
+    """RF board footprints whose KiCad model file does not exist."""
+    # u-blox MAX-M10S: LCC 9.7 x 10.1 x 2.5 mm (integration manual UBX-20053088 3.3.1), shield can on a carrier,
+    # castellations at the pad rows x = +-4.75
+    a = cq.Assembly(name="MAX-M10S")
+    a.add(box(9.7, 10.1, 0.8, z0=0.0), name="carrier", color=C["green"])
+    a.add(box(9.3, 9.7, 1.7, z0=0.8), name="shield", color=C["silver"])
+    for i in range(9):
+        y = -4.4 + 1.1 * i
+        for sx in (-1, 1):
+            a.add(box(0.3, 0.7, 0.8, cx=sx * 4.75, cy=y), name="c_%d_%d" % (i, sx), color=C["gold"])
+    a.add(mark(-3.9, 4.0, 2.5, 0.5), name="pin1", color=C["black"])
+    save(a, "ublox_MAX.step")
+
+    # 0201 diode (Infineon TSSLP-2 / 0201 outline) 0.6 x 0.3 x 0.3 mm, pads along X, cathode bar at pin 1 (-X)
+    a = cq.Assembly(name="D0201")
+    a.add(box(0.6, 0.3, 0.29, z0=0.01), name="body", color=C["black"])
+    a.add(box(0.08, 0.3, 0.01, cx=-0.2, z0=0.3), name="cathode_bar", color=C["white"])
+    save(a, "D_0201_0603Metric.step")
+
+
 if __name__ == "__main__":
     sensors()
     buzzer()
@@ -252,3 +273,4 @@ if __name__ == "__main__":
     patch()
     teensy()
     stock_fixes()
+    rf_stock_fixes()

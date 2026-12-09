@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "/work/avionics/rf/rf.kicad_sch")
-    (date "2026-12-09T09:27:27+0000")
+    (date "2026-12-09T09:38:39+0000")
     (tool "Eeschema 9.0.7")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block

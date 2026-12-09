@@ -53,6 +53,8 @@ STOCK_FIX = [
     "Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm",
     "Package_SON.3dshapes/Texas_DPY0002A_0.6x1mm_P0.65mm",
     "TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature",
+    "RF_GPS.3dshapes/ublox_MAX",
+    "Diode_SMD.3dshapes/D_0201_0603Metric",
 ]
 
 
