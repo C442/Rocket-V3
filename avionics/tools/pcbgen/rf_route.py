@@ -159,7 +159,7 @@ def bottom_thermal(R):
                 p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
 
-def rf_feed(R):
+def rf_feed(R):  # noqa: C901
     """GNSS feed: AE101 pin -> B.Cu down to a via above R102 -> R102 -> RF node (D101 / C104 stubs) -> U101 RF_IN.
     Locked tracks, GND via fences on both sides (1.1 mm from the centre line, ~1.4 mm pitch)."""
     ax, ay = R.xy("AE101.1")
@@ -195,6 +195,13 @@ def rf_feed(R):
         R.keepout([B], pr.rect(x0, ay - 2.4, x1, vy + 0.8), "B.Cu GCPW side", pours=False, tracks=True)
     R.keepout([B], pr.rect(FEED_X - 0.6, ay - 2.4, FEED_X + 0.6, ay - 1.4), "B.Cu above the patch pin",
               pours=False, tracks=True)
+    # F.Cu around the feed via (between the patch and R102): no other tracks, so the top GND pour stays whole
+    # around the layer change (Ben's review 2026-12-09: IRQ / RST ran past the via)
+    R.keepout([F], pr.rect(FEED_X - 2.4, ay + 5.0, FEED_X + 2.4, vy - 0.55), "F.Cu clear above the feed via",
+              pours=False, tracks=True)
+    for x0, x1 in ((FEED_X - 2.4, FEED_X - 0.45), (FEED_X + 0.45, FEED_X + 2.4)):
+        R.keepout([F], pr.rect(x0, vy - 0.55, x1, r1y + 0.9), "F.Cu clear beside the feed via", pours=False,
+                  tracks=True)
     # D101 (0201): 0.18 mm pad gap, below the RF_50 class clearance
     for p in R.b.FindFootprintByReference("D101").Pads():
         p.SetLocalClearance(MM(0.15))

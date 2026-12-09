@@ -22,6 +22,8 @@ both sides (1.1 mm from the centre line). Width / gap are my estimate for the 0.
 different numbers, change RF_W / the RF_50 class in rf_route.py and re-run.
 
 ## Keep-outs
+- F.Cu around the feed via (between the patch and R102): no other tracks, so the top GND pour stays whole
+  around the layer change (Ben, 2026-12-09).
 - F.Cu under the patch: no tracks; vias only in the feed strip during autorouting (GND stitching may go under
   it afterwards, it ties the top pour to the In1 plane).
 - F.Cu between the MAX-M10S pad rows: GND only (u-blox integration manual 3.3).
