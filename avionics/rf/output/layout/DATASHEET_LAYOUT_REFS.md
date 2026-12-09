@@ -31,3 +31,9 @@ Data sheet rev A.
 
 ## TI SN74LVC1G02 (U202)
 - 100 nF at VCC (C204), standard SOT-23-5.
+
+## Review against datasheets (2026-12-09)
+Full review: Claude Doc "RocketX RF board: datasheet layout review". Applied: patch feed hole 1.0 -> 1.1 mm (pin 0.9 mm,
+JLC PTH tolerance -0.08 mm), +3V3_RF re-routed away from the magnetometer, GND via pair at the RF node (fence gap
+5.4 -> 4.0 mm). Not changed: GCPW 0.38 / 0.25 mm (calc ~45-50 Ohm, harmless over 22 mm), patch 2 mm off centre.
+Order the top stencil at 0.15 mm if possible (u-blox recommends 150 um). Mount AE201 >= 10 cm from the patch, below it.

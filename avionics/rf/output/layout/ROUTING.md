@@ -17,9 +17,16 @@ Run order: `rf_place.py` -> `rf_route.py` -> `kicad-cli pcb drc --schematic-pari
 ## GNSS feed (50 Ohm, hand-routed, locked)
 Patch pin -> 0.38 mm GCPW on B.Cu straight down (over In2 GND) -> via -> R102 0R -> RF node (D101 / C104
 stubs, DNP) -> U101 RF_IN, ~0.38 mm on F.Cu over the In1 plane. Pour gap 0.25 mm. 18 GND fence vias on
-both sides (1.1 mm from the centre line). Width / gap are my estimate for the 0.21 mm 7628 prepreg
+both sides (1.1 mm from the centre line), plus a pair just below the RF node stubs (review 2026-12-09). Width / gap are my estimate for the 0.21 mm 7628 prepreg
 (~50 Ohm, thickness ignored); check them with JLC's impedance calculator before ordering, and if JLC wants
 different numbers, change RF_W / the RF_50 class in rf_route.py and re-run.
+
+## +3V3_RF (hand-routed, locked)
+The E28 supply (TX bursts ~130 mA) runs on B.Cu, 0.5 mm, from J401.1/.2 down the harness column, along
+y 112.4 (below the patch, just under the fence vias beside R102) and up x 104.2 beside the E28 to pin 1 from
+below. Closest point to the magnetometer 17.9 mm (was 13.6 mm along y 90.6); the long run is ~35 mm away.
+Only the small taps (U202, C203/C204, TP401) and the E28 decoupling caps at pin 1 are autorouted.
+E28 pin 2 (GND) is solid to the B.Cu pour (room for one spoke only).
 
 ## Keep-outs
 - F.Cu around the feed via (between the patch and R102): no other tracks, so the top GND pour stays whole

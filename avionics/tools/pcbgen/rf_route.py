@@ -58,6 +58,7 @@ NETCLASS_PATTERNS = [
 ]
 SENSORS = ("U301",)
 RF_W = 0.38
+SUPPLY_X, SUPPLY_W = 104.2, 0.5      # +3V3_RF column beside the E28, track width
 FEED_X = 100.0
 
 
@@ -157,6 +158,10 @@ def bottom_thermal(R):
         for p in R.b.FindFootprintByReference(ref).Pads():
             if p.GetNetname() == "GND":
                 p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+    # E28 pin 2 (GND) sits between the hand-routed +3V3_RF at pin 1 and the SPI pins: one spoke only -> solid
+    for p in R.b.FindFootprintByReference("U201").Pads():
+        if p.GetNumber() == "2":
+            p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
 
 def rf_feed(R):  # noqa: C901
@@ -181,7 +186,7 @@ def rf_feed(R):  # noqa: C901
     while y <= vy - 0.6:
         fence.append(y)
         y += 1.4
-    fence += [r1y, iy - 2.7, iy - 1.5]
+    fence += [r1y, dy + 1.1, iy - 2.7, iy - 1.5]   # dy + 1.1: pair below the RF node stubs (review 2026-12-09)
     n = 0
     for y in fence:
         for x in (FEED_X - 1.1, FEED_X + 1.1):
@@ -206,6 +211,24 @@ def rf_feed(R):  # noqa: C901
     for p in R.b.FindFootprintByReference("D101").Pads():
         p.SetLocalClearance(MM(0.15))
     return n
+
+
+def rf_supply(R):
+    """+3V3_RF (E28 TX bursts, ~130 mA): hand-routed and locked on the y > 100 side, away from the magnetometer
+    (datasheet review 2026-12-09: the autorouter had run it along y 90.6, 13.6 mm from U301). J401.1/.2 -> down
+    the harness column -> along y = sy (just below the fence vias beside R102) -> up x =
+    SUPPLY_X beside the E28 -> E28 pin 1 from below. The small taps (U202, C203, C204, TP401) are left to the
+    autorouter; the E28 decoupling caps sit at pin 1."""
+    j1x, j1y = R.xy("J401.1")
+    j2x, j2y = R.xy("J401.2")
+    ex, ey = R.xy("U201.1")
+    r1y = R.xy("R102.1")[1]
+    sy = round(r1y + 0.3 + 0.2 + SUPPLY_W / 2 + 0.2, 2)        # 0.4 mm below the fence vias beside R102, clear of
+                                                              # the J101 (U.FL) keep-out further down
+    sx = SUPPLY_X
+    R.track("+3V3_RF", B, [(j2x, j2y), (j1x, j1y), (j1x, sy), (sx, sy), (sx, ey + 2.2), (ex, ey + 2.2), (ex, ey)],
+            SUPPLY_W)
+    return sy
 
 
 def rf_keepouts(R):
@@ -379,6 +402,7 @@ def main():
     R = pr.Router(b)
     R.zone("GND", IN1, pr.circle(R_BOARD - 0.5), priority=0, name="GND plane", thermal="thermal")
     print("feed fence vias:", rf_feed(R))
+    print("+3V3_RF hand route at y", rf_supply(R))
     rf_keepouts(R)
     sensor_keepouts(R)
     bottom_thermal(R)

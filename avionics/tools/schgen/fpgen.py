@@ -280,13 +280,13 @@ def e28():
 
 def taoglas_patch():
     """Taoglas CGGBP.18.4.A.02 18x18x4 mm GNSS patch (datasheet SPE-14-8-072 rev H, sections 5 and 7.5): 0.9 mm feed pin on
-    the vertical centre line, 1.8 mm from the centre away from the C2 chamfer (chamfer at top-right). PCB: 1.0 mm plated
-    hole, 2.5 mm solder ring on the bottom, 3.5 mm keep-out; top side solid ground under the patch with 3 mm keep-out."""
+    the vertical centre line, 1.8 mm from the centre away from the C2 chamfer (chamfer at top-right). PCB: 1.1 mm plated
+    hole (datasheet 1.0; +0.1 for JLC's -0.08 mm PTH tolerance, review 2026-12-09), 2.5 mm solder ring on the bottom, 3.5 mm keep-out; top side solid ground under the patch with 3 mm keep-out."""
     name = "Antenna_Taoglas_CGGBP.18.4.A.02"
     ds = "https://www.taoglas.com/datasheets/CGGBP.18.4.A.02.pdf"
     fp = _head(name, "Taoglas CGGBP.18.4.A.02 GNSS patch 18x18 mm, pin feed, footprint per datasheet 7.5",
                "GNSS GPS patch antenna Taoglas", 10.2, ds, "through_hole")
-    pad = ["pad", Q("1"), "thru_hole", "circle", ["at", 0, 1.8], ["size", 2.5, 2.5], ["drill", 1.0],
+    pad = ["pad", Q("1"), "thru_hole", "circle", ["at", 0, 1.8], ["size", 2.5, 2.5], ["drill", 1.1],
            ["layers", Q("*.Cu"), Q("*.Mask")], ["remove_unused_layers", "no"], ["clearance", 0.5],
            ["uuid", fuid("fp", name, "feed")]]
     c = 9.0
