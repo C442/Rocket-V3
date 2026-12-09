@@ -145,4 +145,15 @@
 		)
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Buzzer_Huawha_MLT-8530_8.5x8.5mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

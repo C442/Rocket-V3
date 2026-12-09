@@ -230,4 +230,15 @@
 		(uuid "de97e47b-f09f-50b9-84e5-1fba5a9c6bc0")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Ebyte_E28-2G4M20S.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

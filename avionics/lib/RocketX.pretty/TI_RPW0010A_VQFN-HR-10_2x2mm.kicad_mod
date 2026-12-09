@@ -235,4 +235,15 @@
 		(uuid "ae64ca20-d292-555a-b11a-aa3a3d3b2e8f")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TI_RPW0010A_VQFN-HR-10_2x2mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

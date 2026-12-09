@@ -1702,6 +1702,17 @@
 			(uuid "efef736f-34d8-49f9-a87d-403087b20557")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TE_MS5607-02BA03_5x3mm_P1.25mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_1206_3216Metric"
 		(layer "F.Cu")
@@ -3384,6 +3395,17 @@
 			(uuid "317f82ff-dba8-4b64-b021-70de82f8b9c5")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/ADI_LGA-14_3x5mm_P0.8mm_ADXL375.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -5126,6 +5148,17 @@
 			(uuid "2c95a311-c842-4a67-ae8a-711bb6e3ae4c")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Bosch_LGA-10_2x2mm_P0.5mm_BMP581.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -10253,6 +10286,17 @@
 			(uuid "e74eaa89-9159-41ca-88f1-d856346080f3")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TDK_LGA-14_3x2.5mm_P0.5mm_ICM-45686.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "RocketX:Teensy41_Socket_2x24_P2.54mm_W15.24mm"
 		(layer "F.Cu")
@@ -10833,6 +10877,17 @@
 			(uuid "66cb56c3-a9b8-4400-9361-feaf4dcf9565")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Teensy41_Socket_2x24_P2.54mm_W15.24mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -13083,7 +13138,7 @@
 			(uuid "b2307026-dfdb-484c-9393-7b0c3e8915e5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.25mm_Vertical.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13360,6 +13415,17 @@
 			(uuid "60cc66c0-9c5e-4878-b092-6752fe47c96e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Bosch_LGA-16_3x4.5mm_P0.5mm_BMI088.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "F.Cu")
@@ -18920,7 +18986,7 @@
 			(uuid "a40714bd-6098-4bbd-87fb-389e6562f11e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.25mm_Vertical.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19161,7 +19227,7 @@
 			(uuid "e35d0d3b-a6c2-41a0-834e-a29b5878f440")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19666,7 +19732,7 @@
 			(uuid "c12f9734-0b08-4b29-9e8b-e6d4281d9259")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -19907,7 +19973,7 @@
 			(uuid "37ffc114-976a-4a5f-b989-a12f8d989b24")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20627,7 +20693,7 @@
 			(uuid "0b9bfb6a-5160-4548-8d72-1e909dd42559")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.25mm_Vertical.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21000,7 +21066,7 @@
 			(uuid "d0b3d9fe-648b-4b39-9502-519b7886f6e3")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21241,7 +21307,7 @@
 			(uuid "d46f5cc3-bb47-449e-85ad-caae57a329bd")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21746,7 +21812,7 @@
 			(uuid "f60fe967-9e3e-4261-bdcc-1d0f78780136")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22251,7 +22317,7 @@
 			(uuid "03beac23-d5dc-421f-8442-0eeb94124357")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22727,6 +22793,17 @@
 			(uuid "0bf48e9e-2f6a-4bc5-9102-50ef16745d37")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Buzzer_Huawha_MLT-8530_8.5x8.5mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
@@ -23617,7 +23694,7 @@
 			(uuid "b9723ab9-eb18-4a5d-8d60-7977ac99bdaa")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)

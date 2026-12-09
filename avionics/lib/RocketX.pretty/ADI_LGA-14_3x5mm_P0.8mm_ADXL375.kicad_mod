@@ -195,4 +195,15 @@
 		)
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/RocketX.3dshapes/ADI_LGA-14_3x5mm_P0.8mm_ADXL375.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

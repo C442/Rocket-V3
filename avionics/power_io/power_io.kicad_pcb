@@ -1177,7 +1177,7 @@
 			(uuid "a70c9187-5c7f-4e84-86c8-7c1a88286bb0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.25mm_Vertical.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3166,7 +3166,7 @@
 			(uuid "9795f76c-f4ec-44a8-b74b-f528c5d577fa")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -5690,7 +5690,7 @@
 			(uuid "b603c90a-9239-4058-92e2-1f79cd6dcd56")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6480,7 +6480,7 @@
 			(uuid "bf255583-2fd1-46d0-9031-933b0020b441")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8440,7 +8440,7 @@
 			(uuid "241f5e2e-6496-4907-bc15-71b9c49f879d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -9103,7 +9103,7 @@
 			(uuid "67592790-6d3c-4a3f-a204-a6c1af80d839")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_SON.3dshapes/Texas_DPY0002A_0.6x1mm_P0.65mm.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Texas_DPY0002A_0.6x1mm_P0.65mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11021,7 +11021,7 @@
 			(uuid "4e6e3da1-1c8a-4fb9-9569-e141cdfefbd8")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_Coilcraft_XxL4020.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/L_Coilcraft_XxL4020.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11401,7 +11401,7 @@
 			(uuid "44578dc0-c3ab-47f8-bd04-f6e268cf3f9a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_SO.3dshapes/VSSOP-10_3x3mm_P0.5mm.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/VSSOP-10_3x3mm_P0.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12103,7 +12103,7 @@
 			(uuid "4c4c16ce-b6bf-4723-a359-8d1a943469f2")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12998,7 +12998,7 @@
 			(uuid "9039a5a2-7a35-4a66-8f3b-02a97abaca9e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_SON.3dshapes/Texas_DPY0002A_0.6x1mm_P0.65mm.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Texas_DPY0002A_0.6x1mm_P0.65mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13531,6 +13531,17 @@
 			(uuid "47976c6e-efb6-4a9b-81e5-6bc9f4e5f5fb")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TI_RPW0010A_VQFN-HR-10_2x2mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "MountingHole:MountingHole_2.7mm_M2.5"
 		(layer "F.Cu")
@@ -16642,7 +16653,7 @@
 			(uuid "bda82e0c-e84e-4217-974a-b9e831f7c3fa")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -21285,7 +21296,7 @@
 			(uuid "e70094c4-f800-4b46-820d-6ea9e0237ee8")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_JST.3dshapes/JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.25mm_Vertical.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/JST_GH_BM15B-GHS-TBT_1x15-1MP_P1.25mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22451,7 +22462,7 @@
 			(uuid "b1b0c182-a28e-4516-ad1f-906669ee2397")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24101,7 +24112,7 @@
 			(uuid "7d3b147d-8f68-49c5-b86c-9c5e12fe4dc5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24976,7 +24987,7 @@
 			(uuid "78878cf6-df72-4182-822f-468766552151")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -26103,7 +26114,7 @@
 			(uuid "eab0f942-b321-425d-a4e8-7163ae14d384")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Package_SON.3dshapes/Texas_DPY0002A_0.6x1mm_P0.65mm.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Texas_DPY0002A_0.6x1mm_P0.65mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -27269,7 +27280,7 @@
 			(uuid "550f4b0a-349f-446a-9b80-0d4789ad9bcf")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -27501,7 +27512,7 @@
 			(uuid "0da3074a-7208-4d06-bac7-ff2f8ad04b6e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -31381,6 +31392,17 @@
 			(uuid "909aea00-781a-4586-8b4e-e41989f08f0c")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TI_RPW0010A_VQFN-HR-10_2x2mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -32788,7 +32810,7 @@
 			(uuid "e8c72c15-97c3-4672-ad4a-4e4646674e92")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/TestPoint.3dshapes/TestPoint_Keystone_5019_Miniature.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/TestPoint_Keystone_5019_Miniature.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -33030,7 +33052,7 @@
 			(uuid "dde96e54-a1b9-4c78-b925-29e115e50eac")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Fuse_1812_4532Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -33272,7 +33294,7 @@
 			(uuid "be62e3d1-47f4-4260-be94-8f12410535c6")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Fuse_1812_4532Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -33514,7 +33536,7 @@
 			(uuid "54010974-36c9-468e-a061-0218af1c9976")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Fuse_1812_4532Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -35082,7 +35104,7 @@
 			(uuid "fb79576b-8dff-412c-abb1-840df44a6af5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Fuse_1812_4532Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -35324,7 +35346,7 @@
 			(uuid "ee7f56a4-8bc2-446e-aac9-116b3e98ad28")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Fuse_1812_4532Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -35566,7 +35588,7 @@
 			(uuid "8b258ff6-2192-4977-bd76-23e1f5c2c577")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Fuse_1812_4532Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -36132,7 +36154,7 @@
 			(uuid "5f650c87-e54d-44d8-8ebb-1b279c0dd83c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Fuse_1812_4532Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -38630,7 +38652,7 @@
 			(uuid "ea849287-9e0a-4b43-a600-1988f8575df9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Fuse_1812_4532Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -38872,7 +38894,7 @@
 			(uuid "8e98a527-9663-4db0-9b3f-cbaf3a2d42ae")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Fuse_1812_4532Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -40356,7 +40378,7 @@
 			(uuid "bb10eb04-961e-4683-9662-0540393374dd")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Fuse_1812_4532Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -42712,7 +42734,7 @@
 			(uuid "54f8db27-9738-4475-8a71-da29610cf599")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Connector_AMASS.3dshapes/AMASS_XT30UPB-M_1x02_P5.0mm_Vertical.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/AMASS_XT30UPB-M_1x02_P5.0mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -42954,7 +42976,7 @@
 			(uuid "f79643a7-3b11-409d-ba84-c80032ca87ee")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Fuse_1812_4532Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -43520,7 +43542,7 @@
 			(uuid "ae91813a-a747-4839-b0a7-626cffd64234")
 		)
 		(embedded_fonts no)
-		(model "${KICAD9_3DMODEL_DIR}/Fuse.3dshapes/Fuse_1812_4532Metric.step"
+		(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Fuse_1812_4532Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)

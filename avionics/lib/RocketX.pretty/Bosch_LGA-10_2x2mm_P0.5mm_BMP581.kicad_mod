@@ -177,4 +177,15 @@
 		)
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Bosch_LGA-10_2x2mm_P0.5mm_BMP581.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )

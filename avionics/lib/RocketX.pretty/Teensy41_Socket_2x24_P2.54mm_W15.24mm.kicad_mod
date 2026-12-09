@@ -503,4 +503,15 @@
 		(uuid "0a36aef4-377d-547d-889a-d38be58673db")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/RocketX.3dshapes/Teensy41_Socket_2x24_P2.54mm_W15.24mm.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 )
