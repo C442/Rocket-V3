@@ -12,6 +12,8 @@ NS = _uuid.UUID("6d5c8a52-3b8e-4c1f-9a49-2f3a8f0e0001")
 POWER = {
     "GND": "power:GND",
     "VBAT_PROT": "RocketX:VBAT_PROT",
+    "VBAT_SERVO_A": "RocketX:VBAT_SERVO_A",
+    "VBAT_SERVO_B": "RocketX:VBAT_SERVO_B",
     "+5V_LOGIC": "RocketX:+5V_LOGIC",
     "+3V3_EXP": "RocketX:+3V3_EXP",
     "SERVO_A": "RocketX:SERVO_A",
@@ -84,12 +86,14 @@ class Sheet:
         self.items.append(["hierarchical_label", Q(name), ["shape", shape], ["at", x, y, ang],
                            ["fields_autoplaced", "yes"], fnt(justify=just), ["uuid", uid(self.name, "h", name, x, y)]])
 
-    def move_field(self, ref, key, x, y, justify=None):
+    def move_field(self, ref, key, x, y, justify=None, unit=None, hide=False):
         """Re-position a placed symbol's visible field (Reference/Value), drawn horizontal on the sheet.
-        KiCad shows field angles relative to the symbol rotation, so 90/270 symbols need a 90 deg field."""
+        KiCad shows field angles relative to the symbol rotation, so 90/270 symbols need a 90 deg field.
+        unit: pick that unit of a multi-unit symbol (default: the first one placed). hide: hide the field."""
         for it in self.items:
             if it[0] == "symbol" and any(p[0] == "property" and p[1] == Q("Reference") and p[2] == Q(ref)
-                                         for p in it if isinstance(p, list)):
+                                         for p in it if isinstance(p, list)) and \
+                    (unit is None or any(isinstance(p, list) and p[0] == "unit" and p[1] == unit for p in it)):
                 rot = next(p for p in it if isinstance(p, list) and p[0] == "at")[3]
                 for i, p in enumerate(it):
                     if isinstance(p, list) and p[0] == "fields_autoplaced":
@@ -101,6 +105,8 @@ class Sheet:
                             # KiCad keeps the text upright by flipping it: mirror the justification to compensate
                             justify = {"left": "right", "right": "left"}[justify]
                         p[4] = fnt(justify=justify)
+                        if hide:
+                            p.insert(4, ["hide", "yes"])
                 return
         raise KeyError(ref)
 

@@ -34,14 +34,21 @@ def efuse(w, R, x0, ins, refs, vin, out_x_extra, rails):
     xd = x + 5.08                                   # divider column
     XU = xd + 33.02
     xin = XU - 19.05
+    three = refs.get("rbot") is not None            # 3-resistor UV/OV divider, else 2-resistor UV + OVLO to GND
     w.v(refs["rtop"][0], refs["rtop"][1], xd, R, vin, refs["en"], label_side="left")
-    w.v(refs["rmid"][0], refs["rmid"][1], xd, R + 15.24, refs["en"], refs["ov"], label_side="left")
-    w.v(refs["rbot"][0], refs["rbot"][1], xd, R + 30.48, refs["ov"], "GND", label_side="left")
+    w.v(refs["rmid"][0], refs["rmid"][1], xd, R + 15.24, refs["en"], refs["ov"] if three else "GND",
+        label_side="left")
+    if three:
+        w.v(refs["rbot"][0], refs["rbot"][1], xd, R + 30.48, refs["ov"], "GND", label_side="left")
     w.part(refs["u"], refs["upart"], XU, R + 7.62,
-           {"5": vin, "6": refs["out"], "1": refs["en"], "2": refs["ov"], "4": "NC", "3": "NC",
+           {"5": vin, "6": refs["out"], "1": refs["en"], "2": refs["ov"] if three else "~GND", "4": "NC", "3": "NC",
             "7": refs["dvdt"], "10": refs["itmr"], "9": refs["ilm"], "8": "GND"})
     w.path((xd, R + 15.24), (xd + 5.08, R + 15.24), (xd + 5.08, R + 5.08), (xin, R + 5.08))     # EN/UVLO
-    w.path((xd, R + 30.48), (xd + 7.62, R + 30.48), (xd + 7.62, R + 7.62), (xin, R + 7.62))     # OVLO
+    if three:
+        w.path((xd, R + 30.48), (xd + 7.62, R + 30.48), (xd + 7.62, R + 7.62), (xin, R + 7.62))  # OVLO
+    else:
+        w.path((xin, R + 7.62), (xin - 2.54, R + 7.62), (xin - 2.54, R + 12.7))                  # OVLO = GND (on)
+        w.gnd(xin - 2.54, R + 12.7, text=False)
     J = R + 31.75                                   # jog row under the IC
     yb = R + 24.13                                  # bottom pin stub ends
     w.path((XU - 7.62, yb), (XU - 7.62, J), (XU - 15.24, J))                                    # DVDT
@@ -218,7 +225,8 @@ def power_input():
 
 # ------------------------------------------------------------------ sheet 2
 def logic_power():
-    s = Sheet("logic_power", "Logic power: +5V_LOGIC (TPS62163) and +3V3_EXP (TLV75533)", page=3,
+    s = Sheet("logic_power", "Power distribution: +5V_LOGIC, +3V3_EXP, servo rail eFuses",
+              page=3,
               comments=(BOARD, "Sheet 2/6: logic_power"))
     w = W(s)
     f = Flow(s, 20, 25, 400)
@@ -271,14 +279,42 @@ def logic_power():
         "  Exposed pad (pin 9) to AGND/GND plane.\n"
         "- TLV75533: VIN 1.45-5.5 V, CIN >= 1 uF, COUT 1 uF (>= 0.47 uF effective). +3V3_EXP also powers on-board 3.3 V\n"
         "  logic (INA237, 74LVC2G08, TCAN1044 VIO, pull-ups, arming loop). Expansion port gets it through PTC F504.\n"
-        "- Budget: +5V_LOGIC 1 A = core stack (2 pins) + CAN 5 V (0.5 A PTC) + EXP 5 V (0.5 A PTC) + LDO.")
+        "- Budget: +5V_LOGIC 1 A = core stack (2 pins) + CAN 5 V (0.5 A PTC) + EXP 5 V (0.5 A PTC) + LDO.\n"
+        "- Servo rail eFuses U203 (rail A) / U204 (rail B), TPS259470ARPWR, auto-retry: VBAT_PROT -> VBAT_SERVO_A / _B, each\n"
+        "  feeds only its own TPS62130. Logic (+5V_LOGIC buck, expansion VBAT) stays on VBAT_PROT, so a servo stall or a\n"
+        "  servo-side short trips only that rail's eFuse, never the battery eFuse U101: the flight computer and the other\n"
+        "  servo rail keep running, the tripped rail retries after 110 ms (fins on rail A cannot take down the ejector on B).\n"
+        "  I_LIM: 1.65k -> 3334/1650 = 2.02 A per rail (fast trip 2x). 2 x 2.02 A + logic (<= 1.2 A from 2S) = 5.24 A\n"
+        "  < 5.52 A battery limit, so the battery eFuse never trips first. 4x SG90 stalled = ~1.7 A from 3S (2S: up to 2.5 A,\n"
+        "  the rail then limits and retries; use 3S for actuated flights).\n"
+        "  EN/UVLO 100k / 22.1k: on at V_IN = 1.20 x 122.1/22.1 = 6.63 V, off at 1.09 x 5.525 = 6.02 V (the servos drop out\n"
+        "  before the 5.03 V logic cut-off on a flat 2S pack). EN pin max 6.5 V: 14.4 V in -> 2.6 V. OVLO tied to GND (the\n"
+        "  upstream eFuses already lock out over-voltage). ITIMER 2.2 nF ~1.8 ms, DVDT 1 nF -> 2 V/ms into ~20 uF.\n"
+        "  On pad power alone the 2 A pad eFuse U102 still feeds both domains: keep servo tests on the battery.")
     # ---------------- Ben's block layout
     s.drop_texts(keep=("DESIGN NOTES",))
-    s.move((150, 45, 175, 56, 74.93, 97.79),          # +5V_LOGIC power flag into the notes box
-           (15, 20, 149.9, 140, 63.5, 53.34))         # both converters
-    s.box(78.74, 68.58, 210.82, 134.62, "5V Buck Converter for logic")
-    s.box(78.74, 139.7, 210.82, 205.74, "3V3 LDO for local logic and expansion port")
-    s.notes_box(220.98, 104.14, 353.06, 170.18, "Design notes + Power flags", body_dy=12.7)
+    s.move((150, 45, 175, 56, 74.93, 170.18),         # +5V_LOGIC power flag into the notes box
+           (15, 20, 149.9, 140, 63.5, 0))             # both converters
+    # ---------------- servo rail eFuses U203 / U204: VBAT_PROT -> VBAT_SERVO_A / _B (final coordinates, right column)
+    for X, R, u, rs, cs in (("A", 30.48, "U203", ("R201", "R202", "R203"), ("C208", "C209", "C210")),
+                            ("B", 101.6, "U204", ("R204", "R205", "R206"), ("C211", "C212", "C213"))):
+        w.pwr("VBAT_PROT", 228.6, R)
+        out, xin = efuse(w, R, 233.68, [(cs[0], P.C("1u25"), {})],
+                         {"u": u, "upart": P.TPS25947(), "rtop": (rs[0], P.R("100k")), "rmid": (rs[1], P.R("22.1k")),
+                          "rbot": None, "rilm": (rs[2], P.R("1.65k")), "citmr": (cs[1], P.C("2n2")),
+                          "cdvdt": (cs[2], P.C("1nb")), "en": "SRV%s_EN" % X, "ov": None, "dvdt": "SRV%s_DVDT" % X,
+                          "itmr": "SRV%s_ITMR" % X, "ilm": "SRV%s_ILM" % X, "out": "~VBAT_SERVO_" + X},
+                         "~VBAT_PROT", 0, None)
+        w.path((228.6, R), (xin, R))
+        w.path(out, (out[0] + 15.24, R))
+        w.pwr("VBAT_SERVO_" + X, out[0] + 15.24, R)
+    s.pwr_flag("VBAT_SERVO_A", 269.24, 220.98, gap=12.7)
+    s.pwr_flag("VBAT_SERVO_B", 309.88, 220.98, gap=12.7)
+    s.box(78.74, 15.24, 210.82, 81.28, "5V Buck Converter for logic")
+    s.box(78.74, 86.36, 210.82, 152.4, "3V3 LDO for local logic and expansion port")
+    s.box(220.98, 15.24, 353.06, 81.28, "Servo rail A eFuse (2 A): VBAT_PROT -> VBAT_SERVO_A")
+    s.box(220.98, 86.36, 353.06, 152.4, "Servo rail B eFuse (2 A): VBAT_PROT -> VBAT_SERVO_B")
+    s.notes_box(78.74, 157.48, 353.06, 228.6, "Design notes + Power flags", body_dy=7.62)
     return s
 
 
@@ -307,16 +343,16 @@ def servo_power():
         s.text("SERVO_%s 3 A buck (TPS62130, 6.0 V)" % X, 20, y0, 2.0, True)
         XU, YU = 88.9, y0 + 45.72
         e = w.part("U%d" % (301 + i), P.TPS62130(), XU, YU,
-                   {"10": "~VBAT_PROT", "11": "~VBAT_PROT", "12": "~VBAT_PROT", "13": "EN_" + X, "9": "SS_" + X,
+                   {"10": "~VBAT_SERVO_" + X, "11": "~VBAT_SERVO_" + X, "12": "~VBAT_SERVO_" + X, "13": "EN_" + X, "9": "SS_" + X,
                     "8": "~GND", "7": "~GND", "6": "GND", "15": "GND", "16": "GND", "17": "GND",
                     "1": "SW_" + X, "2": "SW_" + X, "3": "SW_" + X, "14": "SERVO_" + X, "4": "^PG_SERVO", "5": "FB_" + X})
-        # input: VIN on top, rail to the upper left with the input caps, VBAT_PROT symbol up
+        # input: VIN on top, rail to the upper left with the input caps, VBAT_SERVO_x symbol up
         yr = YU - 30.48
         vin = e["10"]
         w.path(vin, (vin[0], yr), (XU - 40.64, yr))
-        w.pwr("VBAT_PROT", XU - 40.64, yr)
+        w.pwr("VBAT_SERVO_" + X, XU - 40.64, yr)
         w.caps(XU - 33.02, yr, [("C%d" % (n + 1), P.C("10u25")), ("C%d" % (n + 2), P.C("10u25")),
-                                ("C%d" % (n + 3), P.C("100n"))], "VBAT_PROT")
+                                ("C%d" % (n + 3), P.C("100n"))], "VBAT_SERVO_" + X)
         # left pins: EN label, SS cap, DEF + FSW to GND
         en = e["13"]
         w.path(en, (en[0] - 12.7, en[1]))
@@ -396,14 +432,19 @@ def servo_power():
         "  L301/L302 2.2 uH (datasheet standard 2.2 uH + 22 uF; Isat >= 4 A required). COUT 3x 22 uF 16 V per rail (~8 uF each at 6 V).\n"
         "- 2S headroom: at 3 A the buck drops ~0.35 V (high-side FET + DCR), so 6.0 V holds down to ~6.4 V in; below that it runs at\n"
         "  100 % duty and the servos get VBAT - 0.35 V. 3S always gives a clean 6.0 V.\n"
+        "- Each buck has its own eFuse (U203 -> VBAT_SERVO_A, U204 -> VBAT_SERVO_B, I_LIM 2.02 A, logic_power sheet):\n"
+        "  a servo stall or a fault on one rail trips only that rail's eFuse (auto-retry), never the 5.52 A battery\n"
+        "  eFuse, so +5V_LOGIC, the flight computer and the other servo rail keep running.\n"
         "- Budget: 6 V x 3 A = 18 W per rail. 3S: ~1.6 A battery current per rail. 2S at 6.5 V: ~3.1 A per rail, so both rails at\n"
-        "  full load plus logic exceed the 5.5 A battery eFuse limit (it trips). Fine for normal servo duty; mind it with 2S + strong servos.\n"
+        "  full load exceed the 2.02 A rail eFuse (it limits, then retries). 4x SG90 stalled ~2.8 A at 6 V = ~1.7 A from 3S.\n"
         "- PG of both bucks wired-AND on PG_SERVO (open drain, 100k to +3V3_EXP): high only when both rails in regulation.\n"
         "  (Stack connectors have no room for separate PG_A/PG_B.)\n"
         "- ARM logic: J301 pin 1 = GND, pin 2 = ARM_SENSE -> 1k R324 -> ARM_STATUS with 10k R325 pull-up to +3V3_EXP.\n"
         "  RBF shorting plug inserted = ARM_STATUS low (0.3 V) = SAFE; plug pulled = high = ARMED (74LVC2G08 / TCA9535 P05).\n"
         "  Harness unplugged also reads ARMED: the servo rails still need SERVO_EN_A/B from the MCU.\n"
-        "  SERVO_EN_A/B have 100k pull-downs: MCU in reset = rails off. 74LVC2G08 inputs are 5.5 V tolerant.")
+        "  SERVO_EN_A/B have 100k pull-downs: MCU in reset or harness unplugged = rails off. 74LVC2G08 inputs are 5.5 V tolerant.\n"
+        "  On the core board SERVO_EN_x = TCA9535 request AND a watchdog one-shot kicked by Teensy pin 32 (SERVO_HB):\n"
+        "  a hung MCU or stuck I2C bus drops both rails within ~100 ms, independent of I2C.")
     # ---------------- Ben's block layout
     s.drop_texts(keep=("DESIGN NOTES",))
     s.move((25, 28, 182, 100, -11.43, -1.27),          # buck A
@@ -778,10 +819,11 @@ def root(children):
         "\n"
         "RAILS\n"
         "  VBAT_PROT  6.0-12.6 V  eFuse ORed battery (5.5 A) / pad (2 A), UV on 5.54 V / off 5.03 V, OV 14.36 V\n"
+        "  VBAT_SERVO_A/B         per-rail servo eFuses U203/U204 (2.0 A each) from VBAT_PROT -> servo bucks only\n"
         "  +5V_LOGIC  5.0 V 1 A   TPS62163 -> core stack, CAN, expansion\n"
         "  +3V3_EXP   3.3 V 0.5 A TLV75533 -> expansion port + local 3.3 V logic\n"
-        "  SERVO_A    6.0 V 3 A     TPS62130 -> CH1-4, enable = SERVO_EN_A AND ARM\n"
-        "  SERVO_B    6.0 V 3 A     TPS62130 -> CH5-8, enable = SERVO_EN_B AND ARM\n"
+        "  SERVO_A    6.0 V 3 A     TPS62130 -> CH1-4, enable = SERVO_EN_A AND ARM (SERVO_EN = MCU AND watchdog)\n"
+        "  SERVO_B    6.0 V 3 A     TPS62130 -> CH5-8, enable = SERVO_EN_B AND ARM (SERVO_EN = MCU AND watchdog)\n"
         "\n"
         "PROTECTION: every external connector: PTC on power pins (battery/pad: eFuse), TVS/ESD on every\n"
         "non-GND pin (>= +-8 kV contact), series R on signals. Parts on VBAT nets rated >= 17 V.\n"

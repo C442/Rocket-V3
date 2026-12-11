@@ -95,7 +95,7 @@ def custom_symbols():
           left=[("1", "TXD", "input"), ("4", "RXD", "output"), None, ("8", "STB", "input")],
           right=[("7", "CANH", "bidirectional"), None, ("6", "CANL", "bidirectional"), None],
           top=[("3", "VCC", "power_in"), ("5", "VIO", "power_in")], bottom=[("2", "GND", "power_in")], width=15.24),
-        S("ESD2CAN24DBZ", "D", props(esd, "ESD TVS CAN"),
+        S("ESD2CAN24DBZ", "D", dict(props(esd, "ESD TVS CAN"), Value=esd["mpn"]),
           left=[("1", "IO1", "passive"), ("2", "IO2", "passive")], bottom=[("3", "GND", "passive")], width=7.62),
         S("TPD1E10B06DPY", "D", props(tpd1, "ESD TVS bidirectional"),
           left=[("1", "IO", "passive")], bottom=[("2", "IO(GND)", "passive")], width=7.62),

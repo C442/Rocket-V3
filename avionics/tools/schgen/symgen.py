@@ -79,7 +79,8 @@ def box_symbol(name, ref, props, left=(), right=(), top=(), bottom=(), width=15.
         add("B", i, e, len(bottom))
     p = [["symbol", Q(name), ["exclude_from_sim", "no"], ["in_bom", "yes"], ["on_board", "yes"],
           _prop("Reference", ref, -width / 2, top_y + (3.81 if top else 1.27), hide=False, justify="left bottom"),
-          _prop("Value", name, -width / 2, top_y + (6.35 if top else 3.81), hide=False, justify="left bottom")]]
+          _prop("Value", props.get("Value", name), -width / 2, top_y + (6.35 if top else 3.81), hide=False,
+                justify="left bottom")]]
     s = p[0]
     for k in ("Footprint", "Datasheet", "Description", "Manufacturer", "MPN", "LCSC"):
         s.append(_prop(k, props.get(k, "")))
@@ -93,7 +94,7 @@ def box_symbol(name, ref, props, left=(), right=(), top=(), bottom=(), width=15.
     return s
 
 
-POWER_NETS = ("VBAT_PROT", "+5V_LOGIC", "+3V3_EXP", "SERVO_A", "SERVO_B",          # power_io
+POWER_NETS = ("VBAT_PROT", "VBAT_SERVO_A", "VBAT_SERVO_B", "+5V_LOGIC", "+3V3_EXP", "SERVO_A", "SERVO_B",          # power_io
               "TEENSY_VIN", "VUSB", "+3V3_MCU", "+3V3_SENS", "+3V3_RF")          # core
 
 

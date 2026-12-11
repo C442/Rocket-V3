@@ -2161,7 +2161,7 @@
 					)
 				)
 			)
-			(property "Value" "INA237"
+			(property "Value" "INA228"
 				(at 3.81 11.43 0)
 				(effects
 					(font

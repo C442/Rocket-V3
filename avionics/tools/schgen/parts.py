@@ -33,6 +33,7 @@ LCSC = {
     "LTST-C193TBKT-5A": "C125103",
     "LTST-C193KSKT-5A": "C160477",
     "SN74LVC2G08DCUR": "C91875",
+    "SN74LVC1G123DCUR": "C352969",
     "TCAN1044AVDRQ1": "C3234993",
     "TLV75533PDBVR": "C404027",
     "TPD1E10B06DPYR": "C48260",
@@ -145,6 +146,8 @@ R_AC = {"1.5M", "536k"}
 
 # 2026-12-09 parts order (Ben): plain values bought as UNI-ROYAL JLC Basic (RB), 255k as Vishay (Yageo backordered)
 R_VISHAY = {"255k": "CRCW0402255KFKED"}
+# extra UNI-ROYAL 1 % values bought at LCSC (none at the moment)
+R_UNIROYAL = {}
 
 
 def R(val, size="0402", note=""):
@@ -156,6 +159,10 @@ def R(val, size="0402", note=""):
     if size == "0402" and val in R_VISHAY:
         return _fin(P("Device:R", val, "Resistor_SMD:R_0402_1005Metric", "https://www.vishay.com/docs/20035/dcrcwe3.pdf",
                       "Resistor %s 1%% 1/16 W 0402 thick film%s" % (val, (", " + note) if note else ""), "Vishay Dale", R_VISHAY[val]))
+    if size == "0402" and val in R_UNIROYAL:
+        mpn, LCSC[mpn] = R_UNIROYAL[val]
+        return _fin(P("Device:R", val, "Resistor_SMD:R_0402_1005Metric", UNIROYAL_DS,
+                      "Resistor %s 1%% 1/16 W 0402 thick film%s" % (val, (", " + note) if note else ""), "UNI-ROYAL", mpn))
     code = _yageo_code(val)
     mpn = ("AC%sFR-07%s" if (size == "0402" and val in R_AC) else "RC%sFR-07%s") % (size, code)
     fp = {"0402": "Resistor_SMD:R_0402_1005Metric", "0603": "Resistor_SMD:R_0603_1608Metric",
@@ -336,6 +343,12 @@ def TPS62130():
 def TLV75533():
     return _fin(P("Regulator_Linear:TLV75533PDBV", "TLV75533PDBVR", "Package_TO_SOT_SMD:SOT-23-5", TI % "tlv755p",
                   "LDO 3.3 V 500 mA, SOT-23-5", "Texas Instruments", "TLV75533PDBVR"))
+
+
+def LVC1G123():
+    return _fin(P("74xGxx:74LVC1G123", "SN74LVC1G123DCUR", "Package_SO:VSSOP-8_2.3x2mm_P0.5mm", TI % "sn74lvc1g123",
+                  "Retriggerable monostable multivibrator, Schmitt inputs, power-up reset, VSSOP-8",
+                  "Texas Instruments", "SN74LVC1G123DCUR"))
 
 
 def LVC2G08():

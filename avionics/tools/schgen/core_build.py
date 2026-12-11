@@ -63,7 +63,7 @@ PINMAP = {
     29: ("PWM8", "servo CH8, FlexPWM3.1"),
     30: ("CAN_RX", "CAN3 CRX3"),
     31: ("CAN_TX", "CAN3 CTX3"),
-    32: ("LOOP_TIME", "loop-time test output"),
+    32: ("SERVO_HB", "servo watchdog heartbeat: toggle once per main loop (U104); loop-time TP"),
     33: ("ICM_INT1", "ICM-45686 INT1 (data ready)"),
     34: ("BMI_ACC_CS", "SPI1 CS BMI088 accel"),
     35: ("BMI_GYR_CS", "SPI1 CS BMI088 gyro"),
@@ -76,8 +76,8 @@ PINMAP = {
 }
 # TCA9535 port -> (net, direction, note)
 IOX = {
-    "P00": ("SERVO_EN_A", "out", "servo rail A enable (power board 100k pull-down)"),
-    "P01": ("SERVO_EN_B", "out", "servo rail B enable (power board 100k pull-down)"),
+    "P00": ("SERVO_REQ_A", "out", "servo rail A request (AND watchdog -> SERVO_EN_A), 100k pull-down"),
+    "P01": ("SERVO_REQ_B", "out", "servo rail B request (AND watchdog -> SERVO_EN_B), 100k pull-down"),
     "P02": ("RADIO_RST", "out", "radio NRESET (10k pull-up)"),
     "P03": ("LED_LOG_N", "out", "logging LED, active low"),
     "P04": ("PG_SERVO", "in", "servo rails power good"),
@@ -132,7 +132,9 @@ def teensy_mcu():
     pinno = {"P%d%d" % (a, b): str((4 + b) if a == 0 else (13 + b)) for a in (0, 1) for b in range(8)}
     for port, num in pinno.items():
         io[num] = ("^" + IOX[port][0]) if port in IOX else "NC"
+    io["4"], io["5"] = "~SERVO_REQ_A", "~SERVO_REQ_B"           # P00/P01 -> watchdog AND (drawn after the move)
     u = w.part("U103", P.TCA9535(), XU, YU, io)
+    req_ends = (u["4"], u["5"])
     # VCC up to the rail, 100n right at the pin
     w.rail_cap("C101", P.C("100n"), u["24"], "+3V3_MCU", up=20.32)
     # address pins A2..A0 to GND (0x20)
@@ -183,8 +185,17 @@ def teensy_mcu():
         "- Pin 13 (SPI0 SCK) drives the on-module LED through a buffer; the LED flickers with SPI0 traffic.\n"
         "- GNSS PPS on pin 22 = PJRC FreqMeasure input for Teensy 4.x (pin 23 then has no analogWrite; it is a GPIO here).\n"
         "- Servo PWM pins: 2,3 (FlexPWM4.2), 4 (2.0), 5 (2.1), 6,9 (2.2), 28,29 (3.1); buzzer on 37 (FlexPWM2.3, own submodule).\n"
-        "- TCA9535: SERVO_EN_A/B stay low (power-board pull-downs) until firmware sets the ports as outputs;\n"
-        "  the hardware ARM loop still gates both rails. I2C pull-ups 4.7k here (power board pull-ups DNP).",
+        "- TCA9535 P00/P01 = SERVO_REQ_A/B (100k pull-downs R105/R106: low until firmware sets the ports as outputs).\n"
+        "  The servo rails need SERVO_REQ_x AND the watchdog one-shot U104 AND the hardware ARM loop (power board).\n"
+        "- Servo watchdog (U104 SN74LVC1G123 + U105 74LVC2G08): every rising edge on SERVO_HB (pin 32) retriggers the one-shot;\n"
+        "  Q stays high for t_w = R104 x C102 = 100k x 1 uF ~ 100 ms (TI: t_w ~ K x Rext x Cext, K ~ 1; X5R bias -> ~90 ms).\n"
+        "  Firmware toggles SERVO_HB once per main-loop pass (never from a timer ISR or a PWM peripheral, which keep running\n"
+        "  when the main loop hangs). Hang, reset, brown-out or a stuck I2C bus (firmware stops toggling) -> Q low within\n"
+        "  ~100 ms -> SERVO_EN_A/B low -> both servo rails off and they STAY off (no pulsing) until the heartbeat restarts.\n"
+        "  Deliberate fast kill: stop toggling. U104 has a glitch-free power-up reset (Q low at boot); A tied low, B =\n"
+        "  rising-edge trigger (Schmitt input), CLR tied high. SERVO_HB 100k pull-down R107: Teensy pin Hi-Z = no edges.\n"
+        "  The loop-time scope point (TP508) stays on SERVO_HB: its period = 2 x loop time.\n"
+        "- I2C pull-ups 4.7k here (power board pull-ups DNP).",
         page_w=594, page_h=420)
     # ---------------- block layout (Ben's box style)
     s.drop_texts(keep=("DESIGN NOTES", "TEENSY 4.1 PIN MAP", "22: ", "TCA9535 PORT MAP"))
@@ -194,6 +205,60 @@ def teensy_mcu():
     s.box(15.24, 139.7, 365.76, 170.18, "BOM-only items (no footprint of their own) + clamp-strap holes")
     s.box(15.24, 175.26, 365.76, 246.38, "Pin maps: Teensy 4.1 and TCA9535")
     s.notes_box(370.84, 15.24, 576.58, 134.62, "Design notes")
+    # ---------------- TCA9535 P00/P01: 100k pull-downs + labels into the watchdog AND (drawn in final coordinates)
+    dx, dy = 167.64, -129.54                         # the TCA block moved with the region above
+    (xa, ya), (xb, yb) = [(x + dx, y + dy) for x, y in req_ends]
+    xpb, xpa = xa + 22.86, xa + 33.02                # pull-downs right of the hlabel column, P01 first (no crossings)
+    w.path((xb, yb), (xpb, yb))
+    w.v("R106", P.RB("100k"), xpb, yb, "~SERVO_REQ_B", "GND")
+    w.label("SERVO_REQ_B", xb + 1.27, yb)
+    w.path((xa, ya), (xpa, ya))
+    w.v("R105", P.RB("100k"), xpa, ya, "~SERVO_REQ_A", "GND")
+    w.label("SERVO_REQ_A", xa + 1.27, ya)
+    # ---------------- servo watchdog: SERVO_HB -> retriggerable one-shot U104 -> AND with SERVO_REQ_x (U105)
+    XW, YW = 431.8, 195.58
+    e = w.part("U104", P.LVC1G123(), XW, YW, {"7": "~WDOG_RC", "6": "~WDOG_C", "1": "~GND", "2": "~SERVO_HB",
+                                               "3": "~+3V3_MCU", "5": "~WDOG_OK"})
+    x0 = e["7"][0]
+    y7, y6 = e["7"][1], e["6"][1]
+    yn = y6 - 15.24
+    w.path(e["7"], (x0 - 2.54, y7), (x0 - 2.54, yn))                       # Rext/Cext node up to R104
+    w.pullup("R104", P.RB("100k"), x0 - 2.54, yn, "+3V3_MCU", "~WDOG_RC")
+    w.v("C102", P.C("1u25b"), x0 - 7.62, yn, "~WDOG_RC", "~WDOG_C", label_side="left")
+    w.path((x0 - 7.62, yn), (x0 - 2.54, yn))
+    w.path(e["6"], (x0 - 7.62, y6))
+    a = e["1"]                                                               # A (active-low trigger) tied low
+    w.path(a, (x0 - 10.16, a[1]), (x0 - 10.16, a[1] + 5.08))
+    w.gnd(x0 - 10.16, a[1] + 5.08, text=False)
+    b = e["2"]                                                               # B = SERVO_HB, rising edge
+    yh = b[1] + 10.16
+    w.path(b, (x0 - 2.54, b[1]), (x0 - 2.54, yh), (x0 - 25.4, yh))
+    w.v("R107", P.RB("100k"), x0 - 17.78, yh, "~SERVO_HB", "GND")
+    w.hlabel("SERVO_HB", x0 - 25.4, yh, "input", right=False)
+    c = e["3"]                                                               # CLR tied high
+    w.path(c, (c[0] + 10.16, c[1]))
+    w.pwr("+3V3_MCU", c[0] + 10.16, c[1])
+    q = e["5"]
+    xq = q[0] + 5.08
+    XG = 495.3
+    for k, (X, pr, pq, po, yy) in enumerate((("A", "1", "2", "7", YW - 5.08), ("B", "5", "6", "3", YW + 15.24))):
+        g = w.part("U105", P.LVC2G08(), XG, yy, {pr: "=SERVO_REQ_" + X, pq: "~WDOG_OK", po: "^SERVO_EN_%s:out" % X},
+                   unit=k + 1)
+        w.path((xq, g[pq][1]), g[pq])
+        if k == 0:
+            w.path(q, (xq, q[1]), (xq, g[pq][1]))
+        else:
+            w.path((xq, ylast), (xq, g[pq][1]))
+        ylast = g[pq][1]
+        s.move_field("U105", "Reference", XG - 5.08, yy - 7.62, "left", unit=k + 1)
+        s.move_field("U105", "Value", XG - 5.08, yy + 8.89, "left", unit=k + 1, hide=(k == 0))
+    for ref, part, unit, xx, yy, vcc, cref in (("U105", P.LVC2G08(), 3, 520.7, 167.64, "8", "C104"),
+                                               ("U104", P.LVC1G123(), 2, 548.64, 170.18, "8", "C103")):
+        p = w.part(ref, part, xx, yy, {vcc: "~+3V3_MCU", "4": "GND"}, unit=unit)
+        w.rail_cap(cref, P.C("100nb"), p[vcc], "+3V3_MCU", up=5.08)
+        s.move_field(ref, "Reference", xx - 6.35, yy, "right", unit=unit)
+        s.move_field(ref, "Value", xx - 6.35, yy + 2.54, "right", unit=unit, hide=True)
+    s.box(370.84, 139.7, 576.58, 246.38, "Servo watchdog + hardware kill: SERVO_EN_x = SERVO_REQ_x AND one-shot(SERVO_HB)")
     return s
 
 
@@ -390,14 +455,14 @@ def ui_debug():
         s.move_field("TP%d" % n, "Value", x + 2.54, 223.52, "left")
         n += 1
         x += 22.86
-    for net in ("GND", "GND", "LOOP_TIME"):
+    for net in ("GND", "GND", "SERVO_HB"):
         e = w.part("TP%d" % n, P.TP(), x, 218.44, {"1": "GND" if net == "GND" else "~^" + net}, value=net)
         s.move_field("TP%d" % n, "Reference", x + 2.54, 215.9, "left")
         s.move_field("TP%d" % n, "Value", x + 2.54, 218.44, "left")
         if net != "GND":
             ex, ey = e["1"]
             w.path((ex, ey), (ex, ey + 2.54), (ex + 5.08, ey + 2.54))
-            w.hlabel(net, ex + 5.08, ey + 2.54, "output")
+            w.hlabel(net, ex + 5.08, ey + 2.54, "input")
         n += 1
         x += 15.24
     x, y = 25.4, 238.76
