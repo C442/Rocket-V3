@@ -285,9 +285,10 @@ def logic_power():
         "  servo-side short trips only that rail's eFuse, never the battery eFuse U101: the flight computer and the other\n"
         "  servo rail keep running, the tripped rail retries after 110 ms (fins on rail A cannot take down the ejector on B).\n"
         "  I_LIM rail A (4 fins): R203 1.65k -> 3334/1650 = 2.02 A. Rail B (ejector, 1 SG90): R206 3.3k -> 1.01 A (fast trip 2x).\n"
-        "  Budget: 2.02 A + 1.01 A + logic (<= 1.2 A from 2S) + expansion VBAT PTC (1.1 A hold) = 5.33 A < 5.52 A battery\n"
-        "  limit, so the battery eFuse never trips first. 4x SG90 stalled = ~1.7 A from 3S (2S: up to 2.5 A, the rail then\n"
-        "  limits and retries). Servo flights on 3S only.\n"
+        "  Budget, worst case (TI I_LIM tolerance 10 percent: rail A max 2.20 A, rail B max 1.15 A, battery eFuse min ~5.0 A) on 3S:\n"
+        "  2.20 + 1.15 + logic ~0.5 + expansion VBAT PTC 0.5 A hold (F502) = 4.35 A < ~5.0 A (nominal 2.02 + 1.01 + 1.2 from 2S\n"
+        "  + 0.5 = 4.73 A < 5.52 A). The eFuses regulate at I_LIM (active current limit), so a rail limits before the battery.\n"
+        "  4x SG90 stalled = ~1.7 A from 3S (2S: up to 2.5 A, the rail then limits and retries). Servo flights on 3S only.\n"
         "  EN/UVLO 100k / 22.1k: on at V_IN = 1.20 x 122.1/22.1 = 6.63 V, off at 1.09 x 5.525 = 6.02 V (the servos drop out\n"
         "  before the 5.03 V logic cut-off on a flat 2S pack). EN pin max 6.5 V: 14.4 V in -> 2.6 V. OVLO tied to GND (the\n"
         "  upstream eFuses already lock out over-voltage). ITIMER 2.2 nF ~1.8 ms, DVDT 1 nF -> 2 V/ms into ~20 uF.\n"
@@ -620,7 +621,7 @@ def can_expansion():
             w.path((x0, Y(k)), (xk, Y(k)), (xk, py), (px, py))
 
     # power pins: rail symbol -> PTC -> TVS/ESD to GND -> pin (staircase so nothing hangs across a lower row)
-    for k, ref, ptc, rail, dref, dpart, x0 in ((1, "F502", "110/24X", "VBAT_PROT", "D502", P.TVS("SMF15A"), 205.74),
+    for k, ref, ptc, rail, dref, dpart, x0 in ((1, "F502", "L050/30", "VBAT_PROT", "D502", P.TVS("SMF15A"), 205.74),
                                                (2, "F503", "050", "+5V_LOGIC", "D503", P.TVS("SMF5.0A"), 241.3),
                                                (3, "F504", "050", "+3V3_EXP", "D504", None, 276.86)):
         net = jn[str(k)]
@@ -690,7 +691,8 @@ def can_expansion():
         "- ESD2CANFD24DBZRQ1 (+-24 V working) on CANH/CANL. CAN +5V through 0.5 A PTC + SMF5.0A.\n"
         "- Expansion connector: BM14B-GHS-TBT (14 pins) instead of 12: the required list is 14 signals\n"
         "  (VBAT, +5V, +3V3, 2x GND, SDA, SCL, TX, RX, SCK, MOSI, MISO, CS, INT).\n"
-        "- EXP VBAT via MF-MSMF110/24X-2 (24 V): MF-MSMF110/16X is only 16 V, below the 17 V VBAT rating rule.\n"
+        "- EXP VBAT via Littelfuse 1812L050/30PR (0.5 A hold / 1.0 A trip, 30 V >= 17 V VBAT rating rule). Rev B review:\n"
+        "  lowered from 1.1 A so the worst-case servo + logic + expansion load stays under the battery eFuse minimum.\n"
         "  Its I_max is 20 A; the battery eFuse limits fault current to ~5.5 A (fast trip 11 A).\n"
         "- 100R series on UART/SPI/INT, I2C direct. I2C pull-ups R512/R513 DNP (core board provides them).\n"
         "- UART_TX/UART_RX are shared with the pad umbilical (power_input). R505 (expansion RX) DNP by default to avoid two\n"

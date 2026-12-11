@@ -241,7 +241,14 @@ def SHUNT():
                   "Current shunt 10 mOhm 1% 1 W 1206 power metal strip (Kelvin-route sense lines)", "Vishay Dale", "WSLP1206R0100FEA"))
 
 
+LITTELFUSE_1812L = "https://www.littelfuse.com/products/polyswitch-resettable-ptcs/surface-mount/1812l/1812l050_30.aspx"
+
+
 def PTC(kind):
+    if kind == "L050/30":   # rev B review 2026-12-11: expansion VBAT limited to 0.5 A hold (battery eFuse budget)
+        LCSC["1812L050/30PR"] = "C151168"
+        return _fin(P("Device:Polyfuse", "1812L050/30", "Fuse:Fuse_1812_4532Metric", LITTELFUSE_1812L,
+                      "PTC resettable fuse 0.5 A hold / 1.0 A trip, 30 V, 1812", "Littelfuse", "1812L050/30PR"))
     d = {
         "110/16X": ("MF-MSMF110/16X-2", "PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812"),
         "110/24X": ("MF-MSMF110/24X-2", "PTC resettable fuse 1.1 A hold / 2.2 A trip, 24 V (Imax 20 A), 1812"),

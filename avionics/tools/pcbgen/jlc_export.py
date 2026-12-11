@@ -67,6 +67,7 @@ SOURCING = {
 DISTRIBUTORS = {
     "MF-MSMF110/16-2": ("652-MF-MSMF110/16-2", "MF-MSMF110/16-2CT-ND", "NRND; stock at all three"),
     "MF-MSMF110/24X-2": ("652-MF-MSMF110/24X-2", "MF-MSMF110/24X-2CT-ND", "active, in stock"),
+    "1812L050/30PR": ("576-1812L050/30PR", "search 1812L050/30PR", "active (LCSC C151168)"),
     "MF-MSMF050-2": ("652-MF-MSMF050-2", "MF-MSMF050-2CT-ND", "NRND; in stock"),
     "SMF15CA": ("576-SMF15CA", "18-SMF15CACT-ND", "in stock; buy the Littelfuse part"),
     "SMF15A": ("576-SMF15A", "F5817CT-ND", "0 stock at Mouser/DigiKey (Mouser 576-SMF15A-T13 in stock); use LCSC"),

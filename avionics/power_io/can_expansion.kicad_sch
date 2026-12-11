@@ -6284,7 +6284,7 @@
 				)
 			)
 		)
-		(property "Value" "MF-MSMF110/24X"
+		(property "Value" "1812L050/30"
 			(at 213.36 33.02 90)
 			(effects
 				(font
@@ -6302,7 +6302,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
+		(property "Datasheet" "https://www.littelfuse.com/products/polyswitch-resettable-ptcs/surface-mount/1812l/1812l050_30.aspx"
 			(at 213.36 35.56 90)
 			(effects
 				(font
@@ -6311,7 +6311,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 24 V (Imax 20 A), 1812"
+		(property "Description" "PTC resettable fuse 0.5 A hold / 1.0 A trip, 30 V, 1812"
 			(at 213.36 35.56 90)
 			(effects
 				(font
@@ -6320,7 +6320,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Bourns"
+		(property "Manufacturer" "Littelfuse"
 			(at 213.36 35.56 0)
 			(effects
 				(font
@@ -6329,7 +6329,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "MF-MSMF110/24X-2"
+		(property "MPN" "1812L050/30PR"
 			(at 213.36 35.56 0)
 			(effects
 				(font
@@ -6338,7 +6338,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C210835"
+		(property "LCSC" "C151168"
 			(at 213.36 35.56 0)
 			(effects
 				(font
@@ -10283,7 +10283,7 @@
 		)
 		(uuid "fbc1341f-5874-5d74-b39a-dae8928b965b")
 	)
-	(text "- TCAN1044AVDRQ1: the only SOIC-8 variant with VIO is the -Q1 (automotive) part; no industrial SOIC TCAN1044AV exists.\n  STB pulled low (10k) = normal mode. TXD/STB have internal pull-ups (recessive / standby when floating).\n- Split termination 2x 60.4R + 4.7 nF, normally-open solder jumpers: bridge BOTH JP501 and JP502 to enable the 120 Ohm termination (board at a bus end).\n- ESD2CANFD24DBZRQ1 (+-24 V working) on CANH/CANL. CAN +5V through 0.5 A PTC + SMF5.0A.\n- Expansion connector: BM14B-GHS-TBT (14 pins) instead of 12: the required list is 14 signals\n  (VBAT, +5V, +3V3, 2x GND, SDA, SCL, TX, RX, SCK, MOSI, MISO, CS, INT).\n- EXP VBAT via MF-MSMF110/24X-2 (24 V): MF-MSMF110/16X is only 16 V, below the 17 V VBAT rating rule.\n  Its I_max is 20 A; the battery eFuse limits fault current to ~5.5 A (fast trip 11 A).\n- 100R series on UART/SPI/INT, I2C direct. I2C pull-ups R512/R513 DNP (core board provides them).\n- UART_TX/UART_RX are shared with the pad umbilical (power_input). R505 (expansion RX) DNP by default to avoid two\n  drivers on UART_RX; fit R505 and remove R111 to give the UART to a mission board.\n- EXP_INT: open-drain / active-low recommended for mission boards, 10k pull-up R511."
+	(text "- TCAN1044AVDRQ1: the only SOIC-8 variant with VIO is the -Q1 (automotive) part; no industrial SOIC TCAN1044AV exists.\n  STB pulled low (10k) = normal mode. TXD/STB have internal pull-ups (recessive / standby when floating).\n- Split termination 2x 60.4R + 4.7 nF, normally-open solder jumpers: bridge BOTH JP501 and JP502 to enable the 120 Ohm termination (board at a bus end).\n- ESD2CANFD24DBZRQ1 (+-24 V working) on CANH/CANL. CAN +5V through 0.5 A PTC + SMF5.0A.\n- Expansion connector: BM14B-GHS-TBT (14 pins) instead of 12: the required list is 14 signals\n  (VBAT, +5V, +3V3, 2x GND, SDA, SCL, TX, RX, SCK, MOSI, MISO, CS, INT).\n- EXP VBAT via Littelfuse 1812L050/30PR (0.5 A hold / 1.0 A trip, 30 V >= 17 V VBAT rating rule). Rev B review:\n  lowered from 1.1 A so the worst-case servo + logic + expansion load stays under the battery eFuse minimum.\n  Its I_max is 20 A; the battery eFuse limits fault current to ~5.5 A (fast trip 11 A).\n- 100R series on UART/SPI/INT, I2C direct. I2C pull-ups R512/R513 DNP (core board provides them).\n- UART_TX/UART_RX are shared with the pad umbilical (power_input). R505 (expansion RX) DNP by default to avoid two\n  drivers on UART_RX; fit R505 and remove R111 to give the UART to a mission board.\n- EXP_INT: open-drain / active-low recommended for mission boards, 10k pull-up R511."
 		(exclude_from_sim no)
 		(at 193.04 220.98 0)
 		(effects

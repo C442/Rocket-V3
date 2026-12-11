@@ -9,7 +9,7 @@ Bottom-side and through-hole parts. Order them together with the JLC boards (LCS
 | SMF5.0A | Littelfuse | C151296 | 576-SMF5.0A | F5748CT-ND | TVS diode unidirectional 200 W SOD-123FL, Vrwm 5.0 V, Vbr 6.4 V min, Vc 9.2 V @ 21.7 A, IEC 61000-4-2 30 kV contact | D503 | 1 | 2 | 5 | 0 stock at Mouser/DigiKey (Jan 2027); use LCSC |
 | MF-MSMF110/16-2 | Bourns | C210834 | 652-MF-MSMF110/16-2 | MF-MSMF110/16-2CT-ND | PTC resettable fuse 1.1 A hold / 2.2 A trip, 16 V, 1812 | F401, F402, F403, F404, F405, F406, F407, F408 | 8 | 16 | 40 | NRND; stock at all three; NRND at Bourns, in stock at LCSC |
 | MF-MSMF050-2 | Bourns | C17313 | 652-MF-MSMF050-2 | MF-MSMF050-2CT-ND | PTC resettable fuse 0.5 A hold / 1.0 A trip, 15 V, 1812 (5 V / 3.3 V rails only) | F501, F503, F504 | 3 | 6 | 15 | NRND; in stock |
-| MF-MSMF110/24X-2 | Bourns | C210835 | 652-MF-MSMF110/24X-2 | MF-MSMF110/24X-2CT-ND | PTC resettable fuse 1.1 A hold / 2.2 A trip, 24 V (Imax 20 A), 1812 | F502 | 1 | 2 | 5 | active, in stock |
+| 1812L050/30PR | Littelfuse | C151168 | 576-1812L050/30PR | search 1812L050/30PR | PTC resettable fuse 0.5 A hold / 1.0 A trip, 30 V, 1812 | F502 | 1 | 2 | 5 | active (LCSC C151168) |
 | XT30UPB-M | Changzhou Amass | C428721 | - | - | XT30 male vertical PCB battery connector, THT (pad 1 = -, pad 2 = +) | J101 | 1 | 2 | 5 | Amass not at Mouser/DigiKey: LCSC or RC shops |
 | BM06B-GHS-TBT | JST | C189892 | 306-BM06BGHSTBTLFSNN | 455-BM06B-GHS-TBTCT-ND | JST GH 1.25 mm 6-pin top-entry SMD header | J102 | 1 | 2 | 5 | 0 stock at Mouser/DigiKey (mid Dec); check LCSC |
 | BM02B-GHS-TBT | JST | C161690 | 306-BM02BGHSTBTLFSNN | 455-BM02B-GHS-TBTCT-ND | JST GH 1.25 mm 2-pin top-entry SMD header | J301 | 1 | 2 | 5 | in stock at Mouser/DigiKey; LCSC pre-order, minimum order 72 |

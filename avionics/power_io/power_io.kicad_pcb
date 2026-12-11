@@ -36029,7 +36029,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "MF-MSMF110/24X"
+		(property "Value" "1812L050/30"
 			(at 0 -2.65 167)
 			(layer "B.Fab")
 			(hide yes)
@@ -36042,7 +36042,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Datasheet" "https://www.bourns.com/docs/Product-Datasheets/mf-msmf.pdf"
+		(property "Datasheet" "https://www.littelfuse.com/products/polyswitch-resettable-ptcs/surface-mount/1812l/1812l050_30.aspx"
 			(at 0 0 167)
 			(layer "B.Fab")
 			(hide yes)
@@ -36055,7 +36055,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Description" "PTC resettable fuse 1.1 A hold / 2.2 A trip, 24 V (Imax 20 A), 1812"
+		(property "Description" "PTC resettable fuse 0.5 A hold / 1.0 A trip, 30 V, 1812"
 			(at 0 0 167)
 			(layer "B.Fab")
 			(hide yes)
@@ -36068,7 +36068,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Manufacturer" "Bourns"
+		(property "Manufacturer" "Littelfuse"
 			(at 0 0 167)
 			(layer "B.SilkS")
 			(hide yes)
@@ -36081,7 +36081,7 @@
 				(justify mirror)
 			)
 		)
-		(property "MPN" "MF-MSMF110/24X-2"
+		(property "MPN" "1812L050/30PR"
 			(at 0 0 167)
 			(layer "B.SilkS")
 			(hide yes)
@@ -36094,7 +36094,7 @@
 				(justify mirror)
 			)
 		)
-		(property "LCSC" "C210835"
+		(property "LCSC" "C151168"
 			(at 0 0 167)
 			(layer "B.SilkS")
 			(hide yes)
