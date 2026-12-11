@@ -9238,7 +9238,7 @@
 				)
 			)
 		)
-		(property "Value" "1.65k"
+		(property "Value" "1.33k"
 			(at 0 1.17 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9262,7 +9262,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor 1.65k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 1.33k 1% 1/16 W 0402 thick film"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -9274,7 +9274,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9286,7 +9286,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-071K65L"
+		(property "MPN" "0402WGF1331TCE"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -9298,7 +9298,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C185453"
+		(property "LCSC" "C423242"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
