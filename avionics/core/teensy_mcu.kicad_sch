@@ -8728,7 +8728,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KO5NNNC.do"
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H104KE14-01A-EN_PDF_CERAMICCAPACITORSMD"
 			(at 528.32 156.21 0)
 			(effects
 				(font
@@ -8737,7 +8737,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 100 nF 16 V X7R 0402 (JLC Basic)"
+		(property "Description" "MLCC 100 nF 50 V X7R 0402"
 			(at 528.32 156.21 0)
 			(effects
 				(font
@@ -8746,7 +8746,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "Murata"
 			(at 528.32 156.21 0)
 			(effects
 				(font
@@ -8755,7 +8755,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL05B104KO5NNNC"
+		(property "MPN" "GRM155R71H104KE14D"
 			(at 528.32 156.21 0)
 			(effects
 				(font
@@ -8764,7 +8764,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1525"
+		(property "LCSC" "C77020"
 			(at 528.32 156.21 0)
 			(effects
 				(font
@@ -9187,7 +9187,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL05B104KO5NNNC.do"
+		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H104KE14-01A-EN_PDF_CERAMICCAPACITORSMD"
 			(at 556.26 156.21 0)
 			(effects
 				(font
@@ -9196,7 +9196,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "MLCC 100 nF 16 V X7R 0402 (JLC Basic)"
+		(property "Description" "MLCC 100 nF 50 V X7R 0402"
 			(at 556.26 156.21 0)
 			(effects
 				(font
@@ -9205,7 +9205,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "Murata"
 			(at 556.26 156.21 0)
 			(effects
 				(font
@@ -9214,7 +9214,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "CL05B104KO5NNNC"
+		(property "MPN" "GRM155R71H104KE14D"
 			(at 556.26 156.21 0)
 			(effects
 				(font
@@ -9223,7 +9223,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C1525"
+		(property "LCSC" "C77020"
 			(at 556.26 156.21 0)
 			(effects
 				(font

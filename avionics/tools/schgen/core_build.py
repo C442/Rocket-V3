@@ -255,7 +255,7 @@ def teensy_mcu():
     for ref, part, unit, xx, yy, vcc, cref in (("U105", P.LVC2G08(), 3, 520.7, 167.64, "8", "C104"),
                                                ("U104", P.LVC1G123(), 2, 548.64, 170.18, "8", "C103")):
         p = w.part(ref, part, xx, yy, {vcc: "~+3V3_MCU", "4": "GND"}, unit=unit)
-        w.rail_cap(cref, P.C("100nb"), p[vcc], "+3V3_MCU", up=5.08)
+        w.rail_cap(cref, P.C("100n"), p[vcc], "+3V3_MCU", up=5.08)
         s.move_field(ref, "Reference", xx - 6.35, yy, "right", unit=unit)
         s.move_field(ref, "Value", xx - 6.35, yy + 2.54, "right", unit=unit, hide=True)
     s.box(370.84, 139.7, 576.58, 246.38, "Servo watchdog + hardware kill: SERVO_EN_x = SERVO_REQ_x AND one-shot(SERVO_HB)")
