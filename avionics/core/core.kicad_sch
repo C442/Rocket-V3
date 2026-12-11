@@ -5,7 +5,7 @@
 	(uuid "cf1e2f30-c5fd-51e3-a6f7-598e42cbe958")
 	(paper "A3")
 	(title_block
-		(title "RocketX Avionics – Core board, rev A")
+		(title "RocketX Avionics – Core board, rev B, 2026-12-11")
 		(date "2026-12-06")
 		(rev "A")
 		(company "RocketX")
@@ -4897,7 +4897,7 @@
 			)
 		)
 	)
-	(text_box "BOARD NOTES - RocketX Avionics – Core board, rev A, 2026-12-06\n- Outline: round, Ø70 mm, 1.6 mm thick, 4 layers (GND plane on L2)\n- Mounting: 4x M2.5 holes (H1-H4, NPTH 2.7 mm) on Ø60 mm bolt circle, 90° spacing (same as Power/IO)\n- MCU: PJRC Teensy 4.1 socketed (2x Mill-Max 315 low profile), clamp strap, W25N02KV NAND on Teensy bottom\n- Sensors: ICM-45686 + BMI088 IMUs, ADXL375 (DNP), BMP581 + MS5607 baros on SPI1\n- Links: 2x GH-15 stack to Power/IO, GH-15 + GH-8 harness to RF board\n\nRAILS\n  +5V_LOGIC   5.0 V from Power/IO stack (2 pins per connector)\n  VUSB        Teensy USB 5 V (bottom pad, wired) - VIN/VUSB trace on the Teensy is cut\n  TEENSY_VIN  TPS2116 mux output (+5V_LOGIC priority, VUSB fallback) -> Teensy VIN, LDOs, LEDs, buzzer\n  +3V3_MCU    Teensy on-module 3.3 V (250 mA max) -> IO expander, pull-ups, debug port\n  +3V3_SENS   TPS7A2033 300 mA low noise -> IMUs, baros, GNSS + magnetometer (RF board)\n  +3V3_RF     TLV75533 500 mA -> radio (RF board)\n\nSheet pins on this page connect by label name; global rails use power symbols."
+	(text_box "BOARD NOTES - RocketX Avionics – Core board, rev B, 2026-12-11\n- Outline: round, Ø70 mm, 1.6 mm thick, 4 layers (GND plane on L2)\n- Mounting: 4x M2.5 holes (H1-H4, NPTH 2.7 mm) on Ø60 mm bolt circle, 90° spacing (same as Power/IO)\n- MCU: PJRC Teensy 4.1 socketed (2x Mill-Max 315 low profile), clamp strap, W25N02KV NAND on Teensy bottom\n- Sensors: ICM-45686 + BMI088 IMUs, ADXL375 (DNP), BMP581 + MS5607 baros on SPI1\n- Links: 2x GH-15 stack to Power/IO, GH-15 + GH-8 harness to RF board\n\nRAILS\n  +5V_LOGIC   5.0 V from Power/IO stack (2 pins per connector)\n  VUSB        Teensy USB 5 V (bottom pad, wired) - VIN/VUSB trace on the Teensy is cut\n  TEENSY_VIN  TPS2116 mux output (+5V_LOGIC priority, VUSB fallback) -> Teensy VIN, LDOs, LEDs, buzzer\n  +3V3_MCU    Teensy on-module 3.3 V (250 mA max) -> IO expander, pull-ups, debug port\n  +3V3_SENS   TPS7A2033 300 mA low noise -> IMUs, baros, GNSS + magnetometer (RF board)\n  +3V3_RF     TLV75533 500 mA -> radio (RF board)\n\nSheet pins on this page connect by label name; global rails use power symbols."
 		(exclude_from_sim no)
 		(at 20 210 0)
 		(size 215 75)

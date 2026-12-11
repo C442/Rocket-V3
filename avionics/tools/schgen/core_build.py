@@ -1,4 +1,4 @@
-"""RocketX Avionics Core board, rev A - schematic generator.
+"""RocketX Avionics Core board, rev B - schematic generator.
 Run: python core_build.py [sheet ...]   (no args = all sheets). Writes avionics/core/*.kicad_sch."""
 import os
 import sys
@@ -26,7 +26,7 @@ sch.POWER = {
     "+3V3_RF": "RocketX:+3V3_RF",
 }
 DATE = "2026-12-06"
-BOARD = "RocketX Avionics – Core board, rev A, 2026-12-06"
+BOARD = "RocketX Avionics – Core board, rev B, 2026-12-11"
 
 # ------------------------------------------------------------------ Teensy pin map (single source of truth)
 # Teensy pin -> (net, function). Checked against PJRC Teensy 4.1 pinout card rev4 (card11a_rev4_web.pdf).

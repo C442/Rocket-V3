@@ -137,4 +137,4 @@ Incremental hand routing (`tools/pcbgen/servo_safety_route.py`), nothing else on
 - **GND:** OVLO (pin 2, tied low) runs under the NC pins 3 / 4 to the input cap GND pad. GND pin 8 sits between ILM and dV/dt and goes straight up between R_ILM and C_dVdt into the F.Cu GND pour above the passive row (that is why the row has 1.2 mm pitch). Rail B's pour pieces get two extra stitching vias into In1.
 - **Re-routed** because the groups now sit on their old paths: +3V3_EXP from TP603 (around the right of eFuse A), PWM1 (over the top of eFuse A), and the buck-B branch of PG_SERVO (below and right of eFuse B).
 - DRC: 0 violations besides the 104 `lib_footprint_mismatch` notes, 0 unconnected, parity only the 3 fiducials.
-- Current: each rail carries at most 2.5 A (rail A) / 2 A (rail B) at the battery side; the bars are the part's own land pattern and the rest is pour.
+- Current: each rail carries at most 2 A (I_LIM 2.02 A, R_ILM 1.65k) at the battery side; the bars are the part's own land pattern and the rest is pour.

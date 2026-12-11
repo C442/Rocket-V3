@@ -29460,7 +29460,7 @@
 			)
 		)
 	)
-	(gr_text "RocketX CORE rev A"
+	(gr_text "RocketX CORE rev B"
 		(at 122 89.5 0)
 		(layer "F.SilkS")
 		(uuid "b27f5ca3-5531-4b22-b0d2-b151a0422984")
@@ -29711,7 +29711,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "RocketX Core rev A\n2026-12-08"
+	(gr_text "RocketX Core rev B\n2026-12-11"
 		(at 120.5 84 0)
 		(layer "B.SilkS")
 		(uuid "3fde34c2-80e8-4866-a95a-8d1380eafd45")

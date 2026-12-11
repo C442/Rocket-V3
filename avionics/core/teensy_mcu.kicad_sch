@@ -9,7 +9,7 @@
 		(date "2026-12-06")
 		(rev "A")
 		(company "RocketX")
-		(comment 1 "RocketX Avionics – Core board, rev A, 2026-12-06")
+		(comment 1 "RocketX Avionics – Core board, rev B, 2026-12-11")
 		(comment 2 "Sheet 1/6: teensy_mcu")
 	)
 	(lib_symbols

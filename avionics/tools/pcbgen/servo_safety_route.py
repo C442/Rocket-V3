@@ -88,10 +88,6 @@ def main(board):
     for X, cy, u, r in RAILS:
         efuse_group(R, X, cy, u, r)
     reroutes(R)
-    for d in b.GetDrawings():
-        if d.GetClass() == "PCB_TEXT" and d.GetText() == "eFUSE 2A" and d.GetPosition().y < pcbnew.FromMM(100):
-            d.SetText("eFUSE 2.5A")
-            d.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(109.85), d.GetPosition().y))
     for t in rm:
         b.Remove(t)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())

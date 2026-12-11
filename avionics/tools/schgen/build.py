@@ -1,4 +1,4 @@
-"""RocketX Avionics Power/IO board, rev A - schematic generator.
+"""RocketX Avionics Power/IO board, rev B - schematic generator.
 Run: python build.py [sheet ...]   (no args = all sheets). Writes avionics/power_io/*.kicad_sch."""
 import os
 import sys
@@ -15,7 +15,7 @@ sch.PROJECT = PROJECT
 ROOT_UUID = str(sch.uid("root"))
 sch.ROOT_UUID = ROOT_UUID
 DATE = "2026-12-06"
-BOARD = "RocketX Avionics - Power/IO board, rev A, 2026-12-06"
+BOARD = "RocketX Avionics - Power/IO board, rev B, 2026-12-11"
 
 
 from libdefs import custom_symbols
@@ -284,10 +284,9 @@ def logic_power():
         "  feeds only its own TPS62130. Logic (+5V_LOGIC buck, expansion VBAT) stays on VBAT_PROT, so a servo stall or a\n"
         "  servo-side short trips only that rail's eFuse, never the battery eFuse U101: the flight computer and the other\n"
         "  servo rail keep running, the tripped rail retries after 110 ms (fins on rail A cannot take down the ejector on B).\n"
-        "  I_LIM: rail A (4 fins) 1.33k -> 3334/1330 = 2.51 A, rail B (ejector) 1.65k -> 2.02 A (fast trip 2x).\n"
-        "  4x SG90 stalled = ~17 W out, ~19 W in = 1.8 A at 3S 10.5 V (2S near empty: ~2.9 A, rail A then limits and\n"
-        "  retries; use 3S for actuated flights). Worst case 2.51 + 2.02 + logic 1.2 = 5.7 A vs 5.52 A battery limit:\n"
-        "  only if both rails hit their limit at once, which the loads cannot do (rail B = one SG90, ~0.7 A).\n"
+        "  I_LIM: 1.65k -> 3334/1650 = 2.02 A per rail (fast trip 2x). 2 x 2.02 A + logic (<= 1.2 A from 2S) = 5.24 A\n"
+        "  < 5.52 A battery limit, so the battery eFuse never trips first. 4x SG90 stalled = ~1.7 A from 3S (2S: up to 2.5 A,\n"
+        "  the rail then limits and retries; use 3S for actuated flights).\n"
         "  EN/UVLO 100k / 22.1k: on at V_IN = 1.20 x 122.1/22.1 = 6.63 V, off at 1.09 x 5.525 = 6.02 V (the servos drop out\n"
         "  before the 5.03 V logic cut-off on a flat 2S pack). EN pin max 6.5 V: 14.4 V in -> 2.6 V. OVLO tied to GND (the\n"
         "  upstream eFuses already lock out over-voltage). ITIMER 2.2 nF ~1.8 ms, DVDT 1 nF -> 2 V/ms into ~20 uF.\n"
@@ -302,7 +301,7 @@ def logic_power():
         w.pwr("VBAT_PROT", 228.6, R)
         out, xin = efuse(w, R, 233.68, [(cs[0], P.C("1u25"), {})],
                          {"u": u, "upart": P.TPS25947(), "rtop": (rs[0], P.R("100k")), "rmid": (rs[1], P.R("22.1k")),
-                          "rbot": None, "rilm": (rs[2], P.R("1.33k" if X == "A" else "1.65k")), "citmr": (cs[1], P.C("2n2")),
+                          "rbot": None, "rilm": (rs[2], P.R("1.65k")), "citmr": (cs[1], P.C("2n2")),
                           "cdvdt": (cs[2], P.C("1nb")), "en": "SRV%s_EN" % X, "ov": None, "dvdt": "SRV%s_DVDT" % X,
                           "itmr": "SRV%s_ITMR" % X, "ilm": "SRV%s_ILM" % X, "out": "~VBAT_SERVO_" + X},
                          "~VBAT_PROT", 0, None)
@@ -433,11 +432,11 @@ def servo_power():
         "  L301/L302 2.2 uH (datasheet standard 2.2 uH + 22 uF; Isat >= 4 A required). COUT 3x 22 uF 16 V per rail (~8 uF each at 6 V).\n"
         "- 2S headroom: at 3 A the buck drops ~0.35 V (high-side FET + DCR), so 6.0 V holds down to ~6.4 V in; below that it runs at\n"
         "  100 % duty and the servos get VBAT - 0.35 V. 3S always gives a clean 6.0 V.\n"
-        "- Each buck has its own eFuse (U203 -> VBAT_SERVO_A, U204 -> VBAT_SERVO_B, I_LIM 2.51 A / 2.02 A, logic_power sheet):\n"
+        "- Each buck has its own eFuse (U203 -> VBAT_SERVO_A, U204 -> VBAT_SERVO_B, I_LIM 2.02 A, logic_power sheet):\n"
         "  a servo stall or a fault on one rail trips only that rail's eFuse (auto-retry), never the 5.52 A battery\n"
         "  eFuse, so +5V_LOGIC, the flight computer and the other servo rail keep running.\n"
         "- Budget: 6 V x 3 A = 18 W per rail. 3S: ~1.6 A battery current per rail. 2S at 6.5 V: ~3.1 A per rail, so both rails at\n"
-        "  full load exceed the rail eFuse (it limits, then retries). 4x SG90 stalled ~2.8 A at 6 V = ~1.8 A from 3S (< 2.51 A).\n"
+        "  full load exceed the 2.02 A rail eFuse (it limits, then retries). 4x SG90 stalled ~2.8 A at 6 V = ~1.7 A from 3S.\n"
         "- PG of both bucks wired-AND on PG_SERVO (open drain, 100k to +3V3_EXP): high only when both rails in regulation.\n"
         "  (Stack connectors have no room for separate PG_A/PG_B.)\n"
         "- ARM logic: J301 pin 1 = GND, pin 2 = ARM_SENSE -> 1k R324 -> ARM_STATUS with 10k R325 pull-up to +3V3_EXP.\n"
@@ -812,7 +811,7 @@ def root(children):
     for i in range(4):
         r.place("H%d" % (i + 1), P.HOLE(), 250 + 20 * i, 235, {})
     r.textbox(
-        "BOARD NOTES - RocketX Avionics Power/IO board rev A\n"
+        "BOARD NOTES - RocketX Avionics Power/IO board rev B\n"
         "- Outline: round, Ø70 mm (3-board stack in 3-inch / 76 mm ID non-conductive airframe)\n"
         "- Stack-up: 4 layers, 2 oz copper (outer), GND plane on L2\n"
         "- Mounting: 4x M2.5 holes (H1-H4, NPTH 2.7 mm) on Ø60 mm bolt circle, 90° spacing\n"
