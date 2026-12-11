@@ -10,4 +10,4 @@ CPL rotations are KiCad's own (bottom side converted to the view from below). JL
 | J402 | JST_GH_BM08B-GHS-TBT_1x08-1MP_P1.25mm_Vertical | Bottom | 90.0 | +180 deg | JST GH: JLC's model is usually turned 180 deg |
 | U202 | SOT-23-5 | Top | 0.0 | +180 deg | SOT-23 family: pin 1 of JLC's model sits on the other side |
 
-Left out of BOM / CPL: C103, C104, C105, D101, H1, H2, H3, H4, J101, L101, R101, R103, R301, R302, TP101, TP102, TP103, TP201, TP301, TP405, TP406, TP407, TP408, TP409, TP410, TP411, TP412
+Left out of BOM / CPL: C103, C104, C105, D101, H1, H2, H3, H4, J101, L101, LOGO1, R101, R103, R301, R302, TP101, TP102, TP103, TP201, TP301, TP405, TP406, TP407, TP408, TP409, TP410, TP411, TP412

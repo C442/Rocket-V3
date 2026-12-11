@@ -26,6 +26,6 @@ CPL rotations are KiCad's own (bottom side converted to the view from below). JL
 | U203 | SOT-23-5 | Top | 0.0 | +180 deg | SOT-23 family: pin 1 of JLC's model sits on the other side |
 | U501 | USON-10_2.5x1.0mm_P0.5mm | Top | 0.0 | +270 deg | QFN/DFN-type packages |
 
-Left out of BOM / CPL: C305, C306, H1, H2, H3, H4, PAD201, TP509, TP510, TP511, TP512, TP513, TP514, TP515, TP516, TP517, TP518, TP519, TP520, TP521, TP522, TP523, TP524, TP525, U303
+Left out of BOM / CPL: C305, C306, H1, H2, H3, H4, LOGO1, PAD201, TP509, TP510, TP511, TP512, TP513, TP514, TP515, TP516, TP517, TP518, TP519, TP520, TP521, TP522, TP523, TP524, TP525, U303
 
 No LCSC number (JLC cannot place them until one is set): U101 (Teensy 4.1)

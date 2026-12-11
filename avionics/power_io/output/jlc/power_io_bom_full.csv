@@ -59,3 +59,4 @@ DNP (not fitted),2,"R512,R513",4.7k,Yageo,RC0402FR-074K7L,C105871,Resistor 4.7k 
 PCB feature (nothing to buy),3,"FID1,FID2,FID3",Fiducial,,,,,Fiducial_1mm_Mask2mm,Top,
 PCB feature (nothing to buy),4,"H1,H2,H3,H4",M2.5,,,,"Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)",MountingHole_2.7mm_M2.5,Top,
 PCB feature (nothing to buy),2,"JP501,JP502",SJ,,,,"Solder jumper, open (PCB copper, no part)",SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm,Bottom,
+PCB feature (nothing to buy),1,LOGO1,RocketX_Logo_12mm,,,,,RocketX_Logo_12mm,Bottom,

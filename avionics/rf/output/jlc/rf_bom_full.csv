@@ -25,6 +25,7 @@ DNP (not fitted),1,R101,1k,UNI-ROYAL,0402WGF1001TCE,C11702,Resistor 1k 1% 1/16 W
 DNP (not fitted),1,R103,10,Yageo,RC1206FR-0710RL,C108080,Resistor 10 1% 1/4 W 1206 thick film,R_1206_3216Metric,Top,
 DNP (not fitted),2,"R301,R302",4.7k,Yageo,RC0402FR-074K7L,C105871,Resistor 4.7k 1% 1/16 W 0402 thick film,R_0402_1005Metric,Top,
 PCB feature (nothing to buy),4,"H1,H2,H3,H4",M2.5,,,,"Mounting hole M2.5, NPTH 2.7 mm (PCB feature, no part)",MountingHole_2.7mm_M2.5,Top,
+PCB feature (nothing to buy),1,LOGO1,RocketX_Logo_11mm,,,,,RocketX_Logo_11mm,Bottom,
 PCB feature (nothing to buy),1,TP101,RESET_N,,,,"Test pad 1.0 mm (PCB copper, no part)",TestPoint_Pad_D1.0mm,Top,
 PCB feature (nothing to buy),1,TP102,SAFEBOOT_N,,,,"Test pad 1.0 mm (PCB copper, no part)",TestPoint_Pad_D1.0mm,Top,
 PCB feature (nothing to buy),1,TP103,EXTINT,,,,"Test pad 1.0 mm (PCB copper, no part)",TestPoint_Pad_D1.0mm,Top,

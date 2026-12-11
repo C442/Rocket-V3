@@ -1,0 +1,11 @@
+(footprint "RocketX_Logo_9mm"
+	(version 20241229)
+	(generator "rocketx_logo")
+	(layer "F.Cu")
+	(descr "RocketX logo, 9 x 7.8 mm, silkscreen knock-out")
+	(tags "logo graphic")
+	(attr board_only exclude_from_pos_files exclude_from_bom)
+	(property "Reference" "LOGO**" (at 0 0 0) (layer "F.SilkS") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
+	(property "Value" "RocketX_Logo_9mm" (at 0 4.92 0) (layer "F.Fab") (hide yes) (effects (font (size 1 1) (thickness 0.15))))
+	(fp_poly (pts (xy 2.2574 -3.8949) (xy 4.4881 -0.0742) (xy 4.4703 0.0682) (xy 2.3286 3.8118) (xy 2.2337 3.9008) (xy -2.1922 3.9186) (xy -2.2515 3.8949) (xy -4.4703 0.1038) (xy -4.5000 0.0030) (xy -4.4347 0.0030) (xy -4.3279 0.1928) (xy -3.8296 0.5547) (xy -3.1651 0.9759) (xy -2.5659 1.2844) (xy -2.0676 1.4743) (xy -1.5455 1.5989) (xy -0.9878 1.6285) (xy -0.6674 1.5870) (xy -0.6496 2.3642) (xy -0.6259 2.4057) (xy -0.5488 2.4354) (xy 3.0702 2.3583) (xy 3.7643 1.1599) (xy 3.7643 1.1183) (xy 3.6931 1.0827) (xy 0.6556 1.1302) (xy 0.6496 0.6971) (xy 0.8988 0.2640) (xy 1.0471 -0.0979) (xy 1.2014 -0.6081) (xy 1.3497 -1.3556) (xy 1.4624 -2.5659) (xy 1.4862 -3.8533) (xy 1.1836 -3.8415) (xy 1.1658 -2.7973) (xy 1.0590 -1.5574) (xy 0.8929 -0.6615) (xy 0.6615 0.0386) (xy 0.6378 0.0386) (xy 0.5606 -3.8415) (xy -0.7208 -3.8474) (xy -0.7683 -3.7999) (xy -0.6793 1.1599) (xy -1.0115 1.1421) (xy -1.3912 1.0353) (xy -1.7353 0.8751) (xy -2.1269 0.6318) (xy -2.8744 0.0148) (xy -3.8296 -0.9937) (xy -3.8711 -0.9819) (xy -4.4347 0.0030) (xy -4.5000 0.0030) (xy -2.3642 -3.7584) (xy -2.2396 -3.9067) (xy 2.1922 -3.9245)) (stroke (width 0) (type solid)) (fill yes) (layer "F.SilkS"))
+)

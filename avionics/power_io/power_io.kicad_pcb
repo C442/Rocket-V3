@@ -54601,7 +54601,7 @@
 		)
 	)
 	(gr_text "RocketX Power/IO rev B\n2026-12-11"
-		(at 100 101 0)
+		(at 100 107.4 0)
 		(layer "B.SilkS")
 		(uuid "14363c88-d7de-473f-8d22-bef00553f715")
 		(effects
@@ -77818,6 +77818,90 @@
 				(xy 97.901518 65.568697) (xy 99.842042 65.505171) (xy 99.845281 65.505118) (xy 100.154719 65.505118)
 			)
 		)
+	)
+	(footprint "RocketX:RocketX_Logo_12mm"
+		(layer "B.Cu")
+		(uuid "3490c53a-e6c0-4da5-91a6-07e35d9a772d")
+		(at 100.6 96.4 180)
+		(descr "RocketX logo, 12 x 10.5 mm, silkscreen knock-out")
+		(tags "logo graphic")
+		(property "Reference" "LOGO1"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "abfe3892-6db1-4f92-80e2-b9e6cb524609")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "RocketX_Logo_12mm"
+			(at 0 -6.23 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "204953dd-07d8-4fe2-9774-f34aebd0a98b")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "e627aa2a-8353-42c5-b9a1-da3c0dedaf4e")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "34813331-3a12-4761-9f53-90cd2bd04742")
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(attr board_only exclude_from_pos_files exclude_from_bom)
+		(fp_poly
+			(pts
+				(xy 3.0099 5.1931) (xy 5.9842 0.0989) (xy 5.9921 0.0198) (xy 5.9604 -0.091) (xy 3.1048 -5.0824)
+				(xy 2.9782 -5.2011) (xy -2.9229 -5.2248) (xy -3.002 -5.1931) (xy -5.9604 -0.1384) (xy -6 -0.004)
+				(xy -5.913 -0.004) (xy -5.7706 -0.2571) (xy -5.1061 -0.7396) (xy -4.2202 -1.3013) (xy -3.4212 -1.7126)
+				(xy -2.7568 -1.9657) (xy -2.0606 -2.1318) (xy -1.6968 -2.1714) (xy -1.3171 -2.1714) (xy -0.8899 -2.116)
+				(xy -0.8662 -3.1523) (xy -0.8345 -3.2076) (xy -0.7317 -3.2472) (xy 4.0936 -3.1444) (xy 5.0191 -1.5465)
+				(xy 5.0191 -1.4911) (xy 4.9242 -1.4436) (xy 1.2854 -1.5227) (xy 0.8741 -1.5069) (xy 0.8662 -0.9295)
+				(xy 1.1984 -0.352) (xy 1.3962 0.1305) (xy 1.6018 0.8108) (xy 1.7996 1.8075) (xy 1.9499 3.4212) (xy 1.9974 4.6552)
+				(xy 1.9815 5.1378) (xy 1.5781 5.122) (xy 1.5544 3.7297) (xy 1.412 2.0765) (xy 1.1905 0.882) (xy 0.882 -0.0514)
+				(xy 0.8504 -0.0514) (xy 0.7475 5.122) (xy -0.9611 5.1299) (xy -1.0244 5.0666) (xy -0.9057 -1.5465)
+				(xy -1.3487 -1.5227) (xy -1.855 -1.3804) (xy -2.3138 -1.1668) (xy -2.8359 -0.8425) (xy -3.3105 -0.4786)
+				(xy -3.8326 -0.0198) (xy -4.4891 0.6368) (xy -5.1061 1.325) (xy -5.1615 1.3092) (xy -5.913 -0.004)
+				(xy -6 -0.004) (xy -3.0811 5.1299) (xy -2.9862 5.209) (xy 2.9229 5.2327)
+			)
+			(stroke
+				(width 0)
+				(type solid)
+			)
+			(fill yes)
+			(layer "B.SilkS")
+			(uuid "178124a6-0d9b-48df-b206-7ff74d0b8740")
+		)
+		(embedded_fonts no)
 	)
 	(embedded_fonts no)
 )
