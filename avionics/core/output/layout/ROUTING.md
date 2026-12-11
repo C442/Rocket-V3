@@ -49,3 +49,12 @@ a wide margin. Vias 0.6 / 0.3 mm.
   loops). Electrically fine; cleanup on request.
 - Gerbers: `core/output/jlc/core_gerbers.zip`. Order bare PCBs + **top stencil only**. D501 / D503 / D504 (LEDs)
   and U101 (Teensy) have no LCSC number yet.
+
+## Rev B: servo watchdog block (2026-12-11)
+
+Incremental, the rest of the board is untouched (`tools/pcbgen/servo_wdt_route.py`, steps in its header).
+
+- **Hand routes (F.Cu):** one-shot timing (RCext / Cext to C102 / R104), Q under the U105 body to both AND inputs, CLR high under the U104 body, decoupling, SERVO_REQ pull-downs, SERVO_HB from Teensy pin 32 to R107 and U104 B (the old In2 run to TP508 stays as the test point feed). The buzzer (–) via beside U104 pin 3 moved 0.7 mm left to make room for HB.
+- **Long runs:** SERVO_REQ_A / _B (TCA9535 P00 / P01 → AND inputs), SERVO_EN_A / _B (AND outputs → J601 pins 11 / 12) and the block's +3V3_MCU tie-in. Freerouting routed each alone but never all four together (one stayed unrouted however long it ran), so they are routed one at a time by `tools/pcbgen/gridroute.py`: a small A* router on a 0.1 mm grid over F.Cu / In2 / B.Cu with 45° moves, using the board clearances (0.15 mm, 0.2 mm to power nets, 0.25 mm to holes, 0.5 mm hole to hole and to the edge) and the sensor keep-outs. Jobs in `servo_wdt_jobs.json`, result in `core/output/routing/wdt_routes.json`. Lengths: EN_A 37 mm, EN_B 50 mm (around the bottom edge), REQ_A 23 mm, REQ_B 30 mm, 0.2 mm wide, 3–5 vias each (all slow static logic levels).
+- Two GND fixes from the new tracks: a via for the R105 pour pocket, and J501's GND pad set to a solid pour connection (like J601 / J602) because the new B.Cu runs left it one thermal spoke.
+- DRC: 0 violations, 0 unconnected, parity 0.

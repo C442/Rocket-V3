@@ -126,3 +126,15 @@ Routed in the cloud (KiCad 9.0.7 Linux image, Freerouting 2.6.0, OpenJDK 25) fro
 - Servo pour check ignores via/pad slivers under 2 mm^2.
 Result: DRC 0 errors, 0 unconnected (library-path warnings only, from the Linux run; 3 fiducial parity items).
 Freerouting: 15 passes, no optimizer pass (-mt 0).
+
+## Rev B: servo rail eFuses (2026-12-11)
+
+Incremental hand routing (`tools/pcbgen/servo_safety_route.py`), nothing else on the board was re-generated.
+
+- **OUT bar** (0.3 mm, bar width past the corner pads) widens to 0.5 mm into the buck-input island; the island pour carries the current from there.
+- **IN bar** goes right into the input cap pad 1, then 0.6 mm to two 0.8 mm vias into the In2 VBAT_PROT plane: rail A at (113.9, 78.15) / (113.5, 77.2), rail B at (113.1, 120.6) / (113.1, 119.6). These spots are clear of the bottom-side PTC fuses (F404 / F408), the J404 / J408 servo traces, PWM6 and the B.Cu no-via strip next to the ESD arrays.
+- The EN divider top resistor gets VBAT_PROT from the IN bar's left end by a 0.2 mm track (µA only).
+- **GND:** OVLO (pin 2, tied low) runs under the NC pins 3 / 4 to the input cap GND pad. GND pin 8 sits between ILM and dV/dt and goes straight up between R_ILM and C_dVdt into the F.Cu GND pour above the passive row (that is why the row has 1.2 mm pitch). Rail B's pour pieces get two extra stitching vias into In1.
+- **Re-routed** because the groups now sit on their old paths: +3V3_EXP from TP603 (around the right of eFuse A), PWM1 (over the top of eFuse A), and the buck-B branch of PG_SERVO (below and right of eFuse B).
+- DRC: 0 violations besides the 104 `lib_footprint_mismatch` notes, 0 unconnected, parity only the 3 fiducials.
+- Current: each rail carries at most 2.5 A (rail A) / 2 A (rail B) at the battery side; the bars are the part's own land pattern and the rest is pour.

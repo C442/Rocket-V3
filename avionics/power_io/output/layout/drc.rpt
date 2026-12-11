@@ -1,28 +1,331 @@
 ** Drc report for power_io.kicad_pcb **
-** Created on 2026-12-07T18:15:21+0100 **
+** Created on 2026-12-11T12:36:28+0000 **
 
-** Found 0 DRC violations **
+** Found 104 DRC violations **
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(77.3000 mm, 114.5000 mm): Footprint R111
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(84.0500 mm, 91.1000 mm): Footprint R105
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(108.4250 mm, 112.9000 mm): Footprint R511
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(106.1500 mm, 91.8500 mm): Footprint R501
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(79.3000 mm, 88.7500 mm): Footprint C101
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(108.3000 mm, 91.8500 mm): Footprint R502
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(101.8500 mm, 91.8500 mm): Footprint C501
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(104.0000 mm, 91.8500 mm): Footprint C502
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(104.5941 mm, 129.8485 mm): Footprint R407
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(84.0500 mm, 111.4500 mm): Footprint C107
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(113.3571 mm, 127.0856 mm): Footprint R408
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(98.2500 mm, 112.3000 mm): Footprint R325
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(121.0000 mm, 83.2500 mm): Footprint R113
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(113.3571 mm, 72.9144 mm): Footprint R404
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(90.2500 mm, 91.3500 mm): Footprint C109
+[lib_footprint_mismatch]: Footprint 'R_1206_3216Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(89.7500 mm, 88.9500 mm): Footprint R101
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(104.3000 mm, 76.6000 mm): Footprint C301
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(98.2000 mm, 80.2000 mm): Footprint R305
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(84.0500 mm, 110.4000 mm): Footprint R109
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(112.3000 mm, 98.4700 mm): Footprint C206
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(105.7000 mm, 98.4700 mm): Footprint C205
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(91.6000 mm, 121.5000 mm): Footprint C315
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(80.5000 mm, 99.9000 mm): Footprint R601
+[lib_footprint_mismatch]: Footprint 'SOT-23-5' does not match copy in library 'Package_TO_SOT_SMD'.
+    Local override; warning
+    @(109.0000 mm, 98.4700 mm): Footprint U202
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(91.8000 mm, 98.4700 mm): Footprint C202
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(112.6000 mm, 91.8500 mm): Footprint C503
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(78.3500 mm, 109.3500 mm): Footprint R106
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(89.1500 mm, 111.0500 mm): Footprint C321
+[lib_footprint_mismatch]: Footprint 'VSSOP-10_3x3mm_P0.5mm' does not match copy in library 'Package_SO'.
+    Local override; warning
+    @(96.2500 mm, 88.9500 mm): Footprint U103
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(87.4000 mm, 121.5000 mm): Footprint C317
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(114.0000 mm, 98.4700 mm): Footprint C207
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(101.6000 mm, 124.3000 mm): Footprint C314
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(103.5000 mm, 98.4700 mm): Footprint C204
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(118.9000 mm, 83.2500 mm): Footprint R112
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(109.6750 mm, 112.9000 mm): Footprint R507
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(110.9250 mm, 112.9000 mm): Footprint R508
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(101.4000 mm, 98.4700 mm): Footprint C203
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(78.3500 mm, 111.4500 mm): Footprint R108
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(106.4000 mm, 76.6000 mm): Footprint C302
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(102.7000 mm, 76.6000 mm): Footprint C303
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(80.5000 mm, 101.5500 mm): Footprint R602
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(78.3500 mm, 92.1500 mm): Footprint R104
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(80.9000 mm, 108.0500 mm): Footprint C105
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(123.1000 mm, 83.2500 mm): Footprint R114
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(99.4000 mm, 80.2000 mm): Footprint R306
+[lib_footprint_mismatch]: Footprint 'VSSOP-8_2.3x2mm_P0.5mm' does not match copy in library 'Package_SO'.
+    Local override; warning
+    @(92.6000 mm, 111.0500 mm): Footprint U303
+[lib_footprint_mismatch]: Footprint 'SOIC-8_3.9x4.9mm_P1.27mm' does not match copy in library 'Package_SO'.
+    Local override; warning
+    @(104.6500 mm, 88.2500 mm): Footprint U501
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(104.6750 mm, 112.9000 mm): Footprint R504
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(107.1750 mm, 112.9000 mm): Footprint R506
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(89.5000 mm, 76.6000 mm): Footprint C306
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(103.4250 mm, 112.9000 mm): Footprint R513
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(98.2500 mm, 109.8000 mm): Footprint R322
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(96.0500 mm, 109.8000 mm): Footprint R321
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(102.1750 mm, 112.9000 mm): Footprint R512
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(80.5000 mm, 103.2000 mm): Footprint R603
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(90.1000 mm, 98.4700 mm): Footprint C201
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(102.7000 mm, 120.7000 mm): Footprint C313
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(106.4000 mm, 120.7000 mm): Footprint C312
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(76.2000 mm, 114.5000 mm): Footprint R110
+[lib_footprint_mismatch]: Footprint 'C_0603_1608Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(82.5000 mm, 88.7500 mm): Footprint C102
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(89.5000 mm, 121.5000 mm): Footprint C316
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(105.9250 mm, 112.9000 mm): Footprint R505
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(86.6429 mm, 127.0856 mm): Footprint R405
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(112.1750 mm, 112.9000 mm): Footprint R509
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(125.2000 mm, 83.2500 mm): Footprint C110
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(95.4059 mm, 129.8485 mm): Footprint R406
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(91.6000 mm, 76.6000 mm): Footprint C305
+[lib_footprint_mismatch]: Footprint 'LED_0603_1608Metric' does not match copy in library 'LED_SMD'.
+    Local override; warning
+    @(77.7500 mm, 99.9000 mm): Footprint D601
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(101.6000 mm, 80.2000 mm): Footprint C304
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(110.4500 mm, 91.8500 mm): Footprint R503
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(113.4250 mm, 112.9000 mm): Footprint R510
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(84.0500 mm, 92.1500 mm): Footprint C104
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(84.0500 mm, 109.3500 mm): Footprint C106
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(84.0500 mm, 90.0500 mm): Footprint C103
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(78.3500 mm, 91.1000 mm): Footprint R103
+[lib_footprint_mismatch]: Footprint 'C_0402_1005Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(98.0000 mm, 91.3500 mm): Footprint C111
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(99.4000 mm, 124.3000 mm): Footprint R316
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(93.5000 mm, 86.6000 mm): Footprint R115
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(95.4059 mm, 70.1515 mm): Footprint R402
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(87.4000 mm, 76.6000 mm): Footprint C307
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(86.6429 mm, 72.9144 mm): Footprint R401
+[lib_footprint_mismatch]: Footprint 'LED_0603_1608Metric' does not match copy in library 'LED_SMD'.
+    Local override; warning
+    @(77.7500 mm, 101.5500 mm): Footprint D602
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(104.5941 mm, 70.1515 mm): Footprint R403
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(104.3000 mm, 120.7000 mm): Footprint C311
+[lib_footprint_mismatch]: Footprint 'SOT-23' does not match copy in library 'Package_TO_SOT_SMD'.
+    Local override; warning
+    @(110.4500 mm, 87.2500 mm): Footprint U502
+[lib_footprint_mismatch]: Footprint 'C_0805_2012Metric' does not match copy in library 'Capacitor_SMD'.
+    Local override; warning
+    @(90.2500 mm, 86.6000 mm): Footprint C108
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(76.7000 mm, 83.8500 mm): Footprint R324
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(78.3500 mm, 90.0500 mm): Footprint R102
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(78.3500 mm, 110.4000 mm): Footprint R107
+[lib_footprint_mismatch]: Footprint 'LED_0603_1608Metric' does not match copy in library 'LED_SMD'.
+    Local override; warning
+    @(77.7500 mm, 103.2000 mm): Footprint D603
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(96.0500 mm, 112.3000 mm): Footprint R323
+[lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
+    Local override; warning
+    @(98.2000 mm, 124.3000 mm): Footprint R315
+[lib_footprint_mismatch]: Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.
+    Local override; warning
+    @(90.0043 mm, 79.7307 mm): Footprint F401
+[lib_footprint_mismatch]: Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.
+    Local override; warning
+    @(103.4380 mm, 77.6630 mm): Footprint F403
+[lib_footprint_mismatch]: Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.
+    Local override; warning
+    @(115.5216 mm, 113.2307 mm): Footprint F502
+[lib_footprint_mismatch]: Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.
+    Local override; warning
+    @(109.9957 mm, 79.7307 mm): Footprint F404
+[lib_footprint_mismatch]: Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.
+    Local override; warning
+    @(118.7005 mm, 90.1764 mm): Footprint F501
+[lib_footprint_mismatch]: Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.
+    Local override; warning
+    @(90.0043 mm, 120.2693 mm): Footprint F405
+[lib_footprint_mismatch]: Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.
+    Local override; warning
+    @(117.4393 mm, 104.9242 mm): Footprint F504
+[lib_footprint_mismatch]: Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.
+    Local override; warning
+    @(116.5113 mm, 108.9435 mm): Footprint F503
+[lib_footprint_mismatch]: Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.
+    Local override; warning
+    @(109.9957 mm, 120.2693 mm): Footprint F408
+[lib_footprint_mismatch]: Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.
+    Local override; warning
+    @(96.5620 mm, 122.3370 mm): Footprint F406
+[lib_footprint_mismatch]: Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.
+    Local override; warning
+    @(103.4380 mm, 122.3370 mm): Footprint F407
+[lib_footprint_mismatch]: Footprint 'Fuse_1812_4532Metric' does not match copy in library 'Fuse'.
+    Local override; warning
+    @(96.5620 mm, 77.6630 mm): Footprint F402
 
 ** Found 0 unconnected pads **
 
-** Found 6 Footprint errors **
+** Found 3 Footprint errors **
 [extra_footprint]: Extra footprint
     Local override; warning
-    @(116.6000 mm, 71.2480 mm): Footprint FID1
+    @(84.2000 mm, 80.0000 mm): Footprint FID1
 [extra_footprint]: Extra footprint
     Local override; warning
-    @(128.7520 mm, 116.6000 mm): Footprint FID3
+    @(69.6000 mm, 110.5000 mm): Footprint FID2
 [extra_footprint]: Extra footprint
     Local override; warning
-    @(68.8022 mm, 111.3551 mm): Footprint FID2
-[extra_footprint]: Extra footprint
-    Local override; warning
-    @(126.1620 mm, 120.4400 mm): Footprint FID6
-[extra_footprint]: Extra footprint
-    Local override; warning
-    @(73.8380 mm, 79.5600 mm): Footprint FID5
-[extra_footprint]: Extra footprint
-    Local override; warning
-    @(132.4745 mm, 93.0973 mm): Footprint FID4
+    @(130.0000 mm, 113.9000 mm): Footprint FID3
 
 ** End of Report **

@@ -27,3 +27,12 @@ IMU1 = ICM-45686 (primary), IMU2 = BMI088 (secondary), HIGH-G = ADXL375, BARO1 =
 
 ## Next (after your OK)
 Routing: In1 solid GND, In2 signals/power, keep-outs under the IMUs, GND stitching ~4 mm + edge ring, pours, DRC with schematic parity, Gerbers + top stencil.
+
+## Rev B: servo watchdog block (2026-12-11)
+
+Between the Teensy socket rows under the socketed Teensy (Ben's choice, option A), framed "SERVO WDT / 100 ms HB kill":
+U104 SN74LVC1G123 one-shot (97.85, 126.5), U105 74LVC2G08 (104.4, 126.5), C102 timing cap between them,
+top row R104 (timing) / C103 / R105 / C104, bottom row R107 (HB pull-down) / R106. The parts are 0.55 mm high
+and sit under the Teensy (socket height ≥ 3 mm); `core.kicad_dru` allows their courtyards to overlap U101's.
+U104 / U105 have 0.15 mm local pad clearance so the 0.5 mm pitch VSSOP pads next to +3V3_MCU pass the
+PWR_3V3 0.2 mm class rule. TP508 is relabelled "HB" (Teensy pin 32 is now SERVO_HB).

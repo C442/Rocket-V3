@@ -31,3 +31,6 @@ Pin-to-net check of every IC footprint against its datasheet pin table (`decap_c
 | TPS7A2033 / TLV75533 | 1 IN, 2 GND, 3 EN = IN, 4 NC, 5 OUT | OK. CIN/COUT 2.2-3.0 mm |
 | TCA9535 | 24 VCC, 12 GND, 2/3/21 A0-A2 = GND (0x20), 22 SCL, 23 SDA, 1 INT | OK. C101 3.3 mm |
 | TPD4E05U06 | 1/2/4 IO+ (TX, RX, 3V3), 3/8 GND, flow-through pins open | OK. ~6 mm above J501 (J501 is on the bottom); route ESD first, then R/PTC |
+
+| SN74LVC1G123 (U104, rev B) | TI SCES586 sec. 10 (application) / 11 (layout) | 0.1 µF at VCC; Cext / Rext close to pins 6 / 7 | **OK.** C103 100 nF 1.4 mm from VCC pin 8; C102 (1 µF) and R104 (100k) directly right of pins 6 / 7, < 2 mm of track. |
+| SN74LVC2G08 (U105, rev B) | TI SCES198 sec. 11 | 0.1 µF at VCC | **OK.** C104 100 nF straight above VCC pin 8. |

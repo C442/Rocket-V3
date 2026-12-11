@@ -23,6 +23,8 @@ CPL rotations are KiCad's own (bottom side converted to the view from below). JL
 | U104 | USON-10_2.5x1.0mm_P0.5mm | Top | 90.0 | +270 deg | QFN/DFN-type packages |
 | U201 | WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias_0.3mm | Top | 0.0 | +270 deg | QFN/DFN-type packages |
 | U202 | SOT-23-5 | Top | 0.0 | +180 deg | SOT-23 family: pin 1 of JLC's model sits on the other side |
+| U203 | TI_RPW0010A_VQFN-HR-10_2x2mm | Top | 90.0 | +270 deg | eFuse VQFN-HR (custom footprint, QFN rule) |
+| U204 | TI_RPW0010A_VQFN-HR-10_2x2mm | Top | 90.0 | +270 deg | eFuse VQFN-HR (custom footprint, QFN rule) |
 | U301 | VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm_ThermalVias_0.3mm | Top | 0.0 | +270 deg | QFN/DFN-type packages |
 | U302 | VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm_ThermalVias_0.3mm | Top | 0.0 | +270 deg | QFN/DFN-type packages |
 | U303 | VSSOP-8_2.3x2mm_P0.5mm | Top | 0.0 | +180 deg | VSSOP-8 |

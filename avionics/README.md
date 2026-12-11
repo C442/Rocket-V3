@@ -4,11 +4,11 @@ A stack of three round boards, Ø70 mm each (airframe ID 76 mm), mounted with 4x
 
 | Board | Position | Contents | Status |
 |---|---|---|---|
-| `power_io/` | bottom (aft) | battery input (XT30) with eFuses and current monitor, 5 V buck + 3V3 LDO, 2 servo bucks and 8 servo outputs, CAN / expansion / umbilical connectors | schematic done, layout placed and routed (single-side assembly), DRC 0 violations / 0 unconnected; Gerbers + BOM in `power_io/output/jlc/` |
-| `core/` | middle | Teensy 4.1, IMUs, baro, UI / debug | schematic rev A; layout not started |
-| `rf/` | top (forward) | radio, GNSS, magnetometer | schematic rev A; layout not started |
+| `power_io/` | bottom (aft) | battery input (XT30) with eFuses and current monitor, 5 V buck + 3V3 LDO, 2 servo bucks with one eFuse per servo rail (rev B), 8 servo outputs, CAN / expansion / umbilical connectors | rev B (servo safety) placed and routed, DRC 0 violations / 0 unconnected; Gerbers + BOM in `power_io/output/jlc/` |
+| `core/` | middle | Teensy 4.1, IMUs, baro, UI / debug, servo watchdog (rev B: 100 ms heartbeat one-shot AND servo requests) | rev B placed and routed, DRC 0 / 0 / parity 0; Gerbers + BOM in `core/output/jlc/` |
+| `rf/` | top (forward) | radio, GNSS, magnetometer | placed and routed (branch rf-layout) |
 
-The Gerbers, renders and BOM in `power_io/output/` were exported before the last hand tweaks to the layout. Re-export them before ordering (see below).
+Rev B (2026-12-11, servo safety): per-rail servo eFuses on power_io and a hardware servo watchdog on core. Gerbers, renders and BOMs of both boards are re-exported for rev B. Firmware must toggle SERVO_HB (Teensy pin 32) from the main loop at ≥ 25 Hz, otherwise both servo rails switch off.
 
 ## Folder map
 

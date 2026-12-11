@@ -20,10 +20,12 @@ CPL rotations are KiCad's own (bottom side converted to the view from below). JL
 | Q502 | SOT-23 | Top | 180.0 | +180 deg | SOT-23 family: pin 1 of JLC's model sits on the other side |
 | Q503 | SOT-23 | Top | 0.0 | +180 deg | SOT-23 family: pin 1 of JLC's model sits on the other side |
 | U103 | TSSOP-24_4.4x7.8mm_P0.65mm | Top | 90.0 | +270 deg | TSSOP |
+| U104 | VSSOP-8_2.3x2mm_P0.5mm | Top | 0.0 | +180 deg | VSSOP-8 |
+| U105 | VSSOP-8_2.3x2mm_P0.5mm | Top | 0.0 | +180 deg | VSSOP-8 |
 | U202 | SOT-23-5 | Top | 0.0 | +180 deg | SOT-23 family: pin 1 of JLC's model sits on the other side |
 | U203 | SOT-23-5 | Top | 0.0 | +180 deg | SOT-23 family: pin 1 of JLC's model sits on the other side |
 | U501 | USON-10_2.5x1.0mm_P0.5mm | Top | 0.0 | +270 deg | QFN/DFN-type packages |
 
 Left out of BOM / CPL: C305, C306, H1, H2, H3, H4, PAD201, TP509, TP510, TP511, TP512, TP513, TP514, TP515, TP516, TP517, TP518, TP519, TP520, TP521, TP522, TP523, TP524, TP525, U303
 
-No LCSC number (JLC cannot place them until one is set): D501 (PWR green); D503 (GNSS blue); D504 (LOG yellow); U101 (Teensy 4.1)
+No LCSC number (JLC cannot place them until one is set): U101 (Teensy 4.1)

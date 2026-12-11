@@ -143,3 +143,17 @@ Ben's review: the radial zones stay, but parts that belong together must line up
 | `place_log.txt` | Output of the last `pio_place.py` run: silk report, overlap and alignment checks |
 
 Some 3D models are missing from the KiCad library: the 1812 fuses and the XT30 have none.
+
+## Rev B: servo rail eFuses (2026-12-11)
+
+One TPS259470 per servo rail, between the In2 VBAT_PROT plane and that rail's buck input, so a stalled or
+shorted servo rail trips its own eFuse and the logic supply and the other rail stay up.
+
+| Group | Position | Parts |
+|---|---|---|
+| Rail A (`VBAT_SERVO_A`) | U203 at (110.5, 78.7), rot 90, inside the servo A buck frame | R201 / R202 EN divider row below, C209 / R203 / C210 (ITIMER / ILM / dV/dt) row above at 1.2 mm pitch, C208 input cap right |
+| Rail B (`VBAT_SERVO_B`) | U204 at (110.5, 121.6), rot 90, inside the servo B buck frame | R204 / R205 below, C212 / R206 / C213 above, C211 right |
+
+- The buck-input F.Cu islands are renamed `VBAT_SERVO_A` / `VBAT_SERVO_B`; their old plane vias to VBAT_PROT are gone (the eFuse is now the only path).
+- Silk "eFUSE 2.5A" (rail A, R203 1.33k) and "eFUSE 2A" (rail B, R206 1.65k) under each group.
+- Both groups sit on F.Cu only; nothing new on the bottom side.
