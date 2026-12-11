@@ -1,0 +1,9 @@
+(version 1)
+
+# The Teensy 4.1 sits in Mill-Max sockets (~3 mm above the board). The servo
+# watchdog block (U104/U105 + passives, frame "SERVO WDT") lives on the top
+# side between the socket rows, under the module, so its courtyards may
+# overlap the Teensy outline.
+(rule "parts under socketed Teensy"
+	(condition "A.Reference == 'U101' && (B.Reference == 'U104' || B.Reference == 'U105' || B.Reference == 'R104' || B.Reference == 'R105' || B.Reference == 'R106' || B.Reference == 'R107' || B.Reference == 'C102' || B.Reference == 'C103' || B.Reference == 'C104')")
+	(constraint courtyard_clearance (min -100mm)))
