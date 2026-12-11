@@ -6693,7 +6693,7 @@
 		)
 		(uuid "c6c0b3ce-56c8-558e-95cc-52f3f8621e37")
 	)
-	(text "- Teensy 4.1 pins are 3.3 V only (not 5 V tolerant). All 42 edge pins are used; slow signals moved to the TCA9535.\n- Socket: Mill-Max 315-43-124-41-001000 (low profile, accepts 0.38-0.64 mm ROUND leads). Standard 0.64 mm square\n  Teensy headers do not fit: solder 2x Mill-Max 350-10-124-00-006000 round-pin headers (0.46 mm pin) to the Teensy.\n- VUSB/VIN: cut the trace between the two pads on the Teensy bottom ('Cut to separate VIN from VUSB') and wire the\n  Teensy bottom VUSB pad to PAD201 (core_power). VIN is then fed only by the TPS2116 mux.\n- W25N02KVZEIR (2 Gbit NAND, WSON-8 8x6; replaces EOL W25N01GVZEIG, LittleFS ID EF AA 22) is soldered to the Teensy's large bottom QSPI pads (LittleFS_QPINAND).\n  It is BOM-only here (on_board = no). Leave the carrier area under the Teensy free of tall parts.\n- Clamp strap holes H101/H102 (3.2 mm) either side of the Teensy for a strap or cable tie across the module.\n- SPI1 MISO uses alternate pin 39 (default MISO1 = pin 1 is Serial1 TX). All chip selects are plain GPIOs.\n- Pin 17 = RADIO_TXEN (E28 PA enable). BMI088 gyro INT3 moved to TCA9535 P13 to free it; the BMI088 is the\n  secondary IMU and its gyro can be read on the accel data-ready (pin 16). ICM-45686 keeps its own direct INT1.\n- Pin 13 (SPI0 SCK) drives the on-module LED through a buffer; the LED flickers with SPI0 traffic.\n- GNSS PPS on pin 22 = PJRC FreqMeasure input for Teensy 4.x (pin 23 then has no analogWrite; it is a GPIO here).\n- Servo PWM pins: 2,3 (FlexPWM4.2), 4 (2.0), 5 (2.1), 6,9 (2.2), 28,29 (3.1); buzzer on 37 (FlexPWM2.3, own submodule).\n- TCA9535 P00/P01 = SERVO_REQ_A/B (100k pull-downs R105/R106: low until firmware sets the ports as outputs).\n  The servo rails need SERVO_REQ_x AND the watchdog one-shot U104 AND the hardware ARM loop (power board).\n- Servo watchdog (U104 SN74LVC1G123 + U105 74LVC2G08): every rising edge on SERVO_HB (pin 32) retriggers the one-shot;\n  Q stays high for t_w = R104 x C102 = 100k x 1 uF ~ 100 ms (TI: t_w ~ K x Rext x Cext, K ~ 1; X5R bias -> ~90 ms).\n  Firmware toggles SERVO_HB once per main-loop pass (never from a timer ISR or a PWM peripheral, which keep running\n  when the main loop hangs). Hang, reset, brown-out or a stuck I2C bus (firmware stops toggling) -> Q low within\n  ~100 ms -> SERVO_EN_A/B low -> both servo rails off and they STAY off (no pulsing) until the heartbeat restarts.\n  Deliberate fast kill: stop toggling. U104 has a glitch-free power-up reset (Q low at boot); A tied low, B =\n  rising-edge trigger (Schmitt input), CLR tied high. SERVO_HB 100k pull-down R107: Teensy pin Hi-Z = no edges.\n  The loop-time scope point (TP508) stays on SERVO_HB: its period = 2 x loop time.\n- I2C pull-ups 4.7k here (power board pull-ups DNP)."
+	(text "- Teensy 4.1 pins are 3.3 V only (not 5 V tolerant). All 42 edge pins are used; slow signals moved to the TCA9535.\n- Socket: Mill-Max 315-43-124-41-001000 (low profile, accepts 0.38-0.64 mm ROUND leads). Standard 0.64 mm square\n  Teensy headers do not fit: solder 2x Mill-Max 350-10-124-00-006000 round-pin headers (0.46 mm pin) to the Teensy.\n- VUSB/VIN: cut the trace between the two pads on the Teensy bottom ('Cut to separate VIN from VUSB') and wire the\n  Teensy bottom VUSB pad to PAD201 (core_power). VIN is then fed only by the TPS2116 mux.\n- W25N02KVZEIR (2 Gbit NAND, WSON-8 8x6; replaces EOL W25N01GVZEIG, LittleFS ID EF AA 22) is soldered to the Teensy's large bottom QSPI pads (LittleFS_QPINAND).\n  It is BOM-only here (on_board = no). Leave the carrier area under the Teensy free of tall parts.\n- Clamp strap holes H101/H102 (3.2 mm) either side of the Teensy for a strap or cable tie across the module.\n- SPI1 MISO uses alternate pin 39 (default MISO1 = pin 1 is Serial1 TX). All chip selects are plain GPIOs.\n- Pin 17 = RADIO_TXEN (E28 PA enable). BMI088 gyro INT3 moved to TCA9535 P13 to free it; the BMI088 is the\n  secondary IMU and its gyro can be read on the accel data-ready (pin 16). ICM-45686 keeps its own direct INT1.\n- Pin 13 (SPI0 SCK) drives the on-module LED through a buffer; the LED flickers with SPI0 traffic.\n- GNSS PPS on pin 22 = PJRC FreqMeasure input for Teensy 4.x (pin 23 then has no analogWrite; it is a GPIO here).\n- Servo PWM pins: 2,3 (FlexPWM4.2), 4 (2.0), 5 (2.1), 6,9 (2.2), 28,29 (3.1); buzzer on 37 (FlexPWM2.3, own submodule).\n- TCA9535 P00/P01 = SERVO_REQ_A/B (100k pull-downs R105/R106: low until firmware sets the ports as outputs).\n  The servo rails need SERVO_REQ_x AND the watchdog one-shot U104 AND the hardware ARM loop (power board).\n- Servo watchdog (U104 SN74LVC1G123 + U105 74LVC2G08): every rising edge on SERVO_HB (pin 32) retriggers the one-shot;\n  Q stays high for t_w = R104 x C102 = 255k x 1 uF ~ 255 ms (TI: t_w ~ K x Rext x Cext, K ~ 1; X5R bias -> ~230 ms),\n  long enough for SD-card write stalls; still tick SERVO_HB inside any wait loop longer than ~150 ms.\n  Firmware toggles SERVO_HB once per main-loop pass (never from a timer ISR or a PWM peripheral, which keep running\n  when the main loop hangs). Hang, reset, brown-out or a stuck I2C bus (firmware stops toggling) -> Q low within\n  ~250 ms -> SERVO_EN_A/B low -> both servo rails off and they STAY off (no pulsing) until the heartbeat restarts.\n  Deliberate fast kill: stop toggling. U104 has a glitch-free power-up reset (Q low at boot); A tied low, B =\n  rising-edge trigger (Schmitt input), CLR tied high. SERVO_HB 100k pull-down R107: Teensy pin Hi-Z = no edges.\n  The loop-time scope point (TP508) stays on SERVO_HB: its period = 2 x loop time.\n- I2C pull-ups 4.7k here (power board pull-ups DNP)."
 		(exclude_from_sim no)
 		(at 373.38 25.4 0)
 		(effects
@@ -7357,7 +7357,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100k"
+		(property "Value" "255k"
 			(at 416.56 171.45 0)
 			(effects
 				(font
@@ -7375,7 +7375,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
+		(property "Datasheet" "https://www.vishay.com/docs/20035/dcrcwe3.pdf"
 			(at 414.02 170.18 0)
 			(effects
 				(font
@@ -7384,7 +7384,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 100k 1% 1/16 W 0402 thick film (JLC Basic)"
+		(property "Description" "Resistor 255k 1% 1/16 W 0402 thick film"
 			(at 414.02 170.18 0)
 			(effects
 				(font
@@ -7393,7 +7393,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "UNI-ROYAL"
+		(property "Manufacturer" "Vishay Dale"
 			(at 414.02 170.18 0)
 			(effects
 				(font
@@ -7402,7 +7402,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "0402WGF1003TCE"
+		(property "MPN" "CRCW0402255KFKED"
 			(at 414.02 170.18 0)
 			(effects
 				(font
@@ -7411,7 +7411,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C25741"
+		(property "LCSC" "C4308344"
 			(at 414.02 170.18 0)
 			(effects
 				(font

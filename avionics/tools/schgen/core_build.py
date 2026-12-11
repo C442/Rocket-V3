@@ -188,10 +188,11 @@ def teensy_mcu():
         "- TCA9535 P00/P01 = SERVO_REQ_A/B (100k pull-downs R105/R106: low until firmware sets the ports as outputs).\n"
         "  The servo rails need SERVO_REQ_x AND the watchdog one-shot U104 AND the hardware ARM loop (power board).\n"
         "- Servo watchdog (U104 SN74LVC1G123 + U105 74LVC2G08): every rising edge on SERVO_HB (pin 32) retriggers the one-shot;\n"
-        "  Q stays high for t_w = R104 x C102 = 100k x 1 uF ~ 100 ms (TI: t_w ~ K x Rext x Cext, K ~ 1; X5R bias -> ~90 ms).\n"
+        "  Q stays high for t_w = R104 x C102 = 255k x 1 uF ~ 255 ms (TI: t_w ~ K x Rext x Cext, K ~ 1; X5R bias -> ~230 ms),\n"
+        "  long enough for SD-card write stalls; still tick SERVO_HB inside any wait loop longer than ~150 ms.\n"
         "  Firmware toggles SERVO_HB once per main-loop pass (never from a timer ISR or a PWM peripheral, which keep running\n"
         "  when the main loop hangs). Hang, reset, brown-out or a stuck I2C bus (firmware stops toggling) -> Q low within\n"
-        "  ~100 ms -> SERVO_EN_A/B low -> both servo rails off and they STAY off (no pulsing) until the heartbeat restarts.\n"
+        "  ~250 ms -> SERVO_EN_A/B low -> both servo rails off and they STAY off (no pulsing) until the heartbeat restarts.\n"
         "  Deliberate fast kill: stop toggling. U104 has a glitch-free power-up reset (Q low at boot); A tied low, B =\n"
         "  rising-edge trigger (Schmitt input), CLR tied high. SERVO_HB 100k pull-down R107: Teensy pin Hi-Z = no edges.\n"
         "  The loop-time scope point (TP508) stays on SERVO_HB: its period = 2 x loop time.\n"
@@ -223,7 +224,7 @@ def teensy_mcu():
     y7, y6 = e["7"][1], e["6"][1]
     yn = y6 - 15.24
     w.path(e["7"], (x0 - 2.54, y7), (x0 - 2.54, yn))                       # Rext/Cext node up to R104
-    w.pullup("R104", P.RB("100k"), x0 - 2.54, yn, "+3V3_MCU", "~WDOG_RC")
+    w.pullup("R104", P.R("255k"), x0 - 2.54, yn, "+3V3_MCU", "~WDOG_RC")
     w.v("C102", P.C("1u25b"), x0 - 7.62, yn, "~WDOG_RC", "~WDOG_C", label_side="left")
     w.path((x0 - 7.62, yn), (x0 - 2.54, yn))
     w.path(e["6"], (x0 - 7.62, y6))

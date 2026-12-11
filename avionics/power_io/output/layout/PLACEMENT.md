@@ -155,5 +155,5 @@ shorted servo rail trips its own eFuse and the logic supply and the other rail s
 | Rail B (`VBAT_SERVO_B`) | U204 at (110.5, 121.6), rot 90, inside the servo B buck frame | R204 / R205 below, C212 / R206 / C213 above, C211 right |
 
 - The buck-input F.Cu islands are renamed `VBAT_SERVO_A` / `VBAT_SERVO_B`; their old plane vias to VBAT_PROT are gone (the eFuse is now the only path).
-- Silk "eFUSE 2A" under each group (R203 / R206 1.65k, I_LIM 2.02 A).
+- Silk "eFUSE 2A" under rail A (R203 1.65k, I_LIM 2.02 A) and "eFUSE 1A" under rail B (R206 3.3k, I_LIM 1.01 A; reviewer change 2026-12-11 so the battery budget holds with the expansion PTC).
 - Both groups sit on F.Cu only; nothing new on the bottom side.

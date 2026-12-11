@@ -7534,7 +7534,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.65k"
+		(property "Value" "3.3k"
 			(at 302.26 142.24 0)
 			(effects
 				(font
@@ -7552,7 +7552,7 @@
 				(hide yes)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 299.72 140.97 0)
 			(effects
 				(font
@@ -7561,7 +7561,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Resistor 1.65k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 3.3k 1% 1/16 W 0402 thick film"
 			(at 299.72 140.97 0)
 			(effects
 				(font
@@ -7570,7 +7570,7 @@
 				(hide yes)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 299.72 140.97 0)
 			(effects
 				(font
@@ -7579,7 +7579,7 @@
 				(hide yes)
 			)
 		)
-		(property "MPN" "RC0402FR-071K65L"
+		(property "MPN" "0402WGF3301TCE"
 			(at 299.72 140.97 0)
 			(effects
 				(font
@@ -7588,7 +7588,7 @@
 				(hide yes)
 			)
 		)
-		(property "LCSC" "C185453"
+		(property "LCSC" "C25890"
 			(at 299.72 140.97 0)
 			(effects
 				(font
@@ -8159,7 +8159,7 @@
 		)
 		(uuid "c65d1153-3f5f-5536-9621-0fa6836f5807")
 	)
-	(text "- TPS62163: fixed 5.0 V; FB tied to AGND (datasheet recommendation for fixed versions), VOS sensed at C203.\n  EN tied to VIN (EN rated to VIN). PG unused -> no connect (allowed floating per datasheet).\n  L201 2.2 uH XFL4020-222MEC (Isat 3.1 A @10% drop >= 1.5 A requirement), COUT 2x 22 uF 16 V (datasheet: 2.2 uH / 22 uF).\n  Exposed pad (pin 9) to AGND/GND plane.\n- TLV75533: VIN 1.45-5.5 V, CIN >= 1 uF, COUT 1 uF (>= 0.47 uF effective). +3V3_EXP also powers on-board 3.3 V\n  logic (INA237, 74LVC2G08, TCAN1044 VIO, pull-ups, arming loop). Expansion port gets it through PTC F504.\n- Budget: +5V_LOGIC 1 A = core stack (2 pins) + CAN 5 V (0.5 A PTC) + EXP 5 V (0.5 A PTC) + LDO.\n- Servo rail eFuses U203 (rail A) / U204 (rail B), TPS259470ARPWR, auto-retry: VBAT_PROT -> VBAT_SERVO_A / _B, each\n  feeds only its own TPS62130. Logic (+5V_LOGIC buck, expansion VBAT) stays on VBAT_PROT, so a servo stall or a\n  servo-side short trips only that rail's eFuse, never the battery eFuse U101: the flight computer and the other\n  servo rail keep running, the tripped rail retries after 110 ms (fins on rail A cannot take down the ejector on B).\n  I_LIM: 1.65k -> 3334/1650 = 2.02 A per rail (fast trip 2x). 2 x 2.02 A + logic (<= 1.2 A from 2S) = 5.24 A\n  < 5.52 A battery limit, so the battery eFuse never trips first. 4x SG90 stalled = ~1.7 A from 3S (2S: up to 2.5 A,\n  the rail then limits and retries; use 3S for actuated flights).\n  EN/UVLO 100k / 22.1k: on at V_IN = 1.20 x 122.1/22.1 = 6.63 V, off at 1.09 x 5.525 = 6.02 V (the servos drop out\n  before the 5.03 V logic cut-off on a flat 2S pack). EN pin max 6.5 V: 14.4 V in -> 2.6 V. OVLO tied to GND (the\n  upstream eFuses already lock out over-voltage). ITIMER 2.2 nF ~1.8 ms, DVDT 1 nF -> 2 V/ms into ~20 uF.\n  On pad power alone the 2 A pad eFuse U102 still feeds both domains: keep servo tests on the battery."
+	(text "- TPS62163: fixed 5.0 V; FB tied to AGND (datasheet recommendation for fixed versions), VOS sensed at C203.\n  EN tied to VIN (EN rated to VIN). PG unused -> no connect (allowed floating per datasheet).\n  L201 2.2 uH XFL4020-222MEC (Isat 3.1 A @10% drop >= 1.5 A requirement), COUT 2x 22 uF 16 V (datasheet: 2.2 uH / 22 uF).\n  Exposed pad (pin 9) to AGND/GND plane.\n- TLV75533: VIN 1.45-5.5 V, CIN >= 1 uF, COUT 1 uF (>= 0.47 uF effective). +3V3_EXP also powers on-board 3.3 V\n  logic (INA237, 74LVC2G08, TCAN1044 VIO, pull-ups, arming loop). Expansion port gets it through PTC F504.\n- Budget: +5V_LOGIC 1 A = core stack (2 pins) + CAN 5 V (0.5 A PTC) + EXP 5 V (0.5 A PTC) + LDO.\n- Servo rail eFuses U203 (rail A) / U204 (rail B), TPS259470ARPWR, auto-retry: VBAT_PROT -> VBAT_SERVO_A / _B, each\n  feeds only its own TPS62130. Logic (+5V_LOGIC buck, expansion VBAT) stays on VBAT_PROT, so a servo stall or a\n  servo-side short trips only that rail's eFuse, never the battery eFuse U101: the flight computer and the other\n  servo rail keep running, the tripped rail retries after 110 ms (fins on rail A cannot take down the ejector on B).\n  I_LIM rail A (4 fins): R203 1.65k -> 3334/1650 = 2.02 A. Rail B (ejector, 1 SG90): R206 3.3k -> 1.01 A (fast trip 2x).\n  Budget: 2.02 A + 1.01 A + logic (<= 1.2 A from 2S) + expansion VBAT PTC (1.1 A hold) = 5.33 A < 5.52 A battery\n  limit, so the battery eFuse never trips first. 4x SG90 stalled = ~1.7 A from 3S (2S: up to 2.5 A, the rail then\n  limits and retries). Servo flights on 3S only.\n  EN/UVLO 100k / 22.1k: on at V_IN = 1.20 x 122.1/22.1 = 6.63 V, off at 1.09 x 5.525 = 6.02 V (the servos drop out\n  before the 5.03 V logic cut-off on a flat 2S pack). EN pin max 6.5 V: 14.4 V in -> 2.6 V. OVLO tied to GND (the\n  upstream eFuses already lock out over-voltage). ITIMER 2.2 nF ~1.8 ms, DVDT 1 nF -> 2 V/ms into ~20 uF.\n  On pad power alone the 2 A pad eFuse U102 (weakest link) still feeds both domains: bench servo tests on the battery."
 		(exclude_from_sim no)
 		(at 81.28 167.64 0)
 		(effects

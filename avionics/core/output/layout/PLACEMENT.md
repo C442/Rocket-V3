@@ -30,7 +30,7 @@ Routing: In1 solid GND, In2 signals/power, keep-outs under the IMUs, GND stitchi
 
 ## Rev B: servo watchdog block (2026-12-11)
 
-Between the Teensy socket rows under the socketed Teensy (Ben's choice, option A), framed "SERVO WDT / 100 ms HB kill":
+Between the Teensy socket rows under the socketed Teensy (Ben's choice, option A), framed "SERVO WDT / 250 ms HB kill" (R104 255k × C102 1 µF, raised from 100 ms after the external review 2026-12-11):
 U104 SN74LVC1G123 one-shot (97.85, 126.5), U105 74LVC2G08 (104.4, 126.5), C102 timing cap between them,
 top row R104 (timing) / C103 / R105 / C104, bottom row R107 (HB pull-down) / R106. The parts are 0.55 mm high
 and sit under the Teensy (socket height ≥ 3 mm); `core.kicad_dru` allows their courtyards to overlap U101's.

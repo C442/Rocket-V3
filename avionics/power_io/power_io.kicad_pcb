@@ -23033,7 +23033,7 @@
 				)
 			)
 		)
-		(property "Value" "1.65k"
+		(property "Value" "3.3k"
 			(at 0 1.17 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23045,7 +23045,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF1001TCE_C11702.pdf"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23057,7 +23057,7 @@
 				)
 			)
 		)
-		(property "Description" "Resistor 1.65k 1% 1/16 W 0402 thick film"
+		(property "Description" "Resistor 3.3k 1% 1/16 W 0402 thick film"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23069,7 +23069,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23081,7 +23081,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0402FR-071K65L"
+		(property "MPN" "0402WGF3301TCE"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -23093,7 +23093,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C185453"
+		(property "LCSC" "C25890"
 			(at 0 0 90)
 			(layer "F.SilkS")
 			(hide yes)
@@ -54335,7 +54335,7 @@
 			)
 		)
 	)
-	(gr_text "eFUSE 2A"
+	(gr_text "eFUSE 1A"
 		(at 110.95 116.82 0)
 		(layer "F.SilkS")
 		(uuid "4bdc9069-c723-45b3-9ad4-4e46a75d2c2d")

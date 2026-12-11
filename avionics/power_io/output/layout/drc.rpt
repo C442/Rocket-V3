@@ -1,5 +1,5 @@
 ** Drc report for power_io.kicad_pcb **
-** Created on 2026-12-11T12:44:39+0000 **
+** Created on 2026-12-11T13:46:07+0000 **
 
 ** Found 104 DRC violations **
 [lib_footprint_mismatch]: Footprint 'R_0402_1005Metric' does not match copy in library 'Resistor_SMD'.
@@ -317,15 +317,6 @@
 
 ** Found 0 unconnected pads **
 
-** Found 3 Footprint errors **
-[extra_footprint]: Extra footprint
-    Local override; warning
-    @(84.2000 mm, 80.0000 mm): Footprint FID1
-[extra_footprint]: Extra footprint
-    Local override; warning
-    @(69.6000 mm, 110.5000 mm): Footprint FID2
-[extra_footprint]: Extra footprint
-    Local override; warning
-    @(130.0000 mm, 113.9000 mm): Footprint FID3
+** Found 0 Footprint errors **
 
 ** End of Report **

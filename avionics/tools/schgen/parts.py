@@ -146,8 +146,8 @@ R_AC = {"1.5M", "536k"}
 
 # 2026-12-09 parts order (Ben): plain values bought as UNI-ROYAL JLC Basic (RB), 255k as Vishay (Yageo backordered)
 R_VISHAY = {"255k": "CRCW0402255KFKED"}
-# extra UNI-ROYAL 1 % values bought at LCSC (none at the moment)
-R_UNIROYAL = {}
+# extra UNI-ROYAL 1 % values bought at LCSC (rev B add-on: 3.3k = rail B eFuse I_LIM, JLC Basic)
+R_UNIROYAL = {"3.3k": ("0402WGF3301TCE", "C25890")}
 
 
 def R(val, size="0402", note=""):
