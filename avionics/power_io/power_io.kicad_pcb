@@ -54924,7 +54924,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "F502 1.1A"
+	(gr_text "F502 0.5A"
 		(at 118.021558 117.730692 0)
 		(layer "B.SilkS")
 		(uuid "f978d406-9399-4b81-b246-975ade9bb0c4")

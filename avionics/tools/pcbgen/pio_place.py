@@ -436,7 +436,7 @@ FUNC.update({j: "S" + j[-1] for j in SERVO_A + SERVO_B if j.startswith("J")})
 
 # bottom, for hand assembly: every part Ben solders gets its refdes on silk, the ones that differ also their
 # value (the servo fuses are all 1.1 A: said once in their sector's description)
-HINT = {"F501": "F501 / 0.5A".replace(" / ", "\n"),"F503": "F503 0.5A", "F504": "F504 0.5A", "F502": "F502 1.1A",
+HINT = {"F501": "F501 / 0.5A".replace(" / ", "\n"),"F503": "F503 0.5A", "F504": "F504 0.5A", "F502": "F502 0.5A",
         "D102": "D102 / SMF15CA".replace(" / ", "\n"), "D502": "D502 / SMF15A".replace(" / ", "\n"),
         "D503": "D503 / SMF5.0A".replace(" / ", "\n"), "D101": "D101 / SMF15CA".replace(" / ", "\n")}
 HINT_AT = {"F501": ("J501", (0.9, 13.7))}      # inward of F501, in the sector tip
